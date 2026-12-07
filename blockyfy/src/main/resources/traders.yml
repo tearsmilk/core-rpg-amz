@@ -114,6 +114,26 @@ profiles:
         out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3}, unbreakable: true}
       - in: ["coin:64", "coin:64"]
         out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3}, unbreakable: true}
+  pickaxes:
+    name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
+    title: "<#9CA3AF>Кирки за коины</#9CA3AF>"
+    profession: toolsmith
+    type: snow
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin:2"
+        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3}, unbreakable: true}
+      - in: "coin:4"
+        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3}, unbreakable: true}
+      - in: "coin:12"
+        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3}, unbreakable: true}
+      - in: "coin:16"
+        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3}, unbreakable: true}
+      - in: "coin:40"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3}, unbreakable: true}
+      - in: ["coin:64", "coin:64"]
+        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3}, unbreakable: true}
   arena:
     name: "<gradient:#FF5F6D:#FFC371><bold>Алхимик арены</bold></gradient>"
     title: "<#FF5F6D>Зелья для арены</#FF5F6D>"
