@@ -1,0 +1,144 @@
+settings:
+  look-range: 8
+  look-period-ticks: 4
+
+# Предмет: "material:кол-во" (например "dirt:32"), "coin:5" для коинов,
+# или подробно: {material: iron_sword, amount: 1, name: "...", lore: [...], enchants: {sharpness: 1}, potion: strength}
+# Сделка: in (1-2 предмета, можно списком), in2, out, max-uses (по умолчанию без лимита, лимит на игрока).
+profiles:
+  dirt:
+    name: "<gradient:#C08A5A:#8B5A2B><bold>Землекоп Фёдор</bold></gradient>"
+    title: "<#8B5A2B>Скупка земли</#8B5A2B>"
+    profession: farmer
+    type: plains
+    level: 1
+    look-at-player: true
+    trades:
+      - {in: "dirt:32", out: "coin:1"}
+      - {in: "coarse_dirt:32", out: "coin:1"}
+      - {in: "rooted_dirt:24", out: "coin:1"}
+      - {in: "gravel:24", out: "coin:1"}
+      - {in: "flint:8", out: "coin:1"}
+      - {in: ["dirt:64", "coarse_dirt:64"], out: "coin:5"}
+  stone:
+    name: "<gradient:#B0B7C3:#6B7280><bold>Каменщик Глеб</bold></gradient>"
+    title: "<#9CA3AF>Скупка камня</#9CA3AF>"
+    profession: mason
+    type: taiga
+    level: 2
+    look-at-player: true
+    trades:
+      - {in: "cobblestone:32", out: "coin:2"}
+      - {in: "stone:32", out: "coin:3"}
+      - {in: "andesite:32", out: "coin:3"}
+      - {in: "diorite:32", out: "coin:3"}
+      - {in: "granite:32", out: "coin:3"}
+      - {in: ["cobblestone:64", "stone:64"], out: "coin:11"}
+  wool:
+    name: "<gradient:#FF9AC1:#A78BFA><bold>Пастушка Мила</bold></gradient>"
+    title: "<#F0ABFC>Скупка шерсти</#F0ABFC>"
+    profession: shepherd
+    type: snow
+    level: 3
+    look-at-player: true
+    trades:
+      - {in: "white_wool:16", out: "coin:3"}
+      - {in: "light_gray_wool:16", out: "coin:3"}
+      - {in: "yellow_wool:16", out: "coin:3"}
+      - {in: "orange_wool:16", out: "coin:3"}
+      - {in: "red_wool:16", out: "coin:3"}
+      - {in: "lime_wool:16", out: "coin:3"}
+      - {in: "light_blue_wool:16", out: "coin:3"}
+      - {in: "purple_wool:16", out: "coin:3"}
+      - {in: "pink_wool:16", out: "coin:3"}
+      - {in: ["white_wool:64", "red_wool:64"], out: "coin:26"}
+  gear:
+    name: "<gradient:#FFE259:#FFA751><bold>Оружейник Борис</bold></gradient>"
+    title: "<#FFA751>Снаряжение за коины</#FFA751>"
+    profession: weaponsmith
+    type: savanna
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin:4", out: "stone_sword"}
+      - {in: "coin:4", out: "stone_pickaxe"}
+      - {in: "coin:4", out: "stone_axe"}
+      - {in: "coin:16", out: "iron_sword"}
+      - {in: "coin:16", out: "iron_pickaxe"}
+      - {in: "coin:20", out: "iron_helmet"}
+      - {in: "coin:32", out: "iron_chestplate"}
+      - {in: "coin:28", out: "iron_leggings"}
+      - {in: "coin:16", out: "iron_boots"}
+      - {in: "coin:48", out: "diamond_sword"}
+      - {in: "coin:48", out: "diamond_pickaxe"}
+      - {in: "coin:64", out: "diamond_helmet"}
+      - {in: ["coin:64", "coin:32"], out: "diamond_chestplate"}
+      - {in: ["coin:64", "coin:24"], out: "diamond_leggings"}
+      - {in: "coin:56", out: "diamond_boots"}
+      - {in: "coin:12", out: "shield"}
+      - {in: "coin:16", out: "bow"}
+      - {in: "coin:4", out: "arrow:16"}
+      - in: "coin:40"
+        out:
+          material: iron_sword
+          name: "<gradient:#E0E0E0:#9CA3AF><bold>Клинок шахтёра</bold></gradient>"
+          lore: ["<gray>Острый и надёжный.</gray>"]
+          enchants: {sharpness: 2, unbreaking: 2}
+      - in: "coin:36"
+        out:
+          material: iron_pickaxe
+          name: "<gradient:#FFE259:#FFA751><bold>Кирка старателя</bold></gradient>"
+          lore: ["<gray>Копает быстрее обычной.</gray>"]
+          enchants: {efficiency: 3, unbreaking: 2}
+      - {in: "coin:2", out: "bread:8"}
+      - {in: "coin:4", out: "cooked_beef:8"}
+      - {in: "coin:24", out: "golden_apple"}
+      - {in: "coin:16", out: "ender_pearl"}
+  arena:
+    name: "<gradient:#FF5F6D:#FFC371><bold>Алхимик арены</bold></gradient>"
+    title: "<#FF5F6D>Зелья для арены</#FF5F6D>"
+    profession: cleric
+    type: swamp
+    level: 4
+    look-at-player: true
+    trades:
+      - {in: "coin:12", out: {material: splash_potion, potion: healing}}
+      - {in: "coin:20", out: {material: splash_potion, potion: strong_healing}}
+      - {in: "coin:24", out: {material: potion, potion: strength}}
+      - {in: "coin:20", out: {material: potion, potion: swiftness}}
+      - {in: "coin:24", out: {material: potion, potion: regeneration}}
+      - {in: "coin:16", out: {material: potion, potion: fire_resistance}}
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+  open: "minecraft:entity.villager.trade"
+  trade: "minecraft:entity.villager.yes"
+
+messages:
+  help: |-
+    <gradient:#FFE259:#FFA751><bold>Торговцы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <white>/trader create <id> [профиль]</white> <dark_gray>-</dark_gray> <gray>на твоём месте и с твоим взглядом</gray>
+    <white>/trader create <id> <профиль> <мир> <x> <y> <z> [yaw]</white> <dark_gray>-</dark_gray> <gray>из консоли</gray>
+    <white>/trader remove [id]</white> <dark_gray>-</dark_gray> <gray>без id - тот, на кого смотришь</gray>
+    <white>/trader list</white><gray>,</gray> <white>/trader profiles</white><gray>,</gray> <white>/trader tp <id></white><gray>,</gray> <white>/trader movehere <id></white>
+    <white>/trader name <id> <текст|reset></white><gray>,</gray> <white>/trader profile <id> <профиль></white>
+  usage-create: "<prefix><red>Использование: <white>/trader create <id> [профиль]</white> или <white>/trader create <id> <профиль> <мир> <x> <y> <z> [yaw]</white></red>"
+  need-id: "<prefix><red>Укажи id торговца.</red>"
+  invalid-id: "<prefix><red>Id <white><id></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
+  exists: "<prefix><red>Торговец <white><id></white> уже есть.</red>"
+  not-found: "<prefix><red>Торговец <white><id></white> не найден.</red>"
+  look-at: "<prefix><red>Посмотри на торговца или укажи его id.</red>"
+  unknown-profile: "<prefix><red>Профиль <white><profile></white> не найден в traders.yml.</red>"
+  world-not-found: "<prefix><red>Мир <white><world></white> не найден.</red>"
+  created: "<prefix><green>Торговец <white><id></white> с профилем <white><profile></white> создан.</green>"
+  removed: "<prefix><green>Торговец <white><id></white> удалён.</green>"
+  moved: "<prefix><green>Торговец <white><id></white> перемещён к тебе.</green>"
+  renamed: "<prefix><green>Имя торговца <white><id></white> обновлено.</green>"
+  profile-set: "<prefix><green>Торговцу <white><id></white> назначен профиль <white><profile></white>.</green>"
+  teleported: "<prefix><green>Телепорт к торговцу <white><id></white>.</green>"
+  list-header: "<prefix><gray>Торговцы <dark_gray>(</dark_gray><white><count></white><dark_gray>)</dark_gray>:</gray>"
+  list-entry: " <dark_gray>•</dark_gray> <#FFD36E><id></#FFD36E> <gray>профиль <white><profile></white>, <world> <x> <y> <z> <dark_gray>[<status>]</dark_gray></gray>"
+  list-empty: "<prefix><gray>Торговцев пока нет.</gray>"
+  profiles: "<prefix><gray>Профили: <white><profiles></white></gray>"
+  no-trades: "<prefix><red>У этого торговца сейчас нет товаров.</red>"

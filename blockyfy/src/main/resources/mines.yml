@@ -1,0 +1,112 @@
+settings:
+  blocks-per-tick: 15000
+  reset-on-start: true
+  warn-seconds: [60, 30, 10, 5]
+  title-seconds: 3
+  warn-radius: 24
+  percent-reset-delay: 3
+  area-margin: 4
+  default-interval: 10m
+  default-percent: 75
+  default-preset: stone
+
+presets:
+  dirt:
+    dirt: 55
+    coarse_dirt: 20
+    rooted_dirt: 10
+    grass_block: 8
+    gravel: 7
+  stone:
+    stone: 50
+    cobblestone: 20
+    andesite: 12
+    diorite: 9
+    granite: 9
+  wool:
+    white_wool: 20
+    light_gray_wool: 10
+    yellow_wool: 10
+    orange_wool: 10
+    red_wool: 10
+    lime_wool: 10
+    light_blue_wool: 10
+    purple_wool: 10
+    pink_wool: 10
+
+# Шахты создаются командой /mine create <имя> (по выделению топором /rg wand).
+# Пример:
+#   dirt:
+#     world: world
+#     min: "100 60 100"
+#     max: "120 75 120"
+#     preset: dirt
+#     interval: 10m
+#     percent: 75
+#     display: "<#C08A5A>Земляная шахта</#C08A5A>"
+mines: {}
+
+placeholders:
+  none: "<gray>-</gray>"
+  none-reset: "-"
+  none-left: "-"
+  no-timer: "-"
+  resetting: "сейчас"
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+  warn: "minecraft:block.note_block.pling"
+  reset: "minecraft:block.beacon.activate"
+
+messages:
+  help: |-
+    <gradient:#FFD36E:#F08A24><bold>Автошахты</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <white>/mine create <имя> [мир x1 y1 z1 x2 y2 z2]</white> <dark_gray>-</dark_gray> <gray>по выделению /rg wand</gray>
+    <white>/mine redefine <имя> [мир x1 y1 z1 x2 y2 z2]</white><gray>,</gray> <white>/mine delete <имя></white>
+    <white>/mine list</white><gray>,</gray> <white>/mine info <имя></white><gray>,</gray> <white>/mine presets</white>
+    <white>/mine setblocks <имя> <блок:вес ...|пресет></white> <dark_gray>-</dark_gray> <gray>например dirt:80 coarse_dirt:20</gray>
+    <white>/mine interval <имя> <5m|off></white><gray>,</gray> <white>/mine percent <имя> <0-100></white>
+    <white>/mine reset <имя></white><gray>,</gray> <white>/mine settp <имя> [reset|мир x y z]</white><gray>,</gray> <white>/mine tp <имя></white>
+    <white>/mine display <имя> <текст></white>
+  need-name: "<prefix><red>Укажи имя шахты.</red>"
+  invalid-name: "<prefix><red>Имя <white><name></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
+  exists: "<prefix><red>Шахта <white><name></white> уже существует.</red>"
+  not-found: "<prefix><red>Шахта <white><name></white> не найдена.</red>"
+  no-selection: "<prefix><red>Сначала выдели область топором: <white>/rg wand</white>.</red>"
+  world-not-found: "<prefix><red>Мир <white><world></white> не найден.</red>"
+  created: "<prefix><green>Шахта <white><name></white> создана: <gray><world> <box></gray> <dark_gray>(</dark_gray><gray><volume> блоков, пресет <white><preset></white></gray><dark_gray>)</dark_gray>.</green>"
+  redefined: "<prefix><green>Шахта <white><name></white> переопределена: <gray><box></gray> <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
+  deleted: "<prefix><green>Шахта <white><name></white> удалена.</green>"
+  list-header: "<prefix><gray>Шахты <dark_gray>(</dark_gray><white><count></white><dark_gray>)</dark_gray>:</gray>"
+  list-entry: " <dark_gray>•</dark_gray> <#FFD36E><name></#FFD36E> <gray>- <display><gray>, мир <white><world></white>, осталось <white><left>%</white>, сброс через <white><reset></white></gray>"
+  list-empty: "<prefix><gray>Шахт пока нет. Создай: <white>/mine create <имя></white>.</gray>"
+  presets: "<prefix><gray>Пресеты: <white><presets></white></gray>"
+  info-header: "<gradient:#FFD36E:#F08A24><bold>Шахта <name></bold></gradient> <dark_gray>-</dark_gray> <display>"
+  info-box: " <gray>Мир: <white><world></white>, границы: <white><box></white>, объём: <white><volume></white></gray>"
+  info-blocks: " <gray>Состав: <white><blocks></white></gray>"
+  info-reset: " <gray>Таймер: <white><interval></white>, по проценту: <white><percent></white>, осталось блоков: <white><left>%</white>, сброс через: <white><reset></white></gray>"
+  info-tp: " <gray>Точка телепорта: <white><tp></white></gray>"
+  usage-create: "<prefix><red>Использование: <white>/mine create <имя> [мир x1 y1 z1 x2 y2 z2]</white></red>"
+  usage-setblocks: "<prefix><red>Использование: <white>/mine setblocks <имя> dirt:80 coarse_dirt:20</white> или <white>/mine setblocks <имя> <пресет></white></red>"
+  usage-interval: "<prefix><red>Использование: <white>/mine interval <имя> <5m|1h|off></white></red>"
+  usage-percent: "<prefix><red>Использование: <white>/mine percent <имя> <0-100></white></red>"
+  usage-settp: "<prefix><red>Использование: <white>/mine settp <имя> [reset|мир x y z [yaw pitch]]</white></red>"
+  bad-block: "<prefix><red>Неверный блок: <white><value></white>.</red>"
+  bad-time: "<prefix><red>Неверное время: <white><value></white>. Пример: <white>5m</white>, <white>1h30m</white>.</red>"
+  bad-percent: "<prefix><red>Процент от 0 до 100, а не <white><value></white>.</red>"
+  blocks-set: "<prefix><green>Состав шахты <white><name></white>: <gray><blocks></gray>.</green>"
+  interval-set: "<prefix><green>Таймер шахты <white><name></white>: <white><time></white>.</green>"
+  percent-set: "<prefix><green>Сброс шахты <white><name></white> при выкопанных <white><percent></white>.</green>"
+  reset-started: "<prefix><green>Шахта <white><name></white> обновляется <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
+  reset-failed: "<prefix><red>Шахту <white><name></white> сейчас нельзя обновить: она уже обновляется, мир не загружен или нет состава.</red>"
+  tp-set: "<prefix><green>Точка телепорта шахты <white><name></white> сохранена.</green>"
+  teleported: "<prefix><green>Телепорт к шахте <mine>.</green>"
+  display-set: "<prefix><green>Название шахты <white><name></white> обновлено.</green>"
+  warn: "<prefix><gray>Шахта <mine> <gray>обновится через <#FFD36E><time></#FFD36E>.</gray>"
+  warn-title: "<gradient:#FFD36E:#F08A24><bold><time></bold></gradient>"
+  warn-subtitle: "<gray>Шахта <mine> <gray>обновляется</gray>"
+  percent-reached: "<prefix><gray>Шахта <mine> <gray>выкопана на <white><percent>%</white> и обновится через <#FFD36E><time></#FFD36E>.</gray>"
+  reset-done: "<gradient:#FFD36E:#F08A24>⛏ Шахта <mine> <gradient:#FFD36E:#F08A24>обновлена!</gradient>"
+  teleported-out: "<prefix><gray>Шахта <mine> <gray>обновляется, тебя переместило наверх.</gray>"
+  deny-place: "<red>✖ В шахте нельзя ставить блоки</red>"

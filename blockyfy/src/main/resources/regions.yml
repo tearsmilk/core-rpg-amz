@@ -1,0 +1,106 @@
+wand:
+  material: WOODEN_AXE
+  name: "<gradient:#7CFC00:#2E8B57><bold>Топор выделения</bold></gradient>"
+  lore:
+    - "<gray>ЛКМ по блоку - <white>точка 1</white></gray>"
+    - "<gray>ПКМ по блоку - <white>точка 2</white></gray>"
+  particles: true
+
+notify-mode: title
+wilderness: "<gray>Дикие земли</gray>"
+
+# Глобальные флаги для всех миров (__global__). PvP разрешается только регионом, например арена:
+# /rg create arena, затем /rg flag arena pvp allow
+global:
+  build: allow
+  interact: allow
+  pvp: deny
+  mob-damage: allow
+  damage: allow
+  hunger: allow
+  item-drop: allow
+  item-pickup: allow
+  mob-spawning: allow
+  explosions: allow
+  fire-spread: allow
+  leaf-decay: allow
+  entry: allow
+
+worlds:
+  world:
+    pvp: deny
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+  select: "minecraft:block.note_block.hat"
+  deny: "minecraft:block.note_block.bass"
+
+messages:
+  help: |-
+    <gradient:#7CFC00:#2E8B57><bold>Регионы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <white>/rg wand</white> <dark_gray>-</dark_gray> <gray>топор выделения</gray>
+    <white>/rg pos1</white><gray>,</gray> <white>/rg pos2</white> <dark_gray>-</dark_gray> <gray>точка по ногам</gray>
+    <white>/rg expand vert</white><gray>,</gray> <white>/rg expand <n> <up|down|north|south|east|west></white>
+    <white>/rg create <имя> [мир x1 y1 z1 x2 y2 z2]</white> <dark_gray>-</dark_gray> <gray>создать</gray>
+    <white>/rg redefine <имя> [мир x1 y1 z1 x2 y2 z2]</white> <dark_gray>-</dark_gray> <gray>переопределить</gray>
+    <white>/rg delete <имя></white><gray>,</gray> <white>/rg list [мир]</white><gray>,</gray> <white>/rg info [имя]</white>
+    <white>/rg flag <имя|__global__> <флаг> <allow|deny|reset></white><gray>,</gray> <white>/rg flags</white>
+    <white>/rg priority <имя> <n></white><gray>,</gray> <white>/rg display <имя> <текст></white><gray>,</gray> <white>/rg tp <имя></white>
+    <white>/rg bypass</white> <dark_gray>-</dark_gray> <gray>вкл/выкл обход защиты</gray>
+  wand-given: "<prefix><green>Топор выделения выдан. <gray>ЛКМ - точка 1, ПКМ - точка 2.</gray></green>"
+  pos1: "<prefix><gray>Точка <#7CFC00>1</#7CFC00>: <white><x> <y> <z></white> <dark_gray>(</dark_gray><gray>объём <white><volume></white></gray><dark_gray>)</dark_gray></gray>"
+  pos2: "<prefix><gray>Точка <#7CFC00>2</#7CFC00>: <white><x> <y> <z></white> <dark_gray>(</dark_gray><gray>объём <white><volume></white></gray><dark_gray>)</dark_gray></gray>"
+  no-selection: "<prefix><red>Сначала выдели область топором: <white>/rg wand</white>.</red>"
+  invalid-name: "<prefix><red>Имя <white><name></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
+  exists: "<prefix><red>Регион <white><name></white> уже существует.</red>"
+  not-found: "<prefix><red>Регион <white><name></white> не найден.</red>"
+  need-name: "<prefix><red>Укажи имя региона.</red>"
+  created: "<prefix><green>Регион <white><name></white> создан в мире <white><world></white>: <gray><box></gray> <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
+  redefined: "<prefix><green>Регион <white><name></white> переопределён: <gray><box></gray> <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
+  deleted: "<prefix><green>Регион <white><name></white> удалён.</green>"
+  list-header: "<prefix><gray>Регионы <dark_gray>(</dark_gray><white><count></white><dark_gray>)</dark_gray>:</gray>"
+  list-entry: " <dark_gray>•</dark_gray> <#7CFC00><name></#7CFC00> <gray>мир <white><world></white>, приоритет <white><priority></white>, <volume> блоков</gray>"
+  list-empty: "<prefix><gray>Регионов пока нет.</gray>"
+  info-header: "<gradient:#7CFC00:#2E8B57><bold>Регион <name></bold></gradient>"
+  info-box: " <gray>Мир: <white><world></white>, границы: <white><box></white>, объём: <white><volume></white></gray>"
+  info-priority: " <gray>Приоритет: <white><priority></white>, название: <white><display></white></gray>"
+  info-flags: " <gray>Флаги: <white><flags></white></gray>"
+  info-greeting: " <gray>Приветствие: <white><text></white></gray>"
+  info-farewell: " <gray>Прощание: <white><text></white></gray>"
+  info-global: "<prefix><gray>Глобальные флаги: <white><flags></white></gray>"
+  info-none: "<prefix><gray>Здесь нет регионов.</gray>"
+  usage-info: "<prefix><red>Использование: <white>/rg info <имя></white></red>"
+  usage-create: "<prefix><red>Использование: <white>/rg create <имя> [мир x1 y1 z1 x2 y2 z2]</white></red>"
+  usage-redefine: "<prefix><red>Использование: <white>/rg redefine <имя> [мир x1 y1 z1 x2 y2 z2]</white></red>"
+  usage-flag: "<prefix><red>Использование: <white>/rg flag <имя> <флаг> <allow|deny|reset></white></red>"
+  usage-priority: "<prefix><red>Использование: <white>/rg priority <имя> <число></white></red>"
+  usage-expand: "<prefix><red>Использование: <white>/rg expand vert</white> или <white>/rg expand <n> <up|down|north|south|east|west></white></red>"
+  flags-list: "<prefix><gray>Флаги: <white><flags></white></gray>"
+  flag-set: "<prefix><green>Флаг <white><flag></white> региона <white><name></white>: <white><value></white>.</green>"
+  unknown-flag: "<prefix><red>Неизвестный флаг <white><flag></white>. Список: <white>/rg flags</white>.</red>"
+  bad-value: "<prefix><red>Значение <white><value></white> не подходит: allow, deny или reset.</red>"
+  bad-number: "<prefix><red>Это не число: <white><value></white>.</red>"
+  priority-set: "<prefix><green>Приоритет региона <white><name></white>: <white><priority></white>.</green>"
+  display-set: "<prefix><green>Название региона <white><name></white> обновлено.</green>"
+  teleported: "<prefix><green>Телепорт в регион <white><name></white>.</green>"
+  world-not-found: "<prefix><red>Мир <white><world></white> не найден.</red>"
+  expanded: "<prefix><green>Выделение: <white><box></white> <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
+  bypass-on: "<prefix><green>Обход защиты регионов <white>включён</white>.</green>"
+  bypass-off: "<prefix><yellow>Обход защиты регионов <white>выключен</white>.</yellow>"
+  deny-build: "<red>✖ Здесь нельзя строить</red>"
+  deny-break: "<red>✖ Здесь нельзя ломать блоки</red>"
+  deny-place: "<red>✖ Здесь нельзя ставить блоки</red>"
+  deny-interact: "<red>✖ Здесь нельзя это использовать</red>"
+  deny-container: "<red>✖ Здесь нельзя открывать хранилища</red>"
+  deny-pvp: "<red>✖ PvP здесь выключено</red>"
+  deny-entry: "<red>✖ Вход сюда закрыт</red>"
+  deny-drop: "<red>✖ Здесь нельзя выбрасывать предметы</red>"
+  enter-title: "<region>"
+  enter-subtitle: "<gray><text></gray>"
+  enter-actionbar: "<gray><text></gray>"
+  enter-chat: "<prefix><gray><text></gray>"
+  leave-title: ""
+  leave-subtitle: "<gray><text></gray>"
+  leave-actionbar: "<gray><text></gray>"
+  leave-chat: "<prefix><gray><text></gray>"

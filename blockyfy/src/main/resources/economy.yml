@@ -1,0 +1,26 @@
+item:
+  name: "<gradient:#FFE259:#FFA751><bold>Коин</bold></gradient>"
+  lore:
+    - "<gray>Валюта сервера.</gray>"
+    - "<gray>Тратится у торговцев на снаряжение.</gray>"
+    - ""
+    - "<dark_gray>Выпадает при смерти!</dark_gray>"
+  item-model: ""
+  custom-model-data: 0
+  glint: true
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+
+messages:
+  balance: "<prefix><gray>У тебя в инвентаре <gradient:#FFE259:#FFA751><bold><amount></bold></gradient> <gray>коинов.</gray>"
+  balance-other: "<prefix><gray>У <white><player></white> в инвентаре <gold><amount></gold> коинов.</gray>"
+  usage: "<prefix><gray>Команды: <white>/coins</white>, <white>/coins give <игрок> <кол-во></white>, <white>/coins take <игрок> <кол-во></white>, <white>/coins balance <игрок></white></gray>"
+  bad-amount: "<prefix><red>Неверное количество: <white><value></white>.</red>"
+  given: "<prefix><green>Выдано <gold><amount></gold> коинов игроку <white><player></white>.</green>"
+  received: "<prefix><green>Ты получил <gold><amount></gold> коинов.</green>"
+  taken: "<prefix><green>Забрано <gold><amount></gold> коинов у <white><player></white>.</green>"
+  lost: "<prefix><gray>У тебя забрали <gold><amount></gold> коинов.</gray>"
+  not-enough: "<prefix><red>У <white><player></white> только <gold><amount></gold> коинов.</red>"
+  cannot-place: "<prefix><red>Коины нельзя ставить как блок.</red>"
