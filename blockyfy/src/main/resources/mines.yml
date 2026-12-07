@@ -49,7 +49,7 @@ presets:
 levels:
   thresholds: [1000, 3000, 5000, 7000, 10000, 15000]
   regions:
-    arena: 6
+    arena: 1
   unlocks: {}
   tag: " <dark_gray>[</dark_gray><#FFD36E>{level} ур.</#FFD36E><dark_gray>]</dark_gray>"
   tag-zero: ""
@@ -127,6 +127,7 @@ messages:
     <white>/mine reset <имя></white><gray>,</gray> <white>/mine settp <имя> [reset|мир x y z]</white><gray>,</gray> <white>/mine tp <имя></white>
     <white>/mine display <имя> <текст></white>
     <white>/mine level <имя> <уровень></white> <dark_gray>-</dark_gray> <gray>с какого уровня можно копать (0 - всем)</gray>
+    <white>/blocks give|take|set <ник> <число></white> <dark_gray>-</dark_gray> <gray>выдать, снять, задать вскопанные блоки</gray>
     <white>/mine mined <ник> [число]</white> <dark_gray>-</dark_gray> <gray>сколько вскопал игрок, задать вручную</gray>
   need-name: "<prefix><red>Укажи имя шахты.</red>"
   invalid-name: "<prefix><red>Имя <white><name></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
@@ -168,6 +169,12 @@ messages:
   levelup-subtitle: "<gray>Ты становишься опытнее</gray>"
   levelup-broadcast: "<prefix><white><player></white> <gray>достиг</gray> <#FFD36E><level> уровня</#FFD36E> <gray>шахтёра!</gray>"
   levelup-opened: "<prefix><green>Открыта шахта: <mine></green>"
+  blocks-self: "<prefix><gray>Вскопано: <#FFD36E><blocks></#FFD36E>, уровень <#FFD36E><level></#FFD36E>.</gray>"
+  blocks-usage: "<prefix><gray>Команды: <white>/blocks</white>, <white>/blocks <ник></white>, <white>/blocks give|take|set <ник> <число></white></gray>"
+  blocks-bad: "<prefix><red>Неверное число: <white><value></white>.</red>"
+  mined-give: "<prefix><green>Выдано <white><amount></white> блоков игроку <white><player></white>. Теперь <white><blocks></white>, уровень <white><level></white>.</green>"
+  mined-take: "<prefix><green>Снято <white><amount></white> блоков у <white><player></white>. Теперь <white><blocks></white>, уровень <white><level></white>.</green>"
+  mined-set: "<prefix><green>У <white><player></white> теперь <white><blocks></white> блоков, уровень <white><level></white>.</green>"
   usage-mined: "<prefix><red>Использование: <white>/mine mined <ник> [число]</white></red>"
   mined-info: "<prefix><gray>Игрок <white><player></white>: вскопано <white><blocks></white>, уровень <white><level></white>.</gray>"
   usage-level: "<prefix><red>Использование: <white>/mine level <имя> <0-<max>></white></red>"

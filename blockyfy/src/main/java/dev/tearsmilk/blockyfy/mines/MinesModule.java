@@ -102,6 +102,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             plugin.getLogger().warning("Не удалось загрузить статистику шахт: " + ex.getMessage());
         }
         saver = Bukkit.getScheduler().runTaskTimer(plugin, this::flush, 600L, 600L);
+        plugin.bind("blocks", new BlocksCommand(this));
         levelMenu = new LevelMenu(plugin, this, file);
         Bukkit.getPluginManager().registerEvents(levelMenu, plugin);
         plugin.bind("level", levelMenu);
@@ -525,7 +526,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
-    private void levelUp(Player p, int lvl) {
+    void levelUp(Player p, int lvl) {
         StringBuilder opened = new StringBuilder();
         for (Mine m : mines.values()) {
             if (m.level == lvl) {
@@ -630,7 +631,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         return l;
     }
 
-    private void flush() {
+    void flush() {
         if (dirty.isEmpty()) {
             return;
         }
@@ -638,6 +639,22 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             plugin.db().updateAsync("INSERT OR REPLACE INTO mine_stats (uuid, blocks) VALUES (?, ?)", id.toString(), blocks(id));
         }
         dirty.clear();
+    }
+
+    void changeBlocks(UUID id, long value) {
+        long before = blocks(id);
+        setBlocks(id, value);
+        flush();
+        Player p = Bukkit.getPlayer(id);
+        int was = level(before);
+        int now = level(blocks(id));
+        if (p != null && now > was) {
+            levelUp(p, now);
+        }
+    }
+
+    Lang lang() {
+        return lang;
     }
 
     private void setBlocks(UUID id, long value) {

@@ -29,6 +29,9 @@ commands:
   kit:
     description: Киты
     aliases: [kits]
+  blocks:
+    description: Вскопанные блоки
+    aliases: [mined]
   level:
     description: Уровни шахтёра
     aliases: [lvl, levels]
