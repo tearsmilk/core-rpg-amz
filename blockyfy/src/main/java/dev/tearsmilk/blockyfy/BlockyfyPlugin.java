@@ -18,11 +18,16 @@ import dev.tearsmilk.blockyfy.regions.RegionsModule;
 import dev.tearsmilk.blockyfy.traders.TradersModule;
 import dev.tearsmilk.blockyfy.warps.WarpsModule;
 import dev.tearsmilk.blockyfy.worlds.WorldsModule;
+import dev.tearsmilk.blockyfy.hud.Fx;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -159,14 +164,56 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
             }
             return true;
         }
+        if (args.length >= 1 && args[0].equalsIgnoreCase("restart")) {
+            if (!sender.hasPermission("blockyfy.admin")) {
+                texts.send(sender, "no-permission");
+                return true;
+            }
+            int sec = 5;
+            if (args.length > 1) {
+                try {
+                    sec = Math.max(1, Math.min(60, Integer.parseInt(args[1])));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            restart(sec);
+            return true;
+        }
         texts.send(sender, "help", "version", getPluginMeta().getVersion());
         return true;
+    }
+
+    private BukkitTask restartTask;
+
+    public void restart(int seconds) {
+        if (restartTask != null) {
+            return;
+        }
+        getLogger().info("Перезагрузка через " + seconds + " с");
+        int[] left = {seconds};
+        restartTask = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            if (left[0] <= 0) {
+                restartTask.cancel();
+                Component kick = texts.get("restart-kick");
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    p.kick(kick);
+                }
+                Bukkit.shutdown();
+                return;
+            }
+            String sec = String.valueOf(left[0]);
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                Fx.title(p, texts.raw("restart-title").replace("<sec>", sec), texts.raw("restart-subtitle").replace("<sec>", sec), 0, 25, 5);
+                Fx.sound(p, texts.raw("restart-sound"));
+            }
+            left[0]--;
+        }, 0L, 20L);
     }
 
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, String @NotNull [] args) {
         if (args.length == 1 && sender.hasPermission("blockyfy.admin")) {
-            return List.of("reload");
+            return List.of("reload", "restart");
         }
         return List.of();
     }
