@@ -75,7 +75,7 @@ final class LevelMenu implements Listener, TabExecutor {
 
     void open(Player p) {
         Holder h = new Holder();
-        int rows = Math.max(3, Math.min(6, y().getInt("level-menu.rows", 4)));
+        int rows = Math.max(3, Math.min(6, y().getInt("level-menu.rows", 5)));
         Inventory inv = Bukkit.createInventory(h, rows * 9, Fx.parse(s("title", "Уровни")));
         h.inv = inv;
         Material fill = Material.matchMaterial(s("fill", "BLACK_STAINED_GLASS_PANE"));
@@ -98,7 +98,7 @@ final class LevelMenu implements Listener, TabExecutor {
         }
         List<Integer> slots = y().getIntegerList("level-menu.slots");
         if (slots.isEmpty()) {
-            slots = List.of(19, 20, 21, 22, 23, 24, 25);
+            slots = List.of(20, 21, 22, 23, 24, 29, 30, 31, 32, 33);
         }
         for (int i = 0; i < th.length && i < slots.size(); i++) {
             int slot = slots.get(i);

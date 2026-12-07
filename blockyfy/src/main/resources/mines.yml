@@ -47,7 +47,7 @@ presets:
 #     percent: 75
 #     display: "<#C08A5A>Земляная шахта</#C08A5A>"
 levels:
-  thresholds: [1000, 3000, 5000, 7000, 10000, 15000]
+  thresholds: [1000, 3000, 5000, 7000, 10000, 15000, 20000, 25000, 30000, 35000]
   regions:
     arena: 1
   unlocks: {}
@@ -57,11 +57,11 @@ levels:
 
 level-menu:
   title: "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
-  rows: 4
+  rows: 5
   fill: BLACK_STAINED_GLASS_PANE
   open-sound: "minecraft:ui.button.click"
   head-slot: 4
-  slots: [19, 20, 21, 22, 23, 24, 25]
+  slots: [20, 21, 22, 23, 24, 29, 30, 31, 32, 33]
   max: "макс."
   head:
     name: "<gradient:#FFD36E:#F08A24><bold><player></bold></gradient>"

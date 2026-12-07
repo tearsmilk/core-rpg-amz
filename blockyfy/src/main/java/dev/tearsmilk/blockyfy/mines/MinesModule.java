@@ -178,7 +178,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
 
     private void readSettings() {
         List<Long> th = new ArrayList<>();
-        for (Object o : file.yaml().getList("levels.thresholds", List.of(1000, 3000, 5000, 7000, 10000, 15000))) {
+        for (Object o : file.yaml().getList("levels.thresholds", List.of(1000, 3000, 5000, 7000, 10000, 15000, 20000, 25000, 30000, 35000))) {
             try {
                 th.add(Long.parseLong(String.valueOf(o).trim()));
             } catch (NumberFormatException ignored) {
