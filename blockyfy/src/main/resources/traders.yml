@@ -125,6 +125,24 @@ profiles:
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
       - in: ["coin:64", "coin:64"]
         out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+  shears:
+    name: "<gradient:#F0ABFC:#A78BFA><bold>Стригаль Тимофей</bold></gradient>"
+    title: "<#F0ABFC>Ножницы за коины</#F0ABFC>"
+    profession: shepherd
+    type: taiga
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin:3"
+        out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1}, unbreakable: true}
+      - in: "coin:8"
+        out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2}, unbreakable: true}
+      - in: "coin:16"
+        out: {material: shears, name: "<#E879F9>Ножницы мастера</#E879F9>", enchants: {efficiency: 3}, unbreakable: true}
+      - in: "coin:32"
+        out: {material: shears, name: "<#C084FC>Ножницы стригаля</#C084FC>", enchants: {efficiency: 4}, unbreakable: true}
+      - in: "coin:64"
+        out: {material: shears, name: "<gradient:#F0ABFC:#A78BFA><bold>Золотое руно</bold></gradient>", enchants: {efficiency: 5}, unbreakable: true}
   arena:
     name: "<gradient:#FF5F6D:#FFC371><bold>Алхимик арены</bold></gradient>"
     title: "<#FF5F6D>Зелья для арены</#FF5F6D>"
