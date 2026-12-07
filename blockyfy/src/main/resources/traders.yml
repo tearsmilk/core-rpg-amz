@@ -232,6 +232,7 @@ messages:
     <white>/trader name <id> <текст|reset></white><gray>,</gray> <white>/trader profile <id> <профиль></white>
   usage-create: "<prefix><red>Использование: <white>/trader create <id> [профиль]</white> или <white>/trader create <id> <профиль> <мир> <x> <y> <z> [yaw]</white></red>"
   need-id: "<prefix><red>Укажи id торговца.</red>"
+  bulk: "<prefix><green>Обмен x<white><times></white>: получено <white><amount></white> <currency></green>"
   invalid-id: "<prefix><red>Id <white><id></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
   exists: "<prefix><red>Торговец <white><id></white> уже есть.</red>"
   not-found: "<prefix><red>Торговец <white><id></white> не найден.</red>"

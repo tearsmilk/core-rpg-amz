@@ -9,6 +9,8 @@ settings:
   default-interval: 10m
   default-percent: 75
   default-preset: stone
+  auto-pickup: true
+  auto-pickup-everywhere: false
 
 presets:
   dirt:
@@ -107,6 +109,7 @@ messages:
   reset-failed: "<prefix><red>Шахту <white><name></white> сейчас нельзя обновить: она уже обновляется, мир не загружен или нет состава.</red>"
   tp-set: "<prefix><green>Точка телепорта шахты <white><name></white> сохранена.</green>"
   teleported: "<prefix><green>Телепорт к шахте <mine>.</green>"
+  inventory-full: "<red>Инвентарь полон, блоки падают на землю!</red>"
   display-set: "<prefix><green>Название шахты <white><name></white> обновлено.</green>"
   warn: "<prefix><gray>Шахта <mine> <gray>обновится через <#FFD36E><time></#FFD36E>.</gray>"
   warn-title: "<gradient:#FFD36E:#F08A24><bold><time></bold></gradient>"

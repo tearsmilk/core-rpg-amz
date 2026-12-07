@@ -37,6 +37,7 @@ import org.bukkit.event.entity.VillagerAcquireTradeEvent;
 import org.bukkit.event.entity.VillagerCareerChangeEvent;
 import org.bukkit.event.entity.VillagerReplenishTradeEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
@@ -46,6 +47,8 @@ import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MenuType;
+import org.bukkit.inventory.MerchantInventory;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.Merchant;
 import org.bukkit.inventory.MerchantRecipe;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
@@ -502,6 +505,136 @@ public final class TradersModule implements Module, TabExecutor, Listener {
                 return;
             }
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    void onBulk(InventoryClickEvent e) {
+        if (!e.isShiftClick() || e.getRawSlot() != 2 || !(e.getWhoClicked() instanceof Player player)
+                || !(e.getView().getTopInventory() instanceof MerchantInventory mi)) {
+            return;
+        }
+        Session s = sessions.get(player.getUniqueId());
+        Profile p = s == null ? null : profiles.get(s.profile());
+        EconomyModule eco = economy();
+        MerchantRecipe selected = mi.getSelectedRecipe();
+        if (p == null || eco == null || selected == null || !eco.isCoin(selected.getResult())) {
+            return;
+        }
+        int idx = -1;
+        for (int i = 0; i < p.recipes().size(); i++) {
+            if (same(p.recipes().get(i), selected)) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            return;
+        }
+        e.setCancelled(true);
+        PlayerInventory inv = player.getInventory();
+        ItemStack[] storage = inv.getStorageContents();
+        ItemStack[] pool = Arrays.copyOf(storage, storage.length + 2);
+        pool[storage.length] = mi.getItem(0);
+        pool[storage.length + 1] = mi.getItem(1);
+        for (int i = 0; i < pool.length; i++) {
+            pool[i] = pool[i] == null || pool[i].getType().isAir() ? null : pool[i].clone();
+        }
+        List<ItemStack> need = new ArrayList<>();
+        for (ItemStack in : selected.getIngredients()) {
+            if (in == null || in.getType().isAir()) {
+                continue;
+            }
+            ItemStack found = null;
+            for (ItemStack n : need) {
+                if (n.isSimilar(in)) {
+                    found = n;
+                }
+            }
+            if (found != null) {
+                found.setAmount(found.getAmount() + in.getAmount());
+            } else {
+                need.add(in.clone());
+            }
+        }
+        boolean limited = p.trades().get(idx).limited();
+        String uid = player.getUniqueId().toString();
+        String k = useKey(uid, p.id(), idx);
+        int left = limited ? Math.max(0, selected.getMaxUses() - uses.getOrDefault(k, 0)) : Integer.MAX_VALUE;
+        ItemStack result = selected.getResult();
+        int times = 0;
+        while (times < left) {
+            ItemStack[] trial = new ItemStack[pool.length];
+            for (int i = 0; i < pool.length; i++) {
+                trial[i] = pool[i] == null ? null : pool[i].clone();
+            }
+            if (!removeAll(trial, need) || !addTo(trial, storage.length, result)) {
+                break;
+            }
+            pool = trial;
+            times++;
+        }
+        if (times == 0) {
+            lang.sound(player, "fail");
+            return;
+        }
+        inv.setStorageContents(Arrays.copyOf(pool, storage.length));
+        mi.setItem(0, pool[storage.length]);
+        mi.setItem(1, pool[storage.length + 1]);
+        if (limited) {
+            int n = uses.getOrDefault(k, 0) + times;
+            uses.put(k, n);
+            plugin.db().updateAsync("INSERT OR REPLACE INTO trader_uses (player, profile, idx, uses) VALUES (?, ?, ?, ?)",
+                    uid, p.id(), idx, n);
+        }
+        lang.ok(player, "bulk", "times", String.valueOf(times), "amount", String.valueOf(times * result.getAmount()),
+                "currency", eco.display(eco.currencyOf(result)));
+        lang.sound(player, "success");
+        Bukkit.getScheduler().runTask(plugin, player::updateInventory);
+    }
+
+    private static boolean removeAll(ItemStack[] pool, List<ItemStack> need) {
+        for (ItemStack n : need) {
+            int rest = n.getAmount();
+            for (int i = pool.length - 1; i >= 0 && rest > 0; i--) {
+                ItemStack it = pool[i];
+                if (it != null && it.isSimilar(n)) {
+                    int take = Math.min(rest, it.getAmount());
+                    rest -= take;
+                    if (take == it.getAmount()) {
+                        pool[i] = null;
+                    } else {
+                        it.setAmount(it.getAmount() - take);
+                    }
+                }
+            }
+            if (rest > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean addTo(ItemStack[] pool, int size, ItemStack item) {
+        int rest = item.getAmount();
+        int max = item.getMaxStackSize();
+        for (int i = 0; i < size && rest > 0; i++) {
+            ItemStack it = pool[i];
+            if (it != null && it.isSimilar(item) && it.getAmount() < max) {
+                int put = Math.min(rest, max - it.getAmount());
+                it.setAmount(it.getAmount() + put);
+                rest -= put;
+            }
+        }
+        for (int i = 0; i < size && rest > 0; i++) {
+            if (pool[i] == null) {
+                ItemStack it = item.clone();
+                int put = Math.min(rest, max);
+                it.setAmount(put);
+                pool[i] = it;
+                rest -= put;
+            }
+        }
+        return rest == 0;
     }
 
     private static boolean same(MerchantRecipe a, MerchantRecipe b) {

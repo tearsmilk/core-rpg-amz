@@ -18,15 +18,18 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 
@@ -34,11 +37,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 
@@ -49,6 +54,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
     private final BlockyfyPlugin plugin;
     private final Map<String, Mine> mines = new LinkedHashMap<>();
     private final Map<String, BukkitTask> fills = new HashMap<>();
+    private final Map<UUID, Long> fullWarned = new HashMap<>();
     private ConfigFile file;
     private Lang lang;
     private BukkitTask timer;
@@ -467,6 +473,37 @@ public final class MinesModule implements Module, TabExecutor, Listener {
 
     private static boolean canBuild(Player p) {
         return p.getGameMode() == GameMode.CREATIVE && p.hasPermission("blockyfy.mine");
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    void onDrop(BlockDropItemEvent e) {
+        Player p = e.getPlayer();
+        if (p.getGameMode() == GameMode.CREATIVE || !file.yaml().getBoolean("settings.auto-pickup", true)) {
+            return;
+        }
+        if (!file.yaml().getBoolean("settings.auto-pickup-everywhere", false) && mineAt(e.getBlock().getLocation()) == null) {
+            return;
+        }
+        boolean full = false;
+        Iterator<Item> it = e.getItems().iterator();
+        while (it.hasNext()) {
+            Item item = it.next();
+            Map<Integer, ItemStack> left = p.getInventory().addItem(item.getItemStack());
+            if (left.isEmpty()) {
+                it.remove();
+            } else {
+                item.setItemStack(left.values().iterator().next());
+                full = true;
+            }
+        }
+        if (full) {
+            long now = System.currentTimeMillis();
+            Long last = fullWarned.get(p.getUniqueId());
+            if (last == null || now - last > 3000) {
+                fullWarned.put(p.getUniqueId(), now);
+                lang.actionbar(p, "inventory-full");
+            }
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
