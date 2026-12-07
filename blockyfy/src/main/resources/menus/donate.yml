@@ -1,0 +1,94 @@
+title: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient> <dark_gray>- привилегии</dark_gray>"
+rows: 4
+
+fill:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  info:
+    material: NETHER_STAR
+    slot: 4
+    glow: true
+    name: "<gradient:#FFD700:#FF8C00><bold>Поддержи Blockyfy</bold></gradient>"
+    lore:
+      - "<gray>Привилегии выдаёт администратор"
+      - "<gray>после оплаты, на <white>30 дней</white> или навсегда."
+      - ""
+      - "<gray>Твоя группа: %group_display%"
+      - "<gray>Осталось: <white>%group_expire%</white>"
+
+  vip:
+    material: EMERALD
+    slot: 11
+    name: "<gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient>"
+    lore:
+      - "<dark_gray>Привилегия 1 уровня</dark_gray>"
+      - ""
+      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient> <gray>в чате и табе"
+      - "<#7CFC00>✔</#7CFC00> <gray>Белый цвет сообщений в чате"
+      - "<#7CFC00>✔</#7CFC00> <gray>Мгновенный телепорт на варпы и спавн"
+      - "<#7CFC00>✔</#7CFC00> <gray>Выше в списке игроков"
+      - ""
+      - "<gray>Цена: <white>99 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы купить"
+    actions:
+      - "[close]"
+      - "[sound] entity.experience_orb.pickup 1 1.2"
+      - "[message] <prefix><gray>Чтобы купить <gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу, он появится в табе и чате.</gray>"
+
+  premium:
+    material: DIAMOND
+    slot: 13
+    name: "<gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient>"
+    lore:
+      - "<dark_gray>Привилегия 2 уровня</dark_gray>"
+      - ""
+      - "<#7CFC00>✔</#7CFC00> <gray>Всё из <gradient:#7CFC00:#32CD32>VIP</gradient>"
+      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient>"
+      - '<#7CFC00>✔</#7CFC00> <gray>Цветной текст в чате <dark_gray>(<white>\<red></white>, <white>\<gradient></white>...)</dark_gray>'
+      - "<#7CFC00>✔</#7CFC00> <gray>Голубой цвет сообщений"
+      - ""
+      - "<gray>Цена: <white>199 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы купить"
+    actions:
+      - "[close]"
+      - "[sound] entity.experience_orb.pickup 1 1.2"
+      - "[message] <prefix><gray>Чтобы купить <gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+
+  legend:
+    material: TOTEM_OF_UNDYING
+    slot: 15
+    glow: true
+    name: "<gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient>"
+    lore:
+      - "<dark_gray>Привилегия 3 уровня</dark_gray>"
+      - ""
+      - "<#7CFC00>✔</#7CFC00> <gray>Всё из <gradient:#00E5A0:#00BFFF>PREMIUM</gradient>"
+      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient> <gray>и значок <#FFD700>✦</#FFD700>"
+      - "<#7CFC00>✔</#7CFC00> <gray>Особое сообщение о входе на сервер"
+      - "<#7CFC00>✔</#7CFC00> <gray>Золотой цвет сообщений"
+      - "<#7CFC00>✔</#7CFC00> <gray>Первое место в табе"
+      - ""
+      - "<gray>Цена: <white>349 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы купить"
+    actions:
+      - "[close]"
+      - "[sound] ui.toast.challenge_complete 0.6 1.2"
+      - "[message] <prefix><gray>Чтобы купить <gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+
+  back:
+    material: ARROW
+    slot: 31
+    name: "<gray>Назад в меню</gray>"
+    actions:
+      - "[open] menu"
+
+  border:
+    material: ORANGE_STAINED_GLASS_PANE
+    priority: 10
+    slots: [0-8, 27-35]
+    name: " "

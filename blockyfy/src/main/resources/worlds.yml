@@ -1,0 +1,80 @@
+import-generator: void
+
+void:
+  platform-center: BEDROCK
+  platform-block: GLASS
+  platform-radius: 2
+
+types:
+  void:
+    time: 6000
+    game-rules:
+      advance_time: false
+      advance_weather: false
+      spawn_mobs: false
+      spawn_monsters: false
+      spawn_patrols: false
+      spawn_phantoms: false
+      spawn_wandering_traders: false
+      keep_inventory: false
+      mob_griefing: false
+      fire_spread_radius_around_player: 0
+      show_advancement_messages: false
+  flat:
+    game-rules:
+      spawn_mobs: false
+      spawn_patrols: false
+  normal:
+    game-rules: {}
+
+sounds:
+  success: "entity.player.levelup 0.6 1.6"
+  fail: "entity.villager.no 0.8 1"
+  teleport: "entity.enderman.teleport 0.8 1.2"
+
+messages:
+  help: |-
+    <gradient:#7CFC00:#2E8B57><bold>Миры</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <#7CFC00>/<label> create <white><имя></white> <gray>[void|normal|flat] [normal|nether|end]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>создать мир</gray>
+    <#7CFC00>/<label> import <white><папка></white> <gray>[void|normal|flat]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>импорт папки из корня сервера</gray>
+    <#7CFC00>/<label> load <white><имя></white></#7CFC00> <dark_gray>-</dark_gray> <gray>загрузить выгруженный мир</gray>
+    <#7CFC00>/<label> tp <white><мир></white> <gray>[игрок]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>телепорт в мир</gray>
+    <#7CFC00>/<label> list</#7CFC00> <dark_gray>-</dark_gray> <gray>список миров</gray>
+    <#7CFC00>/<label> unload <white><мир></white></#7CFC00> <dark_gray>-</dark_gray> <gray>выгрузить мир</gray>
+    <#7CFC00>/<label> setspawn</#7CFC00> <dark_gray>-</dark_gray> <gray>точка появления мира</gray>
+  usage-create: "<prefix><gray>Использование: <#7CFC00>/world create <имя> [void|normal|flat] [normal|nether|end]</#7CFC00></gray>"
+  usage-import: "<prefix><gray>Использование: <#7CFC00>/world import <папка> [void|normal|flat] [normal|nether|end]</#7CFC00></gray>"
+  usage-load: "<prefix><gray>Использование: <#7CFC00>/world load <имя></#7CFC00></gray>"
+  usage-tp: "<prefix><gray>Использование: <#7CFC00>/world tp <мир> [игрок]</#7CFC00></gray>"
+  usage-unload: "<prefix><gray>Использование: <#7CFC00>/world unload <мир></#7CFC00></gray>"
+  invalid-name: "<prefix><red>Недопустимое имя <white><name></white>: только латиница, цифры, _ и -.</red>"
+  already-exists: "<prefix><red>Мир <white><name></white> уже существует.</red>"
+  folder-exists: "<prefix><red>Папка <white><name></white> уже есть в корне сервера. Используй <white>/world import <name></white>.</red>"
+  creating: "<prefix><gray>Создаю мир <#7CFC00><name></#7CFC00> <dark_gray>(<type>)</dark_gray>...</gray>"
+  create-failed: "<prefix><red>Не удалось создать мир <white><name></white>, подробности в консоли.</red>"
+  created: "<prefix><green>Мир <white><name></white> создан <dark_gray>(<type>)</dark_gray>. <click:run_command:'/world tp <name>'><hover:show_text:'<gray>Телепорт'><#7CFC00><u>[Телепорт]</u></#7CFC00></hover></click></green>"
+  already-loaded: "<prefix><red>Мир <white><name></white> уже загружен.</red>"
+  already-known: "<prefix><red>Мир <white><name></white> уже импортирован. Загрузить: <white>/world load <name></white>.</red>"
+  folder-missing: "<prefix><red>Папка <white><name></white> не найдена в корне сервера.</red>"
+  not-a-world: "<prefix><red>В папке <white><name></white> нет level.dat, это не мир.</red>"
+  importing: "<prefix><gray>Импортирую мир <#7CFC00><name></#7CFC00>...</gray>"
+  import-failed: "<prefix><red>Не удалось импортировать <white><name></white>, подробности в консоли.</red>"
+  imported: "<prefix><green>Мир <white><name></white> импортирован <dark_gray>(<type>)</dark_gray> и будет загружаться при старте.</green>"
+  unknown-world: "<prefix><red>Мир <white><name></white> не найден.</red>"
+  loaded: "<prefix><green>Мир <white><name></white> загружен.</green>"
+  not-loaded: "<prefix><red>Мир <white><name></white> не загружен.</red>"
+  teleported: "<prefix><gray>Ты в мире <#7CFC00><name></#7CFC00>.</gray>"
+  teleported-other: "<prefix><gray>Игрок <white><player></white> отправлен в мир <#7CFC00><name></#7CFC00>.</gray>"
+  list-header: "<prefix><gradient:#7CFC00:#2E8B57><bold>Миры сервера</bold></gradient>"
+  list-loaded: " <dark_gray>•</dark_gray> <click:run_command:'/world tp <name>'><hover:show_text:'<gray>Нажми для телепорта'><#7CFC00><name></#7CFC00></hover></click> <dark_gray>[<type>, <env>]</dark_gray> <gray>игроков: <white><players></white></gray>"
+  list-unloaded: " <dark_gray>•</dark_gray> <gray><name></gray> <dark_gray>[<type>]</dark_gray> <red>выгружен</red> <click:run_command:'/world load <name>'><#7CFC00><u>[загрузить]</u></#7CFC00></click>"
+  list-folder: " <dark_gray>•</dark_gray> <yellow><name></yellow> <dark_gray>папка</dark_gray> <click:suggest_command:'/world import <name>'><#7CFC00><u>[импорт]</u></#7CFC00></click>"
+  type-server: "сервер"
+  type-void: "пустой"
+  type-normal: "обычный"
+  type-flat: "плоский"
+  cannot-unload-main: "<prefix><red>Основной мир <white><name></white> выгрузить нельзя.</red>"
+  moved-out: "<prefix><gray>Мир <white><name></white> выгружается, ты перемещён на спавн.</gray>"
+  unload-failed: "<prefix><red>Не удалось выгрузить <white><name></white>.</red>"
+  unloaded: "<prefix><green>Мир <white><name></white> выгружен и не будет грузиться при старте.</green>"
+  spawn-set: "<prefix><green>Точка появления мира <white><name></white>: <white><x> <y> <z></white>.</green>"

@@ -61,6 +61,8 @@ permissions:
       blockyfy.mine: true
       blockyfy.coins: true
       blockyfy.trader: true
+      blockyfy.warp.delay.bypass: true
+      blockyfy.chat.format: true
   blockyfy.warp:
     default: true
   blockyfy.spawn:
@@ -71,3 +73,9 @@ permissions:
     default: true
   blockyfy.donate:
     default: true
+  blockyfy.warp.delay.bypass:
+    default: false
+  blockyfy.chat.format:
+    default: false
+  blockyfy.join.announce:
+    default: false

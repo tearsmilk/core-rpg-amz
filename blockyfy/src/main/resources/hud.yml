@@ -1,0 +1,63 @@
+update-interval: 10
+
+animation:
+  phase-step: 0.08
+
+tab:
+  enabled: true
+  sort-by-weight: true
+  player-name: "%prefix%<white>%player%</white>%suffix%"
+  header:
+    - ""
+    - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>  ✦ B L O C K Y F Y ✦  </bold></gradient>"
+    - "<gray>Шахты <dark_gray>•</dark_gray> Торговцы <dark_gray>•</dark_gray> PvP</gray>"
+    - ""
+  footer:
+    - ""
+    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Коины: <gold>%coins%</gold> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
+    - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white>"
+    - "<dark_gray>Меню: <#7CFC00>/menu</#7CFC00>  Донат: <gold>/donate</gold></dark_gray>"
+    - ""
+
+nametag:
+  enabled: true
+  prefix: "%prefix%"
+  suffix: "%suffix%"
+
+sidebar:
+  enabled: true
+  title: "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>BLOCKYFY</bold></gradient>"
+  lines:
+    - "<dark_gray>━━━━━━━━━━━━━━━━</dark_gray>"
+    - " <gray>Игрок: <white>%player%</white>"
+    - " <gray>Группа: %group_display%"
+    - ""
+    - " <gold>⛁</gold> <gray>Коины: <gold>%coins%</gold>"
+    - " <#7CFC00>⛏</#7CFC00> <gray>Шахта: <white>%mine%</white>"
+    - " <#7CFC00>⟳</#7CFC00> <gray>Сброс: <white>%mine_reset%</white>"
+    - " <#7CFC00>⚑</#7CFC00> <gray>Регион: <white>%region%</white>"
+    - ""
+    - " <gray>Онлайн: <#7CFC00>%online%</#7CFC00>"
+    - " <gray>Пинг: <white>%ping%</white> мс"
+    - "<dark_gray>━━━━━━━━━━━━━━━━</dark_gray>"
+    - " <gradient:#7CFC00:#2E8B57>play.blockyfy</gradient>"
+
+chat:
+  enabled: true
+  format-permission: blockyfy.chat.format
+  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Коины: <gold>%coins%</gold><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%prefix%<white>%player%</white>%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_color%<message>"
+
+join:
+  announce-permission: blockyfy.join.announce
+  message: "<dark_gray>[<#7CFC00>+</#7CFC00>]</dark_gray> %prefix%<white>%player%</white>"
+  first-message: "<dark_gray>[<#7CFC00>+</#7CFC00>]</dark_gray> <gradient:#7CFC00:#2E8B57>Новый игрок</gradient> <white>%player%</white> <gray>впервые на сервере!</gray>"
+  announce-message: "<gradient:#FFD700:#FF8C00>✦</gradient> %prefix%<white>%player%</white> <gradient:#FFD700:#FF8C00>заходит на сервер!</gradient> <gradient:#FF8C00:#FFD700>✦</gradient>"
+  title: "<gradient:#7CFC00:#2E8B57><bold>BLOCKYFY</bold></gradient>"
+  subtitle: "<gray>Добро пожаловать, <white>%player%</white>!</gray>"
+  sound: "entity.player.levelup 0.5 1.4"
+  welcome: "<prefix><gray>Открой меню сервера: <click:run_command:'/menu'><#7CFC00><u>/menu</u></#7CFC00></click></gray>"
+
+quit:
+  message: "<dark_gray>[<red>-</red>]</dark_gray> %prefix%<white>%player%</white>"
+
+messages: {}

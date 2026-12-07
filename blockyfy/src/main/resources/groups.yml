@@ -1,0 +1,102 @@
+default-group: default
+expiry-check-seconds: 10
+
+groups:
+  default:
+    display: "<#9fb59f>Игрок</#9fb59f>"
+    prefix: "<#7d8f7d>Игрок</#7d8f7d> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<#d8e0d8>"
+    weight: 0
+    inherits: []
+    permissions:
+      - blockyfy.warp
+      - blockyfy.spawn
+      - blockyfy.ec
+      - blockyfy.menu
+      - blockyfy.donate
+  vip:
+    display: "<gradient:#7CFC00:#32CD32>VIP</gradient>"
+    prefix: "<gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<white>"
+    weight: 10
+    inherits: [default]
+    permissions:
+      - blockyfy.warp.delay.bypass
+  premium:
+    display: "<gradient:#00E5A0:#00BFFF>PREMIUM</gradient>"
+    prefix: "<gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<#bff7ff>"
+    weight: 20
+    inherits: [vip]
+    permissions:
+      - blockyfy.chat.format
+  legend:
+    display: "<gradient:#FFD700:#FF8C00>LEGEND</gradient>"
+    prefix: "<gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: " <#FFD700>✦</#FFD700>"
+    chat-color: "<#fff1b8>"
+    weight: 30
+    inherits: [premium]
+    permissions:
+      - blockyfy.join.announce
+  admin:
+    display: "<gradient:#FF4E50:#F9D423>АДМИН</gradient>"
+    prefix: "<gradient:#FF4E50:#F9D423><bold>АДМИН</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<#ffd9d0>"
+    weight: 100
+    inherits: [legend]
+    permissions:
+      - "*"
+      - blockyfy.admin
+
+sounds:
+  received: "entity.player.levelup 0.8 1.2"
+  expired: "block.note_block.bass 1 0.6"
+
+messages:
+  help: |-
+    <gradient:#7CFC00:#2E8B57><bold>Группы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <#7CFC00>/<label> add <white><игрок> <группа></white> <gray>[время]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>добавить группу</gray>
+    <#7CFC00>/<label> set <white><игрок> <группа></white> <gray>[время]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>заменить все группы</gray>
+    <#7CFC00>/<label> take <white><игрок> <группа></white></#7CFC00> <dark_gray>-</dark_gray> <gray>забрать группу</gray>
+    <#7CFC00>/<label> info <white><игрок></white></#7CFC00> <dark_gray>-</dark_gray> <gray>группы игрока</gray>
+    <#7CFC00>/<label> list</#7CFC00> <dark_gray>-</dark_gray> <gray>все группы</gray>
+    <#7CFC00>/<label> reload</#7CFC00> <dark_gray>-</dark_gray> <gray>перечитать groups.yml</gray>
+    <gray>Время: <white>30m</white>, <white>12h</white>, <white>7d</white>, <white>1mo</white>, можно <white>1d12h</white>.</gray>
+  usage-add: "<prefix><gray>Использование: <#7CFC00>/group add <игрок> <группа> [время]</#7CFC00></gray>"
+  usage-set: "<prefix><gray>Использование: <#7CFC00>/group set <игрок> <группа> [время]</#7CFC00></gray>"
+  usage-take: "<prefix><gray>Использование: <#7CFC00>/group take <игрок> <группа></#7CFC00></gray>"
+  usage-info: "<prefix><gray>Использование: <#7CFC00>/group info <игрок></#7CFC00></gray>"
+  unknown-group: "<prefix><red>Группа <white><group></white> не найдена. Список: <white>/group list</white>.</red>"
+  invalid-time: "<prefix><red>Неверное время <white><time></white>. Пример: <white>30d</white>, <white>12h</white>, <white>1d12h</white>.</red>"
+  default-implicit: "<prefix><gray>Группа <group> <gray>есть у всех игроков по умолчанию.</gray>"
+  already-has: "<prefix><red>У <white><player></white> уже есть группа <group> <red>навсегда.</red>"
+  added: "<prefix><green>Игроку <white><player></white> выдана группа <group> <green>навсегда.</green>"
+  added-temp: "<prefix><green>Игроку <white><player></white> выдана группа <group> <green>на <white><time></white>.</green>"
+  extended: "<prefix><green>Группа <group> <green>игрока <white><player></white> продлена на <white><time></white>, осталось <white><left></white>.</green>"
+  set: "<prefix><green>Группы <white><player></white> заменены на <group><green>, навсегда.</green>"
+  set-temp: "<prefix><green>Группы <white><player></white> заменены на <group><green> на <white><time></white>.</green>"
+  taken: "<prefix><green>У <white><player></white> забрана группа <group><green>.</green>"
+  not-in-group: "<prefix><red>У <white><player></white> нет группы <group><red>.</red>"
+  cannot-take-default: "<prefix><red>Группу по умолчанию забрать нельзя.</red>"
+  notify-added: "<prefix><green>Тебе выдана группа <group><green> навсегда. Спасибо за поддержку!</green>"
+  notify-added-temp: "<prefix><green>Тебе выдана группа <group><green>, действует <white><time></white>. Спасибо за поддержку!</green>"
+  notify-set: "<prefix><green>Твоя группа теперь <group><green>.</green>"
+  notify-set-temp: "<prefix><green>Твоя группа теперь <group><green> на <white><time></white>.</green>"
+  notify-removed: "<prefix><gray>С тебя снята группа <group><gray>.</gray>"
+  expired: "<prefix><gray>Срок группы <group> <gray>истёк. Продлить: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00>.</gray>"
+  info-header: "<prefix><gray>Игрок <white><player></white> <dark_gray>(<status>)</dark_gray></gray>"
+  info-primary: " <gray>Основная группа: <group> <dark_gray>|</dark_gray> <gray>префикс:</gray> <gprefix><white>Ник</white>"
+  info-line: " <dark_gray>•</dark_gray> <group> <dark_gray>(<id>)</dark_gray> <gray>- <white><time></white></gray>"
+  info-line-unknown: " <dark_gray>•</dark_gray> <red><group></red> <dark_gray>(нет в groups.yml)</dark_gray> <gray>- <white><time></white></gray>"
+  list-header: "<prefix><gradient:#7CFC00:#2E8B57><bold>Группы</bold></gradient> <dark_gray>(<count>)</dark_gray>"
+  list-line: " <dark_gray>•</dark_gray> <group> <dark_gray>id:</dark_gray> <white><id></white> <dark_gray>вес:</dark_gray> <white><weight></white> <dark_gray>прав:</dark_gray> <white><perms></white> <dark_gray>наследует:</dark_gray> <white><inherits></white> <dark_gray>|</dark_gray> <gprefix><white>Ник</white>"
+  reloaded: "<prefix><green>groups.yml перечитан, групп: <white><count></white>.</green>"
+  error: "<prefix><red>Ошибка, подробности в консоли.</red>"
+  never: "навсегда"
+  online: "в сети"
+  offline: "не в сети"

@@ -1,0 +1,6 @@
+sounds:
+  open: "block.ender_chest.open 0.8 1"
+
+messages:
+  opened: ""
+  opened-other: "<prefix><gray>Открыт эндер-сундук игрока <white><player></white>. Изменения сохраняются сразу.</gray>"

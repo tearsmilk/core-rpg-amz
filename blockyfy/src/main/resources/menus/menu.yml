@@ -1,0 +1,138 @@
+title: "<gradient:#7CFC00:#2E8B57><bold>Blockyfy</bold></gradient> <dark_gray>- меню сервера</dark_gray>"
+rows: 5
+update: 2
+
+fill:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+
+items:
+  profile:
+    material: PLAYER_HEAD
+    head: viewer
+    slot: 4
+    name: "<gradient:#7CFC00:#2E8B57><bold>%player%</bold></gradient>"
+    lore:
+      - "<dark_gray>Профиль игрока</dark_gray>"
+      - ""
+      - "<gray>Группа: %group_display%"
+      - "<gray>Срок: <white>%group_expire%</white>"
+      - "<gray>Коины: <gold>%coins%</gold> <yellow>⛁</yellow>"
+      - "<gray>Регион: <white>%region%</white>"
+      - "<gray>Пинг: <white>%ping%</white> мс"
+      - ""
+      - "<dark_gray>Онлайн: %online%</dark_gray>"
+
+  dirt:
+    material: DIRT
+    slot: 20
+    name: "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
+    lore:
+      - "<gray>Первая шахта: копай <white>землю</white>"
+      - "<gray>и продавай её торговцу за коины."
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp dirt"
+
+  stone:
+    material: STONE
+    slot: 22
+    name: "<gradient:#D3D3D3:#808080><bold>Локация 2 - Камень</bold></gradient>"
+    lore:
+      - "<gray>Вторая шахта: <white>камень</white> дороже,"
+      - "<gray>но и снаряжение нужно лучше."
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp stone"
+
+  wool:
+    material: WHITE_WOOL
+    slot: 24
+    name: "<gradient:#FFFFFF:#FFB6E1><bold>Локация 3 - Шерсть</bold></gradient>"
+    lore:
+      - "<gray>Третья шахта: <white>шерсть</white>,"
+      - "<gray>самый дорогой блок на сервере."
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp wool"
+
+  spawn:
+    material: RED_BED
+    slot: 29
+    name: "<gradient:#7CFC00:#2E8B57><bold>Спавн</bold></gradient>"
+    lore:
+      - "<gray>Вернуться на спавн сервера."
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] spawn"
+
+  arena:
+    material: NETHERITE_SWORD
+    slot: 31
+    glow: true
+    name: "<gradient:#FF4E50:#F9D423><bold>PvP Арена</bold></gradient>"
+    lore:
+      - "<gray>Сражайся с другими игроками."
+      - "<red>При смерти выпадает всё, включая коины!</red>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp arena"
+
+  enderchest:
+    material: ENDER_CHEST
+    slot: 33
+    name: "<gradient:#B19CD9:#6A0DAD><bold>Эндер-сундук</bold></gradient>"
+    lore:
+      - "<gray>Твоё личное хранилище."
+      - "<gray>Команда: <white>/ec</white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] ec"
+
+  coins:
+    material: SUNFLOWER
+    slot: 13
+    name: "<gradient:#FFD700:#FFA500><bold>Коины</bold></gradient>"
+    lore:
+      - "<gray>Коины - это подсолнухи с меткой сервера."
+      - "<gray>Добывай блоки, продавай их торговцам"
+      - "<gray>и покупай снаряжение."
+      - ""
+      - "<gray>У тебя: <gold>%coins%</gold> <yellow>⛁</yellow>"
+
+  donate:
+    material: NETHER_STAR
+    slot: 40
+    glow: true
+    name: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient>"
+    lore:
+      - "<gray>Привилегии <gradient:#7CFC00:#32CD32>VIP</gradient><gray>,"
+      - "<gradient:#00E5A0:#00BFFF>PREMIUM</gradient> <gray>и <gradient:#FFD700:#FF8C00>LEGEND</gradient><gray>."
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы посмотреть"
+    actions:
+      - "[open] donate"
+
+  close:
+    material: BARRIER
+    slot: 44
+    name: "<red><bold>Закрыть</bold></red>"
+    actions:
+      - "[close]"
+
+  border:
+    material: LIME_STAINED_GLASS_PANE
+    priority: 10
+    slots: [0-8, 9, 17, 18, 26, 27, 35, 36-44]
+    name: " "
