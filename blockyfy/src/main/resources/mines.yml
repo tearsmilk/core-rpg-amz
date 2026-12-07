@@ -46,6 +46,11 @@ presets:
 #     display: "<#C08A5A>Земляная шахта</#C08A5A>"
 mines: {}
 
+default-names:
+  dirt: "<#C08A5A>Земляная шахта</#C08A5A>"
+  stone: "<#A8B0B8>Каменная шахта</#A8B0B8>"
+  wool: "<#F0ABFC>Шерстяная шахта</#F0ABFC>"
+
 placeholders:
   none: "<gray>-</gray>"
   none-reset: "-"
