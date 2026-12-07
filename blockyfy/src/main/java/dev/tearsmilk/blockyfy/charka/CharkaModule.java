@@ -70,6 +70,7 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
     private ConfigFile file;
     private Texts texts;
     private Drill drill;
+    private AutoRepair repair;
 
     public CharkaModule(BlockyfyPlugin plugin) {
         this.plugin = plugin;
@@ -88,6 +89,8 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         drill = new Drill(plugin, file::yaml);
         plugin.getServer().getPluginManager().registerEvents(drill, plugin);
+        repair = new AutoRepair(plugin, file::yaml);
+        plugin.getServer().getPluginManager().registerEvents(repair, plugin);
         plugin.bind("charka", this);
     }
 
@@ -102,6 +105,9 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         HandlerList.unregisterAll(this);
         if (drill != null) {
             HandlerList.unregisterAll(drill);
+        }
+        if (repair != null) {
+            HandlerList.unregisterAll(repair);
         }
     }
 
@@ -304,6 +310,32 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
                 h.actions.put(slot, () -> buyDrill(p, h));
             }
         }
+        if (file.yaml().getBoolean("autorepair.enabled", true) && repair.fits(hand)) {
+            int slot = GRID[idx++];
+            int have = repair.charges(hand);
+            int max = repair.maxCharges();
+            int price = file.yaml().getInt("autorepair.price", 256);
+            String cur = file.yaml().getString("autorepair.currency", currency());
+            List<String> lore = new ArrayList<>();
+            for (String line : file.yaml().getStringList("autorepair.description")) {
+                lore.add(Fx.fill(line, "max", String.valueOf(max)));
+            }
+            lore.add("");
+            lore.add(raw("autorepair-charges", "left", String.valueOf(have), "max", String.valueOf(max)));
+            boolean full = have >= max;
+            if (full) {
+                lore.add(raw("autorepair-full"));
+            } else {
+                lore.add(raw("drill-price", "price", String.valueOf(price), "currency", money(cur)));
+                lore.add("");
+                lore.add(raw(have > 0 ? "autorepair-refill" : "ench-click"));
+            }
+            Material ic = Material.matchMaterial(file.yaml().getString("autorepair.icon", "ANVIL"));
+            inv.setItem(slot, icon(ic == null ? Material.ANVIL : ic, file.yaml().getString("autorepair.display", "Авто-починка"), lore, !full));
+            if (!full) {
+                h.actions.put(slot, () -> buyRepair(p, h));
+            }
+        }
         for (Ench e : enchants.values()) {
             if (idx >= GRID.length) {
                 break;
@@ -429,6 +461,27 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         p.getInventory().setItemInMainHand(now);
         send(p, "enchanted", "enchant", file.yaml().getString("drill.display", "Бур"), "level", "", "price", String.valueOf(price),
                 "currency", money(cur));
+        Fx.sound(p, file.yaml().getString("sounds.enchant"));
+        render(p, h);
+    }
+
+    private void buyRepair(Player p, Holder h) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!repair.fits(hand) || repair.charges(hand) >= repair.maxCharges()) {
+            send(p, "item-changed");
+            render(p, h);
+            return;
+        }
+        int price = file.yaml().getInt("autorepair.price", 256);
+        String cur = file.yaml().getString("autorepair.currency", currency());
+        if (!pay(p, price, cur)) {
+            return;
+        }
+        ItemStack now = p.getInventory().getItemInMainHand();
+        repair.setCharges(now, repair.maxCharges());
+        p.getInventory().setItemInMainHand(now);
+        send(p, "enchanted", "enchant", file.yaml().getString("autorepair.display", "Авто-починка"), "level", "",
+                "price", String.valueOf(price), "currency", money(cur));
         Fx.sound(p, file.yaml().getString("sounds.enchant"));
         render(p, h);
     }

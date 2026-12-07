@@ -23,6 +23,22 @@ drill:
     - "<gray>Ставится на любой инструмент."
     - "<dark_gray>С шифтом копает по одному блоку.</dark_gray>"
 
+autorepair:
+  enabled: true
+  display: "<gradient:#7CFC00:#2E8B57><bold>Авто-починка</bold></gradient>"
+  icon: ANVIL
+  price: 256
+  currency: sun
+  charges: 10
+  marker: "Авто-починка"
+  lore: "<gradient:#7CFC00:#2E8B57>⚒ Авто-починка</gradient> <gray>(<white><left>/<max></white>)</gray>"
+  sound: "block.anvil.use 0.6 1.6"
+  description:
+    - "<gray>Когда прочность падает ниже половины,"
+    - "<gray>предмет сам чинится до полной."
+    - "<gray>Хватает на <white><max></white> починок."
+    - "<gray>Инструменты, оружие и броня."
+
 enchants: {}
 
 books: []
@@ -51,6 +67,11 @@ messages:
   ench-next: "<gray>Уровень <white><level></white> за <white><price></white> <currency>"
   drill-owned: "<#7CFC00>✔ Бур уже стоит на предмете</#7CFC00>"
   drill-price: "<gray>Цена: <white><price></white> <currency>"
+  autorepair-charges: "<gray>Осталось починок: <white><left>/<max></white>"
+  autorepair-full: "<#7CFC00>✔ Заряды полные</#7CFC00>"
+  autorepair-refill: "<#7CFC00>▶ Нажми, чтобы пополнить до полных"
+  autorepair-used: "<#7CFC00>⚒ Предмет починен</#7CFC00> <gray>осталось <white><left>/<max></white></gray>"
+  autorepair-empty: "<red>⚒ Предмет починен, заряды авто-починки закончились</red>"
   ench-maxed: "<#7CFC00>✔ Максимальный уровень</#7CFC00>"
   ench-conflict: "<red>✖ Несовместимо с чарами на предмете</red>"
   ench-click: "<#7CFC00>▶ Нажми, чтобы зачаровать"
