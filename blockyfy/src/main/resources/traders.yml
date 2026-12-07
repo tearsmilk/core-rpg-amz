@@ -166,17 +166,17 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin:2"
-        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin:4"
-        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin:12"
-        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin:16"
-        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin:40"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: ["coin:64", "coin:64"]
-        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
   pickaxes:
     name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
     title: "<#9CA3AF>Кирки за подсолнухи и сердца моря</#9CA3AF>"
@@ -186,17 +186,17 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin:2"
-        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:4"
-        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:12"
-        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:16"
-        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:40"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: ["coin.heart:64", "coin.heart:64"]
-        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
+        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
   shears:
     name: "<gradient:#F0ABFC:#A78BFA><bold>Стригаль Тимофей</bold></gradient>"
     title: "<#F0ABFC>Ножницы за сердца моря и морковки</#F0ABFC>"
@@ -206,15 +206,15 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin.heart:3"
-        out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1}, unbreakable: true}
+        out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1, unbreaking: 3}}
       - in: "coin.carrot:8"
-        out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2}, unbreakable: true}
+        out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2, unbreaking: 3}}
       - in: "coin.carrot:16"
-        out: {material: shears, name: "<#E879F9>Ножницы мастера</#E879F9>", enchants: {efficiency: 3}, unbreakable: true}
+        out: {material: shears, name: "<#E879F9>Ножницы мастера</#E879F9>", enchants: {efficiency: 3, unbreaking: 3}}
       - in: "coin.carrot:32"
-        out: {material: shears, name: "<#C084FC>Ножницы стригаля</#C084FC>", enchants: {efficiency: 4}, unbreakable: true}
+        out: {material: shears, name: "<#C084FC>Ножницы стригаля</#C084FC>", enchants: {efficiency: 4, unbreaking: 3}}
       - in: "coin.carrot:64"
-        out: {material: shears, name: "<gradient:#F0ABFC:#A78BFA><bold>Золотое руно</bold></gradient>", enchants: {efficiency: 5}, unbreakable: true}
+        out: {material: shears, name: "<gradient:#F0ABFC:#A78BFA><bold>Золотое руно</bold></gradient>", enchants: {efficiency: 5, unbreaking: 3}}
 
 sounds:
   success: "minecraft:entity.experience_orb.pickup"
