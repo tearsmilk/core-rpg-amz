@@ -1,0 +1,72 @@
+session:
+  enabled: true
+  duration: 30d
+  same-ip: true
+
+password:
+  min-length: 6
+  max-length: 32
+  iterations: 120000
+
+max-attempts: 5
+max-accounts-per-ip: 3
+protect-name-case: true
+
+lock:
+  timeout-seconds: 90
+  remind-seconds: 5
+  blindness: true
+  allowed-commands: [l, login, log, reg, register]
+
+sounds:
+  need-register: "block.note_block.pling 0.8 1.2"
+  need-login: "block.note_block.pling 0.8 1"
+  success: "entity.player.levelup 0.7 1.4"
+  fail: "entity.villager.no 0.8 1"
+
+messages:
+  remind-register: "<prefix><gray>Зарегистрируйтесь: <gradient:#7CFC00:#2E8B57>/reg пароль пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
+  remind-login: "<prefix><gray>Войдите: <gradient:#7CFC00:#2E8B57>/l пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
+  title-register: "<gradient:#7CFC00:#2E8B57><bold>Регистрация</bold></gradient>"
+  subtitle-register: "<gray>Введите <white>/reg пароль пароль</white></gray>"
+  title-login: "<gradient:#7CFC00:#2E8B57><bold>Авторизация</bold></gradient>"
+  subtitle-login: "<gray>Введите <white>/l пароль</white></gray>"
+  title-welcome: "<gradient:#7CFC00:#2E8B57><bold>Добро пожаловать</bold></gradient>"
+  subtitle-welcome: "<gray>Приятной игры, <white><player></white>!</gray>"
+  need-register: "<prefix><red>Сначала зарегистрируйтесь: <white>/reg пароль пароль</white></red>"
+  need-login: "<prefix><red>Сначала войдите: <white>/l пароль</white></red>"
+  usage-register: "<prefix><gray>Использование: <white>/reg пароль пароль</white></gray>"
+  usage-login: "<prefix><gray>Использование: <white>/l пароль</white></gray>"
+  usage-change: "<prefix><gray>Использование: <white>/changepassword старый новый</white></gray>"
+  password-mismatch: "<prefix><red>Пароли не совпадают.</red>"
+  password-short: "<prefix><red>Пароль слишком короткий: минимум <white><min></white> символов.</red>"
+  password-long: "<prefix><red>Пароль слишком длинный: максимум <white><max></white> символа.</red>"
+  password-name: "<prefix><red>Пароль не должен совпадать с ником.</red>"
+  password-chars: "<prefix><red>Пароль может содержать только латиницу, цифры и символы.</red>"
+  ip-limit: "<prefix><red>С вашего IP уже зарегистрировано <white><limit></white> аккаунта.</red>"
+  db-error: "<prefix><red>Ошибка базы данных, попробуйте еще раз.</red>"
+  busy: "<prefix><gray>Подождите, проверяем...</gray>"
+  already-logged: "<prefix><gray>Вы уже вошли.</gray>"
+  already-registered: "<prefix><red>Вы уже зарегистрированы. Войдите: <white>/l пароль</white></red>"
+  not-registered: "<prefix><red>Вы не зарегистрированы. Используйте <white>/reg пароль пароль</white></red>"
+  wrong-password: "<prefix><red>Неверный пароль. Осталось попыток: <white><left></white></red>"
+  wrong-old-password: "<prefix><red>Старый пароль неверный.</red>"
+  registered: "<prefix><green>Регистрация прошла успешно! Сессия сохранена на <white><days></white>.</green>"
+  logged-in: "<prefix><green>Вы вошли. Сессия сохранена на <white><days></white>.</green>"
+  session-restored: "<prefix><green>Сессия восстановлена</green> <dark_gray>(еще <gray><left></gray>)</dark_gray>"
+  password-changed: "<prefix><green>Пароль изменен.</green>"
+  logged-out: "<prefix><gray>Вы вышли из аккаунта, сессия сброшена.</gray>"
+  kick-timeout: "<red>Время на авторизацию вышло.</red>"
+  kick-attempts: "<red>Слишком много неверных попыток ввода пароля.</red>"
+  kick-unregistered: "<red>Ваш аккаунт удален администратором. Зайдите и зарегистрируйтесь заново.</red>"
+  kick-name-taken: "<red>Ник уже занят игроком <white><name></white>.</red>\n<gray>Заходите с точно таким же ником, с учетом регистра.</gray>"
+  admin-help: "<prefix><gray>/auth info|unregister|resetsession <ник>, /auth setpassword <ник> <пароль></gray>"
+  admin-not-found: "<prefix><red>Аккаунт <white><player></white> не найден.</red>"
+  admin-info: "<prefix><gray>Аккаунт <white><player></white> <dark_gray>(<uuid>)</dark_gray>\n <gray>Статус: <white><status></white>, IP регистрации: <white><reg_ip></white>, IP сессии: <white><session_ip></white>, сессия: <white><session></white></gray>"
+  admin-no-session: "нет"
+  admin-offline: "не в сети"
+  admin-logged: "вошел"
+  admin-not-logged: "не вошел"
+  admin-unregistered: "<prefix><green>Аккаунт <white><player></white> удален.</green>"
+  admin-password-set: "<prefix><green>Пароль игрока <white><player></white> изменен, сессия сброшена.</green>"
+  admin-session-reset: "<prefix><green>Сессия игрока <white><player></white> сброшена.</green>"

@@ -1,0 +1,764 @@
+package dev.tearsmilk.blockyfy.auth;
+
+import dev.tearsmilk.blockyfy.BlockyfyPlugin;
+import dev.tearsmilk.blockyfy.core.ConfigFile;
+import dev.tearsmilk.blockyfy.core.Durations;
+import dev.tearsmilk.blockyfy.core.Module;
+import dev.tearsmilk.blockyfy.core.Texts;
+import dev.tearsmilk.blockyfy.hud.Fx;
+import io.papermc.paper.event.player.AsyncChatEvent;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabExecutor;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.event.Cancellable;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
+import org.jetbrains.annotations.NotNull;
+
+import java.net.InetSocketAddress;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+
+public final class AuthModule implements Module, TabExecutor, Listener {
+
+    private static final class Account {
+        final UUID uuid;
+        String name;
+        String hash;
+        String regIp;
+        long regDate;
+        String sessionIp;
+        long sessionUntil;
+        long lastLogin;
+
+        Account(UUID uuid, String name) {
+            this.uuid = uuid;
+            this.name = name;
+        }
+    }
+
+    private final BlockyfyPlugin plugin;
+    private final Map<UUID, Account> cache = new ConcurrentHashMap<>();
+    private final Set<UUID> pending = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> busy = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Integer> attempts = new ConcurrentHashMap<>();
+    private final Map<UUID, BukkitTask> reminders = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> joinedAt = new ConcurrentHashMap<>();
+    private ConfigFile file;
+    private Texts texts;
+    private boolean logFilter;
+
+    public AuthModule(BlockyfyPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public String name() {
+        return "auth";
+    }
+
+    @Override
+    public void enable() throws SQLException {
+        file = new ConfigFile(plugin, "auth.yml");
+        texts = new Texts(file);
+        plugin.db().schema(
+                "CREATE TABLE IF NOT EXISTS auth_accounts (uuid TEXT PRIMARY KEY, name TEXT NOT NULL, name_lower TEXT NOT NULL UNIQUE,"
+                        + " hash TEXT NOT NULL, reg_ip TEXT, reg_date INTEGER NOT NULL DEFAULT 0, session_ip TEXT,"
+                        + " session_until INTEGER NOT NULL DEFAULT 0, last_login INTEGER NOT NULL DEFAULT 0)",
+                "CREATE INDEX IF NOT EXISTS auth_reg_ip ON auth_accounts(reg_ip)");
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        for (String c : List.of("register", "login", "changepassword", "logout", "auth")) {
+            plugin.bind(c, this);
+        }
+        if (!logFilter) {
+            logFilter = LogFilter.install(plugin.getClass().getClassLoader());
+            if (!logFilter) {
+                plugin.getLogger().warning("Не удалось скрыть пароли из лога консоли.");
+            }
+        }
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            Account a = load(p.getUniqueId());
+            if (a != null) {
+                cache.put(p.getUniqueId(), a);
+            }
+        }
+        plugin.placeholders().register("auth", p -> pending.contains(p.getUniqueId()) ? "нет" : "да");
+    }
+
+    @Override
+    public void reload() {
+        file.load();
+    }
+
+    @Override
+    public void disable() {
+        reminders.values().forEach(BukkitTask::cancel);
+        reminders.clear();
+        HandlerList.unregisterAll(this);
+    }
+
+    private YamlConfiguration cfg() {
+        return file.yaml();
+    }
+
+    public boolean isLoggedIn(Player p) {
+        return !pending.contains(p.getUniqueId());
+    }
+
+    private Account load(UUID uuid) {
+        try {
+            return plugin.db().first("SELECT * FROM auth_accounts WHERE uuid = ?", rs -> {
+                Account a = new Account(UUID.fromString(rs.getString("uuid")), rs.getString("name"));
+                a.hash = rs.getString("hash");
+                a.regIp = rs.getString("reg_ip");
+                a.regDate = rs.getLong("reg_date");
+                a.sessionIp = rs.getString("session_ip");
+                a.sessionUntil = rs.getLong("session_until");
+                a.lastLogin = rs.getLong("last_login");
+                return a;
+            }, uuid.toString());
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Авторизация: ошибка чтения базы: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private Account loadByName(String name) {
+        try {
+            String id = plugin.db().first("SELECT uuid FROM auth_accounts WHERE name_lower = ?", rs -> rs.getString(1), name.toLowerCase(Locale.ROOT));
+            return id == null ? null : load(UUID.fromString(id));
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Авторизация: ошибка чтения базы: " + e.getMessage());
+            return null;
+        }
+    }
+
+    private static String ip(Player p) {
+        InetSocketAddress a = p.getAddress();
+        return a == null || a.getAddress() == null ? "" : a.getAddress().getHostAddress();
+    }
+
+    private long sessionMillis() {
+        long s = Durations.parseSeconds(cfg().getString("session.duration", "30d"));
+        return (s <= 0 ? 30L * 86400L : s) * 1000L;
+    }
+
+    private boolean sessionValid(Account a, String ip) {
+        if (a == null || !cfg().getBoolean("session.enabled", true)) {
+            return false;
+        }
+        if (a.sessionUntil <= System.currentTimeMillis()) {
+            return false;
+        }
+        return !cfg().getBoolean("session.same-ip", true) || ip.equals(a.sessionIp);
+    }
+
+    private void send(CommandSender to, String key, String... vars) {
+        Fx.send(plugin, texts, to, "messages." + key, vars);
+    }
+
+    private String raw(String key, String... vars) {
+        return Fx.raw(plugin, texts, "messages." + key, vars);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPreLogin(AsyncPlayerPreLoginEvent e) {
+        if (e.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) {
+            return;
+        }
+        String name = e.getName();
+        Account byName = loadByName(name);
+        if (byName != null && !byName.uuid.equals(e.getUniqueId()) && cfg().getBoolean("protect-name-case", true)) {
+            e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("kick-name-taken", "name", byName.name)));
+            return;
+        }
+        Account a = load(e.getUniqueId());
+        if (a != null) {
+            cache.put(e.getUniqueId(), a);
+        } else {
+            cache.remove(e.getUniqueId());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onJoin(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        UUID id = p.getUniqueId();
+        Account a = cache.get(id);
+        if (a == null) {
+            a = load(id);
+            if (a != null) {
+                cache.put(id, a);
+            }
+        }
+        attempts.remove(id);
+        joinedAt.put(id, System.currentTimeMillis());
+        if (sessionValid(a, ip(p))) {
+            pending.remove(id);
+            Account acc = a;
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (p.isOnline()) {
+                    send(p, "session-restored", "left", Durations.format((acc.sessionUntil - System.currentTimeMillis()) / 1000L));
+                }
+            });
+            return;
+        }
+        lock(p, a != null);
+    }
+
+    private void lock(Player p, boolean registered) {
+        UUID id = p.getUniqueId();
+        pending.add(id);
+        joinedAt.put(id, System.currentTimeMillis());
+        if (cfg().getBoolean("lock.blindness", true)) {
+            p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false, false));
+        }
+        BukkitTask old = reminders.remove(id);
+        if (old != null) {
+            old.cancel();
+        }
+        int every = Math.max(1, cfg().getInt("lock.remind-seconds", 5));
+        long timeout = Math.max(10, cfg().getLong("lock.timeout-seconds", 90)) * 1000L;
+        BukkitTask task = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (!p.isOnline() || !pending.contains(id)) {
+                BukkitTask t = reminders.remove(id);
+                if (t != null) {
+                    t.cancel();
+                }
+                return;
+            }
+            long left = timeout - (System.currentTimeMillis() - joinedAt.getOrDefault(id, System.currentTimeMillis()));
+            if (left <= 0) {
+                p.kick(Fx.parse(raw("kick-timeout")));
+                return;
+            }
+            boolean reg = cache.containsKey(id);
+            String sec = String.valueOf((left + 999) / 1000);
+            send(p, reg ? "remind-login" : "remind-register", "seconds", sec);
+            Fx.title(p, raw(reg ? "title-login" : "title-register", "seconds", sec),
+                    raw(reg ? "subtitle-login" : "subtitle-register", "seconds", sec), 0, every * 20 + 10, 5);
+        }, 5L, every * 20L);
+        reminders.put(id, task);
+        Fx.sound(p, cfg().getString(registered ? "sounds.need-login" : "sounds.need-register"));
+    }
+
+    private void unlock(Player p, String key, String... vars) {
+        UUID id = p.getUniqueId();
+        pending.remove(id);
+        attempts.remove(id);
+        BukkitTask t = reminders.remove(id);
+        if (t != null) {
+            t.cancel();
+        }
+        if (cfg().getBoolean("lock.blindness", true)) {
+            p.removePotionEffect(PotionEffectType.BLINDNESS);
+        }
+        p.resetTitle();
+        send(p, key, vars);
+        Fx.title(p, raw("title-welcome", "player", p.getName()), raw("subtitle-welcome", "player", p.getName()), 5, 40, 10);
+        Fx.sound(p, cfg().getString("sounds.success"));
+    }
+
+    private void startSession(Account a, String ip) {
+        long now = System.currentTimeMillis();
+        a.sessionIp = ip;
+        a.sessionUntil = now + sessionMillis();
+        a.lastLogin = now;
+        plugin.db().updateAsync("UPDATE auth_accounts SET session_ip = ?, session_until = ?, last_login = ?, name = ? WHERE uuid = ?",
+                a.sessionIp, a.sessionUntil, a.lastLogin, a.name, a.uuid.toString());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuit(PlayerQuitEvent e) {
+        UUID id = e.getPlayer().getUniqueId();
+        pending.remove(id);
+        attempts.remove(id);
+        busy.remove(id);
+        joinedAt.remove(id);
+        cache.remove(id);
+        BukkitTask t = reminders.remove(id);
+        if (t != null) {
+            t.cancel();
+        }
+    }
+
+    private boolean locked(Player p) {
+        return p != null && pending.contains(p.getUniqueId());
+    }
+
+    private void deny(Player p, Cancellable e) {
+        if (locked(p)) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onMove(PlayerMoveEvent e) {
+        if (!locked(e.getPlayer())) {
+            return;
+        }
+        Location from = e.getFrom();
+        Location to = e.getTo();
+        if (from.getX() != to.getX() || from.getZ() != to.getZ() || to.getY() > from.getY()) {
+            Location back = from.clone();
+            back.setYaw(to.getYaw());
+            back.setPitch(to.getPitch());
+            e.setTo(back);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onChat(AsyncChatEvent e) {
+        if (locked(e.getPlayer())) {
+            e.setCancelled(true);
+            boolean reg = cache.containsKey(e.getPlayer().getUniqueId());
+            send(e.getPlayer(), reg ? "need-login" : "need-register");
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onCommand(PlayerCommandPreprocessEvent e) {
+        if (!locked(e.getPlayer())) {
+            return;
+        }
+        String msg = e.getMessage();
+        String first = msg.startsWith("/") ? msg.substring(1) : msg;
+        int sp = first.indexOf(' ');
+        if (sp >= 0) {
+            first = first.substring(0, sp);
+        }
+        first = first.toLowerCase(Locale.ROOT);
+        int colon = first.indexOf(':');
+        if (colon >= 0) {
+            first = first.substring(colon + 1);
+        }
+        if (cfg().getStringList("lock.allowed-commands").contains(first)) {
+            return;
+        }
+        e.setCancelled(true);
+        boolean reg = cache.containsKey(e.getPlayer().getUniqueId());
+        send(e.getPlayer(), reg ? "need-login" : "need-register");
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onInteract(PlayerInteractEvent e) {
+        deny(e.getPlayer(), e);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onInteractEntity(PlayerInteractEntityEvent e) {
+        deny(e.getPlayer(), e);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onBreak(BlockBreakEvent e) {
+        deny(e.getPlayer(), e);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlace(BlockPlaceEvent e) {
+        deny(e.getPlayer(), e);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onDrop(PlayerDropItemEvent e) {
+        deny(e.getPlayer(), e);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onSwap(PlayerSwapHandItemsEvent e) {
+        deny(e.getPlayer(), e);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPickup(EntityPickupItemEvent e) {
+        if (e.getEntity() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onClick(InventoryClickEvent e) {
+        if (e.getWhoClicked() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onDrag(InventoryDragEvent e) {
+        if (e.getWhoClicked() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onOpen(InventoryOpenEvent e) {
+        if (e.getPlayer() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onDamage(EntityDamageEvent e) {
+        if (e.getEntity() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onAttack(EntityDamageByEntityEvent e) {
+        if (e.getDamager() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onTarget(EntityTargetEvent e) {
+        if (e.getTarget() instanceof Player p && locked(p)) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onFood(FoodLevelChangeEvent e) {
+        if (e.getEntity() instanceof Player p) {
+            deny(p, e);
+        }
+    }
+
+    @Override
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
+        String cmd = command.getName();
+        if (cmd.equals("auth")) {
+            return admin(sender, args);
+        }
+        if (!(sender instanceof Player p)) {
+            plugin.texts().send(sender, "only-players");
+            return true;
+        }
+        UUID id = p.getUniqueId();
+        if (busy.contains(id)) {
+            send(p, "busy");
+            return true;
+        }
+        switch (cmd) {
+            case "register" -> register(p, args);
+            case "login" -> login(p, args);
+            case "changepassword" -> change(p, args);
+            case "logout" -> logout(p);
+            default -> {
+            }
+        }
+        return true;
+    }
+
+    private void register(Player p, String[] args) {
+        UUID id = p.getUniqueId();
+        if (!locked(p)) {
+            send(p, "already-logged");
+            return;
+        }
+        if (cache.containsKey(id)) {
+            send(p, "already-registered");
+            return;
+        }
+        if (args.length != 2) {
+            send(p, "usage-register");
+            return;
+        }
+        if (!args[0].equals(args[1])) {
+            send(p, "password-mismatch");
+            Fx.sound(p, cfg().getString("sounds.fail"));
+            return;
+        }
+        String problem = Passwords.problem(args[0], p.getName(), cfg().getInt("password.min-length", 6), cfg().getInt("password.max-length", 32));
+        if (problem != null) {
+            send(p, problem, "min", String.valueOf(cfg().getInt("password.min-length", 6)), "max", String.valueOf(cfg().getInt("password.max-length", 32)));
+            Fx.sound(p, cfg().getString("sounds.fail"));
+            return;
+        }
+        String password = args[0];
+        String ip = ip(p);
+        String name = p.getName();
+        int limit = cfg().getInt("max-accounts-per-ip", 3);
+        int iterations = Math.max(10000, cfg().getInt("password.iterations", 120000));
+        busy.add(id);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            String error = null;
+            Account a = null;
+            try {
+                if (limit > 0 && !ip.isEmpty()) {
+                    Integer n = plugin.db().first("SELECT COUNT(*) FROM auth_accounts WHERE reg_ip = ?", rs -> rs.getInt(1), ip);
+                    if (n != null && n >= limit) {
+                        error = "ip-limit";
+                    }
+                }
+                if (error == null) {
+                    a = new Account(id, name);
+                    a.hash = Passwords.hash(password, iterations);
+                    a.regIp = ip;
+                    a.regDate = System.currentTimeMillis();
+                    plugin.db().update("INSERT INTO auth_accounts (uuid, name, name_lower, hash, reg_ip, reg_date) VALUES (?, ?, ?, ?, ?, ?)",
+                            id.toString(), name, name.toLowerCase(Locale.ROOT), a.hash, a.regIp, a.regDate);
+                }
+            } catch (SQLException e) {
+                plugin.getLogger().log(Level.SEVERE, "Авторизация: не удалось сохранить аккаунт " + name + ": " + e.getMessage());
+                error = "db-error";
+            }
+            String err = error;
+            Account acc = a;
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                busy.remove(id);
+                if (!p.isOnline()) {
+                    return;
+                }
+                if (err != null) {
+                    send(p, err, "limit", String.valueOf(limit));
+                    Fx.sound(p, cfg().getString("sounds.fail"));
+                    return;
+                }
+                cache.put(id, acc);
+                startSession(acc, ip);
+                plugin.getLogger().info("Игрок " + name + " зарегистрировался.");
+                unlock(p, "registered", "days", Durations.format(sessionMillis() / 1000L));
+            });
+        });
+    }
+
+    private void login(Player p, String[] args) {
+        UUID id = p.getUniqueId();
+        if (!locked(p)) {
+            send(p, "already-logged");
+            return;
+        }
+        Account a = cache.get(id);
+        if (a == null) {
+            send(p, "not-registered");
+            return;
+        }
+        if (args.length != 1) {
+            send(p, "usage-login");
+            return;
+        }
+        String password = args[0];
+        String ip = ip(p);
+        busy.add(id);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            boolean ok = Passwords.verify(password, a.hash);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                busy.remove(id);
+                if (!p.isOnline()) {
+                    return;
+                }
+                if (!ok) {
+                    int n = attempts.merge(id, 1, Integer::sum);
+                    int max = cfg().getInt("max-attempts", 5);
+                    if (n >= max) {
+                        plugin.getLogger().warning("Игрок " + p.getName() + " (" + ip + ") ввел неверный пароль " + n + " раз и кикнут.");
+                        p.kick(Fx.parse(raw("kick-attempts")));
+                        return;
+                    }
+                    send(p, "wrong-password", "left", String.valueOf(max - n));
+                    Fx.sound(p, cfg().getString("sounds.fail"));
+                    return;
+                }
+                a.name = p.getName();
+                startSession(a, ip);
+                unlock(p, "logged-in", "days", Durations.format(sessionMillis() / 1000L));
+            });
+        });
+    }
+
+    private void change(Player p, String[] args) {
+        UUID id = p.getUniqueId();
+        if (locked(p)) {
+            send(p, "need-login");
+            return;
+        }
+        Account a = cache.get(id);
+        if (a == null) {
+            a = load(id);
+        }
+        if (a == null) {
+            send(p, "not-registered");
+            return;
+        }
+        if (args.length != 2) {
+            send(p, "usage-change");
+            return;
+        }
+        String problem = Passwords.problem(args[1], p.getName(), cfg().getInt("password.min-length", 6), cfg().getInt("password.max-length", 32));
+        if (problem != null) {
+            send(p, problem, "min", String.valueOf(cfg().getInt("password.min-length", 6)), "max", String.valueOf(cfg().getInt("password.max-length", 32)));
+            return;
+        }
+        Account acc = a;
+        String oldPass = args[0];
+        String newPass = args[1];
+        int iterations = Math.max(10000, cfg().getInt("password.iterations", 120000));
+        busy.add(id);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            boolean ok = Passwords.verify(oldPass, acc.hash);
+            String hash = ok ? Passwords.hash(newPass, iterations) : null;
+            if (ok) {
+                acc.hash = hash;
+                plugin.db().updateAsync("UPDATE auth_accounts SET hash = ? WHERE uuid = ?", hash, id.toString());
+            }
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                busy.remove(id);
+                if (!p.isOnline()) {
+                    return;
+                }
+                if (ok) {
+                    send(p, "password-changed");
+                    Fx.sound(p, cfg().getString("sounds.success"));
+                } else {
+                    send(p, "wrong-old-password");
+                    Fx.sound(p, cfg().getString("sounds.fail"));
+                }
+            });
+        });
+    }
+
+    private void logout(Player p) {
+        if (locked(p)) {
+            send(p, "need-login");
+            return;
+        }
+        Account a = cache.get(p.getUniqueId());
+        if (a == null) {
+            send(p, "not-registered");
+            return;
+        }
+        a.sessionUntil = 0;
+        plugin.db().updateAsync("UPDATE auth_accounts SET session_until = 0 WHERE uuid = ?", a.uuid.toString());
+        send(p, "logged-out");
+        lock(p, true);
+    }
+
+    private boolean admin(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("blockyfy.auth.admin")) {
+            plugin.texts().send(sender, "no-permission");
+            return true;
+        }
+        if (args.length < 2) {
+            send(sender, "admin-help");
+            return true;
+        }
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        String name = args[1];
+        Account a = loadByName(name);
+        if (a == null) {
+            send(sender, "admin-not-found", "player", name);
+            return true;
+        }
+        Player online = Bukkit.getPlayer(a.uuid);
+        switch (sub) {
+            case "info" -> {
+                String session = a.sessionUntil > System.currentTimeMillis()
+                        ? Durations.format((a.sessionUntil - System.currentTimeMillis()) / 1000L) : raw("admin-no-session");
+                send(sender, "admin-info", "player", a.name, "uuid", a.uuid.toString(),
+                        "reg_ip", a.regIp == null ? "-" : a.regIp,
+                        "session_ip", a.sessionIp == null ? "-" : a.sessionIp,
+                        "session", session,
+                        "status", online == null ? raw("admin-offline") : locked(online) ? raw("admin-not-logged") : raw("admin-logged"));
+            }
+            case "unregister" -> {
+                plugin.db().updateAsync("DELETE FROM auth_accounts WHERE uuid = ?", a.uuid.toString());
+                cache.remove(a.uuid);
+                send(sender, "admin-unregistered", "player", a.name);
+                if (online != null) {
+                    online.kick(Fx.parse(raw("kick-unregistered")));
+                }
+            }
+            case "setpassword" -> {
+                if (args.length < 3) {
+                    send(sender, "admin-help");
+                    return true;
+                }
+                String problem = Passwords.problem(args[2], a.name, cfg().getInt("password.min-length", 6), cfg().getInt("password.max-length", 32));
+                if (problem != null) {
+                    send(sender, problem, "min", String.valueOf(cfg().getInt("password.min-length", 6)), "max", String.valueOf(cfg().getInt("password.max-length", 32)));
+                    return true;
+                }
+                String pass = args[2];
+                int iterations = Math.max(10000, cfg().getInt("password.iterations", 120000));
+                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                    String hash = Passwords.hash(pass, iterations);
+                    plugin.db().updateAsync("UPDATE auth_accounts SET hash = ?, session_until = 0 WHERE uuid = ?", hash, a.uuid.toString());
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        Account cached = cache.get(a.uuid);
+                        if (cached != null) {
+                            cached.hash = hash;
+                            cached.sessionUntil = 0;
+                        }
+                        send(sender, "admin-password-set", "player", a.name);
+                    });
+                });
+            }
+            case "resetsession" -> {
+                plugin.db().updateAsync("UPDATE auth_accounts SET session_until = 0 WHERE uuid = ?", a.uuid.toString());
+                Account cached = cache.get(a.uuid);
+                if (cached != null) {
+                    cached.sessionUntil = 0;
+                }
+                send(sender, "admin-session-reset", "player", a.name);
+            }
+            default -> send(sender, "admin-help");
+        }
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, String @NotNull [] args) {
+        if (!command.getName().equals("auth") || !sender.hasPermission("blockyfy.auth.admin")) {
+            return List.of();
+        }
+        if (args.length == 1) {
+            return Fx.filter(List.of("info", "unregister", "setpassword", "resetsession"), args[0]);
+        }
+        if (args.length == 2) {
+            List<String> names = new ArrayList<>();
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                names.add(p.getName());
+            }
+            return Fx.filter(names, args[1]);
+        }
+        return List.of();
+    }
+}

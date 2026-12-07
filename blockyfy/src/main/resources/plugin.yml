@@ -10,6 +10,19 @@ commands:
   blockyfy:
     description: Главная команда Blockyfy
     aliases: [bf]
+  register:
+    description: Регистрация
+    aliases: [reg]
+  login:
+    description: Вход в аккаунт
+    aliases: [l, log]
+  changepassword:
+    description: Смена пароля
+    aliases: [cp, changepass]
+  logout:
+    description: Выйти из аккаунта и сбросить сессию
+  auth:
+    description: Управление аккаунтами
   world:
     description: Миры - создание, импорт, телепорт
     aliases: [worlds, mw]
@@ -52,6 +65,7 @@ permissions:
     default: op
     children:
       blockyfy.world: true
+      blockyfy.auth.admin: true
       blockyfy.warp.manage: true
       blockyfy.spawn.manage: true
       blockyfy.ec.others: true

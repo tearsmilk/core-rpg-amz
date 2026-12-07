@@ -1,5 +1,6 @@
 package dev.tearsmilk.blockyfy;
 
+import dev.tearsmilk.blockyfy.auth.AuthModule;
 import dev.tearsmilk.blockyfy.core.ConfigFile;
 import dev.tearsmilk.blockyfy.core.Database;
 import dev.tearsmilk.blockyfy.core.Module;
@@ -51,6 +52,7 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        add(new AuthModule(this));
         add(new WorldsModule(this));
         add(new GroupsModule(this));
         add(new EconomyModule(this));
