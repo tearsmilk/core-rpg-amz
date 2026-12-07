@@ -219,8 +219,8 @@ profiles:
 sounds:
   success: "minecraft:entity.experience_orb.pickup"
   fail: "minecraft:block.note_block.bass"
-  open: "minecraft:entity.villager.trade"
-  trade: "minecraft:entity.villager.yes"
+  open: ""
+  trade: ""
 
 messages:
   help: |-
