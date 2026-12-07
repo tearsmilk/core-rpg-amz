@@ -179,7 +179,7 @@ profiles:
         out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3}, unbreakable: true}
   pickaxes:
     name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
-    title: "<#9CA3AF>Кирки за подсолнухи</#9CA3AF>"
+    title: "<#9CA3AF>Кирки за подсолнухи и сердца моря</#9CA3AF>"
     profession: toolsmith
     type: snow
     level: 5
@@ -187,25 +187,25 @@ profiles:
     trades:
       - in: "coin:2"
         out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
-      - in: "coin:4"
+      - in: "coin.heart:4"
         out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
-      - in: "coin:12"
+      - in: "coin.heart:12"
         out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
-      - in: "coin:16"
+      - in: "coin.heart:16"
         out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
-      - in: "coin:40"
+      - in: "coin.heart:40"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
-      - in: ["coin:64", "coin:64"]
+      - in: ["coin.heart:64", "coin.heart:64"]
         out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1}, unbreakable: true}
   shears:
     name: "<gradient:#F0ABFC:#A78BFA><bold>Стригаль Тимофей</bold></gradient>"
-    title: "<#F0ABFC>Ножницы за сердца моря</#F0ABFC>"
+    title: "<#F0ABFC>Ножницы за подсолнухи и сердца моря</#F0ABFC>"
     profession: shepherd
     type: taiga
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.heart:3"
+      - in: "coin:3"
         out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1}, unbreakable: true}
       - in: "coin.heart:8"
         out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2}, unbreakable: true}
