@@ -15,7 +15,7 @@ kits:
       - "<gray>для первых шагов в шахте."
     items:
       - stone_shovel
-      - stone_pickaxe
+      - {material: stone_pickaxe, enchants: {silk_touch: 1}}
       - bread:16
 
   vip:
@@ -29,7 +29,7 @@ kits:
       - "<gray>шлем, ботинки, еда и <#FFD447>8 коинов</#FFD447>."
     items:
       - {material: iron_shovel, enchants: {efficiency: 2}}
-      - {material: iron_pickaxe, enchants: {efficiency: 2}}
+      - {material: iron_pickaxe, enchants: {efficiency: 2, silk_touch: 1}}
       - iron_helmet
       - iron_boots
       - cooked_beef:16
@@ -46,7 +46,7 @@ kits:
       - "<gray>золотые яблоки и <#FFD447>16 коинов</#FFD447>."
     items:
       - {material: diamond_shovel, enchants: {efficiency: 3, unbreaking: 2}}
-      - {material: diamond_pickaxe, enchants: {efficiency: 3, unbreaking: 2}}
+      - {material: diamond_pickaxe, enchants: {efficiency: 3, unbreaking: 2, silk_touch: 1}}
       - iron_helmet
       - iron_chestplate
       - iron_leggings
