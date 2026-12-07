@@ -26,7 +26,7 @@ kits:
     cooldown: 1d
     description:
       - "<gray>Железные инструменты с эффективностью,"
-      - "<gray>шлем, ботинки, еда и <#FFD447>8 коинов</#FFD447>."
+      - "<gray>шлем, ботинки, еда и <#FFD447>8 подсолнухов</#FFD447>."
     items:
       - {material: iron_shovel, enchants: {efficiency: 2}}
       - {material: iron_pickaxe, enchants: {efficiency: 2, silk_touch: 1}}
@@ -43,7 +43,7 @@ kits:
     cooldown: 1d
     description:
       - "<gray>Алмазные инструменты, полная железная броня,"
-      - "<gray>золотые яблоки и <#FFD447>16 коинов</#FFD447>."
+      - "<gray>золотые яблоки и <#FFD447>16 подсолнухов</#FFD447>."
     items:
       - {material: diamond_shovel, enchants: {efficiency: 3, unbreaking: 2}}
       - {material: diamond_pickaxe, enchants: {efficiency: 3, unbreaking: 2, silk_touch: 1}}
@@ -63,7 +63,7 @@ kits:
     cooldown: 1d
     description:
       - "<gray>Незеритовая лопата, алмазная броня,"
-      - "<gray>меч, жемчуг, яблоки и <#FFD447>32 коина</#FFD447>."
+      - "<gray>меч, жемчуг, яблоки и <#FFD447>32 подсолнуха</#FFD447>."
     items:
       - {material: netherite_shovel, name: "<gradient:#FFD700:#FF8C00><bold>Лопата легенды</bold></gradient>", enchants: {efficiency: 4, unbreaking: 3}}
       - {material: diamond_sword, enchants: {sharpness: 3}}

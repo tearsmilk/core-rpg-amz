@@ -1,26 +1,81 @@
-item:
-  name: "<gradient:#FFE259:#FFA751><bold>Коин</bold></gradient>"
-  lore:
-    - "<gray>Валюта сервера.</gray>"
-    - "<gray>Тратится у торговцев на снаряжение.</gray>"
-    - ""
-    - "<dark_gray>Выпадает при смерти!</dark_gray>"
-  item-model: ""
-  custom-model-data: 0
-  glint: true
+default: sun
+
+currencies:
+  sun:
+    material: SUNFLOWER
+    display: "<#FFD447>Подсолнух</#FFD447>"
+    name: "<gradient:#FFE259:#FFA751><bold>Подсолнух</bold></gradient>"
+    lore:
+      - "<gray>Валюта первой локации <white>(земля)</white>.</gray>"
+      - "<gray>Обменивается у Менялы на коины.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
+  heart:
+    material: HEART_OF_THE_SEA
+    display: "<#4FC3F7>Сердце моря</#4FC3F7>"
+    name: "<gradient:#4FC3F7:#1E88E5><bold>Сердце моря</bold></gradient>"
+    lore:
+      - "<gray>Валюта второй локации <white>(камень)</white>.</gray>"
+      - "<gray>Обменивается у Менялы на коины.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
+  carrot:
+    material: CARROT
+    display: "<#FF9F43>Морковка</#FF9F43>"
+    name: "<gradient:#FFB347:#FF7F11><bold>Морковка</bold></gradient>"
+    lore:
+      - "<gray>Валюта третьей локации <white>(шерсть)</white>.</gray>"
+      - "<gray>Обменивается у Менялы на коины.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
+  armor:
+    material: AMETHYST_SHARD
+    display: "<#B388FF>Коин брони</#B388FF>"
+    name: "<gradient:#B388FF:#7C4DFF><bold>Коин брони</bold></gradient>"
+    lore:
+      - "<gray>Меняла: <#FFD447>32 подсолнуха</#FFD447> + <#4FC3F7>32 сердца</#4FC3F7>.</gray>"
+      - "<gray>Тратится у Бронника.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
+  weapon:
+    material: ECHO_SHARD
+    display: "<#FF5C5C>Коин оружия</#FF5C5C>"
+    name: "<gradient:#FF8A80:#E53935><bold>Коин оружия</bold></gradient>"
+    lore:
+      - "<gray>Меняла: <#4FC3F7>32 сердца</#4FC3F7> + <#FF9F43>32 морковки</#FF9F43>.</gray>"
+      - "<gray>Тратится у Оружейника.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
+  supply:
+    material: NAUTILUS_SHELL
+    display: "<#7CFC00>Коин расходников</#7CFC00>"
+    name: "<gradient:#B2FF59:#43A047><bold>Коин расходников</bold></gradient>"
+    lore:
+      - "<gray>Меняла: <#FFD447>32 подсолнуха</#FFD447> + <#FF9F43>32 морковки</#FF9F43>.</gray>"
+      - "<gray>Элитры, фейерверки, еда и зелья у Снабженца.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
 
 sounds:
   success: "minecraft:entity.experience_orb.pickup"
   fail: "minecraft:block.note_block.bass"
 
 messages:
-  balance: "<prefix><gray>У тебя в инвентаре <gradient:#FFE259:#FFA751><bold><amount></bold></gradient> <gray>коинов.</gray>"
-  balance-other: "<prefix><gray>У <white><player></white> в инвентаре <gold><amount></gold> коинов.</gray>"
-  usage: "<prefix><gray>Команды: <white>/coins</white>, <white>/coins give <игрок> <кол-во></white>, <white>/coins take <игрок> <кол-во></white>, <white>/coins balance <игрок></white></gray>"
+  balance: "<prefix><gray>Твои валюты:</gray><newline><balances>"
+  balance-line: " <dark_gray>•</dark_gray> <currency><gray>: <white><amount></white>"
+  balance-other: "<prefix><gray>Валюты <white><player></white>:</gray><newline><balances>"
+  usage: "<prefix><gray>Команды: <white>/coins</white>, <white>/coins give|take <игрок> <кол-во> [валюта]</white>, <white>/coins balance <игрок></white></gray>"
   bad-amount: "<prefix><red>Неверное количество: <white><value></white>.</red>"
-  given: "<prefix><green>Выдано <gold><amount></gold> коинов игроку <white><player></white>.</green>"
-  received: "<prefix><green>Ты получил <gold><amount></gold> коинов.</green>"
-  taken: "<prefix><green>Забрано <gold><amount></gold> коинов у <white><player></white>.</green>"
-  lost: "<prefix><gray>У тебя забрали <gold><amount></gold> коинов.</gray>"
-  not-enough: "<prefix><red>У <white><player></white> только <gold><amount></gold> коинов.</red>"
-  cannot-place: "<prefix><red>Коины нельзя ставить как блок.</red>"
+  given: "<prefix><green>Выдано <white><amount></white> <currency> <green>игроку <white><player></white>.</green>"
+  received: "<prefix><green>Ты получил <white><amount></white> <currency><green>.</green>"
+  taken: "<prefix><green>Забрано <white><amount></white> <currency> <green>у <white><player></white>.</green>"
+  lost: "<prefix><gray>У тебя забрали <white><amount></white> <currency><gray>.</gray>"
+  not-enough: "<prefix><red>У <white><player></white> только <white><amount></white> <currency><red>.</red>"
+  cannot-place: "<prefix><red>Валюту нельзя ставить или сажать.</red>"
+  bad-currency: "<prefix><red>Неизвестная валюта <white><value></white>. Есть: <white><list></white>.</red>"

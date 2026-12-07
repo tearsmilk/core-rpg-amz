@@ -17,7 +17,8 @@ items:
       - ""
       - "<gray>Группа: %group_display%"
       - "<gray>Срок: <white>%group_expire%</white>"
-      - "<gray>Коины: <gold>%coins%</gold> <yellow>⛁</yellow>"
+      - "<gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
+      - "<gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
       - "<gray>Регион: <white>%region%</white>"
       - "<gray>Пинг: <white>%ping%</white> мс"
       - ""
@@ -128,13 +129,18 @@ items:
   coins:
     material: SUNFLOWER
     slot: 13
-    name: "<gradient:#FFD700:#FFA500><bold>Коины</bold></gradient>"
+    name: "<gradient:#FFD700:#FFA500><bold>Валюта</bold></gradient>"
     lore:
-      - "<gray>Коины - это подсолнухи с меткой сервера."
-      - "<gray>Добывай блоки, продавай их торговцам"
-      - "<gray>и покупай снаряжение."
+      - "<#FFD447>Подсолнух</#FFD447> <gray>- земля, <#4FC3F7>Сердце моря</#4FC3F7> <gray>- камень,"
+      - "<#FF9F43>Морковка</#FF9F43> <gray>- шерсть. Копай все шахты!"
       - ""
-      - "<gray>У тебя: <gold>%coins%</gold> <yellow>⛁</yellow>"
+      - "<gray>Меняла меняет 32 + 32 на коины:"
+      - "<#B388FF>брони</#B388FF> <gray>(подсолнух + сердце),"
+      - "<#FF5C5C>оружия</#FF5C5C> <gray>(сердце + морковка),"
+      - "<#7CFC00>расходников</#7CFC00> <gray>(подсолнух + морковка)."
+      - ""
+      - "<gray>У тебя: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
+      - "<gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
 
   donate:
     material: NETHER_STAR

@@ -18,7 +18,7 @@ import java.util.Set;
 
 public final class Lang {
 
-    private static final Set<String> RICH = Set.of("mine", "display", "trader", "region");
+    private static final Set<String> RICH = Set.of("mine", "display", "trader", "region", "currency", "balances");
 
     private final BlockyfyPlugin plugin;
     private final ConfigFile file;

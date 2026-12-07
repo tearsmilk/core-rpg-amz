@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 
 public record ItemSpec(boolean coin, String material, int amount, String name, List<String> lore, Map<String, Integer> enchants,
-                       String potion, boolean unbreakable, boolean glint) {
+                       String potion, boolean unbreakable, boolean glint, String currency) {
 
     public static ItemSpec parse(Object o) {
         if (o == null) {
@@ -49,8 +49,16 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
         if (amount <= 0) {
             throw new IllegalArgumentException("количество должно быть больше 0: " + raw);
         }
+        String currency = null;
         boolean coin = mat.equals("coin") || mat.equals("coins");
-        return new ItemSpec(coin, coin ? "sunflower" : mat, amount, null, List.of(), Map.of(), null, false, false);
+        if (!coin && mat.matches("coins?[.:].*")) {
+            coin = true;
+            currency = mat.replaceFirst("^coins?[.:]", "");
+            if (currency.isEmpty() || !currency.matches("[a-z0-9_-]+")) {
+                throw new IllegalArgumentException("неверная валюта: " + raw);
+            }
+        }
+        return new ItemSpec(coin, coin ? "sunflower" : mat, amount, null, List.of(), Map.of(), null, false, false, currency);
     }
 
     static ItemSpec parseMap(Map<?, ?> m) {
@@ -101,7 +109,7 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
         String potion = m.get("potion") == null ? null : key(String.valueOf(m.get("potion")));
         boolean unbreakable = Boolean.parseBoolean(String.valueOf(m.get("unbreakable")));
         boolean glint = Boolean.parseBoolean(String.valueOf(m.get("glint")));
-        return new ItemSpec(base.coin(), base.material(), amount, name, List.copyOf(lore), Map.copyOf(ench), potion, unbreakable, glint);
+        return new ItemSpec(base.coin(), base.material(), amount, name, List.copyOf(lore), Map.copyOf(ench), potion, unbreakable, glint, base.currency());
     }
 
     private static String key(String s) {

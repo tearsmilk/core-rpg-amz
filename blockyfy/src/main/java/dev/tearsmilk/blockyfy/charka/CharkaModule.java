@@ -168,19 +168,32 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         return t != null && t.isItem() ? t : null;
     }
 
-    private boolean pay(Player p, int price) {
+    private String currency() {
+        return file.yaml().getString("currency", "sun");
+    }
+
+    private String netheriteCurrency() {
+        return file.yaml().getString("netherite.currency", currency());
+    }
+
+    private String money(String currency) {
         EconomyModule e = eco();
-        if (e == null) {
+        return e == null ? currency : e.display(currency);
+    }
+
+    private boolean pay(Player p, int price, String currency) {
+        EconomyModule e = eco();
+        if (e == null || e.currency(currency) == null) {
             send(p, "error");
             return false;
         }
-        int have = e.count(p);
+        int have = e.count(p, currency);
         if (have < price) {
-            send(p, "not-enough", "price", String.valueOf(price), "have", String.valueOf(have));
+            send(p, "not-enough", "price", String.valueOf(price), "have", String.valueOf(have), "currency", e.display(currency));
             Fx.sound(p, file.yaml().getString("sounds.fail"));
             return false;
         }
-        return e.take(p, price);
+        return e.take(p, currency, price);
     }
 
     public void open(Player p, Page page) {
@@ -219,8 +232,16 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         for (int i = 0; i < 54; i++) {
             inv.setItem(i, i < 9 || i >= 45 || i % 9 == 0 || i % 9 == 8 ? border : pane);
         }
-        int balance = eco() == null ? 0 : eco().count(p);
-        inv.setItem(45, icon(Material.SUNFLOWER, raw("balance-name"), List.of(raw("balance-lore", "coins", String.valueOf(balance))), false));
+        List<String> bal = new ArrayList<>();
+        if (eco() != null) {
+            for (String c : List.of(currency(), netheriteCurrency())) {
+                String line = raw("balance-lore", "coins", String.valueOf(eco().count(p, c)), "currency", money(c));
+                if (!bal.contains(line)) {
+                    bal.add(line);
+                }
+            }
+        }
+        inv.setItem(45, icon(Material.SUNFLOWER, raw("balance-name"), bal, false));
         if (h.page == Page.ENCHANT) {
             renderEnchant(p, h);
             inv.setItem(48, icon(Material.BOOKSHELF, raw("books-button"), List.of(raw("books-button-lore")), false));
@@ -278,7 +299,7 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
                 lore.add(raw("ench-maxed"));
             } else {
                 int price = e.prices().get(cur);
-                lore.add(raw("ench-next", "level", roman(cur + 1), "price", String.valueOf(price)));
+                lore.add(raw("ench-next", "level", roman(cur + 1), "price", String.valueOf(price), "currency", money(currency())));
                 lore.add("");
                 lore.add(raw("ench-click"));
                 ready = true;
@@ -296,7 +317,7 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         if (file.yaml().getBoolean("netherite.enabled", true)) {
             if (up != null) {
                 inv.setItem(50, icon(Material.NETHERITE_INGOT, raw("netherite-name"),
-                        List.of(raw("netherite-lore"), "", raw("netherite-price", "price", String.valueOf(price)), "", raw("ench-click")), true));
+                        List.of(raw("netherite-lore"), "", raw("netherite-price", "price", String.valueOf(price), "currency", money(netheriteCurrency())), "", raw("ench-click")), true));
                 h.actions.put(50, () -> upgrade(p, h));
             } else {
                 inv.setItem(50, icon(Material.NETHERITE_SCRAP, raw("netherite-name"), List.of(raw("netherite-lore"), "", raw("netherite-need")), false));
@@ -315,7 +336,7 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
             int slot = GRID[idx++];
             ItemStack book = book(b);
             ItemMeta m = book.getItemMeta();
-            m.lore(List.of(Component.empty(), Fx.item(raw("book-price", "price", String.valueOf(b.price()))), Fx.item(raw("book-click"))));
+            m.lore(List.of(Component.empty(), Fx.item(raw("book-price", "price", String.valueOf(b.price()), "currency", money(currency()))), Fx.item(raw("book-click"))));
             book.setItemMeta(m);
             inv.setItem(slot, book);
             h.actions.put(slot, () -> buyBook(p, h, b));
@@ -349,13 +370,13 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
             }
         }
         int price = e.prices().get(cur);
-        if (!pay(p, price)) {
+        if (!pay(p, price, currency())) {
             return;
         }
         ItemStack now = p.getInventory().getItemInMainHand();
         now.addUnsafeEnchantment(e.enchantment(), cur + 1);
         p.getInventory().setItemInMainHand(now);
-        send(p, "enchanted", "enchant", e.display(), "level", roman(cur + 1), "price", String.valueOf(price));
+        send(p, "enchanted", "enchant", e.display(), "level", roman(cur + 1), "price", String.valueOf(price), "currency", money(currency()));
         Fx.sound(p, file.yaml().getString("sounds.enchant"));
         render(p, h);
     }
@@ -369,24 +390,24 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
             return;
         }
         int price = file.yaml().getInt("netherite.price", 64);
-        if (!pay(p, price)) {
+        if (!pay(p, price, netheriteCurrency())) {
             return;
         }
         ItemStack result = hand.withType(up);
         p.getInventory().setItemInMainHand(result);
-        send(p, "upgraded", "price", String.valueOf(price));
+        send(p, "upgraded", "price", String.valueOf(price), "currency", money(netheriteCurrency()));
         Fx.sound(p, file.yaml().getString("sounds.upgrade"));
         render(p, h);
     }
 
     private void buyBook(Player p, Holder h, Book b) {
-        if (!pay(p, b.price())) {
+        if (!pay(p, b.price(), currency())) {
             return;
         }
         for (ItemStack rest : p.getInventory().addItem(book(b)).values()) {
             p.getWorld().dropItemNaturally(p.getLocation(), rest);
         }
-        send(p, "bought", "enchant", b.ench().display(), "level", roman(b.level()), "price", String.valueOf(b.price()));
+        send(p, "bought", "enchant", b.ench().display(), "level", roman(b.level()), "price", String.valueOf(b.price()), "currency", money(currency()));
         Fx.sound(p, file.yaml().getString("sounds.buy"));
         render(p, h);
     }

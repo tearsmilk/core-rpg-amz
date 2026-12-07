@@ -201,7 +201,10 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             if (s.amount() > 64) {
                 throw new IllegalArgumentException("больше 64 коинов в одном слоте: используй второй вход");
             }
-            return eco.coins(s.amount());
+            if (eco.currency(s.currency()) == null) {
+                throw new IllegalArgumentException("неизвестная валюта " + s.currency());
+            }
+            return eco.coins(s.currency() == null ? eco.defaultCurrency() : s.currency(), s.amount());
         }
         Material m = Material.matchMaterial(s.material());
         if (m == null || !m.isItem() || m.isAir()) {

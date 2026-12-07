@@ -12,6 +12,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
@@ -19,26 +20,35 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
+import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public final class EconomyModule implements Module, TabExecutor {
 
+    public record Currency(String id, String display, ItemStack template) {
+    }
+
     private final BlockyfyPlugin plugin;
     private final NamespacedKey key;
+    private final NamespacedKey idKey;
+    private final Map<String, Currency> currencies = new LinkedHashMap<>();
     private ConfigFile file;
     private Lang lang;
-    private ItemStack template;
+    private String defaultId = "sun";
     private CoinListener listener;
 
     public EconomyModule(BlockyfyPlugin plugin) {
         this.plugin = plugin;
         this.key = new NamespacedKey(plugin, "coin");
+        this.idKey = new NamespacedKey(plugin, "currency");
     }
 
     @Override
@@ -50,17 +60,23 @@ public final class EconomyModule implements Module, TabExecutor {
     public void enable() {
         file = new ConfigFile(plugin, "economy.yml");
         lang = new Lang(plugin, file);
-        buildTemplate();
+        build();
         listener = new CoinListener(this);
         Bukkit.getPluginManager().registerEvents(listener, plugin);
         plugin.bind("coins", this);
         plugin.placeholders().register("coins", p -> String.valueOf(count(p)));
+        for (String id : currencies.keySet()) {
+            plugin.placeholders().register("coins_" + id, p -> String.valueOf(count(p, id)));
+        }
     }
 
     @Override
     public void reload() {
         file.load();
-        buildTemplate();
+        build();
+        for (String id : currencies.keySet()) {
+            plugin.placeholders().register("coins_" + id, p -> String.valueOf(count(p, id)));
+        }
     }
 
     @Override
@@ -78,60 +94,139 @@ public final class EconomyModule implements Module, TabExecutor {
         return plugin;
     }
 
-    private void buildTemplate() {
+    private void build() {
         YamlConfiguration y = file.yaml();
-        ItemStack item = new ItemStack(Material.SUNFLOWER);
+        currencies.clear();
+        ConfigurationSection sec = y.getConfigurationSection("currencies");
+        if (sec != null) {
+            for (String id : sec.getKeys(false)) {
+                ConfigurationSection c = sec.getConfigurationSection(id);
+                if (c == null) {
+                    continue;
+                }
+                Material m = Material.matchMaterial(c.getString("material", "SUNFLOWER"));
+                if (m == null || !m.isItem() || m.isAir()) {
+                    plugin.getLogger().warning("economy.yml: валюта " + id + ": неизвестный material");
+                    continue;
+                }
+                String cid = id.toLowerCase(Locale.ROOT);
+                currencies.put(cid, new Currency(cid, c.getString("display", id), template(cid, m, c)));
+            }
+        }
+        if (currencies.isEmpty()) {
+            currencies.put("sun", new Currency("sun", "Коин", template("sun", Material.SUNFLOWER, y.createSection("fallback"))));
+        }
+        defaultId = y.getString("default", currencies.keySet().iterator().next()).toLowerCase(Locale.ROOT);
+        if (!currencies.containsKey(defaultId)) {
+            defaultId = currencies.keySet().iterator().next();
+        }
+        plugin.getLogger().info("Валют загружено: " + currencies.size() + " (" + String.join(", ", currencies.keySet()) + ")");
+    }
+
+    private ItemStack template(String id, Material material, ConfigurationSection c) {
+        ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
-        String name = y.getString("item.name", "");
+        String name = c.getString("name", "");
         if (!name.isEmpty()) {
             meta.displayName(Texts.parse(name).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
         }
         List<Component> lore = new ArrayList<>();
-        for (String line : y.getStringList("item.lore")) {
+        for (String line : c.getStringList("lore")) {
             lore.add(Texts.parse(line).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
         }
         if (!lore.isEmpty()) {
             meta.lore(lore);
         }
-        String model = y.getString("item.item-model", "");
+        String model = c.getString("item-model", "");
         if (!model.isEmpty()) {
             NamespacedKey k = NamespacedKey.fromString(model.toLowerCase(Locale.ROOT));
             if (k != null) {
                 meta.setItemModel(k);
             }
         }
-        int cmd = y.getInt("item.custom-model-data", 0);
+        int cmd = c.getInt("custom-model-data", 0);
         if (cmd != 0) {
-            CustomModelDataComponent c = meta.getCustomModelDataComponent();
-            c.setFloats(List.of((float) cmd));
-            meta.setCustomModelDataComponent(c);
+            CustomModelDataComponent comp = meta.getCustomModelDataComponent();
+            comp.setFloats(List.of((float) cmd));
+            meta.setCustomModelDataComponent(comp);
         }
-        if (y.getBoolean("item.glint", true)) {
+        if (c.getBoolean("glint", true)) {
             meta.setEnchantmentGlintOverride(true);
         }
         meta.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
+        meta.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, id);
         item.setItemMeta(meta);
-        template = item;
+        return item;
+    }
+
+    public String defaultCurrency() {
+        return defaultId;
+    }
+
+    public Map<String, Currency> currencies() {
+        return currencies;
+    }
+
+    public Currency currency(String id) {
+        return id == null ? currencies.get(defaultId) : currencies.get(id.toLowerCase(Locale.ROOT));
+    }
+
+    public String display(String id) {
+        Currency c = currency(id);
+        return c == null ? String.valueOf(id) : c.display();
+    }
+
+    public String currencyOf(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) {
+            return null;
+        }
+        PersistentDataContainer pdc = item.getItemMeta().getPersistentDataContainer();
+        String id = pdc.get(idKey, PersistentDataType.STRING);
+        if (id != null) {
+            return currencies.containsKey(id) ? id : null;
+        }
+        Byte b = pdc.get(key, PersistentDataType.BYTE);
+        if (b != null && b == 1 && item.getType() == Material.SUNFLOWER && currencies.containsKey("sun")) {
+            return "sun";
+        }
+        return null;
     }
 
     public boolean isCoin(ItemStack item) {
-        if (item == null || item.getType() != Material.SUNFLOWER || !item.hasItemMeta()) {
-            return false;
-        }
-        Byte b = item.getItemMeta().getPersistentDataContainer().get(key, PersistentDataType.BYTE);
-        return b != null && b == 1;
+        return currencyOf(item) != null;
+    }
+
+    public boolean isCoin(ItemStack item, String id) {
+        String c = currencyOf(item);
+        return c != null && c.equals(currency(id).id());
     }
 
     public ItemStack coins(int amount) {
-        ItemStack i = template.clone();
+        return coins(defaultId, amount);
+    }
+
+    public ItemStack coins(String id, int amount) {
+        Currency c = currency(id);
+        if (c == null) {
+            throw new IllegalArgumentException("неизвестная валюта " + id);
+        }
+        ItemStack i = c.template().clone();
         i.setAmount(Math.max(1, Math.min(amount, i.getMaxStackSize())));
         return i;
     }
 
     public int count(Player p) {
+        return count(p, defaultId);
+    }
+
+    public int count(Player p, String id) {
+        Currency c = currency(id);
+        if (c == null) {
+            return 0;
+        }
         int n = 0;
         for (ItemStack i : p.getInventory().getContents()) {
-            if (isCoin(i)) {
+            if (c.id().equals(currencyOf(i))) {
                 n += i.getAmount();
             }
         }
@@ -139,18 +234,23 @@ public final class EconomyModule implements Module, TabExecutor {
     }
 
     public boolean take(Player p, int amount) {
+        return take(p, defaultId, amount);
+    }
+
+    public boolean take(Player p, String id, int amount) {
         if (amount <= 0) {
             return true;
         }
-        if (count(p) < amount) {
+        Currency c = currency(id);
+        if (c == null || count(p, c.id()) < amount) {
             return false;
         }
         PlayerInventory inv = p.getInventory();
-        ItemStack[] c = inv.getContents();
+        ItemStack[] content = inv.getContents();
         int left = amount;
-        for (int s = 0; s < c.length && left > 0; s++) {
-            ItemStack i = c[s];
-            if (!isCoin(i)) {
+        for (int s = 0; s < content.length && left > 0; s++) {
+            ItemStack i = content[s];
+            if (!c.id().equals(currencyOf(i))) {
                 continue;
             }
             int t = Math.min(left, i.getAmount());
@@ -166,12 +266,20 @@ public final class EconomyModule implements Module, TabExecutor {
     }
 
     public void give(Player p, int amount) {
+        give(p, defaultId, amount);
+    }
+
+    public void give(Player p, String id, int amount) {
+        Currency c = currency(id);
+        if (c == null) {
+            return;
+        }
         int left = amount;
-        int max = template.getMaxStackSize();
+        int max = c.template().getMaxStackSize();
         while (left > 0) {
             int n = Math.min(max, left);
             left -= n;
-            HashMap<Integer, ItemStack> rest = p.getInventory().addItem(coins(n));
+            HashMap<Integer, ItemStack> rest = p.getInventory().addItem(coins(c.id(), n));
             for (ItemStack r : rest.values()) {
                 p.getWorld().dropItem(p.getLocation(), r, it -> it.setOwner(p.getUniqueId()));
             }
@@ -180,15 +288,32 @@ public final class EconomyModule implements Module, TabExecutor {
 
     public void normalize(Player p) {
         PlayerInventory inv = p.getInventory();
-        ItemStack[] c = inv.getContents();
-        for (int s = 0; s < c.length; s++) {
-            ItemStack i = c[s];
-            if (isCoin(i) && !i.isSimilar(template)) {
-                ItemStack n = template.clone();
+        ItemStack[] content = inv.getContents();
+        for (int s = 0; s < content.length; s++) {
+            ItemStack i = content[s];
+            String id = currencyOf(i);
+            if (id == null) {
+                continue;
+            }
+            ItemStack t = currencies.get(id).template();
+            if (!i.isSimilar(t)) {
+                ItemStack n = t.clone();
                 n.setAmount(i.getAmount());
                 inv.setItem(s, n);
             }
         }
+    }
+
+    private String balances(Player p) {
+        StringBuilder sb = new StringBuilder();
+        String line = lang.raw("balance-line");
+        for (Currency c : currencies.values()) {
+            if (sb.length() > 0) {
+                sb.append("<newline>");
+            }
+            sb.append(line.replace("<currency>", c.display()).replace("<amount>", String.valueOf(count(p, c.id()))));
+        }
+        return sb.toString();
     }
 
     @Override
@@ -198,7 +323,7 @@ public final class EconomyModule implements Module, TabExecutor {
                 lang.onlyPlayers(sender);
                 return true;
             }
-            lang.send(p, "balance", "amount", String.valueOf(count(p)));
+            lang.send(p, "balance", "balances", balances(p));
             return true;
         }
         String sub = args[0].toLowerCase(Locale.ROOT);
@@ -222,15 +347,21 @@ public final class EconomyModule implements Module, TabExecutor {
                     lang.fail(sender, "bad-amount", "value", args[2]);
                     return true;
                 }
+                Currency c = currency(args.length >= 4 ? args[3] : null);
+                if (c == null) {
+                    lang.fail(sender, "bad-currency", "value", args[3], "list", String.join(", ", currencies.keySet()));
+                    return true;
+                }
+                String a = String.valueOf(amount);
                 if (sub.equals("give")) {
-                    give(t, amount);
-                    lang.ok(sender, "given", "player", t.getName(), "amount", String.valueOf(amount));
-                    lang.ok(t, "received", "amount", String.valueOf(amount));
-                } else if (take(t, amount)) {
-                    lang.ok(sender, "taken", "player", t.getName(), "amount", String.valueOf(amount));
-                    lang.send(t, "lost", "amount", String.valueOf(amount));
+                    give(t, c.id(), amount);
+                    lang.ok(sender, "given", "player", t.getName(), "amount", a, "currency", c.display());
+                    lang.ok(t, "received", "amount", a, "currency", c.display());
+                } else if (take(t, c.id(), amount)) {
+                    lang.ok(sender, "taken", "player", t.getName(), "amount", a, "currency", c.display());
+                    lang.send(t, "lost", "amount", a, "currency", c.display());
                 } else {
-                    lang.fail(sender, "not-enough", "player", t.getName(), "amount", String.valueOf(count(t)));
+                    lang.fail(sender, "not-enough", "player", t.getName(), "amount", String.valueOf(count(t, c.id())), "currency", c.display());
                 }
             }
             case "balance", "bal" -> {
@@ -243,7 +374,7 @@ public final class EconomyModule implements Module, TabExecutor {
                     lang.playerNotFound(sender, args[1]);
                     return true;
                 }
-                lang.send(sender, "balance-other", "player", t.getName(), "amount", String.valueOf(count(t)));
+                lang.send(sender, "balance-other", "player", t.getName(), "balances", balances(t));
             }
             default -> lang.send(sender, "usage");
         }
@@ -276,6 +407,9 @@ public final class EconomyModule implements Module, TabExecutor {
         }
         if (args.length == 3 && !args[0].equalsIgnoreCase("balance")) {
             return Lang.filter(List.of("1", "10", "32", "64"), args[2]);
+        }
+        if (args.length == 4 && !args[0].equalsIgnoreCase("balance")) {
+            return Lang.filter(currencies.keySet(), args[3]);
         }
         return List.of();
     }

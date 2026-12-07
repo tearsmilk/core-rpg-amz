@@ -2,9 +2,12 @@ menu:
   title: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient> <dark_gray>- зачарование</dark_gray>"
   books-title: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient> <dark_gray>- книги</dark_gray>"
 
+currency: sun
+
 netherite:
   enabled: true
   price: 64
+  currency: sun
 
 enchants:
   efficiency: {display: "<#7CFC00>Эффективность</#7CFC00>", icon: GOLDEN_PICKAXE, prices: [6, 12, 20, 32, 48]}
@@ -55,8 +58,8 @@ sounds:
   fail: "entity.villager.no 0.8 1"
 
 messages:
-  balance-name: "<#FFD447><bold>Твои коины</bold></#FFD447>"
-  balance-lore: "<gray>В инвентаре: <#FFD447><coins></#FFD447>"
+  balance-name: "<#FFD447><bold>Твой баланс</bold></#FFD447>"
+  balance-lore: "<currency><gray>: <white><coins></white>"
   books-button: "<gradient:#B19CD9:#6A0DAD><bold>Книги за коины</bold></gradient>"
   books-button-lore: "<gray>Купить зачарованные книги"
   enchant-button: "<gradient:#B19CD9:#6A0DAD><bold>Зачарование</bold></gradient>"
@@ -68,21 +71,21 @@ messages:
   nothing-lore: "<dark_gray>Этот предмет нельзя зачаровать здесь.</dark_gray>"
   none: "нет"
   ench-current: "<gray>Сейчас: <white><level></white> <dark_gray>/ <max></dark_gray>"
-  ench-next: "<gray>Уровень <white><level></white> за <#FFD447><price> коинов</#FFD447>"
+  ench-next: "<gray>Уровень <white><level></white> за <white><price></white> <currency>"
   ench-maxed: "<#7CFC00>✔ Максимальный уровень</#7CFC00>"
   ench-conflict: "<red>✖ Несовместимо с чарами на предмете</red>"
   ench-click: "<#7CFC00>▶ Нажми, чтобы зачаровать"
   netherite-name: "<gradient:#6B4E71:#3B2F3F><bold>Улучшить до незерита</bold></gradient>"
   netherite-lore: "<gray>Алмазный предмет в руке станет незеритовым, чары сохранятся."
-  netherite-price: "<gray>Цена: <#FFD447><price> коинов</#FFD447>"
+  netherite-price: "<gray>Цена: <white><price></white> <currency>"
   netherite-need: "<red>Нужен алмазный предмет в руке</red>"
   books-title: "<gradient:#B19CD9:#6A0DAD><bold>Книги</bold></gradient>"
   books-lore: "<gray>Нажми на книгу, чтобы купить."
-  book-price: "<gray>Цена: <#FFD447><price> коинов</#FFD447>"
+  book-price: "<gray>Цена: <white><price></white> <currency>"
   book-click: "<#7CFC00>▶ Нажми, чтобы купить"
-  not-enough: "<prefix><red>Нужно <#FFD447><price></#FFD447> коинов, у тебя <white><have></white>.</red>"
+  not-enough: "<prefix><red>Нужно <white><price></white> <currency><red>, у тебя <white><have></white>.</red>"
   item-changed: "<prefix><red>Предмет в руке изменился, попробуй еще раз.</red>"
-  enchanted: "<prefix><green>Наложено <enchant> <white><level></white> <green>за <#FFD447><price></#FFD447> коинов.</green>"
-  upgraded: "<prefix><green>Предмет улучшен до незерита за <#FFD447><price></#FFD447> коинов!</green>"
-  bought: "<prefix><green>Куплена книга <enchant> <white><level></white> <green>за <#FFD447><price></#FFD447> коинов.</green>"
+  enchanted: "<prefix><green>Наложено <enchant> <white><level></white> <green>за <white><price></white> <currency><green>.</green>"
+  upgraded: "<prefix><green>Предмет улучшен до незерита за <white><price></white> <currency><green>!</green>"
+  bought: "<prefix><green>Куплена книга <enchant> <white><level></white> <green>за <white><price></white> <currency><green>.</green>"
   error: "<prefix><red>Модуль коинов не запущен.</red>"

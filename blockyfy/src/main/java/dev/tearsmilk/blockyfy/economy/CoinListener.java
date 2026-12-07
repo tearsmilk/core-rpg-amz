@@ -13,7 +13,10 @@ import org.bukkit.event.inventory.PrepareAnvilEvent;
 import org.bukkit.event.inventory.PrepareGrindstoneEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.inventory.PrepareSmithingEvent;
+import org.bukkit.entity.AbstractVillager;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
 
 final class CoinListener implements Listener {
@@ -39,6 +42,24 @@ final class CoinListener implements Listener {
         }
         Block b = e.getClickedBlock();
         if (b != null && b.getType() == Material.COMPOSTER && eco.isCoin(e.getItem())) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onConsume(PlayerItemConsumeEvent e) {
+        if (eco.isCoin(e.getItem())) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onInteractEntity(PlayerInteractEntityEvent e) {
+        if (e.getRightClicked() instanceof AbstractVillager) {
+            return;
+        }
+        ItemStack hand = e.getPlayer().getInventory().getItem(e.getHand());
+        if (eco.isCoin(hand)) {
             e.setCancelled(true);
         }
     }

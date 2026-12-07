@@ -14,7 +14,7 @@ tab:
     - ""
   footer:
     - ""
-    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Коины: <gold>%coins%</gold> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
+    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
     - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white>"
     - "<dark_gray>Меню: <#7CFC00>/menu</#7CFC00>  Донат: <gold>/donate</gold></dark_gray>"
     - ""
@@ -32,7 +32,8 @@ sidebar:
     - " <gray>Игрок: <white>%player%</white>"
     - " <gray>Группа: %group_display%"
     - ""
-    - " <gold>⛁</gold> <gray>Коины: <gold>%coins%</gold>"
+    - " <gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
+    - " <gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
     - " <#7CFC00>⛏</#7CFC00> <gray>Шахта: <white>%mine%</white>"
     - " <#7CFC00>⟳</#7CFC00> <gray>Сброс: <white>%mine_reset%</white>"
     - " <#7CFC00>⚑</#7CFC00> <gray>Регион: <white>%region%</white>"
@@ -45,7 +46,7 @@ sidebar:
 chat:
   enabled: true
   format-permission: blockyfy.chat.format
-  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Коины: <gold>%coins%</gold><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%prefix%<white>%player%</white>%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_color%<message>"
+  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43><newline><gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%prefix%<white>%player%</white>%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_color%<message>"
 
 join:
   announce-permission: blockyfy.join.announce

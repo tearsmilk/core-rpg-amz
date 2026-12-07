@@ -25,6 +25,12 @@ class TradeSpecTest {
         ItemSpec c = ItemSpec.parse("coin:5");
         assertTrue(c.coin());
         assertEquals(5, c.amount());
+        ItemSpec h = ItemSpec.parse("coin.heart:32");
+        assertTrue(h.coin());
+        assertEquals("heart", h.currency());
+        assertEquals(32, h.amount());
+        assertEquals("armor", ItemSpec.parse("coins:armor:2").currency());
+        assertEquals(null, c.currency());
         ItemSpec one = ItemSpec.parse("minecraft:diamond_sword");
         assertEquals("diamond_sword", one.material());
         assertEquals(1, one.amount());
