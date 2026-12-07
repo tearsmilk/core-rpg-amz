@@ -1,0 +1,89 @@
+package dev.tearsmilk.blockyfy.economy;
+
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.inventory.PrepareAnvilEvent;
+import org.bukkit.event.inventory.PrepareGrindstoneEvent;
+import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.inventory.PrepareSmithingEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+
+final class CoinListener implements Listener {
+
+    private final EconomyModule eco;
+
+    CoinListener(EconomyModule eco) {
+        this.eco = eco;
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    void onPlace(BlockPlaceEvent e) {
+        if (eco.isCoin(e.getItemInHand())) {
+            e.setCancelled(true);
+            eco.lang().fail(e.getPlayer(), "cannot-place");
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onInteract(PlayerInteractEvent e) {
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+        Block b = e.getClickedBlock();
+        if (b != null && b.getType() == Material.COMPOSTER && eco.isCoin(e.getItem())) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    void onHopper(InventoryMoveItemEvent e) {
+        if (e.getDestination().getType() == InventoryType.COMPOSTER && eco.isCoin(e.getItem())) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    void onCraft(PrepareItemCraftEvent e) {
+        for (ItemStack i : e.getInventory().getMatrix()) {
+            if (eco.isCoin(i)) {
+                e.getInventory().setResult(null);
+                return;
+            }
+        }
+    }
+
+    @EventHandler
+    void onAnvil(PrepareAnvilEvent e) {
+        if (eco.isCoin(e.getInventory().getFirstItem()) || eco.isCoin(e.getInventory().getSecondItem())) {
+            e.setResult(null);
+        }
+    }
+
+    @EventHandler
+    void onGrindstone(PrepareGrindstoneEvent e) {
+        for (ItemStack i : e.getInventory().getContents()) {
+            if (eco.isCoin(i)) {
+                e.setResult(null);
+                return;
+            }
+        }
+    }
+
+    @EventHandler
+    void onSmithing(PrepareSmithingEvent e) {
+        for (ItemStack i : e.getInventory().getContents()) {
+            if (eco.isCoin(i)) {
+                e.setResult(null);
+                return;
+            }
+        }
+    }
+}
