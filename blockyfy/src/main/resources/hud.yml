@@ -6,7 +6,7 @@ animation:
 tab:
   enabled: true
   sort-by-weight: true
-  player-name: "%prefix%<white>%player%</white>%suffix%"
+  player-name: "%prefix%<white>%player%</white>%suffix%%level_tag%"
   header:
     - ""
     - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>  ✦ B L O C K Y F Y ✦  </bold></gradient>"
@@ -14,7 +14,7 @@ tab:
     - ""
   footer:
     - ""
-    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
+    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
     - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white>"
     - "<dark_gray>Меню: <#7CFC00>/menu</#7CFC00>  Донат: <gold>/donate</gold></dark_gray>"
     - ""
@@ -22,7 +22,7 @@ tab:
 nametag:
   enabled: true
   prefix: "%prefix%"
-  suffix: "%suffix%"
+  suffix: "%suffix%%level_tag%"
 
 sidebar:
   enabled: true
@@ -32,8 +32,9 @@ sidebar:
     - " <gray>Игрок: <white>%player%</white>"
     - " <gray>Группа: %group_display%"
     - ""
-    - " <gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
-    - " <gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
+    - " <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E>"
+    - " <gray>Уровень: <#FFD36E>%level%</#FFD36E> <dark_gray>(</dark_gray><gray>след.: <white>%level_next%</white></gray><dark_gray>)</dark_gray>"
+    - " <gray>Сапфиры: <#4FA8FF>%sapphires% ✦</#4FA8FF>"
     - " <#7CFC00>⛏</#7CFC00> <gray>Шахта: <white>%mine%</white>"
     - " <#7CFC00>⟳</#7CFC00> <gray>Сброс: <white>%mine_reset%</white>"
     - " <#7CFC00>⚑</#7CFC00> <gray>Регион: <white>%region%</white>"

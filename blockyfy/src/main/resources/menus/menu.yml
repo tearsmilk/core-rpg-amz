@@ -19,6 +19,7 @@ items:
       - "<gray>Срок: <white>%group_expire%</white>"
       - "<gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
       - "<gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
+      - "<gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E>"
       - "<gray>Регион: <white>%region%</white>"
       - "<gray>Пинг: <white>%ping%</white> мс"
       - ""
@@ -118,8 +119,8 @@ items:
     slot: 42
     name: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient>"
     lore:
-      - "<gray>Зачарование предмета в руке,"
-      - "<gray>книги и незерит за коины."
+      - "<gray>Бур 3x3 на любой инструмент"
+      - "<gray>и улучшение до незерита."
       - "<gray>Команда: <white>/charka</white>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы открыть"
@@ -154,6 +155,19 @@ items:
       - "<#7CFC00>▶ Нажми, чтобы посмотреть"
     actions:
       - "[open] donate"
+
+  levels:
+    material: EXPERIENCE_BOTTLE
+    slot: 36
+    name: "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
+    lore:
+      - "<gray>Твой уровень: <#FFD36E>%level%</#FFD36E>"
+      - "<gray>Вскопано: <white>%blocks%</white>"
+      - "<gray>Команда: <white>/level</white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] level"
 
   close:
     material: BARRIER

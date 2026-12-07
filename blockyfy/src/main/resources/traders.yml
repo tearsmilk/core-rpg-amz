@@ -69,9 +69,10 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - {in: ["coin:32", "coin.heart:32"], out: "coin.armor:1"}
-      - {in: ["coin.heart:32", "coin.carrot:32"], out: "coin.weapon:1"}
-      - {in: ["coin:32", "coin.carrot:32"], out: "coin.supply:1"}
+      - {in: ["coin:1", "coin.heart:1"], out: "coin.armor:1"}
+      - {in: ["coin.heart:1", "coin.carrot:1"], out: "coin.weapon:1"}
+      - {in: ["coin:1", "coin.carrot:1"], out: "coin.supply:1"}
+      - {in: "coin.weapon:16", out: "sapphire:1"}
   armor:
     name: "<gradient:#B388FF:#7C4DFF><bold>Бронник Ярослав</bold></gradient>"
     title: "<#B388FF>Броня за коины брони</#B388FF>"

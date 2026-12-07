@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.logging.Level;
 
 public final class ConfigFile {
@@ -39,11 +41,52 @@ public final class ConfigFile {
         InputStream in = plugin.getResource(path);
         if (in != null) {
             try (InputStreamReader r = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-                y.setDefaults(YamlConfiguration.loadConfiguration(r));
+                YamlConfiguration def = YamlConfiguration.loadConfiguration(r);
+                y.setDefaults(def);
+                merge(y, def);
             } catch (IOException ignored) {
             }
         }
         yaml = y;
+    }
+
+    private static final Set<String> SETTINGS = Set.of("settings", "messages", "sounds", "placeholders", "levels", "level-menu",
+            "tab", "nametag", "sidebar", "chat", "join", "quit", "animation", "menu", "sapphires");
+
+    private static void merge(YamlConfiguration y, YamlConfiguration def) {
+        Set<String> missingTop = new HashSet<>();
+        for (String top : def.getKeys(false)) {
+            if (!y.isSet(top)) {
+                missingTop.add(top);
+            }
+        }
+        for (String key : def.getKeys(true)) {
+            int dot = key.indexOf('.');
+            String top = dot < 0 ? key : key.substring(0, dot);
+            if (!missingTop.contains(top) && !SETTINGS.contains(top)) {
+                continue;
+            }
+            if (y.isSet(key) || !parentIsSection(y, key)) {
+                continue;
+            }
+            if (def.isConfigurationSection(key)) {
+                y.createSection(key);
+            } else {
+                y.set(key, def.get(key));
+            }
+        }
+    }
+
+    private static boolean parentIsSection(YamlConfiguration y, String key) {
+        int i = key.lastIndexOf('.');
+        while (i > 0) {
+            String parent = key.substring(0, i);
+            if (y.isSet(parent)) {
+                return y.isConfigurationSection(parent);
+            }
+            i = parent.lastIndexOf('.');
+        }
+        return true;
     }
 
     public void save() {

@@ -209,6 +209,13 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             }
             return eco.coins(s.currency() == null ? eco.defaultCurrency() : s.currency(), s.amount());
         }
+        if (s.material().equalsIgnoreCase("sapphire") || s.material().equalsIgnoreCase("sapphires")) {
+            EconomyModule eco = economy();
+            if (eco == null || eco.sapphires() == null) {
+                throw new IllegalArgumentException("модуль сапфиров не запущен");
+            }
+            return eco.sapphires().token(s.amount());
+        }
         Material m = Material.matchMaterial(s.material());
         if (m == null || !m.isItem() || m.isAir()) {
             throw new IllegalArgumentException("неизвестный предмет " + s.material());
@@ -517,7 +524,8 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         Profile p = s == null ? null : profiles.get(s.profile());
         EconomyModule eco = economy();
         MerchantRecipe selected = mi.getSelectedRecipe();
-        if (p == null || eco == null || selected == null || !eco.isCoin(selected.getResult())) {
+        boolean virtual = eco != null && selected != null && eco.sapphires() != null && eco.sapphires().isToken(selected.getResult());
+        if (p == null || eco == null || selected == null || (!virtual && !eco.isCoin(selected.getResult()))) {
             return;
         }
         int idx = -1;
@@ -567,7 +575,7 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             for (int i = 0; i < pool.length; i++) {
                 trial[i] = pool[i] == null ? null : pool[i].clone();
             }
-            if (!removeAll(trial, need) || !addTo(trial, storage.length, result)) {
+            if (!removeAll(trial, need) || (!virtual && !addTo(trial, storage.length, result))) {
                 break;
             }
             pool = trial;
@@ -586,8 +594,11 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             plugin.db().updateAsync("INSERT OR REPLACE INTO trader_uses (player, profile, idx, uses) VALUES (?, ?, ?, ?)",
                     uid, p.id(), idx, n);
         }
+        if (virtual) {
+            eco.sapphires().add(player.getUniqueId(), (long) times * result.getAmount());
+        }
         lang.ok(player, "bulk", "times", String.valueOf(times), "amount", String.valueOf(times * result.getAmount()),
-                "currency", eco.display(eco.currencyOf(result)));
+                "currency", virtual ? eco.sapphires().display() : eco.display(eco.currencyOf(result)));
         lang.sound(player, "success");
         Bukkit.getScheduler().runTask(plugin, player::updateInventory);
     }

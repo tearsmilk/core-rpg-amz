@@ -44,6 +44,7 @@ public final class EconomyModule implements Module, TabExecutor {
     private Lang lang;
     private String defaultId = "sun";
     private CoinListener listener;
+    private Sapphires sapphires;
 
     public EconomyModule(BlockyfyPlugin plugin) {
         this.plugin = plugin;
@@ -64,6 +65,11 @@ public final class EconomyModule implements Module, TabExecutor {
         listener = new CoinListener(this);
         Bukkit.getPluginManager().registerEvents(listener, plugin);
         plugin.bind("coins", this);
+        sapphires = new Sapphires(plugin, file, lang);
+        sapphires.load();
+        Bukkit.getPluginManager().registerEvents(sapphires, plugin);
+        plugin.bind("sapphires", sapphires);
+        plugin.placeholders().register("sapphires", p -> String.valueOf(sapphires.balance(p.getUniqueId())));
         plugin.placeholders().register("coins", p -> String.valueOf(count(p)));
         for (String id : currencies.keySet()) {
             plugin.placeholders().register("coins_" + id, p -> String.valueOf(count(p, id)));
@@ -84,6 +90,13 @@ public final class EconomyModule implements Module, TabExecutor {
         if (listener != null) {
             HandlerList.unregisterAll(listener);
         }
+        if (sapphires != null) {
+            HandlerList.unregisterAll(sapphires);
+        }
+    }
+
+    public Sapphires sapphires() {
+        return sapphires;
     }
 
     public Lang lang() {

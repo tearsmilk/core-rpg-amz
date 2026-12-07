@@ -9,46 +9,23 @@ netherite:
   price: 64
   currency: sun
 
-enchants:
-  efficiency: {display: "<#7CFC00>Эффективность</#7CFC00>", icon: GOLDEN_PICKAXE, prices: [6, 12, 20, 32, 48]}
-  unbreaking: {display: "<#9CA3AF>Прочность</#9CA3AF>", icon: ANVIL, prices: [6, 14, 24]}
-  fortune: {display: "<#FFD447>Удача</#FFD447>", icon: EMERALD, prices: [24, 48, 64]}
-  silk_touch: {display: "<#E0E0E0>Шёлковое касание</#E0E0E0>", icon: STRING, prices: [32]}
-  mending: {display: "<#7CFC00>Починка</#7CFC00>", icon: EXPERIENCE_BOTTLE, prices: [64]}
-  sharpness: {display: "<#FF6B6B>Острота</#FF6B6B>", icon: IRON_SWORD, prices: [8, 16, 24, 36, 52]}
-  knockback: {display: "<#FFA751>Отдача</#FFA751>", icon: PISTON, prices: [12, 24]}
-  fire_aspect: {display: "<#FF8C00>Заговор огня</#FF8C00>", icon: BLAZE_POWDER, prices: [20, 40]}
-  looting: {display: "<#FFD447>Добыча</#FFD447>", icon: RABBIT_FOOT, prices: [16, 32, 48]}
-  sweeping_edge: {display: "<#E0E0E0>Разящий клинок</#E0E0E0>", icon: FEATHER, prices: [10, 20, 30]}
-  power: {display: "<#FF6B6B>Сила</#FF6B6B>", icon: BOW, prices: [8, 16, 24, 36, 52]}
-  punch: {display: "<#FFA751>Откидывание</#FFA751>", icon: SLIME_BALL, prices: [12, 24]}
-  flame: {display: "<#FF8C00>Горящая стрела</#FF8C00>", icon: FIRE_CHARGE, prices: [24]}
-  infinity: {display: "<#B19CD9>Бесконечность</#B19CD9>", icon: SPECTRAL_ARROW, prices: [48]}
-  protection: {display: "<#00BFFF>Защита</#00BFFF>", icon: IRON_CHESTPLATE, prices: [8, 16, 28, 44]}
-  projectile_protection: {display: "<#00BFFF>Защита от снарядов</#00BFFF>", icon: ARROW, prices: [6, 12, 20, 32]}
-  fire_protection: {display: "<#FF8C00>Огнеупорность</#FF8C00>", icon: MAGMA_CREAM, prices: [6, 12, 20, 32]}
-  blast_protection: {display: "<#9CA3AF>Взрывоустойчивость</#9CA3AF>", icon: TNT, prices: [6, 12, 20, 32]}
-  feather_falling: {display: "<#E0E0E0>Невесомость</#E0E0E0>", icon: FEATHER, prices: [6, 12, 20, 32]}
-  thorns: {display: "<#7CFC00>Шипы</#7CFC00>", icon: CACTUS, prices: [16, 32, 48]}
-  respiration: {display: "<#00BFFF>Подводное дыхание</#00BFFF>", icon: TURTLE_HELMET, prices: [8, 16, 24]}
-  aqua_affinity: {display: "<#00BFFF>Подводник</#00BFFF>", icon: PRISMARINE_CRYSTALS, prices: [12]}
-  depth_strider: {display: "<#00BFFF>Подводная ходьба</#00BFFF>", icon: PRISMARINE_SHARD, prices: [8, 16, 24]}
+drill:
+  enabled: true
+  display: "<gradient:#FFB347:#FF6B35><bold>Бур</bold></gradient>"
+  icon: PISTON
+  price: 128
+  currency: sun
+  lore: "<gradient:#FFB347:#FF6B35>⛏ Бур</gradient> <gray>(копает 3x3)</gray>"
+  tools: [PICKAXE, SHOVEL, AXE, HOE, SHEARS]
+  sneak-single: true
+  description:
+    - "<gray>Копает сразу 3x3 блока."
+    - "<gray>Ставится на любой инструмент."
+    - "<dark_gray>С шифтом копает по одному блоку.</dark_gray>"
 
-books:
-  - {enchant: efficiency, level: 3, price: 24}
-  - {enchant: efficiency, level: 5, price: 64}
-  - {enchant: unbreaking, level: 3, price: 30}
-  - {enchant: fortune, level: 3, price: 96}
-  - {enchant: silk_touch, level: 1, price: 40}
-  - {enchant: mending, level: 1, price: 80}
-  - {enchant: sharpness, level: 3, price: 32}
-  - {enchant: sharpness, level: 5, price: 80}
-  - {enchant: protection, level: 2, price: 24}
-  - {enchant: protection, level: 4, price: 64}
-  - {enchant: feather_falling, level: 4, price: 40}
-  - {enchant: power, level: 3, price: 32}
-  - {enchant: power, level: 5, price: 80}
-  - {enchant: infinity, level: 1, price: 64}
+enchants: {}
+
+books: []
 
 sounds:
   open: "block.enchantment_table.use 0.6 1.2"
@@ -72,6 +49,8 @@ messages:
   none: "нет"
   ench-current: "<gray>Сейчас: <white><level></white> <dark_gray>/ <max></dark_gray>"
   ench-next: "<gray>Уровень <white><level></white> за <white><price></white> <currency>"
+  drill-owned: "<#7CFC00>✔ Бур уже стоит на предмете</#7CFC00>"
+  drill-price: "<gray>Цена: <white><price></white> <currency>"
   ench-maxed: "<#7CFC00>✔ Максимальный уровень</#7CFC00>"
   ench-conflict: "<red>✖ Несовместимо с чарами на предмете</red>"
   ench-click: "<#7CFC00>▶ Нажми, чтобы зачаровать"

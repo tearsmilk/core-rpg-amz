@@ -55,6 +55,13 @@ public final class MinesModule implements Module, TabExecutor, Listener {
     private final Map<String, Mine> mines = new LinkedHashMap<>();
     private final Map<String, BukkitTask> fills = new HashMap<>();
     private final Map<UUID, Long> fullWarned = new HashMap<>();
+    private final Map<UUID, Long> lockWarned = new HashMap<>();
+    private final Map<UUID, Long> mined = new HashMap<>();
+    private final Set<UUID> dirty = new HashSet<>();
+    private long[] thresholds = new long[0];
+    private BukkitTask saver;
+    private LevelMenu levelMenu;
+    private final Map<UUID, Long> regionWarned = new HashMap<>();
     private ConfigFile file;
     private Lang lang;
     private BukkitTask timer;
@@ -83,6 +90,36 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         plugin.bind("mine", this);
         timer = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
+        mined.clear();
+        dirty.clear();
+        try {
+            plugin.db().schema("CREATE TABLE IF NOT EXISTS mine_stats (uuid TEXT PRIMARY KEY, blocks INTEGER NOT NULL)");
+            plugin.db().query("SELECT uuid, blocks FROM mine_stats", rs -> {
+                mined.put(UUID.fromString(rs.getString("uuid")), rs.getLong("blocks"));
+                return null;
+            });
+        } catch (Exception ex) {
+            plugin.getLogger().warning("Не удалось загрузить статистику шахт: " + ex.getMessage());
+        }
+        saver = Bukkit.getScheduler().runTaskTimer(plugin, this::flush, 600L, 600L);
+        levelMenu = new LevelMenu(plugin, this, file);
+        Bukkit.getPluginManager().registerEvents(levelMenu, plugin);
+        plugin.bind("level", levelMenu);
+        plugin.placeholders().register("blocks", p -> String.valueOf(blocks(p.getUniqueId())));
+        plugin.placeholders().register("level", p -> String.valueOf(level(blocks(p.getUniqueId()))));
+        plugin.placeholders().register("level_next", p -> {
+            long b = blocks(p.getUniqueId());
+            int lvl = level(b);
+            if (lvl >= thresholds.length) {
+                return file.yaml().getString("levels.max-text", "макс.");
+            }
+            return String.valueOf(thresholds[lvl]);
+        });
+        plugin.placeholders().register("level_tag", p -> {
+            int lvl = level(blocks(p.getUniqueId()));
+            String f = lvl <= 0 ? file.yaml().getString("levels.tag-zero", "") : file.yaml().getString("levels.tag", "");
+            return f.replace("{level}", String.valueOf(lvl));
+        });
         plugin.placeholders().register("mine", p -> {
             Mine m = mineNear(p.getLocation());
             return m == null ? file.yaml().getString("placeholders.none", "") : m.display();
@@ -122,6 +159,13 @@ public final class MinesModule implements Module, TabExecutor, Listener {
     @Override
     public void disable() {
         HandlerList.unregisterAll(this);
+        if (saver != null) {
+            saver.cancel();
+        }
+        if (levelMenu != null) {
+            HandlerList.unregisterAll(levelMenu);
+        }
+        flush();
         if (timer != null) {
             timer.cancel();
         }
@@ -132,6 +176,15 @@ public final class MinesModule implements Module, TabExecutor, Listener {
     }
 
     private void readSettings() {
+        List<Long> th = new ArrayList<>();
+        for (Object o : file.yaml().getList("levels.thresholds", List.of(1000, 3000, 5000, 7000, 10000, 15000))) {
+            try {
+                th.add(Long.parseLong(String.valueOf(o).trim()));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        th.sort(Long::compare);
+        thresholds = th.stream().mapToLong(Long::longValue).toArray();
         YamlConfiguration y = file.yaml();
         blocksPerTick = Math.max(100, y.getInt("settings.blocks-per-tick", 15000));
         warnSeconds = new HashSet<>();
@@ -169,6 +222,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             m.intervalSec = parseInterval(c.getString("interval", "0"));
             m.percent = Math.max(0, Math.min(100, c.getInt("percent", 0)));
             m.display = c.getString("display");
+            m.level = Math.max(0, c.getInt("level", 0));
             ConfigurationSection tp = c.getConfigurationSection("tp");
             m.hasTp = tp != null && tp.contains("x");
             if (m.hasTp) {
@@ -471,8 +525,146 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
+    private void levelUp(Player p, int lvl) {
+        StringBuilder opened = new StringBuilder();
+        for (Mine m : mines.values()) {
+            if (m.level == lvl) {
+                if (!opened.isEmpty()) {
+                    opened.append(", ");
+                }
+                opened.append(m.display());
+            }
+        }
+        lang.title(p, "levelup-title", "levelup-subtitle", "level", String.valueOf(lvl));
+        lang.sound(p, "levelup");
+        for (Player o : Bukkit.getOnlinePlayers()) {
+            lang.send(o, "levelup-broadcast", "player", p.getName(), "level", String.valueOf(lvl));
+        }
+        if (!opened.isEmpty()) {
+            lang.send(p, "levelup-opened", "mine", opened.toString());
+        }
+    }
+
     private static boolean canBuild(Player p) {
         return p.getGameMode() == GameMode.CREATIVE && p.hasPermission("blockyfy.mine");
+    }
+
+    long[] thresholds() {
+        return thresholds;
+    }
+
+    java.util.Collection<Mine> all() {
+        return mines.values();
+    }
+
+    private int regionNeed(Location loc) {
+        ConfigurationSection rs = file.yaml().getConfigurationSection("levels.regions");
+        RegionsModule rg = plugin.module(RegionsModule.class);
+        if (rs == null || rg == null || loc == null) {
+            return 0;
+        }
+        int need = 0;
+        for (dev.tearsmilk.blockyfy.regions.Region r : rg.regionsAt(loc)) {
+            need = Math.max(need, rs.getInt(r.name(), 0));
+        }
+        return need;
+    }
+
+    private boolean levelAllows(Player p, Location from, Location to) {
+        if (p.hasPermission("blockyfy.mine.bypass")) {
+            return true;
+        }
+        int need = regionNeed(to);
+        if (need <= 0) {
+            return true;
+        }
+        long b = blocks(p.getUniqueId());
+        if (level(b) >= need || regionNeed(from) >= need) {
+            return true;
+        }
+        long now = System.currentTimeMillis();
+        Long last = regionWarned.get(p.getUniqueId());
+        if (last == null || now - last > 2000) {
+            regionWarned.put(p.getUniqueId(), now);
+            long req = need <= thresholds.length ? thresholds[need - 1] : 0;
+            lang.actionbar(p, "locked-region", "level", String.valueOf(need), "need", String.valueOf(Math.max(0, req - b)));
+            lang.sound(p, "fail");
+        }
+        return false;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    void onLevelMove(org.bukkit.event.player.PlayerMoveEvent e) {
+        Location from = e.getFrom();
+        Location to = e.getTo();
+        if (from.getBlockX() == to.getBlockX() && from.getBlockY() == to.getBlockY() && from.getBlockZ() == to.getBlockZ()
+                && from.getWorld() == to.getWorld()) {
+            return;
+        }
+        if (!levelAllows(e.getPlayer(), from, to)) {
+            Location back = from.clone();
+            back.setYaw(to.getYaw());
+            back.setPitch(to.getPitch());
+            e.setTo(back);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    void onLevelTeleport(PlayerTeleportEvent e) {
+        if (!levelAllows(e.getPlayer(), e.getFrom(), e.getTo())) {
+            e.setCancelled(true);
+        }
+    }
+
+    public long blocks(UUID id) {
+        return mined.getOrDefault(id, 0L);
+    }
+
+    public int level(long blocks) {
+        int l = 0;
+        for (long t : thresholds) {
+            if (blocks >= t) {
+                l++;
+            }
+        }
+        return l;
+    }
+
+    private void flush() {
+        if (dirty.isEmpty()) {
+            return;
+        }
+        for (UUID id : dirty) {
+            plugin.db().updateAsync("INSERT OR REPLACE INTO mine_stats (uuid, blocks) VALUES (?, ?)", id.toString(), blocks(id));
+        }
+        dirty.clear();
+    }
+
+    private void setBlocks(UUID id, long value) {
+        mined.put(id, Math.max(0, value));
+        dirty.add(id);
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    void onLocked(BlockBreakEvent e) {
+        Mine m = mineAt(e.getBlock().getLocation());
+        Player p = e.getPlayer();
+        if (m == null || m.level <= 0 || canBuild(p) || p.hasPermission("blockyfy.mine.bypass")) {
+            return;
+        }
+        long b = blocks(p.getUniqueId());
+        if (level(b) >= m.level) {
+            return;
+        }
+        e.setCancelled(true);
+        long now = System.currentTimeMillis();
+        Long last = lockWarned.get(p.getUniqueId());
+        if (last == null || now - last > 2000) {
+            lockWarned.put(p.getUniqueId(), now);
+            long need = m.level <= thresholds.length ? thresholds[m.level - 1] : 0;
+            lang.actionbar(p, "locked", "mine", m.display(), "level", String.valueOf(m.level),
+                    "need", String.valueOf(Math.max(0, need - b)));
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -511,6 +703,17 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         Mine m = mineAt(e.getBlock().getLocation());
         if (m == null || m.resetting) {
             return;
+        }
+        Player breaker = e.getPlayer();
+        if (breaker.getGameMode() != GameMode.CREATIVE) {
+            UUID id = breaker.getUniqueId();
+            long before = blocks(id);
+            setBlocks(id, before + 1);
+            int was = level(before);
+            int now = level(before + 1);
+            if (now > was) {
+                levelUp(breaker, now);
+            }
         }
         m.remaining = Math.max(0, m.remaining - 1);
         if (m.pendingReset == 0 && Mine.percentReached(m.total, m.remaining, m.percent)) {
@@ -561,6 +764,32 @@ public final class MinesModule implements Module, TabExecutor, Listener {
                 lang.send(sender, "list-entry", "name", m.name, "display", m.display(), "world", m.box.world(),
                         "left", String.valueOf(m.percentLeft()), "reset", timeText(m));
             }
+            return true;
+        }
+        if (sub.equals("mined")) {
+            if (args.length < 2) {
+                lang.fail(sender, "usage-mined");
+                return true;
+            }
+            org.bukkit.OfflinePlayer t = Bukkit.getOfflinePlayerIfCached(args[1]);
+            if (t == null) {
+                lang.playerNotFound(sender, args[1]);
+                return true;
+            }
+            if (args.length >= 3) {
+                long v;
+                try {
+                    v = Long.parseLong(args[2]);
+                } catch (NumberFormatException ex) {
+                    lang.fail(sender, "usage-mined");
+                    return true;
+                }
+                setBlocks(t.getUniqueId(), v);
+                flush();
+            }
+            long b = blocks(t.getUniqueId());
+            lang.ok(sender, "mined-info", "player", String.valueOf(t.getName()), "blocks", String.valueOf(b),
+                    "level", String.valueOf(level(b)));
             return true;
         }
         if (sub.equals("presets")) {
@@ -765,6 +994,21 @@ public final class MinesModule implements Module, TabExecutor, Listener {
                 p.teleportAsync(l, PlayerTeleportEvent.TeleportCause.COMMAND);
                 lang.ok(p, "teleported", "mine", m.display());
             }
+            case "level" -> {
+                int lvl;
+                try {
+                    lvl = args.length > 2 ? Integer.parseInt(args[2]) : -1;
+                } catch (NumberFormatException ex) {
+                    lvl = -1;
+                }
+                if (lvl < 0 || lvl > thresholds.length) {
+                    lang.fail(sender, "usage-level", "max", String.valueOf(thresholds.length));
+                    return true;
+                }
+                file.yaml().set(path(m) + ".level", lvl == 0 ? null : lvl);
+                saveAndReload();
+                lang.ok(sender, "level-set", "name", name, "level", String.valueOf(lvl));
+            }
             case "display" -> {
                 String text = args.length > 2 ? String.join(" ", Arrays.copyOfRange(args, 2, args.length)) : null;
                 file.yaml().set(path(m) + ".display", text);
@@ -815,12 +1059,17 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
         if (args.length == 1) {
             return Lang.filter(List.of("create", "redefine", "delete", "list", "info", "setblocks", "interval", "percent", "reset",
-                    "settp", "tp", "display", "presets"), args[0]);
+                    "settp", "tp", "display", "level", "mined", "presets"), args[0]);
         }
         String sub = args[0].toLowerCase(Locale.ROOT);
         if (args.length == 2) {
             if (sub.equals("create") || sub.equals("list") || sub.equals("presets")) {
                 return List.of();
+            }
+            if (sub.equals("mined")) {
+                List<String> names = new ArrayList<>();
+                Bukkit.getOnlinePlayers().forEach(pl -> names.add(pl.getName()));
+                return Lang.filter(names, args[1]);
             }
             return Lang.filter(mines.keySet(), args[1]);
         }

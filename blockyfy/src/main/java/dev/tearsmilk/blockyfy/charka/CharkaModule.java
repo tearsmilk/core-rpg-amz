@@ -69,6 +69,7 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
     private final List<Book> books = new ArrayList<>();
     private ConfigFile file;
     private Texts texts;
+    private Drill drill;
 
     public CharkaModule(BlockyfyPlugin plugin) {
         this.plugin = plugin;
@@ -85,6 +86,8 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         texts = new Texts(file);
         load();
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        drill = new Drill(plugin, file::yaml);
+        plugin.getServer().getPluginManager().registerEvents(drill, plugin);
         plugin.bind("charka", this);
     }
 
@@ -97,6 +100,9 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
     @Override
     public void disable() {
         HandlerList.unregisterAll(this);
+        if (drill != null) {
+            HandlerList.unregisterAll(drill);
+        }
     }
 
     private void load() {
@@ -244,6 +250,11 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         inv.setItem(45, icon(Material.SUNFLOWER, raw("balance-name"), bal, false));
         if (h.page == Page.ENCHANT) {
             renderEnchant(p, h);
+            if (books.isEmpty()) {
+                inv.setItem(53, icon(Material.BARRIER, raw("close-name"), List.of(), false));
+                h.actions.put(53, p::closeInventory);
+                return;
+            }
             inv.setItem(48, icon(Material.BOOKSHELF, raw("books-button"), List.of(raw("books-button-lore")), false));
             h.actions.put(48, () -> {
                 h.page = Page.BOOKS;
@@ -273,6 +284,26 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         shown.setAmount(1);
         inv.setItem(4, shown);
         int idx = 0;
+        if (file.yaml().getBoolean("drill.enabled", true) && drill.isTool(hand)) {
+            int slot = GRID[idx++];
+            boolean owned = drill.has(hand);
+            int price = file.yaml().getInt("drill.price", 128);
+            String cur = file.yaml().getString("drill.currency", currency());
+            List<String> lore = new ArrayList<>(file.yaml().getStringList("drill.description"));
+            lore.add("");
+            if (owned) {
+                lore.add(raw("drill-owned"));
+            } else {
+                lore.add(raw("drill-price", "price", String.valueOf(price), "currency", money(cur)));
+                lore.add("");
+                lore.add(raw("ench-click"));
+            }
+            Material ic = Material.matchMaterial(file.yaml().getString("drill.icon", "PISTON"));
+            inv.setItem(slot, icon(ic == null ? Material.PISTON : ic, file.yaml().getString("drill.display", "Бур"), lore, !owned));
+            if (!owned) {
+                h.actions.put(slot, () -> buyDrill(p, h));
+            }
+        }
         for (Ench e : enchants.values()) {
             if (idx >= GRID.length) {
                 break;
@@ -377,6 +408,27 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         now.addUnsafeEnchantment(e.enchantment(), cur + 1);
         p.getInventory().setItemInMainHand(now);
         send(p, "enchanted", "enchant", e.display(), "level", roman(cur + 1), "price", String.valueOf(price), "currency", money(currency()));
+        Fx.sound(p, file.yaml().getString("sounds.enchant"));
+        render(p, h);
+    }
+
+    private void buyDrill(Player p, Holder h) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!drill.isTool(hand) || drill.has(hand)) {
+            send(p, "item-changed");
+            render(p, h);
+            return;
+        }
+        int price = file.yaml().getInt("drill.price", 128);
+        String cur = file.yaml().getString("drill.currency", currency());
+        if (!pay(p, price, cur)) {
+            return;
+        }
+        ItemStack now = p.getInventory().getItemInMainHand();
+        drill.apply(now);
+        p.getInventory().setItemInMainHand(now);
+        send(p, "enchanted", "enchant", file.yaml().getString("drill.display", "Бур"), "level", "", "price", String.valueOf(price),
+                "currency", money(cur));
         Fx.sound(p, file.yaml().getString("sounds.enchant"));
         render(p, h);
     }

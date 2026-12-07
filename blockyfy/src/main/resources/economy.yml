@@ -36,7 +36,7 @@ currencies:
     display: "<#B388FF>Коин брони</#B388FF>"
     name: "<gradient:#B388FF:#7C4DFF><bold>Коин брони</bold></gradient>"
     lore:
-      - "<gray>Меняла: <#FFD447>32 подсолнуха</#FFD447> + <#4FC3F7>32 сердца</#4FC3F7>.</gray>"
+      - "<gray>Меняла: <#FFD447>1 подсолнух</#FFD447> + <#4FC3F7>1 сердце моря</#4FC3F7>.</gray>"
       - "<gray>Тратится у Бронника.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
@@ -46,7 +46,7 @@ currencies:
     display: "<#FF5C5C>Коин оружия</#FF5C5C>"
     name: "<gradient:#FF8A80:#E53935><bold>Коин оружия</bold></gradient>"
     lore:
-      - "<gray>Меняла: <#4FC3F7>32 сердца</#4FC3F7> + <#FF9F43>32 морковки</#FF9F43>.</gray>"
+      - "<gray>Меняла: <#4FC3F7>1 сердце моря</#4FC3F7> + <#FF9F43>1 морковка</#FF9F43>.</gray>"
       - "<gray>Тратится у Оружейника.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
@@ -56,7 +56,7 @@ currencies:
     display: "<#7CFC00>Коин расходников</#7CFC00>"
     name: "<gradient:#B2FF59:#43A047><bold>Коин расходников</bold></gradient>"
     lore:
-      - "<gray>Меняла: <#FFD447>32 подсолнуха</#FFD447> + <#FF9F43>32 морковки</#FF9F43>.</gray>"
+      - "<gray>Меняла: <#FFD447>1 подсолнух</#FFD447> + <#FF9F43>1 морковка</#FF9F43>.</gray>"
       - "<gray>Элитры, фейерверки, еда и зелья у Снабженца.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
@@ -66,11 +66,31 @@ sounds:
   success: "minecraft:entity.experience_orb.pickup"
   fail: "minecraft:block.note_block.bass"
 
+
+sapphires:
+  display: "<#4FA8FF>Сапфиры ✦</#4FA8FF>"
+  format: "<amount> ✦"
+  token:
+    material: LAPIS_LAZULI
+    name: "<#4FA8FF><bold>Сапфир ✦</bold></#4FA8FF>"
+    lore:
+      - "<gray>Виртуальная валюта."
+      - "<gray>Сразу зачисляется на баланс: <white>/sapphires</white>"
+
 messages:
   balance: "<prefix><gray>Твои валюты:</gray><newline><balances>"
   balance-line: " <dark_gray>•</dark_gray> <currency><gray>: <white><amount></white>"
   balance-other: "<prefix><gray>Валюты <white><player></white>:</gray><newline><balances>"
   usage: "<prefix><gray>Команды: <white>/coins</white>, <white>/coins give|take <игрок> <кол-во> [валюта]</white>, <white>/coins balance <игрок></white></gray>"
+  sapphires-balance: "<prefix><gray>Твои сапфиры: <#4FA8FF><amount></#4FA8FF></gray>"
+  sapphires-balance-other: "<prefix><gray>Сапфиры <white><player></white>: <#4FA8FF><amount></#4FA8FF></gray>"
+  sapphires-usage: "<prefix><gray>Команды: <white>/sapphires</white>, <white>/sapphires <ник></white>, <white>/sapphires give|take|set <ник> <кол-во></white></gray>"
+  sapphires-given: "<prefix><green>Выдано <#4FA8FF><amount></#4FA8FF> игроку <white><player></white>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-received: "<prefix><green>Ты получил <#4FA8FF><amount></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-taken: "<prefix><green>Забрано <#4FA8FF><amount></#4FA8FF> у <white><player></white>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-set: "<prefix><green>Сапфиры <white><player></white>: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-not-enough: "<prefix><red>У <white><player></white> только <#4FA8FF><balance></#4FA8FF></red>"
+  sapphires-credited: "<#4FA8FF>+<amount></#4FA8FF> <gray>на баланс, всего <#4FA8FF><balance></#4FA8FF></gray>"
   bad-amount: "<prefix><red>Неверное количество: <white><value></white>.</red>"
   given: "<prefix><green>Выдано <white><amount></white> <currency> <green>игроку <white><player></white>.</green>"
   received: "<prefix><green>Ты получил <white><amount></white> <currency><green>.</green>"

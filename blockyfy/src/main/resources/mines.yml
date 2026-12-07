@@ -46,6 +46,55 @@ presets:
 #     interval: 10m
 #     percent: 75
 #     display: "<#C08A5A>Земляная шахта</#C08A5A>"
+levels:
+  thresholds: [1000, 3000, 5000, 7000, 10000, 15000]
+  regions:
+    arena: 6
+  unlocks: {}
+  tag: " <dark_gray>[</dark_gray><#FFD36E>{level} ур.</#FFD36E><dark_gray>]</dark_gray>"
+  tag-zero: ""
+  max-text: "макс."
+
+level-menu:
+  title: "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
+  rows: 4
+  fill: BLACK_STAINED_GLASS_PANE
+  open-sound: "minecraft:ui.button.click"
+  head-slot: 4
+  slots: [19, 20, 21, 22, 23, 24, 25]
+  max: "макс."
+  head:
+    name: "<gradient:#FFD36E:#F08A24><bold><player></bold></gradient>"
+    lore:
+      - ""
+      - "<gray>Вскопано блоков: <#FFD36E><blocks></#FFD36E>"
+      - "<gray>Уровень: <#FFD36E><level></#FFD36E>"
+      - "<gray>Следующий уровень: <white><next></white>"
+      - ""
+      - "<bar>"
+  lore:
+    - ""
+    - "<gray>Нужно вскопать: <white><need></white> блоков"
+  unlocks-header: "<gray>Открывает:</gray>"
+  unlocks-line: " <dark_gray>•</dark_gray> <name>"
+  reached:
+    material: LIME_DYE
+    name: "<green><bold><level> уровень</bold></green>"
+    status: "<green>✔ Получен</green>"
+  next:
+    material: YELLOW_DYE
+    name: "<yellow><bold><level> уровень</bold></yellow>"
+    status: "<yellow>Осталось <white><left></white> блоков</yellow><newline><bar>"
+  locked:
+    material: GRAY_DYE
+    name: "<gray><bold><level> уровень</bold></gray>"
+    status: "<red>✖ Ещё не открыт</red>"
+  bar:
+    length: 20
+    symbol: "|"
+    done: "<green>"
+    rest: "<dark_gray>"
+
 mines: {}
 
 default-names:
@@ -65,6 +114,7 @@ sounds:
   fail: "minecraft:block.note_block.bass"
   warn: "minecraft:block.note_block.pling"
   reset: "minecraft:block.beacon.activate"
+  levelup: "minecraft:ui.toast.challenge_complete"
 
 messages:
   help: |-
@@ -76,6 +126,8 @@ messages:
     <white>/mine interval <имя> <5m|off></white><gray>,</gray> <white>/mine percent <имя> <0-100></white>
     <white>/mine reset <имя></white><gray>,</gray> <white>/mine settp <имя> [reset|мир x y z]</white><gray>,</gray> <white>/mine tp <имя></white>
     <white>/mine display <имя> <текст></white>
+    <white>/mine level <имя> <уровень></white> <dark_gray>-</dark_gray> <gray>с какого уровня можно копать (0 - всем)</gray>
+    <white>/mine mined <ник> [число]</white> <dark_gray>-</dark_gray> <gray>сколько вскопал игрок, задать вручную</gray>
   need-name: "<prefix><red>Укажи имя шахты.</red>"
   invalid-name: "<prefix><red>Имя <white><name></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
   exists: "<prefix><red>Шахта <white><name></white> уже существует.</red>"
@@ -110,6 +162,16 @@ messages:
   tp-set: "<prefix><green>Точка телепорта шахты <white><name></white> сохранена.</green>"
   teleported: "<prefix><green>Телепорт к шахте <mine>.</green>"
   inventory-full: "<red>Инвентарь полон, блоки падают на землю!</red>"
+  locked: "<red>Шахта <mine> <red>откроется с <white><level></white> уровня, осталось вскопать <white><need></white> блоков</red>"
+  locked-region: "<red>Сюда можно с <white><level></white> уровня, осталось вскопать <white><need></white> блоков</red>"
+  levelup-title: "<gradient:#FFD36E:#F08A24><bold>Уровень <level>!</bold></gradient>"
+  levelup-subtitle: "<gray>Ты становишься опытнее</gray>"
+  levelup-broadcast: "<prefix><white><player></white> <gray>достиг</gray> <#FFD36E><level> уровня</#FFD36E> <gray>шахтёра!</gray>"
+  levelup-opened: "<prefix><green>Открыта шахта: <mine></green>"
+  usage-mined: "<prefix><red>Использование: <white>/mine mined <ник> [число]</white></red>"
+  mined-info: "<prefix><gray>Игрок <white><player></white>: вскопано <white><blocks></white>, уровень <white><level></white>.</gray>"
+  usage-level: "<prefix><red>Использование: <white>/mine level <имя> <0-<max>></white></red>"
+  level-set: "<prefix><green>Шахта <white><name></white> открывается с <white><level></white> уровня.</green>"
   display-set: "<prefix><green>Название шахты <white><name></white> обновлено.</green>"
   warn: "<prefix><gray>Шахта <mine> <gray>обновится через <#FFD36E><time></#FFD36E>.</gray>"
   warn-title: "<gradient:#FFD36E:#F08A24><bold><time></bold></gradient>"

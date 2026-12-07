@@ -18,6 +18,7 @@ public final class Mine {
     long intervalSec;
     int percent;
     String display;
+    int level;
     String tpWorld;
     double tpX;
     double tpY;

@@ -29,6 +29,9 @@ commands:
   kit:
     description: Киты
     aliases: [kits]
+  level:
+    description: Уровни шахтёра
+    aliases: [lvl, levels]
   world:
     description: Миры - создание, импорт, телепорт
     aliases: [worlds, mw]
@@ -63,6 +66,9 @@ commands:
   coins:
     description: Коины
     aliases: [coin]
+  sapphires:
+    description: Сапфиры
+    aliases: [sapphire, sap]
   trader:
     description: Торговцы
     aliases: [traders]
@@ -81,6 +87,7 @@ permissions:
       blockyfy.rg.bypass: true
       blockyfy.mine: true
       blockyfy.coins: true
+      blockyfy.sapphires.admin: true
       blockyfy.trader: true
       blockyfy.warp.delay.bypass: true
       blockyfy.chat.format: true
@@ -91,6 +98,8 @@ permissions:
   blockyfy.ec:
     default: true
   blockyfy.charka:
+    default: true
+  blockyfy.level:
     default: true
   blockyfy.menu:
     default: true
