@@ -1,0 +1,73 @@
+name: Blockyfy
+version: '${version}'
+main: dev.tearsmilk.blockyfy.BlockyfyPlugin
+api-version: '1.21'
+author: tearsmilk
+authors: [tearsmilk]
+description: Шахты, торговцы, коины, регионы, группы, меню, таб и скорборд.
+load: POSTWORLD
+commands:
+  blockyfy:
+    description: Главная команда Blockyfy
+    aliases: [bf]
+  world:
+    description: Миры - создание, импорт, телепорт
+    aliases: [worlds, mw]
+  setwarp:
+    description: Поставить варп
+  delwarp:
+    description: Удалить варп
+  warp:
+    description: Телепорт на варп
+  warps:
+    description: Список варпов
+  setspawn:
+    description: Поставить спавн
+  spawn:
+    description: Телепорт на спавн
+  ec:
+    description: Личный эндер-сундук
+    aliases: [enderchest, echest]
+  group:
+    description: Группы и права игроков
+    aliases: [groups, grp]
+  menu:
+    description: Меню сервера
+  donate:
+    description: Меню доната
+  rg:
+    description: Регионы
+    aliases: [region, regions]
+  mine:
+    description: Автошахты
+    aliases: [mines]
+  coins:
+    description: Коины
+    aliases: [coin]
+  trader:
+    description: Торговцы
+    aliases: [traders]
+permissions:
+  blockyfy.admin:
+    default: op
+    children:
+      blockyfy.world: true
+      blockyfy.warp.manage: true
+      blockyfy.spawn.manage: true
+      blockyfy.ec.others: true
+      blockyfy.group: true
+      blockyfy.rg: true
+      blockyfy.rg.bypass: true
+      blockyfy.mine: true
+      blockyfy.coins: true
+      blockyfy.trader: true
+  blockyfy.warp:
+    default: true
+  blockyfy.spawn:
+    default: true
+  blockyfy.ec:
+    default: true
+  blockyfy.menu:
+    default: true
+  blockyfy.donate:
+    default: true

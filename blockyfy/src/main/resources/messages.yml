@@ -1,0 +1,7 @@
+prefix: "<gradient:#7CFC00:#2E8B57><bold>Blockyfy</bold></gradient> <dark_gray>»</dark_gray> "
+no-permission: "<prefix><red>Недостаточно прав.</red>"
+only-players: "<prefix><red>Команда только для игроков.</red>"
+player-not-found: "<prefix><red>Игрок <white><player></white> не найден.</red>"
+reloaded: "<prefix><green>Конфиги перезагружены за <white><ms></white> мс.</green>"
+reload-failed: "<prefix><red>Перезагрузка с ошибками: модулей <white><count></white>, подробности в консоли.</red>"
+help: "<prefix><gray>Blockyfy <white><version></white> от tearsmilk. <white>/blockyfy reload</white> - перезагрузить конфиги.</gray>"
