@@ -274,9 +274,10 @@ public final class HudModule implements Module, Listener {
         specs.forEach(s -> wanted.add(s.name()));
         for (Board b : boards.values()) {
             for (Team t : List.copyOf(b.scoreboard.getTeams())) {
-                if (t.getName().startsWith("bf") && !wanted.contains(t.getName())) {
+                String name = t.getName();
+                if (name.startsWith("bf") && !wanted.contains(name)) {
                     t.unregister();
-                    b.teams.remove(t.getName());
+                    b.teams.remove(name);
                 }
             }
             for (TeamSpec s : specs) {
