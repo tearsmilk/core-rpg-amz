@@ -15,6 +15,7 @@ groups:
       - blockyfy.ec
       - blockyfy.menu
       - blockyfy.donate
+      - blockyfy.kit.start
   vip:
     display: "<gradient:#7CFC00:#32CD32>VIP</gradient>"
     prefix: "<gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient> <dark_gray>|</dark_gray> "
@@ -24,6 +25,7 @@ groups:
     inherits: [default]
     permissions:
       - blockyfy.warp.delay.bypass
+      - blockyfy.kit.vip
   premium:
     display: "<gradient:#00E5A0:#00BFFF>PREMIUM</gradient>"
     prefix: "<gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient> <dark_gray>|</dark_gray> "
@@ -33,6 +35,7 @@ groups:
     inherits: [vip]
     permissions:
       - blockyfy.chat.format
+      - blockyfy.kit.premium
   legend:
     display: "<gradient:#FFD700:#FF8C00>LEGEND</gradient>"
     prefix: "<gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient> <dark_gray>|</dark_gray> "
@@ -42,6 +45,7 @@ groups:
     inherits: [premium]
     permissions:
       - blockyfy.join.announce
+      - blockyfy.kit.legend
   admin:
     display: "<gradient:#FF4E50:#F9D423>АДМИН</gradient>"
     prefix: "<gradient:#FF4E50:#F9D423><bold>АДМИН</bold></gradient> <dark_gray>|</dark_gray> "

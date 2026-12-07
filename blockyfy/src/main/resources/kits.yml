@@ -1,0 +1,98 @@
+menu:
+  title: "<gradient:#7CFC00:#2E8B57><bold>Киты</bold></gradient>"
+  rows: 3
+  fill: BLACK_STAINED_GLASS_PANE
+
+kits:
+  start:
+    display: "<gradient:#9fb59f:#7d8f7d><bold>Стартовый</bold></gradient>"
+    icon: STONE_SHOVEL
+    slot: 10
+    permission: blockyfy.kit.start
+    cooldown: 12h
+    description:
+      - "<gray>Каменные инструменты и еда"
+      - "<gray>для первых шагов в шахте."
+    items:
+      - stone_shovel
+      - stone_pickaxe
+      - bread:16
+
+  vip:
+    display: "<gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient>"
+    icon: EMERALD
+    slot: 12
+    permission: blockyfy.kit.vip
+    cooldown: 1d
+    description:
+      - "<gray>Железные инструменты с эффективностью,"
+      - "<gray>шлем, ботинки, еда и <#FFD447>8 коинов</#FFD447>."
+    items:
+      - {material: iron_shovel, enchants: {efficiency: 2}}
+      - {material: iron_pickaxe, enchants: {efficiency: 2}}
+      - iron_helmet
+      - iron_boots
+      - cooked_beef:16
+      - coin:8
+
+  premium:
+    display: "<gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient>"
+    icon: DIAMOND
+    slot: 14
+    permission: blockyfy.kit.premium
+    cooldown: 1d
+    description:
+      - "<gray>Алмазные инструменты, полная железная броня,"
+      - "<gray>золотые яблоки и <#FFD447>16 коинов</#FFD447>."
+    items:
+      - {material: diamond_shovel, enchants: {efficiency: 3, unbreaking: 2}}
+      - {material: diamond_pickaxe, enchants: {efficiency: 3, unbreaking: 2}}
+      - iron_helmet
+      - iron_chestplate
+      - iron_leggings
+      - iron_boots
+      - golden_apple:2
+      - cooked_beef:32
+      - coin:16
+
+  legend:
+    display: "<gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient>"
+    icon: NETHERITE_INGOT
+    slot: 16
+    permission: blockyfy.kit.legend
+    cooldown: 1d
+    description:
+      - "<gray>Незеритовая лопата, алмазная броня,"
+      - "<gray>меч, жемчуг, яблоки и <#FFD447>32 коина</#FFD447>."
+    items:
+      - {material: netherite_shovel, name: "<gradient:#FFD700:#FF8C00><bold>Лопата легенды</bold></gradient>", enchants: {efficiency: 4, unbreaking: 3}}
+      - {material: diamond_sword, enchants: {sharpness: 3}}
+      - {material: diamond_helmet, enchants: {protection: 2}}
+      - {material: diamond_chestplate, enchants: {protection: 2}}
+      - {material: diamond_leggings, enchants: {protection: 2}}
+      - {material: diamond_boots, enchants: {protection: 2}}
+      - golden_apple:4
+      - ender_pearl:4
+      - cooked_beef:32
+      - coin:32
+
+sounds:
+  open: "block.chest.open 0.7 1.2"
+  claim: "entity.player.levelup 0.7 1.4"
+  fail: "entity.villager.no 0.8 1"
+
+messages:
+  claimed: "<prefix><green>Кит <kit> <green>получен! Следующий через <white><time></white>.</green>"
+  cooldown: "<prefix><red>Кит <kit> <red>будет доступен через <white><time></white>.</red>"
+  no-access: "<prefix><red>Кит <kit> <red>доступен с привилегией. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"
+  unknown: "<prefix><red>Кит <white><kit></white> не найден.</red>"
+  dropped: "<prefix><gray>Инвентарь полон, часть предметов выпала под ноги.</gray>"
+  error: "<prefix><red>Ошибка выдачи кита, подробности в консоли.</red>"
+  given: "<prefix><green>Кит <kit> <green>выдан игроку <white><player></white>.</green>"
+  received: "<prefix><green>Вам выдан кит <kit><green>.</green>"
+  reset: "<prefix><green>Задержка китов игрока <white><player></white> сброшена.</green>"
+  admin-help: "<prefix><gray>/kit give <ник> <кит>, /kit reset <ник> [кит]</gray>"
+  lore-cooldown: "<gray>Перезарядка: <white><time></white>"
+  lore-ready: "<#7CFC00>▶ Нажми, чтобы забрать"
+  lore-wait: "<red>Доступен через <white><time></white>"
+  lore-locked: "<red>✖ Нужна привилегия <dark_gray>(/donate)</dark_gray>"

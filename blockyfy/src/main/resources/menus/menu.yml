@@ -100,6 +100,31 @@ items:
     actions:
       - "[player] ec"
 
+  kits:
+    material: CHEST
+    slot: 38
+    name: "<gradient:#7CFC00:#2E8B57><bold>Киты</bold></gradient>"
+    lore:
+      - "<gray>Бесплатные наборы снаряжения."
+      - "<gray>Команда: <white>/kit</white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] kit"
+
+  charka:
+    material: ENCHANTING_TABLE
+    slot: 42
+    name: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient>"
+    lore:
+      - "<gray>Зачарование предмета в руке,"
+      - "<gray>книги и незерит за коины."
+      - "<gray>Команда: <white>/charka</white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] charka"
+
   coins:
     material: SUNFLOWER
     slot: 13

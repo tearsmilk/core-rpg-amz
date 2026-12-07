@@ -1,0 +1,88 @@
+menu:
+  title: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient> <dark_gray>- зачарование</dark_gray>"
+  books-title: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient> <dark_gray>- книги</dark_gray>"
+
+netherite:
+  enabled: true
+  price: 64
+
+enchants:
+  efficiency: {display: "<#7CFC00>Эффективность</#7CFC00>", icon: GOLDEN_PICKAXE, prices: [6, 12, 20, 32, 48]}
+  unbreaking: {display: "<#9CA3AF>Прочность</#9CA3AF>", icon: ANVIL, prices: [6, 14, 24]}
+  fortune: {display: "<#FFD447>Удача</#FFD447>", icon: EMERALD, prices: [24, 48, 64]}
+  silk_touch: {display: "<#E0E0E0>Шёлковое касание</#E0E0E0>", icon: STRING, prices: [32]}
+  mending: {display: "<#7CFC00>Починка</#7CFC00>", icon: EXPERIENCE_BOTTLE, prices: [64]}
+  sharpness: {display: "<#FF6B6B>Острота</#FF6B6B>", icon: IRON_SWORD, prices: [8, 16, 24, 36, 52]}
+  knockback: {display: "<#FFA751>Отдача</#FFA751>", icon: PISTON, prices: [12, 24]}
+  fire_aspect: {display: "<#FF8C00>Заговор огня</#FF8C00>", icon: BLAZE_POWDER, prices: [20, 40]}
+  looting: {display: "<#FFD447>Добыча</#FFD447>", icon: RABBIT_FOOT, prices: [16, 32, 48]}
+  sweeping_edge: {display: "<#E0E0E0>Разящий клинок</#E0E0E0>", icon: FEATHER, prices: [10, 20, 30]}
+  power: {display: "<#FF6B6B>Сила</#FF6B6B>", icon: BOW, prices: [8, 16, 24, 36, 52]}
+  punch: {display: "<#FFA751>Откидывание</#FFA751>", icon: SLIME_BALL, prices: [12, 24]}
+  flame: {display: "<#FF8C00>Горящая стрела</#FF8C00>", icon: FIRE_CHARGE, prices: [24]}
+  infinity: {display: "<#B19CD9>Бесконечность</#B19CD9>", icon: SPECTRAL_ARROW, prices: [48]}
+  protection: {display: "<#00BFFF>Защита</#00BFFF>", icon: IRON_CHESTPLATE, prices: [8, 16, 28, 44]}
+  projectile_protection: {display: "<#00BFFF>Защита от снарядов</#00BFFF>", icon: ARROW, prices: [6, 12, 20, 32]}
+  fire_protection: {display: "<#FF8C00>Огнеупорность</#FF8C00>", icon: MAGMA_CREAM, prices: [6, 12, 20, 32]}
+  blast_protection: {display: "<#9CA3AF>Взрывоустойчивость</#9CA3AF>", icon: TNT, prices: [6, 12, 20, 32]}
+  feather_falling: {display: "<#E0E0E0>Невесомость</#E0E0E0>", icon: FEATHER, prices: [6, 12, 20, 32]}
+  thorns: {display: "<#7CFC00>Шипы</#7CFC00>", icon: CACTUS, prices: [16, 32, 48]}
+  respiration: {display: "<#00BFFF>Подводное дыхание</#00BFFF>", icon: TURTLE_HELMET, prices: [8, 16, 24]}
+  aqua_affinity: {display: "<#00BFFF>Подводник</#00BFFF>", icon: PRISMARINE_CRYSTALS, prices: [12]}
+  depth_strider: {display: "<#00BFFF>Подводная ходьба</#00BFFF>", icon: PRISMARINE_SHARD, prices: [8, 16, 24]}
+
+books:
+  - {enchant: efficiency, level: 3, price: 24}
+  - {enchant: efficiency, level: 5, price: 64}
+  - {enchant: unbreaking, level: 3, price: 30}
+  - {enchant: fortune, level: 3, price: 96}
+  - {enchant: silk_touch, level: 1, price: 40}
+  - {enchant: mending, level: 1, price: 80}
+  - {enchant: sharpness, level: 3, price: 32}
+  - {enchant: sharpness, level: 5, price: 80}
+  - {enchant: protection, level: 2, price: 24}
+  - {enchant: protection, level: 4, price: 64}
+  - {enchant: feather_falling, level: 4, price: 40}
+  - {enchant: power, level: 3, price: 32}
+  - {enchant: power, level: 5, price: 80}
+  - {enchant: infinity, level: 1, price: 64}
+
+sounds:
+  open: "block.enchantment_table.use 0.6 1.2"
+  enchant: "block.enchantment_table.use 1 1"
+  upgrade: "block.smithing_table.use 1 1"
+  buy: "entity.experience_orb.pickup 0.8 1.2"
+  fail: "entity.villager.no 0.8 1"
+
+messages:
+  balance-name: "<#FFD447><bold>Твои коины</bold></#FFD447>"
+  balance-lore: "<gray>В инвентаре: <#FFD447><coins></#FFD447>"
+  books-button: "<gradient:#B19CD9:#6A0DAD><bold>Книги за коины</bold></gradient>"
+  books-button-lore: "<gray>Купить зачарованные книги"
+  enchant-button: "<gradient:#B19CD9:#6A0DAD><bold>Зачарование</bold></gradient>"
+  enchant-button-lore: "<gray>Вернуться к зачарованию предмета"
+  close-name: "<red>Закрыть</red>"
+  no-item-name: "<gray>Возьми предмет в руку</gray>"
+  no-item-lore: "<dark_gray>Чарка зачаровывает предмет в главной руке.</dark_gray>"
+  nothing-name: "<gray>Нечего зачаровать</gray>"
+  nothing-lore: "<dark_gray>Этот предмет нельзя зачаровать здесь.</dark_gray>"
+  none: "нет"
+  ench-current: "<gray>Сейчас: <white><level></white> <dark_gray>/ <max></dark_gray>"
+  ench-next: "<gray>Уровень <white><level></white> за <#FFD447><price> коинов</#FFD447>"
+  ench-maxed: "<#7CFC00>✔ Максимальный уровень</#7CFC00>"
+  ench-conflict: "<red>✖ Несовместимо с чарами на предмете</red>"
+  ench-click: "<#7CFC00>▶ Нажми, чтобы зачаровать"
+  netherite-name: "<gradient:#6B4E71:#3B2F3F><bold>Улучшить до незерита</bold></gradient>"
+  netherite-lore: "<gray>Алмазный предмет в руке станет незеритовым, чары сохранятся."
+  netherite-price: "<gray>Цена: <#FFD447><price> коинов</#FFD447>"
+  netherite-need: "<red>Нужен алмазный предмет в руке</red>"
+  books-title: "<gradient:#B19CD9:#6A0DAD><bold>Книги</bold></gradient>"
+  books-lore: "<gray>Нажми на книгу, чтобы купить."
+  book-price: "<gray>Цена: <#FFD447><price> коинов</#FFD447>"
+  book-click: "<#7CFC00>▶ Нажми, чтобы купить"
+  not-enough: "<prefix><red>Нужно <#FFD447><price></#FFD447> коинов, у тебя <white><have></white>.</red>"
+  item-changed: "<prefix><red>Предмет в руке изменился, попробуй еще раз.</red>"
+  enchanted: "<prefix><green>Наложено <enchant> <white><level></white> <green>за <#FFD447><price></#FFD447> коинов.</green>"
+  upgraded: "<prefix><green>Предмет улучшен до незерита за <#FFD447><price></#FFD447> коинов!</green>"
+  bought: "<prefix><green>Куплена книга <enchant> <white><level></white> <green>за <#FFD447><price></#FFD447> коинов.</green>"
+  error: "<prefix><red>Модуль коинов не запущен.</red>"

@@ -29,6 +29,7 @@ items:
       - "<#7CFC00>✔</#7CFC00> <gray>Белый цвет сообщений в чате"
       - "<#7CFC00>✔</#7CFC00> <gray>Мгновенный телепорт на варпы и спавн"
       - "<#7CFC00>✔</#7CFC00> <gray>Выше в списке игроков"
+      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#7CFC00:#32CD32>VIP</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>99 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - ""
@@ -49,6 +50,7 @@ items:
       - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient>"
       - '<#7CFC00>✔</#7CFC00> <gray>Цветной текст в чате <dark_gray>(<white>\<red></white>, <white>\<gradient></white>...)</dark_gray>'
       - "<#7CFC00>✔</#7CFC00> <gray>Голубой цвет сообщений"
+      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#00E5A0:#00BFFF>PREMIUM</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>199 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - ""
@@ -71,6 +73,7 @@ items:
       - "<#7CFC00>✔</#7CFC00> <gray>Особое сообщение о входе на сервер"
       - "<#7CFC00>✔</#7CFC00> <gray>Золотой цвет сообщений"
       - "<#7CFC00>✔</#7CFC00> <gray>Первое место в табе"
+      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#FFD700:#FF8C00>LEGEND</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>349 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - ""

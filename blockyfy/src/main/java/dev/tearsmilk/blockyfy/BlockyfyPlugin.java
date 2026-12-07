@@ -1,6 +1,7 @@
 package dev.tearsmilk.blockyfy;
 
 import dev.tearsmilk.blockyfy.auth.AuthModule;
+import dev.tearsmilk.blockyfy.charka.CharkaModule;
 import dev.tearsmilk.blockyfy.core.ConfigFile;
 import dev.tearsmilk.blockyfy.core.Database;
 import dev.tearsmilk.blockyfy.core.Module;
@@ -10,6 +11,7 @@ import dev.tearsmilk.blockyfy.economy.EconomyModule;
 import dev.tearsmilk.blockyfy.ec.EnderChestModule;
 import dev.tearsmilk.blockyfy.groups.GroupsModule;
 import dev.tearsmilk.blockyfy.hud.HudModule;
+import dev.tearsmilk.blockyfy.kits.KitsModule;
 import dev.tearsmilk.blockyfy.menus.MenusModule;
 import dev.tearsmilk.blockyfy.mines.MinesModule;
 import dev.tearsmilk.blockyfy.regions.RegionsModule;
@@ -59,6 +61,8 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new RegionsModule(this));
         add(new MinesModule(this));
         add(new TradersModule(this));
+        add(new KitsModule(this));
+        add(new CharkaModule(this));
         add(new WarpsModule(this));
         add(new EnderChestModule(this));
         add(new MenusModule(this));

@@ -23,6 +23,12 @@ commands:
     description: Выйти из аккаунта и сбросить сессию
   auth:
     description: Управление аккаунтами
+  charka:
+    description: Чарка - зачарование и книги за коины
+    aliases: [enchant, ench]
+  kit:
+    description: Киты
+    aliases: [kits]
   world:
     description: Миры - создание, импорт, телепорт
     aliases: [worlds, mw]
@@ -65,6 +71,7 @@ permissions:
     default: op
     children:
       blockyfy.world: true
+      blockyfy.kit.admin: true
       blockyfy.auth.admin: true
       blockyfy.warp.manage: true
       blockyfy.spawn.manage: true
@@ -82,6 +89,8 @@ permissions:
   blockyfy.spawn:
     default: true
   blockyfy.ec:
+    default: true
+  blockyfy.charka:
     default: true
   blockyfy.menu:
     default: true

@@ -192,7 +192,7 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         return r;
     }
 
-    ItemStack item(ItemSpec s) {
+    public ItemStack item(ItemSpec s) {
         if (s.coin()) {
             EconomyModule eco = economy();
             if (eco == null) {
