@@ -61,16 +61,13 @@ profiles:
     look-at-player: true
     trades:
       - {in: "coin:4", out: "stone_sword"}
-      - {in: "coin:4", out: "stone_pickaxe"}
       - {in: "coin:4", out: "stone_axe"}
       - {in: "coin:16", out: "iron_sword"}
-      - {in: "coin:16", out: "iron_pickaxe"}
       - {in: "coin:20", out: "iron_helmet"}
       - {in: "coin:32", out: "iron_chestplate"}
       - {in: "coin:28", out: "iron_leggings"}
       - {in: "coin:16", out: "iron_boots"}
       - {in: "coin:48", out: "diamond_sword"}
-      - {in: "coin:48", out: "diamond_pickaxe"}
       - {in: "coin:64", out: "diamond_helmet"}
       - {in: ["coin:64", "coin:32"], out: "diamond_chestplate"}
       - {in: ["coin:64", "coin:24"], out: "diamond_leggings"}
@@ -84,12 +81,6 @@ profiles:
           name: "<gradient:#E0E0E0:#9CA3AF><bold>Клинок шахтёра</bold></gradient>"
           lore: ["<gray>Острый и надёжный.</gray>"]
           enchants: {sharpness: 2, unbreaking: 2}
-      - in: "coin:36"
-        out:
-          material: iron_pickaxe
-          name: "<gradient:#FFE259:#FFA751><bold>Кирка старателя</bold></gradient>"
-          lore: ["<gray>Копает быстрее обычной.</gray>"]
-          enchants: {efficiency: 3, unbreaking: 2}
       - {in: "coin:2", out: "bread:8"}
       - {in: "coin:4", out: "cooked_beef:8"}
       - {in: "coin:24", out: "golden_apple"}
