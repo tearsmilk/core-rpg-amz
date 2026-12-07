@@ -94,6 +94,26 @@ profiles:
       - {in: "coin:4", out: "cooked_beef:8"}
       - {in: "coin:24", out: "golden_apple"}
       - {in: "coin:16", out: "ender_pearl"}
+  shovels:
+    name: "<gradient:#C8A26B:#7A5230><bold>Копатель Степан</bold></gradient>"
+    title: "<#C8A26B>Лопаты за коины</#C8A26B>"
+    profession: toolsmith
+    type: plains
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin:2"
+        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3}}
+      - in: "coin:4"
+        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3}}
+      - in: "coin:12"
+        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3}}
+      - in: "coin:16"
+        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3}}
+      - in: "coin:40"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3}}
+      - in: ["coin:64", "coin:64"]
+        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3}}
   arena:
     name: "<gradient:#FF5F6D:#FFC371><bold>Алхимик арены</bold></gradient>"
     title: "<#FF5F6D>Зелья для арены</#FF5F6D>"
