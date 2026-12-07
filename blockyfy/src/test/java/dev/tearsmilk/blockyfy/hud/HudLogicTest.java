@@ -64,7 +64,7 @@ class HudLogicTest {
         }
         for (Path f : files) {
             String text = Files.readString(f, StandardCharsets.UTF_8);
-            assertFalse(text.contains("—") || text.contains("–"), "dash in " + f);
+            assertFalse(text.contains("\u2014") || text.contains("\u2013"), "dash in " + f);
             if (f.toString().endsWith(".java")) {
                 assertFalse(text.contains("//") && text.lines().anyMatch(l -> l.trim().startsWith("//")), "comment in " + f);
                 assertFalse(text.contains("/*"), "comment in " + f);

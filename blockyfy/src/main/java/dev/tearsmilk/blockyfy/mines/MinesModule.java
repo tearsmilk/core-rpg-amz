@@ -391,6 +391,14 @@ public final class MinesModule implements Module, TabExecutor, Listener {
                 lang.send(p, "teleported-out", "mine", m.display());
             }
         }
+        if (tp != null) {
+            for (org.bukkit.entity.LivingEntity e : w.getLivingEntities()) {
+                if (!(e instanceof Player) && !e.isDead() && inside(m, e.getLocation())
+                        && !e.getPersistentDataContainer().has(new org.bukkit.NamespacedKey(plugin, "trader"))) {
+                    e.teleport(tp.clone(), PlayerTeleportEvent.TeleportCause.PLUGIN);
+                }
+            }
+        }
         Cuboid b = m.box;
         long volume = b.volume();
         Material[] mats = m.materials;

@@ -43,6 +43,7 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         config = new ConfigFile(this, "config.yml");
         messages = new ConfigFile(this, "messages.yml");
         texts = new Texts(messages);
+        Texts.shared(texts);
         try {
             db = new Database(new File(getDataFolder(), config.yaml().getString("database.file", "data.db")), getLogger());
         } catch (Exception e) {

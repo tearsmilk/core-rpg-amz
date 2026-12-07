@@ -12,6 +12,7 @@ import java.util.List;
 public final class Texts {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
+    private static volatile Texts shared;
     private final ConfigFile file;
 
     public Texts(ConfigFile file) {
@@ -27,8 +28,15 @@ public final class Texts {
         return s == null ? key : s;
     }
 
+    public static void shared(Texts texts) {
+        shared = texts;
+    }
+
     public String prefix() {
         String s = file.yaml().getString("prefix");
+        if ((s == null || s.isEmpty()) && shared != null && shared != this) {
+            return shared.prefix();
+        }
         return s == null ? "" : s;
     }
 
