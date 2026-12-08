@@ -33,9 +33,9 @@ sounds:
 messages:
   captcha-title: "<bold><code></bold>"
   captcha-subtitle: "<gray>Напишите эти цифры в чат</gray>"
-  captcha-remind: "<prefix><gray>Напишите в чат цифры с экрана <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
+  captcha-remind: "<prefix><gray>Напишите в чат цифры: <reset><code> <dark_gray>(осталось <white><seconds></white> с)</dark_gray>"
   captcha-first: "<prefix><red>Сначала напишите в чат цифры с экрана.</red>"
-  captcha-wrong: "<prefix><red>Неверно. Попробуйте новые цифры с экрана. Осталось попыток: <white><left></white></red>"
+  captcha-wrong: "<prefix><red>Неверно. Новые цифры: <reset><code> <red>Осталось попыток: <white><left></white></red>"
   captcha-ok: "<prefix><green>Проверка пройдена!</green>"
   kick-captcha: "<red>Проверка не пройдена.</red>"
   remind-register: "<prefix><gray>Зарегистрируйтесь: <gradient:#7CFC00:#2E8B57>/reg пароль пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"

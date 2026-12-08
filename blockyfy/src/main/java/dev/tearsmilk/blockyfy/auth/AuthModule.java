@@ -277,7 +277,7 @@ public final class AuthModule implements Module, TabExecutor, Listener {
             String sec = String.valueOf((left + 999) / 1000);
             String code = captcha.get(id);
             if (code != null) {
-                send(p, "captcha-remind", "seconds", sec);
+                send(p, "captcha-remind", "seconds", sec, "code", "<bold>" + show(code) + "</bold>");
                 Fx.title(p, raw("captcha-title", "code", show(code)), raw("captcha-subtitle", "seconds", sec), 0, every * 20 + 10, 5);
                 return;
             }
@@ -337,7 +337,7 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         }
         String code = newCode();
         captcha.put(id, code);
-        send(p, "captcha-wrong", "left", String.valueOf(max - fails));
+        send(p, "captcha-wrong", "left", String.valueOf(max - fails), "code", "<bold>" + show(code) + "</bold>");
         Fx.sound(p, cfg().getString("sounds.fail"));
         Fx.title(p, raw("captcha-title", "code", show(code)), raw("captcha-subtitle", "seconds", ""), 0, 120, 5);
     }
