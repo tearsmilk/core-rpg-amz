@@ -1,0 +1,18 @@
+settings:
+  enabled: true
+  same-limit: 3
+  mute-duration: 5m
+  notify-staff: true
+
+sounds:
+  success: "entity.experience_orb.pickup"
+  fail: "entity.villager.no"
+
+messages:
+  auto-muted: "<prefix><red>Ты отправил одинаковые сообщения подряд и получил мут на <white><time></white>.</red>"
+  muted: "<prefix><red>У тебя мут, осталось <white><time></white>.</red>"
+  staff-notice: "<prefix><gray>Автомут: <white><player></white> на <white><time></white> за повтор сообщений. Снять: <white>/unmute <player></white></gray>"
+  usage-unmute: "<prefix><gray>Использование: <white>/unmute <ник></white></gray>"
+  not-muted: "<prefix><red>У <white><player></white> нет мута.</red>"
+  unmuted: "<prefix><green>Мут с <white><player></white> снят.</green>"
+  unmuted-you: "<prefix><green>С тебя сняли мут.</green>"

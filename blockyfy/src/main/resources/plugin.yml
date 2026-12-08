@@ -72,6 +72,8 @@ commands:
   sapphires:
     description: Сапфиры
     aliases: [sapphire, sap]
+  unmute:
+    description: Снять мут
   top:
     description: Топ игроков
     aliases: [tops, leaderboard, lb]
@@ -99,6 +101,8 @@ permissions:
       blockyfy.sapphires.admin: true
       blockyfy.auction.admin: true
       blockyfy.top.admin: true
+      blockyfy.chat.unmute: true
+      blockyfy.chat.bypass: true
       blockyfy.trader: true
       blockyfy.warp.delay.bypass: true
       blockyfy.chat.format: true
