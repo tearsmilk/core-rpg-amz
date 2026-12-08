@@ -135,7 +135,7 @@ items:
       - "<#FFD447>Подсолнух</#FFD447> <gray>- земля, <#4FC3F7>Сердце моря</#4FC3F7> <gray>- камень,"
       - "<#FF9F43>Морковка</#FF9F43> <gray>- шерсть. Копай все шахты!"
       - ""
-      - "<gray>Меняла меняет 32 + 32 на коины:"
+      - "<gray>Меняла меняет 1 + 1 на коины:"
       - "<#B388FF>брони</#B388FF> <gray>(подсолнух + сердце),"
       - "<#FF5C5C>оружия</#FF5C5C> <gray>(сердце + морковка),"
       - "<#7CFC00>расходников</#7CFC00> <gray>(подсолнух + морковка)."
@@ -155,6 +155,20 @@ items:
       - "<#7CFC00>▶ Нажми, чтобы посмотреть"
     actions:
       - "[open] donate"
+
+  auction:
+    material: AMETHYST_SHARD
+    slot: 15
+    glow: true
+    name: "<gradient:#4FA8FF:#7B61FF><bold>Аукцион ✦</bold></gradient>"
+    lore:
+      - "<gray>Покупай и продавай предметы"
+      - "<gray>за <#4FA8FF>сапфиры ✦</#4FA8FF>. Баланс: <#4FA8FF>%sapphires%</#4FA8FF>"
+      - "<gray>Выставить: <white>/ah sell <цена></white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] ah"
 
   levels:
     material: EXPERIENCE_BOTTLE

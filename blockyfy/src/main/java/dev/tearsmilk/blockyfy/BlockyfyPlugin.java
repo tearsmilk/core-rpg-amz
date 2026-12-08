@@ -1,5 +1,6 @@
 package dev.tearsmilk.blockyfy;
 
+import dev.tearsmilk.blockyfy.auction.AuctionModule;
 import dev.tearsmilk.blockyfy.auth.AuthModule;
 import dev.tearsmilk.blockyfy.charka.CharkaModule;
 import dev.tearsmilk.blockyfy.core.ConfigFile;
@@ -68,6 +69,7 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new TradersModule(this));
         add(new KitsModule(this));
         add(new CharkaModule(this));
+        add(new AuctionModule(this));
         add(new WarpsModule(this));
         add(new EnderChestModule(this));
         add(new MenusModule(this));
