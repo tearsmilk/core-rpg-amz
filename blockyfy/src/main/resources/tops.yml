@@ -12,6 +12,7 @@ settings:
   background: "60000000"
   view-range: 64
   exclude: []
+  exclude-ops: true
   place-colors:
     - "<#FFD700><bold>"
     - "<#D8D8D8><bold>"
@@ -42,10 +43,19 @@ types:
   sapphires:
     source: sapphires
     header:
-      - "<gradient:#4FA8FF:#7B61FF><bold>✦ Топ богачей ✦</bold></gradient>"
-      - "<gray>по сапфирам"
+      - "<gradient:#4FA8FF:#7B61FF><bold>✦ Топ по сапфирам ✦</bold></gradient>"
       - ""
     line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#4FA8FF><value> ✦</#4FA8FF>"
+    footer:
+      - ""
+      - "<dark_gray>Обновляется каждые 30 сек."
+  kills:
+    source: kills
+    header:
+      - "<gradient:#FF4E50:#F9D423><bold>⚔ Топ убийц ⚔</bold></gradient>"
+      - "<gray>по убийствам игроков"
+      - ""
+    line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#FF5C5C><value></#FF5C5C> <gray>убийств"
     footer:
       - ""
       - "<dark_gray>Обновляется каждые 30 сек."
@@ -55,7 +65,7 @@ sounds:
   fail: "entity.villager.no"
 
 messages:
-  usage: "<prefix><gray>Топ: <white>/top [blocks|level|sapphires]</white>. Голограммы: <white>/top holo create <id> <тип></white>, <white>/top holo move <id></white>, <white>/top holo remove <id></white>, <white>/top holo list</white></gray>"
+  usage: "<prefix><gray>Топ: <white>/top [blocks|level|sapphires|kills]</white>. Голограммы: <white>/top holo create <id> <тип></white>, <white>/top holo move <id></white>, <white>/top holo remove <id></white>, <white>/top holo list</white></gray>"
   unknown-type: "<prefix><red>Нет такого топа. Есть: <white><list></white></red>"
   created: "<prefix><green>Голограмма <white><id></white> (<white><type></white>) поставлена.</green>"
   moved: "<prefix><green>Голограмма <white><id></white> перенесена сюда.</green>"

@@ -60,6 +60,7 @@ public final class TopModule implements Module, TabExecutor, Listener {
     private final BlockyfyPlugin plugin;
     private final Map<String, Holo> holos = new LinkedHashMap<>();
     private final Map<UUID, String> names = new HashMap<>();
+    private final Map<UUID, Long> kills = new java.util.concurrent.ConcurrentHashMap<>();
     private ConfigFile file;
     private Lang lang;
     private NamespacedKey key;
@@ -85,6 +86,12 @@ public final class TopModule implements Module, TabExecutor, Listener {
             plugin.db().schema("ALTER TABLE top_holograms ADD COLUMN yaw REAL NOT NULL DEFAULT 0");
         } catch (Exception ignored) {
         }
+        plugin.db().schema("CREATE TABLE IF NOT EXISTS top_kills (uuid TEXT PRIMARY KEY, kills INTEGER NOT NULL)");
+        kills.clear();
+        plugin.db().query("SELECT uuid, kills FROM top_kills", rs -> {
+            kills.put(UUID.fromString(rs.getString(1)), rs.getLong(2));
+            return null;
+        });
         holos.clear();
         plugin.db().query("SELECT id, type, world, x, y, z, yaw FROM top_holograms", rs -> {
             World w = Bukkit.getWorld(rs.getString(3));
@@ -141,6 +148,9 @@ public final class TopModule implements Module, TabExecutor, Listener {
 
     private Map<UUID, Long> source(String type) {
         String src = y().getString("types." + type + ".source", type);
+        if (src.equalsIgnoreCase("kills")) {
+            return kills;
+        }
         if (src.equalsIgnoreCase("sapphires")) {
             EconomyModule e = plugin.module(EconomyModule.class);
             return e == null || e.sapphires() == null ? Map.of() : e.sapphires().all();
@@ -154,9 +164,18 @@ public final class TopModule implements Module, TabExecutor, Listener {
         for (String n : y().getStringList("settings.exclude")) {
             excluded.add(n.toLowerCase(Locale.ROOT));
         }
+        Set<UUID> ops = new HashSet<>();
+        if (y().getBoolean("settings.exclude-ops", true)) {
+            for (org.bukkit.OfflinePlayer op : Bukkit.getOperators()) {
+                ops.add(op.getUniqueId());
+                if (op.getName() != null) {
+                    excluded.add(op.getName().toLowerCase(Locale.ROOT));
+                }
+            }
+        }
         List<Entry> all = new ArrayList<>();
         for (Map.Entry<UUID, Long> e : source(type).entrySet()) {
-            if (e.getValue() <= 0) {
+            if (e.getValue() <= 0 || ops.contains(e.getKey())) {
                 continue;
             }
             String n = name(e.getKey());
@@ -406,4 +425,19 @@ public final class TopModule implements Module, TabExecutor, Listener {
         }
         return List.of();
     }
+
+    @org.bukkit.event.EventHandler(ignoreCancelled = true)
+    public void onKill(org.bukkit.event.entity.PlayerDeathEvent e) {
+        org.bukkit.entity.Player killer = e.getEntity().getKiller();
+        if (killer == null || killer.getUniqueId().equals(e.getEntity().getUniqueId())) {
+            return;
+        }
+        long n = kills.merge(killer.getUniqueId(), 1L, Long::sum);
+        plugin.db().updateAsync("INSERT OR REPLACE INTO top_kills (uuid, kills) VALUES (?, ?)", killer.getUniqueId().toString(), n);
+    }
+
+    public long kills(UUID id) {
+        return kills.getOrDefault(id, 0L);
+    }
+
 }
