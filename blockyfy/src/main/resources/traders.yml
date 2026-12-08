@@ -21,6 +21,34 @@ profiles:
       - {in: "mud:16", out: "coin:1"}
       - {in: "gravel:16", out: "coin:1"}
       - {in: ["dirt:64", "dirt:64"], out: "coin:8"}
+  sand:
+    name: "<gradient:#F4D58D:#D9A441><bold>Песочник Савелий</bold></gradient>"
+    title: "<#D9A441>Песок за подсолнухи</#D9A441>"
+    profession: mason
+    type: desert
+    level: 2
+    look-at-player: true
+    trades:
+      - {in: "sand:16", out: "coin:1"}
+      - {in: "red_sand:16", out: "coin:1"}
+      - {in: ["sand:64", "sand:64"], out: "coin:8"}
+      - {in: ["red_sand:64", "red_sand:64"], out: "coin:8"}
+  ores:
+    name: "<gradient:#7DD3FC:#3B82F6><bold>Рудокоп Митрофан</bold></gradient>"
+    title: "<#3B82F6>Руда за сердца моря</#3B82F6>"
+    profession: toolsmith
+    type: plains
+    level: 4
+    look-at-player: true
+    trades:
+      - {in: "coal_ore:8", out: "coin.heart:1"}
+      - {in: "copper_ore:8", out: "coin.heart:1"}
+      - {in: "iron_ore:4", out: "coin.heart:1"}
+      - {in: "redstone_ore:4", out: "coin.heart:1"}
+      - {in: "lapis_ore:4", out: "coin.heart:1"}
+      - {in: "gold_ore:2", out: "coin.heart:1"}
+      - {in: "diamond_ore:1", out: "coin.heart:2"}
+      - {in: "emerald_ore:1", out: "coin.heart:3"}
   stone:
     name: "<gradient:#B0B7C3:#6B7280><bold>Каменщик Глеб</bold></gradient>"
     title: "<#4FC3F7>Камень за сердца моря</#4FC3F7>"

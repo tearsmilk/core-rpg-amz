@@ -35,6 +35,18 @@ presets:
     light_blue_wool: 10
     purple_wool: 10
     pink_wool: 10
+  sand:
+    sand: 70
+    red_sand: 30
+  ore:
+    coal_ore: 35
+    copper_ore: 25
+    iron_ore: 18
+    redstone_ore: 8
+    lapis_ore: 6
+    gold_ore: 5
+    diamond_ore: 2
+    emerald_ore: 1
 
 # Шахты создаются командой /mine create <имя> (по выделению топором /rg wand).
 # Пример:
@@ -101,6 +113,14 @@ default-names:
   dirt: "<#C08A5A>Земляная шахта</#C08A5A>"
   stone: "<#A8B0B8>Каменная шахта</#A8B0B8>"
   wool: "<#F0ABFC>Шерстяная шахта</#F0ABFC>"
+  sand: "<#F4D58D>Песчаная шахта</#F4D58D>"
+  ore: "<#7DD3FC>Рудная шахта</#7DD3FC>"
+
+default-levels:
+  stone: 3
+  wool: 5
+  sand: 6
+  ore: 8
 
 placeholders:
   none: "<gray>-</gray>"

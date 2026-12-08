@@ -841,6 +841,10 @@ public final class MinesModule implements Module, TabExecutor, Listener {
                 file.yaml().set(path + ".interval", file.yaml().getString("settings.default-interval", "10m"));
                 file.yaml().set(path + ".percent", file.yaml().getInt("settings.default-percent", 75));
                 file.yaml().set(path + ".display", file.yaml().getString("default-names." + name));
+                int defLevel = file.yaml().getInt("default-levels." + name, 0);
+                if (defLevel > 0) {
+                    file.yaml().set(path + ".level", defLevel);
+                }
                 saveAndReload();
                 Mine m = mines.get(name);
                 if (m != null) {
