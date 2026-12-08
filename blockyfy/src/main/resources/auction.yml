@@ -7,7 +7,7 @@ settings:
   tax: 5
   allowed-tiers: [DIAMOND, NETHERITE]
   allowed-types: [SWORD, AXE, SPEAR, PICKAXE, SHOVEL, HOE, HELMET, CHESTPLATE, LEGGINGS, BOOTS]
-  allowed-items: []
+  allowed-items: [MACE, TRIDENT]
 
 menu:
   title: "<#4FA8FF><bold>Аукцион ✦</bold></#4FA8FF> <dark_gray>стр. <page>/<pages></dark_gray>"
@@ -35,7 +35,8 @@ menu:
       - "<white>/ah sell <цена></white>"
       - ""
       - "<gray>Только алмазные и незеритовые"
-      - "<gray>инструменты, броня и оружие."
+      - "<gray>инструменты, броня и оружие,"
+      - "<gray>а также булава и трезубец."
   my:
     material: CHEST
     name: "<gold><bold>Мои лоты</bold></gold>"
@@ -89,7 +90,7 @@ messages:
   usage: "<prefix><gray>Аукцион: <white>/ah</white>, <white>/ah sell <цена></white> - выставить предмет из руки, <white>/ah my</white> - мои лоты</gray>"
   bad-price: "<prefix><red>Цена должна быть от <#4FA8FF><min></#4FA8FF> до <#4FA8FF><max></#4FA8FF>.</red>"
   empty-hand: "<prefix><red>Возьми предмет в руку.</red>"
-  not-allowed: "<prefix><red>На аукционе можно продавать только алмазные и незеритовые инструменты, броню и оружие.</red>"
+  not-allowed: "<prefix><red>На аукционе можно продавать только алмазные и незеритовые инструменты, броню и оружие, а также булаву и трезубец.</red>"
   limit: "<prefix><red>У тебя уже <white><limit></white> лотов. Сними или забери старые: <white>/ah my</white></red>"
   listed: "<prefix><green>Выставлено <white><item> x<amount></white> за <#4FA8FF><price></#4FA8FF> на <white><time></white>.</green>"
   gone: "<prefix><red>Этот лот уже продан или снят.</red>"
