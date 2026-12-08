@@ -98,7 +98,7 @@ final class LevelMenu implements Listener, TabExecutor {
         }
         List<Integer> slots = y().getIntegerList("level-menu.slots");
         if (slots.isEmpty()) {
-            slots = List.of(20, 21, 22, 23, 24, 29, 30, 31, 32, 33);
+            slots = List.of(11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 29, 30, 31, 32, 33, 38, 39, 40, 41, 42);
         }
         for (int i = 0; i < th.length && i < slots.size(); i++) {
             int slot = slots.get(i);

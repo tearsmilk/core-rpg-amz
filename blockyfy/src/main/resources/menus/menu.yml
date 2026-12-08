@@ -27,11 +27,12 @@ items:
 
   dirt:
     material: DIRT
-    slot: 20
+    slot: 19
     name: "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
     lore:
       - "<gray>Первая шахта: копай <white>землю</white>"
       - "<gray>и продавай её торговцу за коины."
+      - "<gray>Доступ: <white>сразу</white>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
@@ -40,11 +41,12 @@ items:
 
   stone:
     material: STONE
-    slot: 22
+    slot: 20
     name: "<gradient:#D3D3D3:#808080><bold>Локация 2 - Камень</bold></gradient>"
     lore:
       - "<gray>Вторая шахта: <white>камень</white> дороже,"
       - "<gray>но и снаряжение нужно лучше."
+      - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
@@ -53,16 +55,59 @@ items:
 
   wool:
     material: WHITE_WOOL
-    slot: 24
-    name: "<gradient:#FFFFFF:#FFB6E1><bold>Локация 3 - Шерсть</bold></gradient>"
+    slot: 22
+    name: "<gradient:#FFFFFF:#FFB6E1><bold>Локация 4 - Шерсть</bold></gradient>"
     lore:
-      - "<gray>Третья шахта: <white>шерсть</white>,"
-      - "<gray>самый дорогой блок на сервере."
+      - "<gray>Шерстяная шахта: <white>шерсть</white>"
+      - "<gray>за морковные коины."
+      - "<gray>Доступ: с <#FFD36E>5 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
       - "[close]"
       - "[player] warp wool"
+
+  farm:
+    material: HAY_BLOCK
+    slot: 21
+    name: "<gradient:#A3E635:#4D7C0F><bold>Локация 3 - Ферма</bold></gradient>"
+    lore:
+      - "<gray>Фермерская шахта: <white>листва, сено, мох</white>."
+      - "<gray>Копай мотыгой, сдавай фермеру за морковку."
+      - "<gray>Доступ: с <#FFD36E>4 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp farm"
+
+  sand:
+    material: SAND
+    slot: 23
+    name: "<gradient:#F4D58D:#D97706><bold>Локация 5 - Песок</bold></gradient>"
+    lore:
+      - "<gray>Песчаная шахта: <white>песок и красный песок</white>."
+      - "<gray>Песочник платит коинами земли."
+      - "<gray>Доступ: с <#FFD36E>6 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp sand"
+
+  ore:
+    material: DIAMOND_ORE
+    slot: 24
+    name: "<gradient:#7DD3FC:#2563EB><bold>Локация 6 - Руды</bold></gradient>"
+    lore:
+      - "<gray>Рудная шахта: <white>уголь, железо, золото, алмазы</white>."
+      - "<gray>Рудокоп платит коинами камня."
+      - "<gray>Доступ: с <#FFD36E>8 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp ore"
 
   spawn:
     material: RED_BED
