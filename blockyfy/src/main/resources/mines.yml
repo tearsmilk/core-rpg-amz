@@ -15,13 +15,13 @@ settings:
 
 presets:
   dirt:
-    dirt: 45
+    dirt: 57
     coarse_dirt: 15
-    mud: 10
-    podzol: 8
+    mud: 5
+    podzol: 4
     rooted_dirt: 8
     grass_block: 8
-    gravel: 6
+    gravel: 3
   stone:
     stone: 50
     cobblestone: 20

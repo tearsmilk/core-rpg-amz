@@ -17,9 +17,9 @@ profiles:
       - {in: "coarse_dirt:16", out: "coin:1"}
       - {in: "rooted_dirt:16", out: "coin:1"}
       - {in: "grass_block:16", out: "coin:1"}
-      - {in: "podzol:16", out: "coin:1"}
-      - {in: "mud:16", out: "coin:1"}
-      - {in: "gravel:16", out: "coin:1"}
+      - {in: "podzol:16", out: "coin:2"}
+      - {in: "mud:16", out: "coin:2"}
+      - {in: "gravel:16", out: "coin:2"}
       - {in: ["dirt:64", "dirt:64"], out: "coin:8"}
   sand:
     name: "<gradient:#F4D58D:#D9A441><bold>Песочник Савелий</bold></gradient>"
