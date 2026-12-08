@@ -1,23 +1,24 @@
 settings:
   title: "<dark_purple><bold>Эндер-сундук</bold></dark_purple>"
-  free-rows: 2
-  row-price: 5
+  free-slots: 18
+  slot-price: 5
   replace-block: true
 
 locked:
   next:
     material: LIME_STAINED_GLASS_PANE
-    name: "<green><bold>Открыть ряд <row></bold></green>"
+    name: "<green><bold>Открыть слот <slot></bold></green>"
     lore:
-      - "<gray>Ряд откроется навсегда."
+      - "<gray>Слот откроется навсегда."
       - "<gray>Цена: <#4FA8FF><price></#4FA8FF>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы купить"
   later:
     material: GRAY_STAINED_GLASS_PANE
-    name: "<gray>Ряд <row> закрыт"
+    name: "<gray>Слот <slot> закрыт"
     lore:
-      - "<dark_gray>Сначала открой предыдущий ряд."
+      - "<dark_gray>Слоты открываются по порядку,"
+      - "<dark_gray>по <#4FA8FF><price></#4FA8FF> за каждый."
 
 sounds:
   open: "block.ender_chest.open 0.8 1"
@@ -27,6 +28,6 @@ sounds:
 messages:
   opened: ""
   opened-other: "<prefix><gray>Открыт эндер-сундук игрока <white><player></white>. Изменения сохраняются сразу.</gray>"
-  unlocked: "<prefix><green>Ряд <white><row></white> открыт навсегда за <#4FA8FF><price></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  unlocked: "<prefix><green>Слот <white><slot></white> открыт навсегда за <#4FA8FF><price></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
   no-money: "<prefix><red>Не хватает сапфиров: нужно <#4FA8FF><price></#4FA8FF>, у тебя <#4FA8FF><balance></#4FA8FF>.</red>"
-  locked-order: "<prefix><red>Сначала открой предыдущий ряд.</red>"
+  locked-order: "<prefix><red>Слоты открываются по порядку, нажми на зелёный.</red>"

@@ -51,13 +51,13 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
     private final class Chest implements InventoryHolder {
         final UUID owner;
         final String ownerName;
-        int rows;
+        int slots;
         Inventory inv;
 
-        Chest(UUID owner, String ownerName, int rows) {
+        Chest(UUID owner, String ownerName, int slots) {
             this.owner = owner;
             this.ownerName = ownerName;
-            this.rows = rows;
+            this.slots = slots;
         }
 
         @Override
@@ -86,7 +86,7 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
         file = new ConfigFile(plugin, "ec.yml");
         texts = new Texts(file);
         lockKey = new NamespacedKey(plugin, "ec_locked");
-        plugin.db().schema("CREATE TABLE IF NOT EXISTS ender_chests (uuid TEXT PRIMARY KEY, rows INTEGER NOT NULL, items BLOB)");
+        plugin.db().schema("CREATE TABLE IF NOT EXISTS ender_chests (uuid TEXT PRIMARY KEY, slots INTEGER NOT NULL, items BLOB)");
         Bukkit.getPluginManager().registerEvents(this, plugin);
         plugin.bind("ec", this);
     }
@@ -108,12 +108,12 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
         open.clear();
     }
 
-    private int freeRows() {
-        return Math.max(1, Math.min(6, file.yaml().getInt("settings.free-rows", 2)));
+    private int freeSlots() {
+        return Math.max(1, Math.min(SIZE, file.yaml().getInt("settings.free-slots", 18)));
     }
 
     private long price() {
-        return Math.max(0, file.yaml().getLong("settings.row-price", 5));
+        return Math.max(0, file.yaml().getLong("settings.slot-price", 5));
     }
 
     private Sapphires sapphires() {
@@ -132,14 +132,14 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             return c;
         }
         ItemStack[] items = new ItemStack[SIZE];
-        int rows = freeRows();
+        int slots = freeSlots();
         boolean found = false;
         try {
-            Object[] row = plugin.db().first("SELECT rows, items FROM ender_chests WHERE uuid = ?",
+            Object[] row = plugin.db().first("SELECT slots, items FROM ender_chests WHERE uuid = ?",
                     rs -> new Object[]{rs.getInt(1), rs.getBytes(2)}, id.toString());
             if (row != null) {
                 found = true;
-                rows = Math.max(rows, (Integer) row[0]);
+                slots = Math.max(slots, (Integer) row[0]);
                 byte[] data = (byte[]) row[1];
                 if (data != null && data.length > 0) {
                     ItemStack[] got = ItemStack.deserializeItemsFromBytes(data);
@@ -150,7 +150,7 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             plugin.getLogger().log(Level.SEVERE, "Эндер-сундук " + id + " не загружен: " + ex.getMessage(), ex);
             return null;
         }
-        c = new Chest(id, name, rows);
+        c = new Chest(id, name, slots);
         if (!found) {
             Player p = Bukkit.getPlayer(id);
             if (p != null) {
@@ -163,15 +163,15 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
                     }
                 }
                 if (last >= 0) {
-                    c.rows = Math.max(c.rows, last / 9 + 1);
+                    c.slots = Math.max(c.slots, last + 1);
                     p.getEnderChest().clear();
                 }
             }
         }
         c.inv = Bukkit.createInventory(c, SIZE, Fx.parse(Fx.fill(file.yaml().getString("settings.title", "Эндер-сундук"),
-                "player", name, "rows", String.valueOf(c.rows))));
+                "player", name, "slots", String.valueOf(c.slots))));
         for (int i = 0; i < SIZE; i++) {
-            if (i < c.rows * 9) {
+            if (i < c.slots) {
                 c.inv.setItem(i, items[i]);
             }
         }
@@ -184,20 +184,20 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
     }
 
     private void paintLocks(Chest c) {
-        for (int i = c.rows * 9; i < SIZE; i++) {
-            c.inv.setItem(i, lockItem(i / 9 + 1, i / 9 == c.rows));
+        for (int i = c.slots; i < SIZE; i++) {
+            c.inv.setItem(i, lockItem(i + 1, i == c.slots));
         }
     }
 
-    private ItemStack lockItem(int row, boolean next) {
+    private ItemStack lockItem(int slot, boolean next) {
         String path = next ? "locked.next" : "locked.later";
         Material m = Material.matchMaterial(file.yaml().getString(path + ".material", next ? "LIME_STAINED_GLASS_PANE" : "GRAY_STAINED_GLASS_PANE"));
         ItemStack i = new ItemStack(m == null || !m.isItem() ? Material.GRAY_STAINED_GLASS_PANE : m);
         ItemMeta meta = i.getItemMeta();
-        meta.displayName(Fx.item(Fx.fill(file.yaml().getString(path + ".name", "Закрыто"), "row", String.valueOf(row), "price", money(price()))));
+        meta.displayName(Fx.item(Fx.fill(file.yaml().getString(path + ".name", "Закрыто"), "slot", String.valueOf(slot), "price", money(price()))));
         List<Component> lore = new ArrayList<>();
         for (String s : file.yaml().getStringList(path + ".lore")) {
-            lore.add(Fx.item(Fx.fill(s, "row", String.valueOf(row), "price", money(price()))));
+            lore.add(Fx.item(Fx.fill(s, "slot", String.valueOf(slot), "price", money(price()))));
         }
         meta.lore(lore);
         meta.addItemFlags(ItemFlag.values());
@@ -212,20 +212,20 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
 
     private void save(Chest c, boolean async) {
         ItemStack[] items = new ItemStack[SIZE];
-        for (int i = 0; i < c.rows * 9 && i < SIZE; i++) {
+        for (int i = 0; i < c.slots && i < SIZE; i++) {
             ItemStack it = c.inv.getItem(i);
             items[i] = it == null || isLock(it) ? ItemStack.empty() : it.clone();
         }
-        for (int i = c.rows * 9; i < SIZE; i++) {
+        for (int i = c.slots; i < SIZE; i++) {
             items[i] = ItemStack.empty();
         }
         byte[] data = ItemStack.serializeItemsAsBytes(items);
-        String sql = "INSERT OR REPLACE INTO ender_chests (uuid, rows, items) VALUES (?, ?, ?)";
+        String sql = "INSERT OR REPLACE INTO ender_chests (uuid, slots, items) VALUES (?, ?, ?)";
         if (async) {
-            plugin.db().updateAsync(sql, c.owner.toString(), c.rows, data);
+            plugin.db().updateAsync(sql, c.owner.toString(), c.slots, data);
         } else {
             try {
-                plugin.db().update(sql, c.owner.toString(), c.rows, data);
+                plugin.db().update(sql, c.owner.toString(), c.slots, data);
             } catch (Exception ex) {
                 plugin.getLogger().log(Level.SEVERE, "Эндер-сундук " + c.owner + " не сохранён: " + ex.getMessage(), ex);
             }
@@ -299,7 +299,7 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             return;
         }
         if (e.getAction() == InventoryAction.COLLECT_TO_CURSOR) {
-            for (int i = c.rows * 9; i < SIZE; i++) {
+            for (int i = c.slots; i < SIZE; i++) {
                 if (c.inv.getItem(i) != null && c.inv.getItem(i).getType() == e.getCursor().getType()) {
                     e.setCancelled(true);
                     return;
@@ -310,11 +310,11 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             return;
         }
         int slot = e.getSlot();
-        if (slot < c.rows * 9) {
+        if (slot < c.slots) {
             return;
         }
         e.setCancelled(true);
-        if (slot / 9 != c.rows) {
+        if (slot != c.slots) {
             Fx.send(plugin, texts, p, "messages.locked-order");
             Fx.sound(p, file.yaml().getString("sounds.fail"));
             return;
@@ -329,13 +329,11 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             Fx.sound(p, file.yaml().getString("sounds.fail"));
             return;
         }
-        c.rows++;
-        for (int i = (c.rows - 1) * 9; i < c.rows * 9; i++) {
-            c.inv.setItem(i, null);
-        }
+        c.slots++;
+        c.inv.setItem(c.slots - 1, null);
         paintLocks(c);
         save(c, true);
-        Fx.send(plugin, texts, p, "messages.unlocked", "row", String.valueOf(c.rows), "price", money(price),
+        Fx.send(plugin, texts, p, "messages.unlocked", "slot", String.valueOf(c.slots), "price", money(price),
                 "balance", money(s.balance(p.getUniqueId())));
         Fx.sound(p, file.yaml().getString("sounds.unlock"));
     }
@@ -346,7 +344,7 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             return;
         }
         for (int raw : e.getRawSlots()) {
-            if (raw < SIZE && raw >= c.rows * 9) {
+            if (raw < SIZE && raw >= c.slots) {
                 e.setCancelled(true);
                 return;
             }
