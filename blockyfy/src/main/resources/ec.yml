@@ -26,6 +26,7 @@ sounds:
   fail: "entity.villager.no"
 
 messages:
+  no-command: "<prefix><red>Команда <white>/ec</white> доступна с привилегии <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient><red>: её дают навсегда за <white>20 уровень</white> или в <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00>. Эндер-сундук как блок работает у всех.</red>"
   opened: ""
   opened-other: "<prefix><gray>Открыт эндер-сундук игрока <white><player></white>. Изменения сохраняются сразу.</gray>"
   unlocked: "<prefix><green>Слот <white><slot></white> открыт навсегда за <#4FA8FF><price></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"

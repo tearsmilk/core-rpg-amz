@@ -111,7 +111,7 @@ permissions:
   blockyfy.spawn:
     default: true
   blockyfy.ec:
-    default: true
+    default: false
   blockyfy.charka:
     default: true
   blockyfy.level:

@@ -28,6 +28,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.NamespacedKey;
@@ -559,6 +560,45 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         if (!opened.isEmpty()) {
             lang.send(p, "levelup-opened", "mine", opened.toString());
         }
+        rewards(p);
+    }
+
+    void rewards(Player p) {
+        ConfigurationSection rs = file.yaml().getConfigurationSection("levels.group-rewards");
+        dev.tearsmilk.blockyfy.groups.GroupsModule g = plugin.module(dev.tearsmilk.blockyfy.groups.GroupsModule.class);
+        if (rs == null || g == null || !p.isOnline()) {
+            return;
+        }
+        int lvl = level(blocks(p.getUniqueId()));
+        for (String key : rs.getKeys(false)) {
+            int need;
+            try {
+                need = Integer.parseInt(key);
+            } catch (NumberFormatException ex) {
+                continue;
+            }
+            String group = rs.getString(key);
+            if (group == null || lvl < need || g.group(group) == null) {
+                continue;
+            }
+            boolean has = false;
+            for (dev.tearsmilk.blockyfy.groups.GroupsModule.Membership m : g.memberships(p)) {
+                if (m.group().equalsIgnoreCase(group) && m.expiresAt() == null) {
+                    has = true;
+                    break;
+                }
+            }
+            if (!has) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "group add " + p.getName() + " " + group);
+                lang.send(p, "group-reward", "level", key);
+            }
+        }
+    }
+
+    @EventHandler
+    void onRewardJoin(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> rewards(p), 60L);
     }
 
     private static boolean canBuild(Player p) {

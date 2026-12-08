@@ -244,7 +244,7 @@ public final class EnderChestModule implements Module, TabExecutor, Listener {
             return true;
         }
         if (!p.hasPermission("blockyfy.ec")) {
-            plugin.texts().send(p, "no-permission");
+            Fx.send(plugin, texts, p, "messages.no-command");
             return true;
         }
         if (args.length == 0 || args[0].equalsIgnoreCase(p.getName())) {

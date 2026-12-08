@@ -83,6 +83,8 @@ levels:
   regions:
     arena: 3
   unlocks: {}
+  group-rewards:
+    "20": buka
   tag: " <dark_gray>[</dark_gray><#FFD36E>{level} ур.</#FFD36E><dark_gray>]</dark_gray>"
   tag-zero: ""
   max-text: "макс."
@@ -212,6 +214,7 @@ messages:
   levelup-title: "<gradient:#FFD36E:#F08A24><bold>Уровень <level>!</bold></gradient>"
   levelup-subtitle: "<gray>Ты становишься опытнее</gray>"
   levelup-broadcast: "<prefix><white><player></white> <gray>достиг</gray> <#FFD36E><level> уровня</#FFD36E> <gray>шахтёра!</gray>"
+  group-reward: "<prefix><gradient:#A5B4FC:#6366F1><bold>Ты достиг <level> уровня и навсегда получаешь ʙᴜᴋᴀ!</bold></gradient> <gray>Теперь тебе доступна команда <white>/ec</white>.</gray>"
   levelup-opened: "<prefix><green>Открыта шахта: <mine></green>"
   blocks-self: "<prefix><gray>Вскопано: <#FFD36E><blocks></#FFD36E>, уровень <#FFD36E><level></#FFD36E>.</gray>"
   blocks-usage: "<prefix><gray>Команды: <white>/blocks</white>, <white>/blocks <ник></white>, <white>/blocks give|take|set <ник> <число></white></gray>"

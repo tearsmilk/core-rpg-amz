@@ -210,8 +210,8 @@ items:
     glow: true
     name: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient>"
     lore:
-      - "<gray>Привилегии <gradient:#7CFC00:#32CD32>VIP</gradient><gray>,"
-      - "<gradient:#00E5A0:#00BFFF>PREMIUM</gradient> <gray>и <gradient:#FFD700:#FF8C00>LEGEND</gradient><gray>."
+      - "<gray>Привилегии <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient><gray>, <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient><gray>,"
+      - "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>и <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient><gray>."
       - ""
       - "<#7CFC00>▶ Нажми, чтобы посмотреть"
     actions:
