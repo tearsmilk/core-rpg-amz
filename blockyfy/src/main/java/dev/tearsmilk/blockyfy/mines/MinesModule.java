@@ -463,6 +463,13 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         Cuboid b = m.box;
         long volume = b.volume();
         Material[] mats = m.materials;
+        org.bukkit.block.data.BlockData[] datas = new org.bukkit.block.data.BlockData[mats.length];
+        for (int i = 0; i < mats.length; i++) {
+            datas[i] = mats[i].createBlockData();
+            if (datas[i] instanceof org.bukkit.block.data.type.Leaves leaves) {
+                leaves.setPersistent(true);
+            }
+        }
         Composition comp = m.composition;
         long[] cursor = {0};
         Runnable step = () -> {
@@ -470,10 +477,10 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             long end = Math.min(volume, cursor[0] + blocksPerTick);
             for (long i = cursor[0]; i < end; i++) {
                 int[] c = b.at(i);
-                Material mat = mats[comp.pickIndex(r.nextDouble())];
+                int idx = comp.pickIndex(r.nextDouble());
                 Block block = w.getBlockAt(c[0], c[1], c[2]);
-                if (block.getType() != mat) {
-                    block.setType(mat, false);
+                if (block.getType() != mats[idx]) {
+                    block.setBlockData(datas[idx], false);
                 }
             }
             cursor[0] = end;

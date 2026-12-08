@@ -38,6 +38,20 @@ presets:
   sand:
     sand: 70
     red_sand: 30
+  farm:
+    oak_leaves: 12
+    birch_leaves: 10
+    spruce_leaves: 10
+    jungle_leaves: 8
+    acacia_leaves: 8
+    dark_oak_leaves: 8
+    cherry_leaves: 6
+    azalea_leaves: 6
+    hay_block: 14
+    moss_block: 8
+    dried_kelp_block: 5
+    nether_wart_block: 3
+    warped_wart_block: 2
   ore:
     coal_ore: 35
     copper_ore: 25
@@ -115,10 +129,12 @@ default-names:
   wool: "<#F0ABFC>Шерстяная шахта</#F0ABFC>"
   sand: "<#F4D58D>Песчаная шахта</#F4D58D>"
   ore: "<#7DD3FC>Рудная шахта</#7DD3FC>"
+  farm: "<#A3E635>Фермерская шахта</#A3E635>"
 
 default-levels:
   stone: 3
   wool: 5
+  farm: 4
   sand: 6
   ore: 8
 
