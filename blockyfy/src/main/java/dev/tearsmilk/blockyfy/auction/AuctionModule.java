@@ -229,25 +229,9 @@ public final class AuctionModule implements Module, TabExecutor, Listener {
             lang.fail(p, "empty-hand");
             return;
         }
-        Sapphires s = sapphires();
-        if (s != null && s.isToken(hand)) {
-            lang.fail(p, "blocked-item");
+        if (!allowed(hand.getType())) {
+            lang.fail(p, "not-allowed");
             return;
-        }
-        EconomyModule eco = plugin.module(EconomyModule.class);
-        if (y().getBoolean("settings.deny-coins", true) && eco != null && eco.isCoin(hand)) {
-            lang.fail(p, "no-coins");
-            return;
-        }
-        if (y().getBoolean("settings.deny-blocks", true) && hand.getType().isBlock()) {
-            lang.fail(p, "no-blocks");
-            return;
-        }
-        for (String m : y().getStringList("settings.blacklist")) {
-            if (hand.getType().name().equalsIgnoreCase(m)) {
-                lang.fail(p, "blocked-item");
-                return;
-            }
         }
         int lim = limit(p);
         if (of(p.getUniqueId()).size() >= lim) {
@@ -264,6 +248,28 @@ public final class AuctionModule implements Module, TabExecutor, Listener {
                 l.id, l.seller.toString(), l.sellerName, item.serializeAsBytes(), l.price, l.created, l.expires);
         lang.ok(p, "listed", "item", name(item), "amount", String.valueOf(item.getAmount()), "price", money(price),
                 "time", Durations.format((l.expires - now) / 1000));
+    }
+
+    private boolean allowed(Material m) {
+        String n = m.name();
+        for (String e : y().getStringList("settings.allowed-items")) {
+            if (n.equalsIgnoreCase(e)) {
+                return true;
+            }
+        }
+        List<String> types = y().getStringList("settings.allowed-types");
+        for (String tier : y().getStringList("settings.allowed-tiers")) {
+            String pre = tier.toUpperCase(Locale.ROOT) + "_";
+            if (n.startsWith(pre)) {
+                String rest = n.substring(pre.length());
+                for (String t : types) {
+                    if (rest.equalsIgnoreCase(t)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private void remove(Lot l) {
