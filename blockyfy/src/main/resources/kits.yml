@@ -3,6 +3,13 @@ menu:
   rows: 3
   fill: BLACK_STAINED_GLASS_PANE
 
+preview:
+  title: "<dark_gray>Кит:</dark_gray> <kit>"
+  claim: "<kit>"
+  back:
+    material: ARROW
+    name: "<gray>← Назад к китам</gray>"
+
 kits:
   start:
     display: "<gradient:#9fb59f:#7d8f7d><bold>Стартовый</bold></gradient>"
@@ -93,6 +100,7 @@ messages:
   reset: "<prefix><green>Задержка китов игрока <white><player></white> сброшена.</green>"
   admin-help: "<prefix><gray>/kit give <ник> <кит>, /kit reset <ник> [кит]</gray>"
   lore-cooldown: "<gray>Перезарядка: <white><time></white>"
-  lore-ready: "<#7CFC00>▶ Нажми, чтобы забрать"
+  lore-preview: "<yellow>ПКМ <gray>- посмотреть содержимое"
+  lore-ready: "<#7CFC00>▶ ЛКМ, чтобы забрать"
   lore-wait: "<red>Доступен через <white><time></white>"
   lore-locked: "<red>✖ Нужна привилегия <dark_gray>(/donate)</dark_gray>"

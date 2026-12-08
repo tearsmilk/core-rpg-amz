@@ -56,6 +56,22 @@ public final class KitsModule implements Module, TabExecutor, Listener {
         }
     }
 
+    private static final class Preview implements InventoryHolder {
+        final String kit;
+        int back = -1;
+        int claim = -1;
+        Inventory inv;
+
+        Preview(String kit) {
+            this.kit = kit;
+        }
+
+        @Override
+        public @NotNull Inventory getInventory() {
+            return inv;
+        }
+    }
+
     private final BlockyfyPlugin plugin;
     private final Map<String, Kit> kits = new LinkedHashMap<>();
     private final Map<UUID, Map<String, Long>> claims = new ConcurrentHashMap<>();
@@ -222,6 +238,65 @@ public final class KitsModule implements Module, TabExecutor, Listener {
         Fx.sound(p, file.yaml().getString("sounds.open"));
     }
 
+    private ItemStack button(String path, String def) {
+        Material mat = Material.matchMaterial(file.yaml().getString(path + ".material", def));
+        ItemStack i = new ItemStack(mat == null || !mat.isItem() ? Material.ARROW : mat);
+        ItemMeta m = i.getItemMeta();
+        m.displayName(Fx.item(file.yaml().getString(path + ".name", " ")));
+        List<Component> lore = new ArrayList<>();
+        for (String l : file.yaml().getStringList(path + ".lore")) {
+            lore.add(Fx.item(l));
+        }
+        m.lore(lore);
+        m.addItemFlags(ItemFlag.values());
+        i.setItemMeta(m);
+        return i;
+    }
+
+    private void preview(Player p, Kit k) {
+        List<ItemStack> items;
+        try {
+            items = build(k);
+        } catch (RuntimeException e) {
+            plugin.getLogger().log(Level.WARNING, "Кит " + k.id() + ": " + e.getMessage());
+            send(p, "error");
+            return;
+        }
+        Preview h = new Preview(k.id());
+        int rows = Math.min(6, (items.size() + 8) / 9 + 1);
+        Inventory inv = Bukkit.createInventory(h, rows * 9,
+                Fx.parse(file.yaml().getString("preview.title", "<kit>").replace("<kit>", k.display())));
+        h.inv = inv;
+        int max = (rows - 1) * 9;
+        for (int i = 0; i < items.size() && i < max; i++) {
+            inv.setItem(i, items.get(i));
+        }
+        Material fill = Material.matchMaterial(file.yaml().getString("menu.fill", "BLACK_STAINED_GLASS_PANE"));
+        if (fill != null && fill.isItem() && !fill.isAir()) {
+            ItemStack f = new ItemStack(fill);
+            ItemMeta m = f.getItemMeta();
+            m.displayName(Component.text(" "));
+            f.setItemMeta(m);
+            for (int i = max; i < inv.getSize(); i++) {
+                inv.setItem(i, f);
+            }
+        }
+        h.back = max + 3;
+        h.claim = max + 5;
+        inv.setItem(h.back, button("preview.back", "ARROW"));
+        ItemStack c = icon(p, k);
+        ItemMeta cm = c.getItemMeta();
+        cm.displayName(Fx.item(file.yaml().getString("preview.claim", "<kit>").replace("<kit>", k.display())));
+        List<Component> lore = cm.lore();
+        if (lore != null && !lore.isEmpty()) {
+            cm.lore(List.of(lore.get(lore.size() - 1)));
+        }
+        c.setItemMeta(cm);
+        inv.setItem(h.claim, c);
+        p.openInventory(inv);
+        Fx.sound(p, file.yaml().getString("sounds.open"));
+    }
+
     private ItemStack icon(Player p, Kit k) {
         ItemStack i = new ItemStack(k.icon());
         ItemMeta m = i.getItemMeta();
@@ -241,6 +316,7 @@ public final class KitsModule implements Module, TabExecutor, Listener {
             ready = left <= 0;
             state = ready ? raw("lore-ready") : raw("lore-wait", "time", Durations.format(left));
         }
+        lore.add(Fx.item(raw("lore-preview")));
         lore.add(Fx.item(state));
         m.lore(lore);
         if (ready) {
@@ -249,6 +325,24 @@ public final class KitsModule implements Module, TabExecutor, Listener {
         m.addItemFlags(ItemFlag.values());
         i.setItemMeta(m);
         return i;
+    }
+
+    @EventHandler
+    public void onPreviewClick(InventoryClickEvent e) {
+        if (!(e.getInventory().getHolder() instanceof Preview h)) {
+            return;
+        }
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player p) || e.getClickedInventory() != e.getInventory()) {
+            return;
+        }
+        Kit k = kits.get(h.kit);
+        if (e.getSlot() == h.back) {
+            open(p);
+        } else if (e.getSlot() == h.claim && k != null) {
+            claim(p, k);
+            open(p);
+        }
     }
 
     @EventHandler
@@ -265,13 +359,17 @@ public final class KitsModule implements Module, TabExecutor, Listener {
         if (k == null) {
             return;
         }
+        if (e.isRightClick()) {
+            preview(p, k);
+            return;
+        }
         claim(p, k);
         e.getInventory().setItem(e.getSlot(), icon(p, k));
     }
 
     @EventHandler
     public void onDrag(InventoryDragEvent e) {
-        if (e.getInventory().getHolder() instanceof Holder) {
+        if (e.getInventory().getHolder() instanceof Holder || e.getInventory().getHolder() instanceof Preview) {
             e.setCancelled(true);
         }
     }
