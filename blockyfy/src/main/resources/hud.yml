@@ -14,8 +14,7 @@ tab:
     - ""
   footer:
     - ""
-    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
-    - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white>"
+    - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
     - "<dark_gray>Меню: <#7CFC00>/menu</#7CFC00>  Донат: <gold>/donate</gold></dark_gray>"
     - ""
 
