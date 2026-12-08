@@ -1,7 +1,7 @@
 settings:
   title: "<dark_purple><bold>Эндер-сундук</bold></dark_purple>"
   free-slots: 18
-  slot-price: 5
+  slot-price: 1
   replace-block: true
 
 locked:
