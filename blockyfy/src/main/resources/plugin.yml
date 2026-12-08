@@ -72,6 +72,9 @@ commands:
   sapphires:
     description: Сапфиры
     aliases: [sapphire, sap]
+  top:
+    description: Топ игроков
+    aliases: [tops, leaderboard, lb]
   ah:
     description: Аукцион за сапфиры
     aliases: [auction, auc]
@@ -95,6 +98,7 @@ permissions:
       blockyfy.coins: true
       blockyfy.sapphires.admin: true
       blockyfy.auction.admin: true
+      blockyfy.top.admin: true
       blockyfy.trader: true
       blockyfy.warp.delay.bypass: true
       blockyfy.chat.format: true

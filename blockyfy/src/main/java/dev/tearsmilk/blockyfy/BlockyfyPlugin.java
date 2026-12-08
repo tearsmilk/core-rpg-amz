@@ -16,6 +16,7 @@ import dev.tearsmilk.blockyfy.kits.KitsModule;
 import dev.tearsmilk.blockyfy.menus.MenusModule;
 import dev.tearsmilk.blockyfy.mines.MinesModule;
 import dev.tearsmilk.blockyfy.regions.RegionsModule;
+import dev.tearsmilk.blockyfy.top.TopModule;
 import dev.tearsmilk.blockyfy.traders.TradersModule;
 import dev.tearsmilk.blockyfy.warps.WarpsModule;
 import dev.tearsmilk.blockyfy.worlds.WorldsModule;
@@ -70,6 +71,7 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new KitsModule(this));
         add(new CharkaModule(this));
         add(new AuctionModule(this));
+        add(new TopModule(this));
         add(new WarpsModule(this));
         add(new EnderChestModule(this));
         add(new MenusModule(this));

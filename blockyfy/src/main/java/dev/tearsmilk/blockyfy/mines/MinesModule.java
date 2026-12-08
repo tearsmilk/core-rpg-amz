@@ -624,6 +624,10 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
+    public Map<UUID, Long> allBlocks() {
+        return java.util.Collections.unmodifiableMap(mined);
+    }
+
     public long blocks(UUID id) {
         return mined.getOrDefault(id, 0L);
     }

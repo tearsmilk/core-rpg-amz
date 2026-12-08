@@ -1,0 +1,62 @@
+settings:
+  update: 30
+  size: 10
+  default: blocks
+  height: 2.5
+  scale: 1.0
+  shadow: true
+  background: "60000000"
+  view-range: 64
+  exclude: []
+  place-colors:
+    - "<#FFD700><bold>"
+    - "<#D8D8D8><bold>"
+    - "<#CD7F32><bold>"
+  place-color: "<gray>"
+  empty-line: "<color><pos>.<reset> <dark_gray>---"
+
+types:
+  blocks:
+    source: blocks
+    header:
+      - "<gradient:#FFD36E:#F08A24><bold>⛏ Топ шахтёров ⛏</bold></gradient>"
+      - "<gray>по вскопанным блокам"
+      - ""
+    line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#FFD36E><value></#FFD36E> <gray>блоков"
+    footer:
+      - ""
+      - "<dark_gray>Обновляется каждые 30 сек."
+  level:
+    source: blocks
+    header:
+      - "<gradient:#7CFC00:#2E8B57><bold>★ Топ по уровню ★</bold></gradient>"
+      - ""
+    line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#7CFC00><level> ур.</#7CFC00> <dark_gray>(<value>)</dark_gray>"
+    footer:
+      - ""
+      - "<dark_gray>Обновляется каждые 30 сек."
+  sapphires:
+    source: sapphires
+    header:
+      - "<gradient:#4FA8FF:#7B61FF><bold>✦ Топ богачей ✦</bold></gradient>"
+      - "<gray>по сапфирам"
+      - ""
+    line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#4FA8FF><value> ✦</#4FA8FF>"
+    footer:
+      - ""
+      - "<dark_gray>Обновляется каждые 30 сек."
+
+sounds:
+  success: "entity.experience_orb.pickup"
+  fail: "entity.villager.no"
+
+messages:
+  usage: "<prefix><gray>Топ: <white>/top [blocks|level|sapphires]</white>. Голограммы: <white>/top holo create <id> <тип></white>, <white>/top holo move <id></white>, <white>/top holo remove <id></white>, <white>/top holo list</white></gray>"
+  unknown-type: "<prefix><red>Нет такого топа. Есть: <white><list></white></red>"
+  created: "<prefix><green>Голограмма <white><id></white> (<white><type></white>) поставлена.</green>"
+  moved: "<prefix><green>Голограмма <white><id></white> перенесена сюда.</green>"
+  removed: "<prefix><green>Голограмма <white><id></white> удалена.</green>"
+  not-found: "<prefix><red>Голограмма <white><id></white> не найдена.</red>"
+  list-empty: "<prefix><gray>Голограмм топа нет.</gray>"
+  list-header: "<prefix><gray>Голограммы топа:</gray>"
+  list-line: " <dark_gray>•</dark_gray> <white><id></white> <gray>(<type>) - <where>"
