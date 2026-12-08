@@ -75,7 +75,7 @@ presets:
 levels:
   thresholds: [1000, 3000, 5000, 7000, 10000, 15000, 20000, 25000, 30000, 35000, 41500, 48000, 54500, 61000, 67500, 74000, 80500, 87000, 93500, 100000]
   regions:
-    arena: 1
+    arena: 3
   unlocks: {}
   tag: " <dark_gray>[</dark_gray><#FFD36E>{level} ур.</#FFD36E><dark_gray>]</dark_gray>"
   tag-zero: ""
@@ -132,11 +132,11 @@ default-names:
   farm: "<#A3E635>Фермерская шахта</#A3E635>"
 
 default-levels:
-  stone: 3
-  wool: 5
-  farm: 4
-  sand: 6
-  ore: 8
+  stone: 4
+  farm: 8
+  wool: 12
+  sand: 16
+  ore: 20
 
 placeholders:
   none: "<gray>-</gray>"
