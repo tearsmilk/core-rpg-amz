@@ -45,7 +45,7 @@ public final class TopModule implements Module, TabExecutor, Listener {
         final String id;
         final String type;
         Location loc;
-        TextDisplay entity;
+        final List<TextDisplay> entities = new ArrayList<>();
 
         Holo(String id, String type, Location loc) {
             this.id = id;
@@ -81,11 +81,16 @@ public final class TopModule implements Module, TabExecutor, Listener {
         key = new NamespacedKey(plugin, "top_holo");
         plugin.db().schema("CREATE TABLE IF NOT EXISTS top_holograms (id TEXT PRIMARY KEY, type TEXT NOT NULL, world TEXT NOT NULL, "
                 + "x REAL NOT NULL, y REAL NOT NULL, z REAL NOT NULL)");
+        try {
+            plugin.db().schema("ALTER TABLE top_holograms ADD COLUMN yaw REAL NOT NULL DEFAULT 0");
+        } catch (Exception ignored) {
+        }
         holos.clear();
-        plugin.db().query("SELECT id, type, world, x, y, z FROM top_holograms", rs -> {
+        plugin.db().query("SELECT id, type, world, x, y, z, yaw FROM top_holograms", rs -> {
             World w = Bukkit.getWorld(rs.getString(3));
             String id = rs.getString(1);
-            holos.put(id, new Holo(id, rs.getString(2), w == null ? null : new Location(w, rs.getDouble(4), rs.getDouble(5), rs.getDouble(6))));
+            holos.put(id, new Holo(id, rs.getString(2), w == null ? null
+                    : new Location(w, rs.getDouble(4), rs.getDouble(5), rs.getDouble(6), rs.getFloat(7), 0f)));
             return null;
         });
         for (World w : Bukkit.getWorlds()) {
@@ -204,26 +209,55 @@ public final class TopModule implements Module, TabExecutor, Listener {
         Map<String, Component> cache = new HashMap<>();
         for (Holo h : holos.values()) {
             if (h.loc == null || h.loc.getWorld() == null || !h.loc.isChunkLoaded()) {
-                h.entity = null;
+                h.entities.clear();
                 continue;
             }
             Component c = cache.computeIfAbsent(h.type, this::text);
-            if (h.entity == null || !h.entity.isValid()) {
+            boolean alive = !h.entities.isEmpty();
+            for (TextDisplay td : h.entities) {
+                alive &= td.isValid();
+            }
+            if (!alive) {
                 spawn(h, c);
             } else {
-                h.entity.text(c);
+                for (TextDisplay td : h.entities) {
+                    td.text(c);
+                }
             }
         }
     }
 
     private void spawn(Holo h, Component c) {
         despawn(h);
+        String mode = y().getString("settings.billboard", "fixed").toUpperCase(java.util.Locale.ROOT);
+        Display.Billboard bb;
+        try {
+            bb = Display.Billboard.valueOf(mode);
+        } catch (IllegalArgumentException ex) {
+            bb = Display.Billboard.FIXED;
+        }
+        boolean both = bb == Display.Billboard.FIXED && y().getBoolean("settings.double-sided", true);
+        h.entities.add(spawnOne(h, c, h.loc.getYaw(), bb, both));
+        if (both) {
+            h.entities.add(spawnOne(h, c, h.loc.getYaw() + 180f, bb, true));
+        }
+    }
+
+    private TextDisplay spawnOne(Holo h, Component c, float yaw, Display.Billboard bb, boolean offset) {
         int bg = (int) Long.parseLong(y().getString("settings.background", "60000000"), 16);
         float scale = (float) y().getDouble("settings.scale", 1.0);
-        h.entity = h.loc.getWorld().spawn(h.loc, TextDisplay.class, td -> {
+        Location at = h.loc.clone();
+        at.setYaw(yaw);
+        at.setPitch(0f);
+        if (offset) {
+            double r = Math.toRadians(yaw);
+            double eps = y().getDouble("settings.side-gap", 0.02);
+            at.add(-Math.sin(r) * eps, 0, Math.cos(r) * eps);
+        }
+        return h.loc.getWorld().spawn(at, TextDisplay.class, td -> {
             td.setPersistent(false);
             td.text(c);
-            td.setBillboard(Display.Billboard.VERTICAL);
+            td.setBillboard(bb);
             td.setAlignment(TextDisplay.TextAlignment.CENTER);
             td.setLineWidth(400);
             td.setShadowed(y().getBoolean("settings.shadow", true));
@@ -236,20 +270,22 @@ public final class TopModule implements Module, TabExecutor, Listener {
     }
 
     private void despawn(Holo h) {
-        if (h.entity != null) {
-            h.entity.remove();
-            h.entity = null;
+        for (TextDisplay td : h.entities) {
+            td.remove();
         }
+        h.entities.clear();
     }
 
     private void save(Holo h) {
-        plugin.db().updateAsync("INSERT OR REPLACE INTO top_holograms (id, type, world, x, y, z) VALUES (?, ?, ?, ?, ?, ?)",
-                h.id, h.type, h.loc.getWorld().getName(), h.loc.getX(), h.loc.getY(), h.loc.getZ());
+        plugin.db().updateAsync("INSERT OR REPLACE INTO top_holograms (id, type, world, x, y, z, yaw) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                h.id, h.type, h.loc.getWorld().getName(), h.loc.getX(), h.loc.getY(), h.loc.getZ(), (double) h.loc.getYaw());
     }
 
     private Location spot(Player p) {
         Location l = p.getLocation();
-        return new Location(l.getWorld(), l.getBlockX() + 0.5, l.getY() + y().getDouble("settings.height", 2.5), l.getBlockZ() + 0.5);
+        double step = Math.max(1, y().getDouble("settings.yaw-snap", 45));
+        float yaw = (float) (Math.round((l.getYaw() + 180.0) / step) * step % 360.0);
+        return new Location(l.getWorld(), l.getBlockX() + 0.5, l.getY() + y().getDouble("settings.height", 2.5), l.getBlockZ() + 0.5, yaw, 0f);
     }
 
     @EventHandler

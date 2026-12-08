@@ -4,6 +4,10 @@ settings:
   default: blocks
   height: 2.5
   scale: 1.0
+  billboard: fixed
+  double-sided: true
+  yaw-snap: 45
+  side-gap: 0.02
   shadow: true
   background: "60000000"
   view-range: 64
