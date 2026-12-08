@@ -234,6 +234,10 @@ public final class AuctionModule implements Module, TabExecutor, Listener {
             lang.fail(p, "blocked-item");
             return;
         }
+        if (y().getBoolean("settings.deny-blocks", true) && hand.getType().isBlock()) {
+            lang.fail(p, "no-blocks");
+            return;
+        }
         for (String m : y().getStringList("settings.blacklist")) {
             if (hand.getType().name().equalsIgnoreCase(m)) {
                 lang.fail(p, "blocked-item");
