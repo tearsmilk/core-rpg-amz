@@ -30,6 +30,14 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.NamespacedKey;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.event.block.BlockDamageAbortEvent;
+import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 
@@ -692,6 +700,102 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             long need = m.level <= thresholds.length ? thresholds[m.level - 1] : 0;
             lang.actionbar(p, "locked", "mine", m.display(), "level", String.valueOf(m.level),
                     "need", String.valueOf(Math.max(0, need - b)));
+        }
+    }
+
+    private boolean selfDrop(Material type) {
+        for (String s : file.yaml().getStringList("settings.self-drop")) {
+            if (type == Material.matchMaterial(s)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static float tierSpeed(Material tool) {
+        String n = tool.name();
+        if (!n.endsWith("_PICKAXE")) {
+            return 0;
+        }
+        if (n.startsWith("NETHERITE")) {
+            return 9;
+        }
+        if (n.startsWith("DIAMOND")) {
+            return 8;
+        }
+        if (n.startsWith("GOLDEN")) {
+            return 12;
+        }
+        if (n.startsWith("IRON")) {
+            return 6;
+        }
+        if (n.startsWith("COPPER")) {
+            return 5;
+        }
+        if (n.startsWith("STONE")) {
+            return 4;
+        }
+        return 2;
+    }
+
+    private NamespacedKey speedKey() {
+        return new NamespacedKey(plugin, "hard_speed");
+    }
+
+    private void clearSpeed(Player p) {
+        AttributeInstance a = p.getAttribute(Attribute.BLOCK_BREAK_SPEED);
+        if (a != null) {
+            a.removeModifier(speedKey());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    void onHardDamage(BlockDamageEvent e) {
+        Player p = e.getPlayer();
+        clearSpeed(p);
+        if (!selfDrop(e.getBlock().getType()) || mineAt(e.getBlock().getLocation()) == null) {
+            return;
+        }
+        ItemStack tool = e.getItemInHand();
+        float speed = tierSpeed(tool.getType());
+        if (speed <= 0) {
+            return;
+        }
+        int eff = tool.getEnchantmentLevel(Enchantment.EFFICIENCY);
+        if (eff > 0) {
+            speed += eff * eff + 1;
+        }
+        AttributeInstance a = p.getAttribute(Attribute.BLOCK_BREAK_SPEED);
+        if (a != null) {
+            a.addTransientModifier(new AttributeModifier(speedKey(), speed - 1,
+                    AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.ANY));
+        }
+    }
+
+    @EventHandler
+    void onHardAbort(BlockDamageAbortEvent e) {
+        clearSpeed(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    void onSelfDrop(BlockBreakEvent e) {
+        Player p = e.getPlayer();
+        clearSpeed(p);
+        if (p.getGameMode() == GameMode.CREATIVE || mineAt(e.getBlock().getLocation()) == null) {
+            return;
+        }
+        Material type = e.getBlock().getType();
+        if (!selfDrop(type)) {
+            return;
+        }
+        e.setDropItems(false);
+        ItemStack item = new ItemStack(type);
+        Map<Integer, ItemStack> left = p.getInventory().addItem(item);
+        for (ItemStack rest : left.values()) {
+            p.getWorld().dropItemNaturally(e.getBlock().getLocation().add(0.5, 0.5, 0.5), rest);
+        }
+        if (!left.isEmpty()) {
+            lang.actionbar(p, "inventory-full");
         }
     }
 

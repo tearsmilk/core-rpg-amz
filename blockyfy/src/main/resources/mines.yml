@@ -11,6 +11,7 @@ settings:
   default-preset: stone
   auto-pickup: true
   auto-pickup-everywhere: false
+  self-drop: [REINFORCED_DEEPSLATE]
 
 presets:
   dirt:
@@ -61,6 +62,11 @@ presets:
     gold_ore: 5
     diamond_ore: 2
     emerald_ore: 1
+  hard:
+    obsidian: 45
+    crying_obsidian: 30
+    reinforced_deepslate: 20
+    netherite_block: 5
 
 # Шахты создаются командой /mine create <имя> (по выделению топором /rg wand).
 # Пример:
@@ -130,13 +136,15 @@ default-names:
   sand: "<#F4D58D>Песчаная шахта</#F4D58D>"
   ore: "<#7DD3FC>Рудная шахта</#7DD3FC>"
   farm: "<#A3E635>Фермерская шахта</#A3E635>"
+  hard: "<gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>"
 
 default-levels:
-  stone: 4
-  farm: 8
-  wool: 12
-  sand: 16
-  ore: 20
+  stone: 3
+  farm: 7
+  wool: 10
+  sand: 13
+  ore: 17
+  hard: 20
 
 placeholders:
   none: "<gray>-</gray>"

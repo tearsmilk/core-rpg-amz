@@ -206,6 +206,40 @@ profiles:
         out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: ["coin:64", "coin:64"]
         out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+  hard:
+    name: "<gradient:#B388FF:#6B4E71><bold>Скупщик Тихон</bold></gradient>"
+    title: "<#B388FF>Прочные блоки за сердца моря</#B388FF>"
+    profession: mason
+    type: swamp
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "obsidian:4", out: "coin.heart:1"}
+      - {in: "crying_obsidian:2", out: "coin.heart:1"}
+      - {in: "reinforced_deepslate:1", out: "coin.heart:1"}
+      - {in: "netherite_block:1", out: "coin.heart:8"}
+  hardpicks:
+    name: "<gradient:#B388FF:#3B2F3F><bold>Кузнец Добрыня</bold></gradient>"
+    title: "<#B388FF>Кирки для прочных блоков</#B388FF>"
+    profession: toolsmith
+    type: swamp
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.heart:24"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>"}
+      - in: "coin.heart:40"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>IV</white></aqua>", enchants: {efficiency: 4, unbreaking: 3}}
+      - in: "coin.heart:56"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VI</white></aqua>", enchants: {efficiency: 6, unbreaking: 3}}
+      - in: ["coin.heart:64", "coin.heart:8"]
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VIII</white></aqua>", enchants: {efficiency: 8, unbreaking: 3}}
+      - in: ["coin.heart:64", "coin.heart:32"]
+        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка VIII</bold></gradient>", enchants: {efficiency: 8, unbreaking: 3}}
+      - in: ["coin.heart:64", "coin.heart:48"]
+        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка IX</bold></gradient>", enchants: {efficiency: 9, unbreaking: 3}}
+      - in: ["coin.heart:64", "coin.heart:64"]
+        out: {material: netherite_pickaxe, name: "<gradient:#FFD700:#B388FF><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, unbreaking: 3}}
   pickaxes:
     name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
     title: "<#9CA3AF>Кирки за подсолнухи и сердца моря</#9CA3AF>"
