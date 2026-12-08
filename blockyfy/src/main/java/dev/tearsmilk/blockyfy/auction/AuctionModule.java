@@ -234,6 +234,11 @@ public final class AuctionModule implements Module, TabExecutor, Listener {
             lang.fail(p, "blocked-item");
             return;
         }
+        EconomyModule eco = plugin.module(EconomyModule.class);
+        if (y().getBoolean("settings.deny-coins", true) && eco != null && eco.isCoin(hand)) {
+            lang.fail(p, "no-coins");
+            return;
+        }
         if (y().getBoolean("settings.deny-blocks", true) && hand.getType().isBlock()) {
             lang.fail(p, "no-blocks");
             return;
