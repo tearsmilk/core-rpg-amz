@@ -79,6 +79,9 @@ public final class AuthModule implements Module, TabExecutor, Listener {
     private final Map<UUID, Integer> attempts = new ConcurrentHashMap<>();
     private final Map<UUID, BukkitTask> reminders = new ConcurrentHashMap<>();
     private final Map<UUID, Long> joinedAt = new ConcurrentHashMap<>();
+    private final Map<UUID, String> captcha = new ConcurrentHashMap<>();
+    private final Map<UUID, Integer> captchaFails = new ConcurrentHashMap<>();
+    private final java.security.SecureRandom random = new java.security.SecureRandom();
     private ConfigFile file;
     private Texts texts;
     private boolean logFilter;
@@ -252,6 +255,10 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         if (old != null) {
             old.cancel();
         }
+        if (cfg().getBoolean("captcha.enabled", true)) {
+            captcha.put(id, newCode());
+            captchaFails.remove(id);
+        }
         int every = Math.max(1, cfg().getInt("lock.remind-seconds", 5));
         long timeout = Math.max(10, cfg().getLong("lock.timeout-seconds", 90)) * 1000L;
         BukkitTask task = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
@@ -267,8 +274,14 @@ public final class AuthModule implements Module, TabExecutor, Listener {
                 p.kick(Fx.parse(raw("kick-timeout")));
                 return;
             }
-            boolean reg = cache.containsKey(id);
             String sec = String.valueOf((left + 999) / 1000);
+            String code = captcha.get(id);
+            if (code != null) {
+                send(p, "captcha-remind", "seconds", sec);
+                Fx.title(p, raw("captcha-title", "code", show(code)), raw("captcha-subtitle", "seconds", sec), 0, every * 20 + 10, 5);
+                return;
+            }
+            boolean reg = cache.containsKey(id);
             send(p, reg ? "remind-login" : "remind-register", "seconds", sec);
             Fx.title(p, raw(reg ? "title-login" : "title-register", "seconds", sec),
                     raw(reg ? "subtitle-login" : "subtitle-register", "seconds", sec), 0, every * 20 + 10, 5);
@@ -277,10 +290,64 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         Fx.sound(p, cfg().getString(registered ? "sounds.need-login" : "sounds.need-register"));
     }
 
+    private String newCode() {
+        int len = Math.max(3, Math.min(8, cfg().getInt("captcha.length", 4)));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < len; i++) {
+            sb.append(random.nextInt(10));
+        }
+        return sb.toString();
+    }
+
+    private String show(String code) {
+        List<String> colors = cfg().getStringList("captcha.colors");
+        if (colors.isEmpty()) {
+            colors = List.of("<#7CFC00>", "<#FFD36E>", "<#4FA8FF>", "<#FF7AB6>", "<white>");
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < code.length(); i++) {
+            if (i > 0) {
+                sb.append(" ");
+            }
+            sb.append(colors.get(random.nextInt(colors.size()))).append(code.charAt(i));
+        }
+        return sb.toString();
+    }
+
+    private void captchaPassed(Player p) {
+        UUID id = p.getUniqueId();
+        captcha.remove(id);
+        captchaFails.remove(id);
+        joinedAt.put(id, System.currentTimeMillis());
+        p.resetTitle();
+        send(p, "captcha-ok");
+        Fx.sound(p, cfg().getString("sounds.success"));
+        boolean reg = cache.containsKey(id);
+        send(p, reg ? "remind-login" : "remind-register", "seconds", String.valueOf(Math.max(10, cfg().getLong("lock.timeout-seconds", 90))));
+        Fx.title(p, raw(reg ? "title-login" : "title-register", "seconds", ""), raw(reg ? "subtitle-login" : "subtitle-register", "seconds", ""), 0, 100, 5);
+    }
+
+    private void captchaFailed(Player p) {
+        UUID id = p.getUniqueId();
+        int fails = captchaFails.merge(id, 1, Integer::sum);
+        int max = Math.max(1, cfg().getInt("captcha.max-attempts", 3));
+        if (fails >= max) {
+            p.kick(Fx.parse(raw("kick-captcha")));
+            return;
+        }
+        String code = newCode();
+        captcha.put(id, code);
+        send(p, "captcha-wrong", "left", String.valueOf(max - fails));
+        Fx.sound(p, cfg().getString("sounds.fail"));
+        Fx.title(p, raw("captcha-title", "code", show(code)), raw("captcha-subtitle", "seconds", ""), 0, 120, 5);
+    }
+
     private void unlock(Player p, String key, String... vars) {
         UUID id = p.getUniqueId();
         pending.remove(id);
         attempts.remove(id);
+        captcha.remove(id);
+        captchaFails.remove(id);
         BukkitTask t = reminders.remove(id);
         if (t != null) {
             t.cancel();
@@ -311,6 +378,8 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         busy.remove(id);
         joinedAt.remove(id);
         cache.remove(id);
+        captcha.remove(id);
+        captchaFails.remove(id);
         BukkitTask t = reminders.remove(id);
         if (t != null) {
             t.cancel();
@@ -346,6 +415,24 @@ public final class AuthModule implements Module, TabExecutor, Listener {
     public void onChat(AsyncChatEvent e) {
         if (locked(e.getPlayer())) {
             e.setCancelled(true);
+            Player p = e.getPlayer();
+            String code = captcha.get(p.getUniqueId());
+            if (code != null) {
+                String typed = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                        .serialize(e.message()).replace(" ", "").trim();
+                boolean ok = typed.equals(code);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!p.isOnline() || !code.equals(captcha.get(p.getUniqueId()))) {
+                        return;
+                    }
+                    if (ok) {
+                        captchaPassed(p);
+                    } else {
+                        captchaFailed(p);
+                    }
+                });
+                return;
+            }
             boolean reg = cache.containsKey(e.getPlayer().getUniqueId());
             send(e.getPlayer(), reg ? "need-login" : "need-register");
         }
@@ -366,6 +453,11 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         int colon = first.indexOf(':');
         if (colon >= 0) {
             first = first.substring(colon + 1);
+        }
+        if (captcha.containsKey(e.getPlayer().getUniqueId())) {
+            e.setCancelled(true);
+            send(e.getPlayer(), "captcha-first");
+            return;
         }
         if (cfg().getStringList("lock.allowed-commands").contains(first)) {
             return;

@@ -12,6 +12,12 @@ max-attempts: 5
 max-accounts-per-ip: 0
 protect-name-case: true
 
+captcha:
+  enabled: true
+  length: 4
+  max-attempts: 3
+  colors: ["<#7CFC00>", "<#FFD36E>", "<#4FA8FF>", "<#FF7AB6>", "<white>"]
+
 lock:
   timeout-seconds: 90
   remind-seconds: 5
@@ -25,6 +31,13 @@ sounds:
   fail: "entity.villager.no 0.8 1"
 
 messages:
+  captcha-title: "<bold><code></bold>"
+  captcha-subtitle: "<gray>Напишите эти цифры в чат</gray>"
+  captcha-remind: "<prefix><gray>Напишите в чат цифры с экрана <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
+  captcha-first: "<prefix><red>Сначала напишите в чат цифры с экрана.</red>"
+  captcha-wrong: "<prefix><red>Неверно. Попробуйте новые цифры с экрана. Осталось попыток: <white><left></white></red>"
+  captcha-ok: "<prefix><green>Проверка пройдена!</green>"
+  kick-captcha: "<red>Проверка не пройдена.</red>"
   remind-register: "<prefix><gray>Зарегистрируйтесь: <gradient:#7CFC00:#2E8B57>/reg пароль пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
   remind-login: "<prefix><gray>Войдите: <gradient:#7CFC00:#2E8B57>/l пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
   title-register: "<gradient:#7CFC00:#2E8B57><bold>Регистрация</bold></gradient>"
