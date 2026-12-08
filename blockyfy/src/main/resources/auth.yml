@@ -9,7 +9,7 @@ password:
   iterations: 120000
 
 max-attempts: 5
-max-accounts-per-ip: 3
+max-accounts-per-ip: 0
 protect-name-case: true
 
 lock:
