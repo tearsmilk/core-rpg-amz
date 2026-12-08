@@ -74,6 +74,9 @@ commands:
     aliases: [sapphire, sap]
   unmute:
     description: Снять мут
+  holo:
+    description: Голограммы с текстом
+    aliases: [hologram, holograms, hd]
   portal:
     description: Порталы на варпы и спавн
     aliases: [portals]
@@ -105,6 +108,7 @@ permissions:
       blockyfy.auction.admin: true
       blockyfy.top.admin: true
       blockyfy.portal.admin: true
+      blockyfy.holo.admin: true
       blockyfy.chat.unmute: true
       blockyfy.chat.bypass: true
       blockyfy.trader: true
