@@ -1,6 +1,32 @@
+settings:
+  title: "<dark_purple><bold>Эндер-сундук</bold></dark_purple>"
+  free-rows: 2
+  row-price: 5
+  replace-block: true
+
+locked:
+  next:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<green><bold>Открыть ряд <row></bold></green>"
+    lore:
+      - "<gray>Ряд откроется навсегда."
+      - "<gray>Цена: <#4FA8FF><price></#4FA8FF>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы купить"
+  later:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "<gray>Ряд <row> закрыт"
+    lore:
+      - "<dark_gray>Сначала открой предыдущий ряд."
+
 sounds:
   open: "block.ender_chest.open 0.8 1"
+  unlock: "entity.player.levelup 0.8 1.2"
+  fail: "entity.villager.no"
 
 messages:
   opened: ""
   opened-other: "<prefix><gray>Открыт эндер-сундук игрока <white><player></white>. Изменения сохраняются сразу.</gray>"
+  unlocked: "<prefix><green>Ряд <white><row></white> открыт навсегда за <#4FA8FF><price></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  no-money: "<prefix><red>Не хватает сапфиров: нужно <#4FA8FF><price></#4FA8FF>, у тебя <#4FA8FF><balance></#4FA8FF>.</red>"
+  locked-order: "<prefix><red>Сначала открой предыдущий ряд.</red>"
