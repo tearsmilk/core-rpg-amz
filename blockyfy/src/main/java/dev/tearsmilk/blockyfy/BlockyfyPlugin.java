@@ -76,6 +76,7 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new dev.tearsmilk.blockyfy.portals.PortalsModule(this));
         add(new dev.tearsmilk.blockyfy.holo.HologramsModule(this));
         add(new dev.tearsmilk.blockyfy.util.UtilModule(this));
+        add(new dev.tearsmilk.blockyfy.motd.MotdModule(this));
         add(new ChatGuardModule(this));
         add(new WarpsModule(this));
         add(new EnderChestModule(this));

@@ -1,0 +1,27 @@
+enabled: true
+
+icon: server-icon.png
+
+max-players: 0
+
+motds:
+  - line1: "<gradient:#55ff55:#00aa00><bold>BLOCKYFY</bold></gradient> <dark_gray><bold>|</bold></dark_gray> <gradient:#ffd700:#ff8c00><bold>Магазин за блоки</bold></gradient>"
+    line2: "<gray>Копай, прокачивайся и копи</gray> <gradient:#55ffff:#1e90ff><bold>сапфиры</bold></gradient> <aqua>✦</aqua>"
+  - line1: "<gradient:#55ff55:#00aa00><bold>BLOCKYFY</bold></gradient> <dark_gray><bold>|</bold></dark_gray> <gradient:#ffd700:#ff8c00><bold>Магазин за блоки</bold></gradient>"
+    line2: "<gray>7 шахт, 20 уровней, донат-привилегии и</gray> <gradient:#ff5555:#aa0000><bold>арена</bold></gradient>"
+  - line1: "<gradient:#55ff55:#00aa00><bold>BLOCKYFY</bold></gradient> <dark_gray><bold>|</bold></dark_gray> <gradient:#ffd700:#ff8c00><bold>Магазин за блоки</bold></gradient>"
+    line2: "<gray>Сейчас играют</gray> <#7CFC00><bold><online></bold></#7CFC00> <gray>- залетай!</gray>"
+
+hover:
+  - "<gradient:#55ff55:#00aa00><bold>BLOCKYFY</bold></gradient>"
+  - ""
+  - "<gray>⛏ Копай блоки в</gray> <white>7 шахтах</white>"
+  - "<gray>⬆ Прокачивай</gray> <white>20 уровней</white>"
+  - "<gray>✦ Меняй коины на</gray> <aqua>сапфиры</aqua>"
+  - "<gray>⚔ Сражайся на</gray> <red>арене</red>"
+  - ""
+  - "<gray>Онлайн:</gray> <#7CFC00><online></#7CFC00><dark_gray>/</dark_gray><white><max></white>"
+
+version:
+  enabled: false
+  text: "<gradient:#55ff55:#00aa00>Blockyfy 1.21.11</gradient>"
