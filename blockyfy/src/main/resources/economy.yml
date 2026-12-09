@@ -7,7 +7,7 @@ currencies:
     name: "<gradient:#FFE259:#FFA751><bold>Подсолнух</bold></gradient>"
     lore:
       - "<gray>Валюта 1-й локации <white>(земля)</white>.</gray>"
-      - "<gray>Еда, кольчуга, каменное оружие, первая кирка.</gray>"
+      - "<gray>Лопаты, еда, кольчуга, каменное оружие.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -17,7 +17,7 @@ currencies:
     name: "<gradient:#4FC3F7:#1E88E5><bold>Сердце моря</bold></gradient>"
     lore:
       - "<gray>Валюта 2-й локации <white>(камень)</white>.</gray>"
-      - "<gray>Железо, лук, первые зелья, первая мотыга.</gray>"
+      - "<gray>Кирки, железо, лук, первые зелья.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -27,7 +27,7 @@ currencies:
     name: "<gradient:#FFB347:#FF7F11><bold>Морковка</bold></gradient>"
     lore:
       - "<gray>Валюта 3-й локации <white>(ферма)</white>.</gray>"
-      - "<gray>Зачарованное железо, яблоки, первые ножницы.</gray>"
+      - "<gray>Мотыги, железо с чарами, яблоки.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -37,7 +37,7 @@ currencies:
     name: "<gradient:#F0ABFC:#A78BFA><bold>Клубок</bold></gradient>"
     lore:
       - "<gray>Валюта 4-й локации <white>(шерсть)</white>.</gray>"
-      - "<gray>Алмазная броня и оружие, первая алмазная лопата.</gray>"
+      - "<gray>Ножницы, алмазная броня и оружие.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -47,7 +47,7 @@ currencies:
     name: "<gradient:#F4D58D:#D9A441><bold>Песчинка</bold></gradient>"
     lore:
       - "<gray>Валюта 5-й локации <white>(песок)</white>.</gray>"
-      - "<gray>Алмаз с чарами, тотемы, первая алмазная кирка.</gray>"
+      - "<gray>Лопаты для песка, алмаз с чарами, тотемы.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -57,7 +57,7 @@ currencies:
     name: "<gradient:#7DD3FC:#2563EB><bold>Кристалл</bold></gradient>"
     lore:
       - "<gray>Валюта 6-й локации <white>(руда)</white>.</gray>"
-      - "<gray>Броня стража, элитры, меняется на сапфиры.</gray>"
+      - "<gray>Кирки для руды, броня стража, элитры, сапфиры.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -67,7 +67,7 @@ currencies:
     name: "<gradient:#B388FF:#3B2F3F><bold>Осколок</bold></gradient>"
     lore:
       - "<gray>Валюта 7-й локации <white>(прочные блоки)</white>.</gray>"
-      - "<gray>Незеритовая броня и оружие с чарами.</gray>"
+      - "<gray>Кирки для прочных блоков, незерит с чарами.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true

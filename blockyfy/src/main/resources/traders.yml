@@ -235,7 +235,7 @@ profiles:
       - {in: "coin.hard:12", out: {material: bow, name: "<gradient:#B388FF:#3B2F3F><bold>Лук бездны</bold></gradient>", enchants: {power: 5, punch: 2, flame: 1, infinity: 1, unbreaking: 3}}}
   shovels:
     name: "<gradient:#C8A26B:#7A5230><bold>Копатель Степан</bold></gradient>"
-    title: "<#C8A26B>Лопаты для земли и песка</#C8A26B>"
+    title: "<#FFD447>Лопаты за подсолнухи</#FFD447>"
     profession: toolsmith
     type: plains
     level: 5
@@ -249,21 +249,19 @@ profiles:
         out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin:16"
         out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.wool:12"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.sand:24"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <white>V</white></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
-      - in: ["coin.sand:64", "coin.sand:32"]
-        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}}
+      - in: "coin:40"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+      - in: ["coin:64", "coin:64"]
+        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
   pickaxes:
     name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
-    title: "<#9CA3AF>Кирки для камня и руды</#9CA3AF>"
+    title: "<#4FC3F7>Кирки за сердца моря</#4FC3F7>"
     profession: toolsmith
     type: snow
     level: 5
     look-at-player: true
     trades:
-      - in: "coin:4"
+      - in: "coin.heart:2"
         out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:4"
         out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
@@ -271,21 +269,19 @@ profiles:
         out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:16"
         out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.sand:16"
+      - in: "coin.heart:40"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.ore:24"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>V</white></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
-      - in: ["coin.ore:64", "coin.ore:32"]
-        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}}
+      - in: ["coin.heart:64", "coin.heart:64"]
+        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
   hoes:
     name: "<gradient:#A3E635:#4D7C0F><bold>Садовник Прохор</bold></gradient>"
-    title: "<#A3E635>Мотыги для фермы</#A3E635>"
+    title: "<#FF9F43>Мотыги за морковку</#FF9F43>"
     profession: farmer
     type: savanna
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.heart:4"
+      - in: "coin.carrot:2"
         out: {material: wooden_hoe, name: "<#C8A26B>Деревянная мотыга</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.carrot:4"
         out: {material: stone_hoe, name: "<gray>Каменная мотыга</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
@@ -294,18 +290,18 @@ profiles:
       - in: "coin.carrot:16"
         out: {material: golden_hoe, name: "<gold>Золотая мотыга</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.carrot:40"
-        out: {material: diamond_hoe, name: "<aqua>Алмазная мотыга</aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_hoe, name: "<aqua>Алмазная мотыга</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: ["coin.carrot:64", "coin.carrot:64"]
-        out: {material: netherite_hoe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая мотыга</bold></gradient>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
+        out: {material: netherite_hoe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая мотыга</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
   shears:
     name: "<gradient:#F0ABFC:#A78BFA><bold>Стригаль Тимофей</bold></gradient>"
-    title: "<#F0ABFC>Ножницы для шерсти</#F0ABFC>"
+    title: "<#F0ABFC>Ножницы за клубки</#F0ABFC>"
     profession: shepherd
     type: taiga
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.carrot:4"
+      - in: "coin.wool:3"
         out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1, unbreaking: 3}}
       - in: "coin.wool:8"
         out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2, unbreaking: 3}}
@@ -315,6 +311,38 @@ profiles:
         out: {material: shears, name: "<#C084FC>Ножницы стригаля</#C084FC>", enchants: {efficiency: 4, unbreaking: 3}}
       - in: "coin.wool:64"
         out: {material: shears, name: "<gradient:#F0ABFC:#A78BFA><bold>Золотое руно</bold></gradient>", enchants: {efficiency: 5, unbreaking: 3}}
+  sandtools:
+    name: "<gradient:#F4D58D:#D9A441><bold>Лопатник Ефим</bold></gradient>"
+    title: "<#F4D58D>Лопаты за песчинки</#F4D58D>"
+    profession: toolsmith
+    type: desert
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.sand:8"
+        out: {material: iron_shovel, name: "<white>Железная лопата <#F4D58D>IV</#F4D58D></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+      - in: "coin.sand:24"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>IV</#F4D58D></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+      - in: "coin.sand:40"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>V</#F4D58D></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
+      - in: ["coin.sand:64", "coin.sand:32"]
+        out: {material: netherite_shovel, name: "<gradient:#F4D58D:#3B2F3F><bold>Незеритовая лопата VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}}
+  oretools:
+    name: "<gradient:#7DD3FC:#2563EB><bold>Рудознатец Прокоп</bold></gradient>"
+    title: "<#7DD3FC>Кирки за кристаллы</#7DD3FC>"
+    profession: toolsmith
+    type: plains
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.ore:8"
+        out: {material: iron_pickaxe, name: "<white>Железная кирка <#7DD3FC>IV</#7DD3FC></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+      - in: "coin.ore:24"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>IV</#7DD3FC></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+      - in: "coin.ore:40"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>V</#7DD3FC></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
+      - in: ["coin.ore:64", "coin.ore:32"]
+        out: {material: netherite_pickaxe, name: "<gradient:#7DD3FC:#3B2F3F><bold>Незеритовая кирка VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}}
   hard:
     name: "<gradient:#B388FF:#6B4E71><bold>Скупщик Тихон</bold></gradient>"
     title: "<#B388FF>Прочные блоки за осколки</#B388FF>"
@@ -335,7 +363,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.ore:32"
+      - in: "coin.hard:8"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>"}
       - in: "coin.hard:16"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>IV</white></aqua>", enchants: {efficiency: 4, unbreaking: 3}}
