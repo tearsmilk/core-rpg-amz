@@ -462,9 +462,104 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             return;
         }
         TraderNpc n = npcs.get(id);
-        if (n != null) {
-            open(e.getPlayer(), n);
+        if (n == null) {
+            return;
         }
+        if (e.getPlayer().isSneaking() && file.yaml().getBoolean("settings.sneak-sell-all", true) && sellAll(e.getPlayer(), n)) {
+            return;
+        }
+        open(e.getPlayer(), n);
+    }
+
+    private boolean sellAll(Player player, TraderNpc n) {
+        Profile p = profiles.get(n.profile);
+        EconomyModule eco = economy();
+        if (p == null || eco == null) {
+            return false;
+        }
+        List<Integer> order = new ArrayList<>();
+        for (int i = 0; i < p.recipes().size(); i++) {
+            MerchantRecipe r = p.recipes().get(i);
+            if (p.trades().get(i).limited() || !eco.isCoin(r.getResult())) {
+                continue;
+            }
+            boolean coinIn = false;
+            for (ItemStack in : r.getIngredients()) {
+                if (in != null && !in.getType().isAir() && (eco.isCoin(in) || (eco.sapphires() != null && eco.sapphires().isToken(in)))) {
+                    coinIn = true;
+                }
+            }
+            if (!coinIn) {
+                order.add(i);
+            }
+        }
+        if (order.isEmpty()) {
+            return false;
+        }
+        order.sort((a, b) -> Integer.compare(total(p.recipes().get(b)), total(p.recipes().get(a))));
+        PlayerInventory inv = player.getInventory();
+        ItemStack[] storage = inv.getStorageContents();
+        ItemStack[] pool = new ItemStack[storage.length];
+        for (int i = 0; i < storage.length; i++) {
+            pool[i] = storage[i] == null || storage[i].getType().isAir() ? null : storage[i].clone();
+        }
+        Map<String, Integer> got = new LinkedHashMap<>();
+        int trades = 0;
+        for (int idx : order) {
+            MerchantRecipe r = p.recipes().get(idx);
+            List<ItemStack> need = new ArrayList<>();
+            for (ItemStack in : r.getIngredients()) {
+                if (in == null || in.getType().isAir()) {
+                    continue;
+                }
+                ItemStack found = null;
+                for (ItemStack x : need) {
+                    if (x.isSimilar(in)) {
+                        found = x;
+                    }
+                }
+                if (found != null) {
+                    found.setAmount(found.getAmount() + in.getAmount());
+                } else {
+                    need.add(in.clone());
+                }
+            }
+            while (true) {
+                ItemStack[] trial = new ItemStack[pool.length];
+                for (int i = 0; i < pool.length; i++) {
+                    trial[i] = pool[i] == null ? null : pool[i].clone();
+                }
+                if (!removeAll(trial, need) || !addTo(trial, trial.length, r.getResult())) {
+                    break;
+                }
+                pool = trial;
+                trades++;
+                got.merge(eco.currencyOf(r.getResult()), r.getResult().getAmount(), Integer::sum);
+            }
+        }
+        if (trades == 0) {
+            lang.fail(player, "sell-all-nothing");
+            lang.sound(player, "fail");
+            return true;
+        }
+        inv.setStorageContents(pool);
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Integer> en : got.entrySet()) {
+            parts.add("<white>" + en.getValue() + "</white> " + eco.display(en.getKey()));
+        }
+        lang.ok(player, "sell-all", "times", String.valueOf(trades), "balances", String.join("<gray>, </gray>", parts));
+        lang.sound(player, "success");
+        return true;
+    }
+
+    private static int total(MerchantRecipe r) {
+        int t = 0;
+        for (ItemStack in : r.getIngredients()) {
+            if (in != null) {
+                t += in.getAmount();
+            }
+        }
+        return t;
     }
 
     private void open(Player player, TraderNpc n) {

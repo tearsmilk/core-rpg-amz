@@ -1,6 +1,7 @@
 settings:
   look-range: 8
   look-period-ticks: 4
+  sneak-sell-all: true
 
 # Предмет: "material:кол-во", валюта: "coin:5" (подсолнух, земля), "coin.heart:5" (камень), "coin.carrot:5" (ферма),
 # "coin.wool:5" (шерсть), "coin.sand:5" (песок), "coin.ore:5" (руда), "coin.hard:5" (прочные блоки), или подробно: {material: iron_sword, name: "...", enchants: {sharpness: 1}}
@@ -282,19 +283,19 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin:2"
-        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
       - in: "coin.heart:4"
-        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
       - in: "coin.heart:12"
-        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
       - in: "coin.heart:16"
-        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
       - in: "coin.heart:40"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
       - in: ["coin.heart:64", "coin.heart:16"]
-        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
       - in: ["coin.heart:64", "coin.heart:64"]
-        out: {material: netherite_pickaxe, name: "<gradient:#4FC3F7:#6B4E71><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, silk_touch: 1, unbreaking: 3}, glint: true}
+        out: {material: netherite_pickaxe, name: "<gradient:#4FC3F7:#6B4E71><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, silk_touch: 1, unbreaking: 3}, glint: true, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
   hoes:
     name: "<gradient:#A3E635:#4D7C0F><bold>Садовник Прохор</bold></gradient>"
     title: "<#FF9F43>Мотыги за морковку</#FF9F43>"
@@ -358,13 +359,13 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin.sand:8"
-        out: {material: iron_pickaxe, name: "<white>Железная кирка <#7DD3FC>IV</#7DD3FC></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+        out: {material: iron_pickaxe, name: "<white>Железная кирка <#7DD3FC>IV</#7DD3FC></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
       - in: "coin.ore:24"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>IV</#7DD3FC></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>IV</#7DD3FC></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
       - in: "coin.ore:40"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>V</#7DD3FC></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>V</#7DD3FC></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
       - in: ["coin.ore:64", "coin.ore:32"]
-        out: {material: netherite_pickaxe, name: "<gradient:#7DD3FC:#3B2F3F><bold>Незеритовая кирка VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}}
+        out: {material: netherite_pickaxe, name: "<gradient:#7DD3FC:#3B2F3F><bold>Незеритовая кирка VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
   hard:
     name: "<gradient:#B388FF:#6B4E71><bold>Скупщик Тихон</bold></gradient>"
     title: "<#B388FF>Прочные блоки за осколки</#B388FF>"
@@ -386,19 +387,19 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin.ore:16"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>"}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
       - in: "coin.hard:16"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>IV</white></aqua>", enchants: {efficiency: 4, unbreaking: 3}}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>IV</white></aqua>", enchants: {efficiency: 4, unbreaking: 3}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
       - in: "coin.hard:24"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VI</white></aqua>", enchants: {efficiency: 6, unbreaking: 3}}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VI</white></aqua>", enchants: {efficiency: 6, unbreaking: 3}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
       - in: "coin.hard:32"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VIII</white></aqua>", enchants: {efficiency: 8, unbreaking: 3}}
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VIII</white></aqua>", enchants: {efficiency: 8, unbreaking: 3}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
       - in: "coin.hard:48"
-        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка VIII</bold></gradient>", enchants: {efficiency: 8, unbreaking: 3}}
+        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка VIII</bold></gradient>", enchants: {efficiency: 8, unbreaking: 3}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
       - in: "coin.hard:56"
-        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка IX</bold></gradient>", enchants: {efficiency: 9, unbreaking: 3}}
+        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка IX</bold></gradient>", enchants: {efficiency: 9, unbreaking: 3}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
       - in: "coin.hard:64"
-        out: {material: netherite_pickaxe, name: "<gradient:#FFD700:#B388FF><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, unbreaking: 3}}
+        out: {material: netherite_pickaxe, name: "<gradient:#FFD700:#B388FF><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, unbreaking: 3}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
 
 sounds:
   success: "minecraft:entity.experience_orb.pickup"
@@ -434,4 +435,6 @@ messages:
   list-empty: "<prefix><gray>Торговцев пока нет.</gray>"
   profiles: "<prefix><gray>Профили: <white><profiles></white></gray>"
   only-break: "<red>Этим инструментом такое не вскопать</red>"
+  sell-all: "<prefix><green>Продано всё (<white><times></white> обменов): получено <balances></green>"
+  sell-all-nothing: "<prefix><red>Нечего продать этому торговцу. Шифт + ПКМ продаёт сразу все подходящие блоки.</red>"
   no-trades: "<prefix><red>У этого торговца сейчас нет товаров.</red>"

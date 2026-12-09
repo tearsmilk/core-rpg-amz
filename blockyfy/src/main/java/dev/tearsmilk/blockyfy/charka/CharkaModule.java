@@ -62,6 +62,8 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         }
     }
 
+    private static final String SAPPHIRE = "sapphire";
+
     private static final int[] GRID = {19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
 
     private final BlockyfyPlugin plugin;
@@ -71,6 +73,7 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
     private Texts texts;
     private Drill drill;
     private AutoRepair repair;
+    private Poison poison;
 
     public CharkaModule(BlockyfyPlugin plugin) {
         this.plugin = plugin;
@@ -91,6 +94,8 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         plugin.getServer().getPluginManager().registerEvents(drill, plugin);
         repair = new AutoRepair(plugin, file::yaml);
         plugin.getServer().getPluginManager().registerEvents(repair, plugin);
+        poison = new Poison(plugin, file::yaml);
+        plugin.getServer().getPluginManager().registerEvents(poison, plugin);
         plugin.bind("charka", this);
     }
 
@@ -108,6 +113,9 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
         }
         if (repair != null) {
             HandlerList.unregisterAll(repair);
+        }
+        if (poison != null) {
+            HandlerList.unregisterAll(poison);
         }
     }
 
@@ -190,11 +198,27 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
 
     private String money(String currency) {
         EconomyModule e = eco();
+        if (SAPPHIRE.equals(currency)) {
+            return e == null || e.sapphires() == null ? "✦" : e.sapphires().display();
+        }
         return e == null ? currency : e.display(currency);
     }
 
     private boolean pay(Player p, int price, String currency) {
         EconomyModule e = eco();
+        if (SAPPHIRE.equals(currency)) {
+            if (e == null || e.sapphires() == null) {
+                send(p, "error");
+                return false;
+            }
+            long have = e.sapphires().balance(p.getUniqueId());
+            if (have < price || !e.sapphires().take(p.getUniqueId(), price)) {
+                send(p, "not-enough", "price", String.valueOf(price), "have", String.valueOf(have), "currency", money(currency));
+                Fx.sound(p, file.yaml().getString("sounds.fail"));
+                return false;
+            }
+            return true;
+        }
         if (e == null || e.currency(currency) == null) {
             send(p, "error");
             return false;
@@ -252,6 +276,9 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
                     bal.add(line);
                 }
             }
+            if (eco().sapphires() != null) {
+                bal.add(raw("balance-lore", "coins", String.valueOf(eco().sapphires().balance(p.getUniqueId())), "currency", money(SAPPHIRE)));
+            }
         }
         inv.setItem(45, icon(Material.SUNFLOWER, raw("balance-name"), bal, false));
         if (h.page == Page.ENCHANT) {
@@ -282,59 +309,33 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
     private void renderEnchant(Player p, Holder h) {
         Inventory inv = h.inv;
         ItemStack hand = p.getInventory().getItemInMainHand();
-        if (hand.getType().isAir()) {
+        boolean empty = hand.getType().isAir();
+        if (empty) {
             inv.setItem(4, icon(Material.ENCHANTING_TABLE, raw("no-item-name"), List.of(raw("no-item-lore")), false));
-            return;
+        } else {
+            ItemStack shown = hand.clone();
+            shown.setAmount(1);
+            inv.setItem(4, shown);
         }
-        ItemStack shown = hand.clone();
-        shown.setAmount(1);
-        inv.setItem(4, shown);
         int idx = 0;
-        if (file.yaml().getBoolean("drill.enabled", true) && drill.isTool(hand)) {
-            int slot = GRID[idx++];
-            boolean owned = drill.has(hand);
-            int price = file.yaml().getInt("drill.price", 128);
-            String cur = file.yaml().getString("drill.currency", currency());
-            List<String> lore = new ArrayList<>(file.yaml().getStringList("drill.description"));
-            lore.add("");
-            if (owned) {
-                lore.add(raw("drill-owned"));
-            } else {
-                lore.add(raw("drill-price", "price", String.valueOf(price), "currency", money(cur)));
-                lore.add("");
-                lore.add(raw("ench-click"));
-            }
-            Material ic = Material.matchMaterial(file.yaml().getString("drill.icon", "PISTON"));
-            inv.setItem(slot, icon(ic == null ? Material.PISTON : ic, file.yaml().getString("drill.display", "Бур"), lore, !owned));
-            if (!owned) {
-                h.actions.put(slot, () -> buyDrill(p, h));
-            }
+        if (file.yaml().getBoolean("drill.enabled", true)) {
+            boolean fits = drill.isTool(hand);
+            boolean owned = fits && drill.has(hand);
+            idx = custom(p, h, idx, "drill", "Бур", fits, owned, List.of(), () -> buyDrill(p, h));
         }
-        if (file.yaml().getBoolean("autorepair.enabled", true) && repair.fits(hand)) {
-            int slot = GRID[idx++];
-            int have = repair.charges(hand);
+        if (file.yaml().getBoolean("autorepair.enabled", true)) {
+            boolean fits = repair.fits(hand);
+            int have = fits ? repair.charges(hand) : 0;
             int max = repair.maxCharges();
-            int price = file.yaml().getInt("autorepair.price", 256);
-            String cur = file.yaml().getString("autorepair.currency", currency());
-            List<String> lore = new ArrayList<>();
-            for (String line : file.yaml().getStringList("autorepair.description")) {
-                lore.add(Fx.fill(line, "max", String.valueOf(max)));
-            }
-            lore.add("");
-            lore.add(raw("autorepair-charges", "left", String.valueOf(have), "max", String.valueOf(max)));
-            boolean full = have >= max;
-            if (full) {
-                lore.add(raw("autorepair-full"));
-            } else {
-                lore.add(raw("drill-price", "price", String.valueOf(price), "currency", money(cur)));
-                lore.add("");
-                lore.add(raw(have > 0 ? "autorepair-refill" : "ench-click"));
-            }
-            Material ic = Material.matchMaterial(file.yaml().getString("autorepair.icon", "ANVIL"));
-            inv.setItem(slot, icon(ic == null ? Material.ANVIL : ic, file.yaml().getString("autorepair.display", "Авто-починка"), lore, !full));
-            if (!full) {
-                h.actions.put(slot, () -> buyRepair(p, h));
-            }
+            List<String> extra = fits ? List.of(raw("autorepair-charges", "left", String.valueOf(have), "max", String.valueOf(max))) : List.of();
+            idx = custom(p, h, idx, "autorepair", "Авто-починка", fits, fits && have >= max, extra, () -> buyRepair(p, h));
+        }
+        if (file.yaml().getBoolean("poison.enabled", true)) {
+            boolean fits = poison.isTool(hand);
+            idx = custom(p, h, idx, "poison", "Яд", fits, fits && poison.has(hand), List.of(), () -> buyPoison(p, h));
+        }
+        if (empty) {
+            return;
         }
         for (Ench e : enchants.values()) {
             if (idx >= GRID.length) {
@@ -386,6 +387,61 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
                 inv.setItem(50, icon(Material.NETHERITE_SCRAP, raw("netherite-name"), List.of(raw("netherite-lore"), "", raw("netherite-need")), false));
             }
         }
+    }
+
+    private int custom(Player p, Holder h, int idx, String id, String def, boolean fits, boolean done, List<String> extra, Runnable buy) {
+        if (idx >= GRID.length) {
+            return idx;
+        }
+        int slot = GRID[idx];
+        int price = file.yaml().getInt(id + ".price", 5);
+        String cur = file.yaml().getString(id + ".currency", "sapphire");
+        int max = repair.maxCharges();
+        List<String> lore = new ArrayList<>();
+        for (String line : file.yaml().getStringList(id + ".description")) {
+            lore.add(Fx.fill(line, "max", String.valueOf(max)));
+        }
+        lore.add("");
+        lore.addAll(extra);
+        boolean ready = false;
+        if (!fits) {
+            lore.add(raw("drill-price", "price", String.valueOf(price), "currency", money(cur)));
+            lore.add(Fx.fill(raw("custom-need"), "tools", file.yaml().getString(id + ".for", "")));
+        } else if (done) {
+            lore.add(raw(id.equals("autorepair") ? "autorepair-full" : "drill-owned"));
+        } else {
+            lore.add(raw("drill-price", "price", String.valueOf(price), "currency", money(cur)));
+            lore.add("");
+            lore.add(raw(id.equals("autorepair") && repair.charges(p.getInventory().getItemInMainHand()) > 0 ? "autorepair-refill" : "ench-click"));
+            ready = true;
+        }
+        Material ic = Material.matchMaterial(file.yaml().getString(id + ".icon", "ENCHANTED_BOOK"));
+        h.inv.setItem(slot, icon(ic == null ? Material.ENCHANTED_BOOK : ic, file.yaml().getString(id + ".display", def), lore, true));
+        if (ready) {
+            h.actions.put(slot, buy);
+        }
+        return idx + 1;
+    }
+
+    private void buyPoison(Player p, Holder h) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!poison.isTool(hand) || poison.has(hand)) {
+            send(p, "item-changed");
+            render(p, h);
+            return;
+        }
+        int price = file.yaml().getInt("poison.price", 3);
+        String cur = file.yaml().getString("poison.currency", "sapphire");
+        if (!pay(p, price, cur)) {
+            return;
+        }
+        ItemStack now = p.getInventory().getItemInMainHand();
+        poison.apply(now);
+        p.getInventory().setItemInMainHand(now);
+        send(p, "enchanted", "enchant", file.yaml().getString("poison.display", "Яд"), "level", "", "price", String.valueOf(price),
+                "currency", money(cur));
+        Fx.sound(p, file.yaml().getString("sounds.enchant"));
+        render(p, h);
     }
 
     private void renderBooks(Player p, Holder h) {
@@ -451,8 +507,8 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
             render(p, h);
             return;
         }
-        int price = file.yaml().getInt("drill.price", 128);
-        String cur = file.yaml().getString("drill.currency", currency());
+        int price = file.yaml().getInt("drill.price", 5);
+        String cur = file.yaml().getString("drill.currency", SAPPHIRE);
         if (!pay(p, price, cur)) {
             return;
         }
@@ -472,8 +528,8 @@ public final class CharkaModule implements Module, TabExecutor, Listener {
             render(p, h);
             return;
         }
-        int price = file.yaml().getInt("autorepair.price", 256);
-        String cur = file.yaml().getString("autorepair.currency", currency());
+        int price = file.yaml().getInt("autorepair.price", 3);
+        String cur = file.yaml().getString("autorepair.currency", SAPPHIRE);
         if (!pay(p, price, cur)) {
             return;
         }
