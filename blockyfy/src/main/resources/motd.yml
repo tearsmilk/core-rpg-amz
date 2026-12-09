@@ -13,14 +13,14 @@ motds:
     line2: "<gray>Сейчас играют</gray> <#7CFC00><bold><online></bold></#7CFC00> <gray>- залетай!</gray>"
 
 hover:
-  - "<gradient:#55ff55:#00aa00><bold>BLOCKYFY</bold></gradient>"
+  - "<green><bold>BLOCKYFY</bold></green> <dark_gray>|</dark_gray> <gold>Магазин за блоки</gold>"
   - ""
-  - "<gray>⛏ Копай блоки в</gray> <white>7 шахтах</white>"
-  - "<gray>⬆ Прокачивай</gray> <white>20 уровней</white>"
-  - "<gray>✦ Меняй коины на</gray> <aqua>сапфиры</aqua>"
-  - "<gray>⚔ Сражайся на</gray> <red>арене</red>"
+  - "<dark_gray>•</dark_gray> <gray>Копай блоки в</gray> <white>7 шахтах</white>"
+  - "<dark_gray>•</dark_gray> <gray>Прокачивай</gray> <white>20 уровней</white>"
+  - "<dark_gray>•</dark_gray> <gray>Меняй коины на</gray> <aqua>сапфиры</aqua>"
+  - "<dark_gray>•</dark_gray> <gray>Сражайся на</gray> <red>арене</red>"
   - ""
-  - "<gray>Онлайн:</gray> <#7CFC00><online></#7CFC00><dark_gray>/</dark_gray><white><max></white>"
+  - "<gray>Онлайн:</gray> <green><online></green><dark_gray>/</dark_gray><white><max></white>"
 
 version:
   enabled: false

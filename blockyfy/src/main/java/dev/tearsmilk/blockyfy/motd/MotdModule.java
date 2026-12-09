@@ -23,6 +23,9 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class MotdModule implements Module, Listener {
 
+    private static final net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer LEGACY =
+            net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.builder().character('§').build();
+
     private record Entry(String first, String second) {
     }
 
@@ -109,15 +112,13 @@ public final class MotdModule implements Module, Listener {
         if (!hover.isEmpty()) {
             e.getListedPlayers().clear();
             for (String line : hover) {
-                String legacy = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection()
-                        .serialize(Fx.parse(fill(line, e)));
+                String legacy = LEGACY.serialize(Fx.parse(fill(line, e)));
                 e.getListedPlayers().add(new PaperServerListPingEvent.ListedPlayerInfo(legacy, UUID.randomUUID()));
             }
         }
         ConfigurationSection v = file.yaml().getConfigurationSection("version");
         if (v != null && v.getBoolean("enabled", false)) {
-            e.setVersion(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection()
-                    .serialize(Fx.parse(fill(v.getString("text", ""), e))));
+            e.setVersion(LEGACY.serialize(Fx.parse(fill(v.getString("text", ""), e))));
         }
     }
 }

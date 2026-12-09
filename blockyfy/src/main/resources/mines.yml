@@ -12,6 +12,7 @@ settings:
   auto-pickup: true
   auto-pickup-everywhere: false
   no-gravity: true
+  no-suffocation: true
   self-drop: [REINFORCED_DEEPSLATE]
 
 presets:

@@ -1324,4 +1324,16 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSuffocate(org.bukkit.event.entity.EntityDamageEvent e) {
+        if (e.getCause() != org.bukkit.event.entity.EntityDamageEvent.DamageCause.SUFFOCATION || !(e.getEntity() instanceof Player)) {
+            return;
+        }
+        Player p = (Player) e.getEntity();
+        if (file.yaml().getBoolean("settings.no-suffocation", true) && (mineAt(p.getLocation()) != null || mineAt(p.getEyeLocation()) != null)) {
+            e.setCancelled(true);
+        }
+    }
+
 }
