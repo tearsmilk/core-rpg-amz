@@ -120,6 +120,26 @@ profiles:
     trades:
       - {in: "coin.ore:32", out: "sapphire:1"}
       - {in: "coin.hard:8", out: "sapphire:1"}
+  coinex:
+    name: "<gradient:#FFD447:#4FC3F7><bold>Обменщик Тимофей</bold></gradient>"
+    title: "<#FFD447>Обмен коинов между локациями</#FFD447>"
+    profession: cartographer
+    type: savanna
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin:4", out: "coin.heart:1"}
+      - {in: "coin.heart:1", out: "coin:3"}
+      - {in: "coin.heart:4", out: "coin.carrot:1"}
+      - {in: "coin.carrot:1", out: "coin.heart:3"}
+      - {in: "coin.carrot:4", out: "coin.wool:1"}
+      - {in: "coin.wool:1", out: "coin.carrot:3"}
+      - {in: "coin.wool:4", out: "coin.sand:1"}
+      - {in: "coin.sand:1", out: "coin.wool:3"}
+      - {in: "coin.sand:4", out: "coin.ore:1"}
+      - {in: "coin.ore:1", out: "coin.sand:3"}
+      - {in: "coin.ore:4", out: "coin.hard:1"}
+      - {in: "coin.hard:1", out: "coin.ore:3"}
   supply:
     name: "<gradient:#B2FF59:#43A047><bold>Снабженец Макар</bold></gradient>"
     title: "<#7CFC00>Еда и расходники</#7CFC00>"
