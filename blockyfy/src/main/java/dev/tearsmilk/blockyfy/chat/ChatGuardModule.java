@@ -8,26 +8,19 @@ import dev.tearsmilk.blockyfy.economy.Lang;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public final class ChatGuardModule implements Module, TabExecutor, Listener {
+public final class ChatGuardModule implements Module, Listener {
 
     private static final class Streak {
         String last = "";
@@ -54,7 +47,6 @@ public final class ChatGuardModule implements Module, TabExecutor, Listener {
         file = new ConfigFile(plugin, "chat.yml");
         lang = new Lang(plugin, file);
         Bukkit.getPluginManager().registerEvents(this, plugin);
-        plugin.bind("unmute", this);
     }
 
     @Override
@@ -147,46 +139,8 @@ public final class ChatGuardModule implements Module, TabExecutor, Listener {
         streaks.remove(e.getPlayer().getUniqueId());
     }
 
-    @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
-        if (!sender.hasPermission("blockyfy.chat.unmute")) {
-            lang.noPermission(sender);
-            return true;
-        }
-        if (args.length < 1) {
-            lang.send(sender, "usage-unmute");
-            return true;
-        }
-        Player online = Bukkit.getPlayerExact(args[0]);
-        OfflinePlayer t = online != null ? online : Bukkit.getOfflinePlayerIfCached(args[0]);
-        if (t == null) {
-            lang.playerNotFound(sender, args[0]);
-            return true;
-        }
-        if (mutes.remove(t.getUniqueId()) == null) {
-            lang.fail(sender, "not-muted", "player", String.valueOf(t.getName()));
-            return true;
-        }
-        streaks.remove(t.getUniqueId());
-        lang.ok(sender, "unmuted", "player", String.valueOf(t.getName()));
-        if (online != null && online != sender) {
-            lang.ok(online, "unmuted-you");
-        }
-        return true;
-    }
-
-    @Override
-    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, String @NotNull [] args) {
-        if (args.length == 1 && sender.hasPermission("blockyfy.chat.unmute")) {
-            List<String> names = new ArrayList<>();
-            for (UUID id : mutes.keySet()) {
-                OfflinePlayer o = Bukkit.getOfflinePlayer(id);
-                if (o.getName() != null && left(id) > 0) {
-                    names.add(o.getName());
-                }
-            }
-            return Lang.filter(names, args[0]);
-        }
-        return List.of();
+    public boolean clearMute(UUID id) {
+        streaks.remove(id);
+        return mutes.remove(id) != null;
     }
 }

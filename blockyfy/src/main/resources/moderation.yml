@@ -1,0 +1,90 @@
+settings:
+  broadcast: true
+  default-reason: "Нарушение правил"
+  default-mute: 1h
+  default-ban: 1d
+  max-mute: 7d
+  max-ban: 30d
+  warn-limit: 3
+  warn-expire: 7d
+  warn-action: mute
+  warn-action-time: 1h
+  report-cooldown: 60s
+  report-max-reason: 120
+  mute-blocked-commands: [msg, tell, w, m, r, reply, me, bc, broadcast, report]
+
+gui:
+  name: "<#FF5C5C><bold>Репорт #<id></bold></#FF5C5C> <dark_gray>-</dark_gray> <white><player></white>"
+  lore:
+    - "<gray>ЛКМ - телепорт к игроку в ванише</gray>"
+    - ""
+    - "<gray>Игрок: <white><player></white> <status></gray>"
+    - "<gray>Причина: <white><reason></white></gray>"
+    - "<gray>Отправил: <white><reporter></white></gray>"
+    - "<gray>Когда: <white><ago></white> назад</gray>"
+    - ""
+    - "<#7CFC00>ЛКМ</#7CFC00> <gray>- тп,</gray> <#FF5C5C>ПКМ</#FF5C5C> <gray>- закрыть с подтверждением в чате</gray>"
+  info-lore:
+    - "<gray>Нажми, чтобы обновить список</gray>"
+
+sounds:
+  success: "entity.experience_orb.pickup"
+  fail: "entity.villager.no"
+  report: "block.note_block.bell"
+  click: "ui.button.click"
+
+messages:
+  forever: "навсегда"
+  self: "<prefix><red>Нельзя наказать самого себя.</red>"
+  exempt: "<prefix><red>Игрока <white><player></white> нельзя наказать.</red>"
+  db-error: "<prefix><red>Ошибка базы данных, попробуй еще раз.</red>"
+  usage-warn: "<prefix><gray>Использование: <white>/warn <ник> [причина]</white></gray>"
+  usage-unwarn: "<prefix><gray>Использование: <white>/unwarn <ник></white></gray>"
+  usage-mute: "<prefix><gray>Использование: <white>/mute <ник> [время] [причина]</white>, время: 30m, 1h, 1d</gray>"
+  usage-unmute: "<prefix><gray>Использование: <white>/unmute <ник></white></gray>"
+  usage-ban: "<prefix><gray>Использование: <white>/ban <ник> [время] [причина]</white>, время: 1h, 1d, 7d</gray>"
+  usage-unban: "<prefix><gray>Использование: <white>/unban <ник></white></gray>"
+  usage-report: "<prefix><gray>Использование: <white>/report <ник> <причина></white></gray>"
+  broadcast-ban: "<prefix><#FF5C5C><bold>Бан</bold></#FF5C5C> <dark_gray>|</dark_gray> <white><player></white> <gray>на <white><time></white>, выдал <white><by></white>. Причина: <white><reason></white></gray>"
+  broadcast-mute: "<prefix><#FFB347><bold>Мут</bold></#FFB347> <dark_gray>|</dark_gray> <white><player></white> <gray>на <white><time></white>, выдал <white><by></white>. Причина: <white><reason></white></gray>"
+  broadcast-warn: "<prefix><#FFD447><bold>Варн</bold></#FFD447> <dark_gray>|</dark_gray> <white><player></white> <gray>(<white><count>/<limit></white>), выдал <white><by></white>. Причина: <white><reason></white></gray>"
+  ban-screen: "<gradient:#FF4E50:#F9D423><bold>Ты забанен</bold></gradient>\n\n<gray>Причина: <white><reason></white></gray>\n<gray>Выдал: <white><by></white></gray>\n<gray>Осталось: <white><time></white></gray>"
+  muted: "<prefix><red>У тебя мут, осталось <white><time></white>. Причина: <white><reason></white></red>"
+  muted-you: "<prefix><red>Тебе выдали мут на <white><time></white>. Выдал: <white><by></white>. Причина: <white><reason></white></red>"
+  warned-you: "<prefix><#FFD447>Тебе выдали предупреждение <white><count>/<limit></white>. Выдал: <white><by></white>. Причина: <white><reason></white></#FFD447>"
+  warn-limit-reason: "Набрано <limit> предупреждений"
+  not-muted: "<prefix><red>У <white><player></white> нет мута.</red>"
+  unmuted: "<prefix><green>Мут с <white><player></white> снят.</green>"
+  unmuted-you: "<prefix><green>С тебя сняли мут.</green>"
+  not-banned: "<prefix><red><white><player></white> не забанен.</red>"
+  unbanned: "<prefix><green><white><player></white> разбанен.</green>"
+  not-warned: "<prefix><red>У <white><player></white> нет предупреждений.</red>"
+  unwarned: "<prefix><green>Снято последнее предупреждение с <white><player></white>, осталось: <white><count></white>.</green>"
+  unwarned-you: "<prefix><green>С тебя сняли предупреждение, осталось: <white><count></white>.</green>"
+  vanish-on: "<prefix><#9AD0FF>Ваниш включен: тебя не видно в игре и в табе.</#9AD0FF>"
+  vanish-off: "<prefix><gray>Ваниш выключен: тебя снова видно.</gray>"
+  vanish-on-other: "<prefix><gray>Ваниш для <white><player></white> включен.</gray>"
+  vanish-off-other: "<prefix><gray>Ваниш для <white><player></white> выключен.</gray>"
+  vanish-still: "<prefix><#9AD0FF>Ты зашел в ванише, тебя никто не видит. Выключить: <white>/vanish</white></#9AD0FF>"
+  gamemode-survival: "выживание"
+  gamemode-spectator: "наблюдатель"
+  gamemode-set: "<prefix><gray>Режим игры: <white><mode></white>.</gray>"
+  gamemode-set-other: "<prefix><gray>Режим игры <white><player></white>: <white><mode></white>.</gray>"
+  report-self: "<prefix><red>Нельзя отправить репорт на самого себя.</red>"
+  report-cooldown: "<prefix><red>Следующий репорт можно отправить через <white><time></white>.</red>"
+  report-sent: "<prefix><green>Репорт на <white><player></white> отправлен, модераторы его рассмотрят.</green>"
+  report-staff: "<prefix><#FF5C5C>Новый репорт</#FF5C5C> <dark_gray>|</dark_gray> <white><reporter></white> <gray>на</gray> <white><player></white><gray>: <white><reason></white></gray> <click:run_command:'/reports'><hover:show_text:'<gray>Открыть репорты</gray>'><#7CFC00>[Открыть]</#7CFC00></hover></click>"
+  reports-pending: "<prefix><gray>Открытых репортов: <white><count></white>.</gray> <click:run_command:'/reports'><#7CFC00>[Открыть]</#7CFC00></click>"
+  report-not-found: "<prefix><red>Репорт не найден или уже закрыт.</red>"
+  report-close-confirm: "<prefix><gray>Закрыть репорт <white>#<id></white>?</gray> <click:run_command:'/reports close <id>'><hover:show_text:'<gray>Закрыть</gray>'><#7CFC00>[Да, закрыть]</#7CFC00></hover></click> <click:run_command:'/reports cancel'><#FF5C5C>[Отмена]</#FF5C5C></click>"
+  report-close-cancelled: "<prefix><gray>Закрытие отменено.</gray>"
+  report-closed: "<prefix><green>Репорт <white>#<id></white> закрыт.</green>"
+  report-target-offline: "<prefix><red><white><player></white> сейчас не в сети.</red>"
+  report-teleported: "<prefix><gray>Ты у игрока <white><player></white> в ванише.</gray>"
+  gui-title: "<dark_gray>Репорты (<count>) <page>/<pages></dark_gray>"
+  gui-online: "<green>(в сети)</green>"
+  gui-offline: "<red>(не в сети)</red>"
+  gui-empty: "<green>Открытых репортов нет</green>"
+  gui-prev: "<gray>Назад</gray>"
+  gui-next: "<gray>Вперед</gray>"
+  gui-info: "<white>Открытых репортов: <count></white>"
