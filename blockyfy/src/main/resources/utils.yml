@@ -15,7 +15,17 @@ trash:
   open-sound: "block.barrel.open 0.8 1"
   sound: "block.lava.extinguish 0.6 1.4"
 
+clear-items:
+  enabled: true
+  interval: 10m
+  warn-seconds: [5]
+  warn-sound: "block.note_block.pling 0.8 1.2"
+  keep-coins: true
+  worlds: []
+
 messages:
+  clear-warn: "<prefix><#FFB347>Предметы на земле будут удалены через <white><time></white> сек.</#FFB347>"
+  clear-done: "<prefix><gray>Очистка мира: удалено предметов на земле: <white><count></white>.</gray>"
   trash-done: "<prefix><gray>Удалено предметов: <white><count></white>.</gray>"
   bc-usage: "<prefix><red>Использование: <white>/bc <сообщение></white></red>"
   bc-no-permission: "<prefix><red>Объявления доступны с привилегии <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><red>. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"

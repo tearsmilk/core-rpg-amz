@@ -41,6 +41,8 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
     private final Map<UUID, Long> bcUsed = new HashMap<>();
     private ConfigFile file;
     private Lang lang;
+    private org.bukkit.scheduler.BukkitTask clearTask;
+    private long clearLeft;
 
     public UtilModule(BlockyfyPlugin plugin) {
         this.plugin = plugin;
@@ -59,16 +61,22 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
         plugin.bind("mobkill", this);
         plugin.bind("trash", this);
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        startClear();
     }
 
     @Override
     public void reload() {
         file.load();
+        startClear();
     }
 
     @Override
     public void disable() {
         org.bukkit.event.HandlerList.unregisterAll(this);
+        if (clearTask != null) {
+            clearTask.cancel();
+            clearTask = null;
+        }
     }
 
     @Override
@@ -212,6 +220,61 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
             lang.ok(p, "trash-done", "count", String.valueOf(n));
             Fx.sound(p, file.yaml().getString("trash.sound"));
         }
+    }
+
+
+    private long clearInterval() {
+        return Math.max(30, Durations.parseSeconds(file.yaml().getString("clear-items.interval", "10m")));
+    }
+
+    private void startClear() {
+        if (clearTask != null) {
+            clearTask.cancel();
+            clearTask = null;
+        }
+        if (!file.yaml().getBoolean("clear-items.enabled", true)) {
+            return;
+        }
+        clearLeft = clearInterval();
+        clearTask = Bukkit.getScheduler().runTaskTimer(plugin, this::clearTick, 20L, 20L);
+    }
+
+    private void clearTick() {
+        clearLeft--;
+        if (clearLeft <= 0) {
+            int n = clearItems();
+            Bukkit.broadcast(lang.get("clear-done", "count", String.valueOf(n)));
+            clearLeft = clearInterval();
+            return;
+        }
+        if (file.yaml().getLongList("clear-items.warn-seconds").contains(clearLeft)) {
+            Bukkit.broadcast(lang.get("clear-warn", "time", String.valueOf(clearLeft)));
+            String snd = file.yaml().getString("clear-items.warn-sound");
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                Fx.sound(p, snd);
+            }
+        }
+    }
+
+    private int clearItems() {
+        boolean keepCoins = file.yaml().getBoolean("clear-items.keep-coins", true);
+        List<String> worlds = file.yaml().getStringList("clear-items.worlds");
+        dev.tearsmilk.blockyfy.economy.EconomyModule eco = plugin.module(dev.tearsmilk.blockyfy.economy.EconomyModule.class);
+        int n = 0;
+        for (World w : Bukkit.getWorlds()) {
+            if (!worlds.isEmpty() && !worlds.contains(w.getName())) {
+                continue;
+            }
+            for (org.bukkit.entity.Item it : w.getEntitiesByClass(org.bukkit.entity.Item.class)) {
+                if (keepCoins && eco != null && (eco.isCoin(it.getItemStack())
+                        || (eco.sapphires() != null && eco.sapphires().isToken(it.getItemStack())))) {
+                    continue;
+                }
+                n += it.getItemStack().getAmount();
+                it.remove();
+            }
+        }
+        return n;
     }
 
 }
