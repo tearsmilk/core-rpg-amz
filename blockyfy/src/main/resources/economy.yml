@@ -6,8 +6,8 @@ currencies:
     display: "<#FFD447>Подсолнух</#FFD447>"
     name: "<gradient:#FFE259:#FFA751><bold>Подсолнух</bold></gradient>"
     lore:
-      - "<gray>Валюта первой локации <white>(земля)</white>.</gray>"
-      - "<gray>Обменивается у Менялы на коины.</gray>"
+      - "<gray>Валюта 1-й локации <white>(земля)</white>.</gray>"
+      - "<gray>Еда, кольчуга, каменное оружие, первая кирка.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -16,8 +16,8 @@ currencies:
     display: "<#4FC3F7>Сердце моря</#4FC3F7>"
     name: "<gradient:#4FC3F7:#1E88E5><bold>Сердце моря</bold></gradient>"
     lore:
-      - "<gray>Валюта второй локации <white>(камень)</white>.</gray>"
-      - "<gray>Обменивается у Менялы на коины.</gray>"
+      - "<gray>Валюта 2-й локации <white>(камень)</white>.</gray>"
+      - "<gray>Железо, лук, первые зелья, первая мотыга.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -26,41 +26,56 @@ currencies:
     display: "<#FF9F43>Морковка</#FF9F43>"
     name: "<gradient:#FFB347:#FF7F11><bold>Морковка</bold></gradient>"
     lore:
-      - "<gray>Валюта третьей локации <white>(шерсть)</white>.</gray>"
-      - "<gray>Обменивается у Менялы на коины.</gray>"
+      - "<gray>Валюта 3-й локации <white>(ферма)</white>.</gray>"
+      - "<gray>Зачарованное железо, яблоки, первые ножницы.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
-  armor:
-    material: AMETHYST_SHARD
-    display: "<#B388FF>Коин брони</#B388FF>"
-    name: "<gradient:#B388FF:#7C4DFF><bold>Коин брони</bold></gradient>"
+  wool:
+    material: STRING
+    display: "<#F0ABFC>Клубок</#F0ABFC>"
+    name: "<gradient:#F0ABFC:#A78BFA><bold>Клубок</bold></gradient>"
     lore:
-      - "<gray>Меняла: <#FFD447>1 подсолнух</#FFD447> + <#4FC3F7>1 сердце моря</#4FC3F7>.</gray>"
-      - "<gray>Тратится у Бронника.</gray>"
+      - "<gray>Валюта 4-й локации <white>(шерсть)</white>.</gray>"
+      - "<gray>Алмазная броня и оружие, первая алмазная лопата.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
-  weapon:
-    material: ECHO_SHARD
-    display: "<#FF5C5C>Коин оружия</#FF5C5C>"
-    name: "<gradient:#FF8A80:#E53935><bold>Коин оружия</bold></gradient>"
+  sand:
+    material: GOLD_NUGGET
+    display: "<#F4D58D>Песчинка</#F4D58D>"
+    name: "<gradient:#F4D58D:#D9A441><bold>Песчинка</bold></gradient>"
     lore:
-      - "<gray>Меняла: <#4FC3F7>1 сердце моря</#4FC3F7> + <#FF9F43>1 морковка</#FF9F43>.</gray>"
-      - "<gray>Тратится у Оружейника.</gray>"
+      - "<gray>Валюта 5-й локации <white>(песок)</white>.</gray>"
+      - "<gray>Алмаз с чарами, тотемы, первая алмазная кирка.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
-  supply:
-    material: NAUTILUS_SHELL
-    display: "<#7CFC00>Коин расходников</#7CFC00>"
-    name: "<gradient:#B2FF59:#43A047><bold>Коин расходников</bold></gradient>"
+  ore:
+    material: PRISMARINE_CRYSTALS
+    display: "<#7DD3FC>Кристалл</#7DD3FC>"
+    name: "<gradient:#7DD3FC:#2563EB><bold>Кристалл</bold></gradient>"
     lore:
-      - "<gray>Меняла: <#FFD447>1 подсолнух</#FFD447> + <#FF9F43>1 морковка</#FF9F43>.</gray>"
-      - "<gray>Элитры, фейерверки, еда и зелья у Снабженца.</gray>"
+      - "<gray>Валюта 6-й локации <white>(руда)</white>.</gray>"
+      - "<gray>Броня стража, элитры, меняется на сапфиры.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
+  hard:
+    material: NETHERITE_SCRAP
+    display: "<#B388FF>Осколок</#B388FF>"
+    name: "<gradient:#B388FF:#3B2F3F><bold>Осколок</bold></gradient>"
+    lore:
+      - "<gray>Валюта 7-й локации <white>(прочные блоки)</white>.</gray>"
+      - "<gray>Незеритовая броня и оружие с чарами.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
+
+legacy:
+  armor: [sun, heart]
+  weapon: [heart, carrot]
+  supply: [sun, carrot]
 
 sounds:
   success: "minecraft:entity.experience_orb.pickup"
@@ -78,6 +93,7 @@ sapphires:
       - "<gray>Сразу зачисляется на баланс: <white>/sapphires</white>"
 
 messages:
+  legacy-converted: "<prefix><gray>Старые коины брони, оружия и расходников убраны. Вместо <white><old></white> шт. выдано по столько же коинов, из которых они были сделаны.</gray>"
   balance: "<prefix><gray>Твои валюты:</gray><newline><balances>"
   balance-line: " <dark_gray>•</dark_gray> <currency><gray>: <white><amount></white>"
   balance-other: "<prefix><gray>Валюты <white><player></white>:</gray><newline><balances>"

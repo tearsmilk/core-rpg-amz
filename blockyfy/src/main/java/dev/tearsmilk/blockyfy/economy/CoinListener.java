@@ -18,6 +18,9 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 
 final class CoinListener implements Listener {
 
@@ -107,4 +110,18 @@ final class CoinListener implements Listener {
             }
         }
     }
+
+    @EventHandler
+    void onJoinLegacy(PlayerJoinEvent e) {
+        eco.convertLegacy(e.getPlayer().getInventory(), e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    void onOpenLegacy(InventoryOpenEvent e) {
+        if (e.getPlayer() instanceof Player p) {
+            eco.convertLegacy(e.getInventory(), p);
+            eco.convertLegacy(p.getInventory(), p);
+        }
+    }
+
 }
