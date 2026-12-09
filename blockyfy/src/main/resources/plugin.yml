@@ -95,6 +95,9 @@ commands:
   ah:
     description: Аукцион за сапфиры
     aliases: [auction, auc]
+  we:
+    description: Редактирование мира и схематики
+    aliases: [worldedit, bwe]
   skin:
     description: Скины
     aliases: [skins]
@@ -128,6 +131,7 @@ permissions:
       blockyfy.chat.bypass: true
       blockyfy.trader: true
       blockyfy.skin.other: true
+      blockyfy.we: true
       blockyfy.skin.bypass: true
       blockyfy.warp.delay.bypass: true
       blockyfy.chat.format: true
@@ -141,6 +145,10 @@ permissions:
     default: true
   blockyfy.skin:
     default: true
+  blockyfy.we:
+    default: op
+  blockyfy.we.unlimited:
+    default: false
   blockyfy.skin.url:
     default: true
   blockyfy.level:
