@@ -11,6 +11,7 @@ settings:
   default-preset: stone
   auto-pickup: true
   auto-pickup-everywhere: false
+  no-gravity: true
   self-drop: [REINFORCED_DEEPSLATE]
 
 presets:

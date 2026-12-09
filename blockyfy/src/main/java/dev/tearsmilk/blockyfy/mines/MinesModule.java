@@ -1313,4 +1313,15 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             }
         }
     }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFall(org.bukkit.event.entity.EntityChangeBlockEvent e) {
+        if (!(e.getEntity() instanceof org.bukkit.entity.FallingBlock) || e.getTo() != Material.AIR) {
+            return;
+        }
+        if (file.yaml().getBoolean("settings.no-gravity", true) && mineAt(e.getBlock().getLocation()) != null) {
+            e.setCancelled(true);
+        }
+    }
+
 }
