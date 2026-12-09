@@ -95,6 +95,9 @@ commands:
   ah:
     description: Аукцион за сапфиры
     aliases: [auction, auc]
+  skin:
+    description: Скины
+    aliases: [skins]
   trader:
     description: Торговцы
     aliases: [traders]
@@ -124,6 +127,8 @@ permissions:
       blockyfy.chat.unmute: true
       blockyfy.chat.bypass: true
       blockyfy.trader: true
+      blockyfy.skin.other: true
+      blockyfy.skin.bypass: true
       blockyfy.warp.delay.bypass: true
       blockyfy.chat.format: true
   blockyfy.warp:
@@ -133,6 +138,10 @@ permissions:
   blockyfy.ec:
     default: false
   blockyfy.charka:
+    default: true
+  blockyfy.skin:
+    default: true
+  blockyfy.skin.url:
     default: true
   blockyfy.level:
     default: true
