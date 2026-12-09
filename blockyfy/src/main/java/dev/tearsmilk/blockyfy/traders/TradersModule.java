@@ -263,6 +263,14 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         if (s.glint()) {
             meta.setEnchantmentGlintOverride(true);
         }
+        if (!s.only().isEmpty()) {
+            for (String b : s.only()) {
+                if (Material.matchMaterial(b) == null) {
+                    throw new IllegalArgumentException("only: неизвестный блок " + b);
+                }
+            }
+            meta.getPersistentDataContainer().set(onlyKey(), org.bukkit.persistence.PersistentDataType.STRING, String.join(",", s.only()));
+        }
         i.setItemMeta(meta);
         return i;
     }
@@ -941,4 +949,29 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         }
         return List.of();
     }
+
+    private org.bukkit.NamespacedKey onlyKey() {
+        return new org.bukkit.NamespacedKey(plugin, "tool_only");
+    }
+
+    @EventHandler(priority = org.bukkit.event.EventPriority.LOW, ignoreCancelled = true)
+    public void onOnlyBreak(org.bukkit.event.block.BlockBreakEvent e) {
+        ItemStack tool = e.getPlayer().getInventory().getItemInMainHand();
+        if (!tool.hasItemMeta()) {
+            return;
+        }
+        String only = tool.getItemMeta().getPersistentDataContainer().get(onlyKey(), org.bukkit.persistence.PersistentDataType.STRING);
+        if (only == null || only.isEmpty()) {
+            return;
+        }
+        String type = e.getBlock().getType().name();
+        for (String b : only.split(",")) {
+            if (b.equals(type)) {
+                return;
+            }
+        }
+        e.setCancelled(true);
+        lang.actionbar(e.getPlayer(), "only-break");
+    }
+
 }

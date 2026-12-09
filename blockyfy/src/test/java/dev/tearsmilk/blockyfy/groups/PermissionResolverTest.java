@@ -104,11 +104,12 @@ class PermissionResolverTest {
             gs.put(k, GroupDef.of(k, y.getConfigurationSection("groups." + k)));
         }
         assertTrue(gs.containsKey(y.getString("default-group")));
-        Map<String, Boolean> legend = PermissionResolver.resolve(gs, List.of("default", "legend"));
+        Map<String, Boolean> legend = PermissionResolver.resolve(gs, List.of("default", "block"));
         assertTrue(legend.get("blockyfy.warp.delay.bypass"));
         assertTrue(legend.get("blockyfy.chat.format"));
         assertTrue(legend.get("blockyfy.join.announce"));
         assertTrue(legend.get("blockyfy.ec"));
+        assertTrue(legend.get("blockyfy.bc"));
         Map<String, Boolean> admin = PermissionResolver.resolve(gs, List.of("default", "admin"));
         assertTrue(admin.get("*"));
         assertEquals("admin", PermissionResolver.primary(gs, List.of("default", "vip", "admin"), "default").name());

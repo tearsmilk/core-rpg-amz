@@ -242,17 +242,17 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin:2"
-        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
       - in: "coin:4"
-        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
       - in: "coin:12"
-        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
       - in: "coin:16"
-        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
       - in: "coin:40"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
       - in: ["coin:64", "coin:64"]
-        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
+        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
   pickaxes:
     name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
     title: "<#4FC3F7>Кирки за сердца моря</#4FC3F7>"
@@ -320,13 +320,13 @@ profiles:
     look-at-player: true
     trades:
       - in: "coin.wool:8"
-        out: {material: iron_shovel, name: "<white>Железная лопата <#F4D58D>IV</#F4D58D></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+        out: {material: iron_shovel, name: "<white>Железная лопата <#F4D58D>IV</#F4D58D></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
       - in: "coin.sand:24"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>IV</#F4D58D></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>IV</#F4D58D></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
       - in: "coin.sand:40"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>V</#F4D58D></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}}
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>V</#F4D58D></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 3}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
       - in: ["coin.sand:64", "coin.sand:32"]
-        out: {material: netherite_shovel, name: "<gradient:#F4D58D:#3B2F3F><bold>Незеритовая лопата VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}}
+        out: {material: netherite_shovel, name: "<gradient:#F4D58D:#3B2F3F><bold>Незеритовая лопата VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 3}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
   oretools:
     name: "<gradient:#7DD3FC:#2563EB><bold>Рудознатец Прокоп</bold></gradient>"
     title: "<#7DD3FC>Кирки за кристаллы</#7DD3FC>"
@@ -411,4 +411,5 @@ messages:
   list-entry: " <dark_gray>•</dark_gray> <#FFD36E><id></#FFD36E> <gray>профиль <white><profile></white>, <world> <x> <y> <z> <dark_gray>[<status>]</dark_gray></gray>"
   list-empty: "<prefix><gray>Торговцев пока нет.</gray>"
   profiles: "<prefix><gray>Профили: <white><profiles></white></gray>"
+  only-break: "<red>Этим инструментом такое не вскопать</red>"
   no-trades: "<prefix><red>У этого торговца сейчас нет товаров.</red>"

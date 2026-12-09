@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 
 public record ItemSpec(boolean coin, String material, int amount, String name, List<String> lore, Map<String, Integer> enchants,
-                       String potion, boolean unbreakable, boolean glint, String currency) {
+                       String potion, boolean unbreakable, boolean glint, String currency, List<String> only) {
 
     public static ItemSpec parse(Object o) {
         if (o == null) {
@@ -58,7 +58,7 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
                 throw new IllegalArgumentException("неверная валюта: " + raw);
             }
         }
-        return new ItemSpec(coin, coin ? "sunflower" : mat, amount, null, List.of(), Map.of(), null, false, false, currency);
+        return new ItemSpec(coin, coin ? "sunflower" : mat, amount, null, List.of(), Map.of(), null, false, false, currency, List.of());
     }
 
     static ItemSpec parseMap(Map<?, ?> m) {
@@ -109,7 +109,18 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
         String potion = m.get("potion") == null ? null : key(String.valueOf(m.get("potion")));
         boolean unbreakable = Boolean.parseBoolean(String.valueOf(m.get("unbreakable")));
         boolean glint = Boolean.parseBoolean(String.valueOf(m.get("glint")));
-        return new ItemSpec(base.coin(), base.material(), amount, name, List.copyOf(lore), Map.copyOf(ench), potion, unbreakable, glint, base.currency());
+        List<String> only = new ArrayList<>();
+        Object o = m.get("only");
+        if (o instanceof List<?> ol) {
+            for (Object x : ol) {
+                only.add(String.valueOf(x).trim().toUpperCase(java.util.Locale.ROOT));
+            }
+        } else if (o != null) {
+            for (String x : String.valueOf(o).split(",")) {
+                only.add(x.trim().toUpperCase(java.util.Locale.ROOT));
+            }
+        }
+        return new ItemSpec(base.coin(), base.material(), amount, name, List.copyOf(lore), Map.copyOf(ench), potion, unbreakable, glint, base.currency(), List.copyOf(only));
     }
 
     private static String key(String s) {
