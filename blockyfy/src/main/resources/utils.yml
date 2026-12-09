@@ -1,0 +1,17 @@
+bc:
+  cooldown: 5m
+  max-length: 200
+  console-name: "Сервер"
+  sound: "block.note_block.chime 1 1.2"
+  format:
+    - ""
+    - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient> <dark_gray>|</dark_gray> <gprefix><white><author></white>"
+    - " <#FFE9A8><message></#FFE9A8>"
+    - ""
+
+messages:
+  bc-usage: "<prefix><red>Использование: <white>/bc <сообщение></white></red>"
+  bc-no-permission: "<prefix><red>Объявления доступны с привилегии <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><red>. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"
+  bc-cooldown: "<prefix><red>Следующее объявление через <white><time></white>.</red>"
+  mobkill-usage: "<prefix><red>Использование: <white>/mobkill all</white> или <white>/mobkill <радиус></white></red>"
+  mobkill-done: "<prefix><green>Убрано мобов: <white><count></white>. Жители и прирученные не тронуты.</green>"

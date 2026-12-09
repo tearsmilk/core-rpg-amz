@@ -45,6 +45,7 @@ groups:
     permissions:
       - blockyfy.chat.format
       - blockyfy.kit.horu
+      - blockyfy.bc
   block:
     display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
     prefix: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> "
