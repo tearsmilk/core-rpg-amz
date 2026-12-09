@@ -261,7 +261,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.heart:2"
+      - in: "coin:2"
         out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.heart:4"
         out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
@@ -281,7 +281,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.carrot:2"
+      - in: "coin.heart:2"
         out: {material: wooden_hoe, name: "<#C8A26B>Деревянная мотыга</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
       - in: "coin.carrot:4"
         out: {material: stone_hoe, name: "<gray>Каменная мотыга</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
@@ -301,7 +301,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.wool:3"
+      - in: "coin.carrot:3"
         out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1, unbreaking: 3}}
       - in: "coin.wool:8"
         out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2, unbreaking: 3}}
@@ -319,7 +319,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.sand:8"
+      - in: "coin.wool:8"
         out: {material: iron_shovel, name: "<white>Железная лопата <#F4D58D>IV</#F4D58D></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
       - in: "coin.sand:24"
         out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>IV</#F4D58D></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
@@ -335,7 +335,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.ore:8"
+      - in: "coin.sand:8"
         out: {material: iron_pickaxe, name: "<white>Железная кирка <#7DD3FC>IV</#7DD3FC></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
       - in: "coin.ore:24"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>IV</#7DD3FC></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 3}}
@@ -363,7 +363,7 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.hard:8"
+      - in: "coin.ore:16"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>"}
       - in: "coin.hard:16"
         out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>IV</white></aqua>", enchants: {efficiency: 4, unbreaking: 3}}
