@@ -29,15 +29,22 @@ presets:
     diorite: 9
     granite: 9
   wool:
-    white_wool: 20
-    light_gray_wool: 10
-    yellow_wool: 10
-    orange_wool: 10
-    red_wool: 10
-    lime_wool: 10
-    light_blue_wool: 10
-    purple_wool: 10
-    pink_wool: 10
+    white_wool: 10
+    light_gray_wool: 6
+    gray_wool: 6
+    black_wool: 6
+    brown_wool: 6
+    red_wool: 6
+    orange_wool: 6
+    yellow_wool: 6
+    lime_wool: 6
+    green_wool: 6
+    cyan_wool: 6
+    light_blue_wool: 6
+    blue_wool: 6
+    purple_wool: 6
+    magenta_wool: 6
+    pink_wool: 6
   sand:
     sand: 70
     red_sand: 30
