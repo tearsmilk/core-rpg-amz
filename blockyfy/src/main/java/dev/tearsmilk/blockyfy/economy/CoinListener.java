@@ -31,6 +31,15 @@ final class CoinListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    void onDrop(org.bukkit.event.player.PlayerDropItemEvent e) {
+        ItemStack it = e.getItemDrop().getItemStack();
+        if (eco.isCoin(it) || (eco.sapphires() != null && eco.sapphires().isToken(it))) {
+            e.setCancelled(true);
+            eco.lang().actionbar(e.getPlayer(), "cannot-drop");
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     void onPlace(BlockPlaceEvent e) {
         if (eco.isCoin(e.getItemInHand())) {
             e.setCancelled(true);

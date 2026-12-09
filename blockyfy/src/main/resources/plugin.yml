@@ -77,6 +77,9 @@ commands:
   bc:
     description: Объявление в чат от твоего имени
     aliases: [broadcast]
+  trash:
+    description: Виртуальная мусорка
+    aliases: [disposal]
   mobkill:
     description: Убрать мобов, кроме жителей и прирученных
     aliases: [killmobs]

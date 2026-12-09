@@ -9,7 +9,14 @@ bc:
     - " <#FFE9A8><message></#FFE9A8>"
     - ""
 
+trash:
+  title: "<gradient:#9CA3AF:#4B5563><bold>Мусорка</bold></gradient> <dark_gray>- удалится</dark_gray>"
+  rows: 6
+  open-sound: "block.barrel.open 0.8 1"
+  sound: "block.lava.extinguish 0.6 1.4"
+
 messages:
+  trash-done: "<prefix><gray>Удалено предметов: <white><count></white>.</gray>"
   bc-usage: "<prefix><red>Использование: <white>/bc <сообщение></white></red>"
   bc-no-permission: "<prefix><red>Объявления доступны с привилегии <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><red>. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"
   bc-cooldown: "<prefix><red>Следующее объявление через <white><time></white>.</red>"

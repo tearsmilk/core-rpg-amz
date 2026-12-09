@@ -26,7 +26,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public final class UtilModule implements Module, TabExecutor {
+public final class UtilModule implements Module, TabExecutor, org.bukkit.event.Listener {
+
+    private static final class Trash implements org.bukkit.inventory.InventoryHolder {
+        org.bukkit.inventory.Inventory inv;
+
+        @Override
+        public @NotNull org.bukkit.inventory.Inventory getInventory() {
+            return inv;
+        }
+    }
 
     private final BlockyfyPlugin plugin;
     private final Map<UUID, Long> bcUsed = new HashMap<>();
@@ -48,6 +57,8 @@ public final class UtilModule implements Module, TabExecutor {
         lang = new Lang(plugin, file);
         plugin.bind("bc", this);
         plugin.bind("mobkill", this);
+        plugin.bind("trash", this);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
     @Override
@@ -57,12 +68,16 @@ public final class UtilModule implements Module, TabExecutor {
 
     @Override
     public void disable() {
+        org.bukkit.event.HandlerList.unregisterAll(this);
     }
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
         if (command.getName().equalsIgnoreCase("bc")) {
             return broadcast(sender, args);
+        }
+        if (command.getName().equalsIgnoreCase("trash")) {
+            return trash(sender);
         }
         return mobkill(sender, args);
     }
@@ -167,4 +182,36 @@ public final class UtilModule implements Module, TabExecutor {
         }
         return List.of();
     }
+
+    private boolean trash(CommandSender sender) {
+        if (!(sender instanceof Player p)) {
+            plugin.texts().send(sender, "only-players");
+            return true;
+        }
+        Trash h = new Trash();
+        int rows = Math.max(1, Math.min(6, file.yaml().getInt("trash.rows", 6)));
+        h.inv = Bukkit.createInventory(h, rows * 9, Fx.parse(file.yaml().getString("trash.title", "Мусорка")));
+        p.openInventory(h.inv);
+        Fx.sound(p, file.yaml().getString("trash.open-sound"));
+        return true;
+    }
+
+    @org.bukkit.event.EventHandler
+    public void onTrashClose(org.bukkit.event.inventory.InventoryCloseEvent e) {
+        if (!(e.getInventory().getHolder() instanceof Trash) || !(e.getPlayer() instanceof Player p)) {
+            return;
+        }
+        int n = 0;
+        for (org.bukkit.inventory.ItemStack it : e.getInventory().getContents()) {
+            if (it != null && !it.getType().isAir()) {
+                n += it.getAmount();
+            }
+        }
+        e.getInventory().clear();
+        if (n > 0) {
+            lang.ok(p, "trash-done", "count", String.valueOf(n));
+            Fx.sound(p, file.yaml().getString("trash.sound"));
+        }
+    }
+
 }

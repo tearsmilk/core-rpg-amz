@@ -93,6 +93,7 @@ sapphires:
       - "<gray>Сразу зачисляется на баланс: <white>/sapphires</white>"
 
 messages:
+  cannot-drop: "<red>Коины нельзя выбрасывать</red>"
   legacy-converted: "<prefix><gray>Старые коины брони, оружия и расходников убраны. Вместо <white><old></white> шт. выдано по столько же коинов, из которых они были сделаны.</gray>"
   balance: "<prefix><gray>Твои валюты:</gray><newline><balances>"
   balance-line: " <dark_gray>•</dark_gray> <currency><gray>: <white><amount></white>"
