@@ -1,10 +1,10 @@
 name: Blockyfy
-version: '${version}'
+version: 'error-404'
 main: dev.tearsmilk.blockyfy.BlockyfyPlugin
 api-version: '1.21'
 author: tearsmilk
 authors: [tearsmilk]
-description: Шахты, торговцы, коины, регионы, группы, меню, таб и скорборд.
+description: Магазин за землю
 load: POSTWORLD
 commands:
   blockyfy:
