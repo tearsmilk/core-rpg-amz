@@ -65,6 +65,7 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         String sessionIp;
         long sessionUntil;
         long lastLogin;
+        boolean premium;
 
         Account(UUID uuid, String name) {
             this.uuid = uuid;
@@ -82,6 +83,9 @@ public final class AuthModule implements Module, TabExecutor, Listener {
     private final Map<UUID, String> captcha = new ConcurrentHashMap<>();
     private final Map<UUID, Integer> captchaFails = new ConcurrentHashMap<>();
     private final java.security.SecureRandom random = new java.security.SecureRandom();
+    private final Set<UUID> premiumJoin = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Long> premiumConfirm = new ConcurrentHashMap<>();
+    private boolean premiumHook;
     private ConfigFile file;
     private Texts texts;
     private boolean logFilter;
@@ -104,8 +108,13 @@ public final class AuthModule implements Module, TabExecutor, Listener {
                         + " hash TEXT NOT NULL, reg_ip TEXT, reg_date INTEGER NOT NULL DEFAULT 0, session_ip TEXT,"
                         + " session_until INTEGER NOT NULL DEFAULT 0, last_login INTEGER NOT NULL DEFAULT 0)",
                 "CREATE INDEX IF NOT EXISTS auth_reg_ip ON auth_accounts(reg_ip)");
+        try {
+            plugin.db().schema("ALTER TABLE auth_accounts ADD COLUMN premium INTEGER NOT NULL DEFAULT 0");
+        } catch (SQLException ignored) {
+        }
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
-        for (String c : List.of("register", "login", "changepassword", "logout", "auth")) {
+        hookPremium();
+        for (String c : List.of("register", "login", "changepassword", "logout", "auth", "premium")) {
             plugin.bind(c, this);
         }
         if (!logFilter) {
@@ -153,6 +162,7 @@ public final class AuthModule implements Module, TabExecutor, Listener {
                 a.sessionIp = rs.getString("session_ip");
                 a.sessionUntil = rs.getLong("session_until");
                 a.lastLogin = rs.getLong("last_login");
+                a.premium = rs.getInt("premium") == 1;
                 return a;
             }, uuid.toString());
         } catch (SQLException e) {
@@ -199,22 +209,77 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         return Fx.raw(plugin, texts, "messages." + key, vars);
     }
 
+    @SuppressWarnings("unchecked")
+    private void hookPremium() {
+        if (premiumHook) {
+            return;
+        }
+        try {
+            Class<? extends org.bukkit.event.Event> c = (Class<? extends org.bukkit.event.Event>) Class.forName("org.dreeam.leaf.event.AsyncPreAuthenticateEvent");
+            java.lang.reflect.Method getName = c.getMethod("getUsername");
+            plugin.getServer().getPluginManager().registerEvent(c, this, EventPriority.HIGH, (l, ev) -> {
+                if (!c.isInstance(ev) || !(ev instanceof Cancellable cc)) {
+                    return;
+                }
+                try {
+                    String name = (String) getName.invoke(ev);
+                    Account a = name == null ? null : loadByName(name);
+                    if (a != null && a.premium) {
+                        cc.setCancelled(false);
+                    }
+                } catch (ReflectiveOperationException ignored) {
+                }
+            }, plugin, false);
+            premiumHook = true;
+        } catch (ReflectiveOperationException e) {
+            plugin.getLogger().warning("Ядро не поддерживает лицензионный вход (нужен Leaf): /premium выключен.");
+        }
+    }
+
+    private static boolean onlineUuid(UUID id) {
+        return id != null && id.version() == 4;
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPremiumPreLogin(AsyncPlayerPreLoginEvent e) {
+        if (e.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED || !onlineUuid(e.getUniqueId())) {
+            return;
+        }
+        Account a = loadByName(e.getName());
+        if (a == null || !a.premium) {
+            e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-not-linked")));
+            return;
+        }
+        com.destroystokyo.paper.profile.PlayerProfile from = e.getPlayerProfile();
+        com.destroystokyo.paper.profile.PlayerProfile to = Bukkit.createProfile(a.uuid, a.name);
+        for (com.destroystokyo.paper.profile.ProfileProperty prop : from.getProperties()) {
+            to.setProperty(prop);
+        }
+        e.setPlayerProfile(to);
+        premiumJoin.add(a.uuid);
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPreLogin(AsyncPlayerPreLoginEvent e) {
         if (e.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) {
             return;
         }
         String name = e.getName();
+        UUID uid = e.getPlayerProfile().getId() != null ? e.getPlayerProfile().getId() : e.getUniqueId();
         Account byName = loadByName(name);
-        if (byName != null && !byName.uuid.equals(e.getUniqueId()) && cfg().getBoolean("protect-name-case", true)) {
+        if (byName != null && byName.premium && !premiumJoin.contains(byName.uuid)) {
+            e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-required", "name", byName.name)));
+            return;
+        }
+        if (byName != null && !byName.uuid.equals(uid) && cfg().getBoolean("protect-name-case", true)) {
             e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("kick-name-taken", "name", byName.name)));
             return;
         }
-        Account a = load(e.getUniqueId());
+        Account a = load(uid);
         if (a != null) {
-            cache.put(e.getUniqueId(), a);
+            cache.put(uid, a);
         } else {
-            cache.remove(e.getUniqueId());
+            cache.remove(uid);
         }
     }
 
@@ -231,6 +296,17 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         }
         attempts.remove(id);
         joinedAt.put(id, System.currentTimeMillis());
+        if (premiumJoin.remove(id) && a != null && a.premium) {
+            pending.remove(id);
+            Account acc = a;
+            startSession(acc, ip(p));
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (p.isOnline()) {
+                    send(p, "premium-login");
+                }
+            });
+            return;
+        }
         if (sessionValid(a, ip(p))) {
             pending.remove(id);
             Account acc = a;
@@ -559,6 +635,9 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         if (cmd.equals("auth")) {
             return admin(sender, args);
         }
+        if (cmd.equals("premium")) {
+            return premium(sender, args);
+        }
         if (!(sender instanceof Player p)) {
             plugin.texts().send(sender, "only-players");
             return true;
@@ -788,7 +867,8 @@ public final class AuthModule implements Module, TabExecutor, Listener {
                         "reg_ip", a.regIp == null ? "-" : a.regIp,
                         "session_ip", a.sessionIp == null ? "-" : a.sessionIp,
                         "session", session,
-                        "status", online == null ? raw("admin-offline") : locked(online) ? raw("admin-not-logged") : raw("admin-logged"));
+                        "status", (online == null ? raw("admin-offline") : locked(online) ? raw("admin-not-logged") : raw("admin-logged"))
+                                + (a.premium ? raw("admin-premium") : ""));
             }
             case "unregister" -> {
                 plugin.db().updateAsync("DELETE FROM auth_accounts WHERE uuid = ?", a.uuid.toString());
@@ -823,6 +903,17 @@ public final class AuthModule implements Module, TabExecutor, Listener {
                     });
                 });
             }
+            case "unpremium", "cracked" -> {
+                setPremium(a, false);
+                send(sender, "premium-removed", "player", a.name);
+            }
+            case "premium" -> {
+                setPremium(a, true);
+                send(sender, "premium-set", "player", a.name);
+                if (online != null) {
+                    online.kick(Fx.parse(raw("premium-kick")));
+                }
+            }
             case "resetsession" -> {
                 plugin.db().updateAsync("UPDATE auth_accounts SET session_until = 0 WHERE uuid = ?", a.uuid.toString());
                 Account cached = cache.get(a.uuid);
@@ -836,13 +927,142 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         return true;
     }
 
+
+    private void setPremium(Account a, boolean on) {
+        a.premium = on;
+        Account cached = cache.get(a.uuid);
+        if (cached != null) {
+            cached.premium = on;
+        }
+        plugin.db().updateAsync("UPDATE auth_accounts SET premium = ?, session_until = 0 WHERE uuid = ?", on ? 1 : 0, a.uuid.toString());
+    }
+
+    private boolean premium(CommandSender sender, String[] args) {
+        if (args.length >= 1 && (args[0].equalsIgnoreCase("remove") || args[0].equalsIgnoreCase("off"))) {
+            if (!sender.hasPermission("blockyfy.auth.admin")) {
+                plugin.texts().send(sender, "no-permission");
+                return true;
+            }
+            if (args.length < 2) {
+                send(sender, "premium-usage-remove");
+                return true;
+            }
+            Account a = loadByName(args[1]);
+            if (a == null) {
+                send(sender, "admin-not-found", "player", args[1]);
+                return true;
+            }
+            if (!a.premium) {
+                send(sender, "premium-not-set", "player", a.name);
+                return true;
+            }
+            setPremium(a, false);
+            send(sender, "premium-removed", "player", a.name);
+            return true;
+        }
+        if (!(sender instanceof Player p)) {
+            send(sender, "premium-usage-remove");
+            return true;
+        }
+        if (!premiumHook) {
+            send(p, "premium-unsupported");
+            return true;
+        }
+        if (locked(p)) {
+            send(p, "premium-login-first");
+            return true;
+        }
+        Account a = cache.get(p.getUniqueId());
+        if (a == null) {
+            a = load(p.getUniqueId());
+        }
+        if (a == null) {
+            send(p, "premium-login-first");
+            return true;
+        }
+        if (a.premium) {
+            send(p, "premium-already");
+            return true;
+        }
+        if (args.length == 0 || !args[0].equalsIgnoreCase("confirm")) {
+            premiumConfirm.put(p.getUniqueId(), System.currentTimeMillis());
+            send(p, "premium-warn", "player", p.getName());
+            return true;
+        }
+        Long asked = premiumConfirm.remove(p.getUniqueId());
+        if (asked == null || System.currentTimeMillis() - asked > 60_000L) {
+            send(p, "premium-warn", "player", p.getName());
+            premiumConfirm.put(p.getUniqueId(), System.currentTimeMillis());
+            return true;
+        }
+        Account acc = a;
+        String name = p.getName();
+        send(p, "premium-checking");
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Boolean licensed = licensed(name);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!p.isOnline()) {
+                    return;
+                }
+                if (licensed == null) {
+                    send(p, "premium-api-error");
+                    return;
+                }
+                if (!licensed) {
+                    send(p, "premium-not-licensed", "name", name);
+                    return;
+                }
+                setPremium(acc, true);
+                plugin.getLogger().info("Лицензионный вход включен для " + name);
+                p.kick(Fx.parse(raw("premium-kick")));
+            });
+        });
+        return true;
+    }
+
+    private Boolean licensed(String name) {
+        try {
+            java.net.http.HttpClient http = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(8)).build();
+            java.net.http.HttpRequest req = java.net.http.HttpRequest.newBuilder(java.net.URI.create(
+                            cfg().getString("premium.profile-api", "https://api.mojang.com/users/profiles/minecraft/")
+                                    + java.net.URLEncoder.encode(name, java.nio.charset.StandardCharsets.UTF_8)))
+                    .timeout(java.time.Duration.ofSeconds(10)).header("User-Agent", "Blockyfy").GET().build();
+            int code = http.send(req, java.net.http.HttpResponse.BodyHandlers.discarding()).statusCode();
+            if (code == 200) {
+                return true;
+            }
+            if (code == 204 || code == 404) {
+                return false;
+            }
+            return null;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, String @NotNull [] args) {
+        if (command.getName().equals("premium")) {
+            if (args.length == 1) {
+                return Fx.filter(sender.hasPermission("blockyfy.auth.admin") ? List.of("confirm", "remove") : List.of("confirm"), args[0]);
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("remove") && sender.hasPermission("blockyfy.auth.admin")) {
+                List<String> names = new ArrayList<>();
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    names.add(p.getName());
+                }
+                return Fx.filter(names, args[1]);
+            }
+            return List.of();
+        }
         if (!command.getName().equals("auth") || !sender.hasPermission("blockyfy.auth.admin")) {
             return List.of();
         }
         if (args.length == 1) {
-            return Fx.filter(List.of("info", "unregister", "setpassword", "resetsession"), args[0]);
+            return Fx.filter(List.of("info", "unregister", "setpassword", "resetsession", "premium", "unpremium"), args[0]);
         }
         if (args.length == 2) {
             List<String> names = new ArrayList<>();

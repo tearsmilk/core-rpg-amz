@@ -23,6 +23,8 @@ commands:
     description: Выйти из аккаунта и сбросить сессию
   auth:
     description: Управление аккаунтами
+  premium:
+    description: Лицензионный вход без пароля
   charka:
     description: Чарка - зачарование и книги за коины
     aliases: [enchant, ench]
