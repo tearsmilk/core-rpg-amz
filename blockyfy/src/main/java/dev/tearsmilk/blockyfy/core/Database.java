@@ -81,6 +81,41 @@ public final class Database {
         });
     }
 
+    public synchronized int replaceEverywhere(String from, String to) throws SQLException {
+        List<String> tables = new ArrayList<>();
+        try (Statement s = conn.createStatement(); ResultSet rs = s.executeQuery("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")) {
+            while (rs.next()) {
+                tables.add(rs.getString(1));
+            }
+        }
+        int total = 0;
+        boolean auto = conn.getAutoCommit();
+        conn.setAutoCommit(false);
+        try {
+            for (String t : tables) {
+                List<String> cols = new ArrayList<>();
+                try (Statement s = conn.createStatement(); ResultSet rs = s.executeQuery("PRAGMA table_info(\"" + t + "\")")) {
+                    while (rs.next()) {
+                        String type = rs.getString("type");
+                        if (type != null && type.toUpperCase(java.util.Locale.ROOT).contains("TEXT")) {
+                            cols.add(rs.getString("name"));
+                        }
+                    }
+                }
+                for (String c : cols) {
+                    total += update("UPDATE OR REPLACE \"" + t + "\" SET \"" + c + "\" = ? WHERE \"" + c + "\" = ?", to, from);
+                }
+            }
+            conn.commit();
+        } catch (SQLException e) {
+            conn.rollback();
+            throw e;
+        } finally {
+            conn.setAutoCommit(auto);
+        }
+        return total;
+    }
+
     public void async(Runnable task) {
         writer.execute(task);
     }

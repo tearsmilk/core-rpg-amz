@@ -115,6 +115,16 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         modules.put(m.getClass(), m);
     }
 
+    public void moved(java.util.UUID from, java.util.UUID to) {
+        for (Module m : modules.values()) {
+            try {
+                m.moved(from, to);
+            } catch (RuntimeException e) {
+                getLogger().warning("Перенос данных " + from + " -> " + to + " в модуле " + m.name() + ": " + e.getMessage());
+            }
+        }
+    }
+
     public <T extends Module> T module(Class<T> type) {
         return type.cast(modules.get(type));
     }

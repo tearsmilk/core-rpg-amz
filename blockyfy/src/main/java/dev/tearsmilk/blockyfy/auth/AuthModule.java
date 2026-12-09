@@ -250,6 +250,26 @@ public final class AuthModule implements Module, TabExecutor, Listener {
             e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-not-linked")));
             return;
         }
+        if (cfg().getBoolean("premium.real-uuid", true)) {
+            UUID real = e.getUniqueId();
+            if (!a.uuid.equals(real) && !moveAccount(a, real)) {
+                e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-move-failed")));
+                return;
+            }
+            premiumJoin.add(real);
+            return;
+        }
+        if (onlineUuid(a.uuid)) {
+            UUID offline = offlineUuid(a.name);
+            if (!moveAccount(a, offline)) {
+                e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-move-failed")));
+                return;
+            }
+            a = load(offline);
+            if (a == null) {
+                return;
+            }
+        }
         com.destroystokyo.paper.profile.PlayerProfile from = e.getPlayerProfile();
         com.destroystokyo.paper.profile.PlayerProfile to = Bukkit.createProfile(a.uuid, a.name);
         for (com.destroystokyo.paper.profile.ProfileProperty prop : from.getProperties()) {
@@ -257,6 +277,65 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         }
         e.setPlayerProfile(to);
         premiumJoin.add(a.uuid);
+    }
+
+    private static UUID offlineUuid(String name) {
+        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    private boolean moveAccount(Account a, UUID to) {
+        UUID from = a.uuid;
+        if (from.equals(to)) {
+            return true;
+        }
+        if (Bukkit.getPlayer(from) != null || Bukkit.getPlayer(to) != null) {
+            return false;
+        }
+        try {
+            java.util.concurrent.CompletableFuture<Integer> rows = new java.util.concurrent.CompletableFuture<>();
+            plugin.db().async(() -> {
+                try {
+                    rows.complete(plugin.db().replaceEverywhere(from.toString(), to.toString()));
+                } catch (Exception ex) {
+                    rows.completeExceptionally(ex);
+                }
+            });
+            int n = rows.get(30, java.util.concurrent.TimeUnit.SECONDS);
+            int files = Bukkit.getScheduler().callSyncMethod(plugin, () -> {
+                plugin.moved(from, to);
+                return moveFiles(from, to);
+            }).get(30, java.util.concurrent.TimeUnit.SECONDS);
+            cache.remove(from);
+            cache.remove(to);
+            plugin.getLogger().info("Аккаунт " + a.name + " перенесен " + from + " -> " + to + " (строк в базе: " + n + ", файлов: " + files + ")");
+            return true;
+        } catch (Exception ex) {
+            plugin.getLogger().log(Level.SEVERE, "Не удалось перенести аккаунт " + a.name + " " + from + " -> " + to, ex);
+            return false;
+        }
+    }
+
+    private int moveFiles(UUID from, UUID to) throws java.io.IOException {
+        if (Bukkit.getWorlds().isEmpty()) {
+            return 0;
+        }
+        java.io.File root = Bukkit.getWorlds().get(0).getWorldFolder();
+        String[][] kinds = {{"playerdata", ".dat"}, {"playerdata", ".dat_old"}, {"stats", ".json"}, {"advancements", ".json"}};
+        int n = 0;
+        for (String[] k : kinds) {
+            java.io.File dir = new java.io.File(root, k[0]);
+            java.io.File src = new java.io.File(dir, from + k[1]);
+            if (!src.isFile()) {
+                continue;
+            }
+            java.io.File dst = new java.io.File(dir, to + k[1]);
+            if (dst.exists()) {
+                java.nio.file.Files.move(dst.toPath(), new java.io.File(dir, to + k[1] + ".bak-" + System.currentTimeMillis()).toPath());
+            }
+            java.nio.file.Files.move(src.toPath(), dst.toPath());
+            n++;
+        }
+        return n;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
@@ -267,6 +346,13 @@ public final class AuthModule implements Module, TabExecutor, Listener {
         String name = e.getName();
         UUID uid = e.getPlayerProfile().getId() != null ? e.getPlayerProfile().getId() : e.getUniqueId();
         Account byName = loadByName(name);
+        if (byName != null && !byName.premium && onlineUuid(byName.uuid) && !onlineUuid(uid) && !byName.uuid.equals(uid)) {
+            if (!moveAccount(byName, uid)) {
+                e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-move-failed")));
+                return;
+            }
+            byName = loadByName(name);
+        }
         if (byName != null && byName.premium && !premiumJoin.contains(byName.uuid)) {
             e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, Fx.parse(raw("premium-required", "name", byName.name)));
             return;
@@ -935,6 +1021,12 @@ public final class AuthModule implements Module, TabExecutor, Listener {
             cached.premium = on;
         }
         plugin.db().updateAsync("UPDATE auth_accounts SET premium = ?, session_until = 0 WHERE uuid = ?", on ? 1 : 0, a.uuid.toString());
+        if (!on && onlineUuid(a.uuid)) {
+            Player online = Bukkit.getPlayer(a.uuid);
+            if (online != null) {
+                online.kick(Fx.parse(raw("premium-off-kick")));
+            }
+        }
     }
 
     private boolean premium(CommandSender sender, String[] args) {

@@ -11,4 +11,7 @@ public interface Module {
 
     default void disable() {
     }
+
+    default void moved(java.util.UUID from, java.util.UUID to) {
+    }
 }

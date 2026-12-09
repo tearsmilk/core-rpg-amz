@@ -141,6 +141,18 @@ public final class TopModule implements Module, TabExecutor, Listener {
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::refresh, 20L, period);
     }
 
+    @Override
+    public void moved(UUID from, UUID to) {
+        Long v = kills.remove(from);
+        if (v != null) {
+            kills.merge(to, v, Long::sum);
+        }
+        String n = names.remove(from);
+        if (n != null) {
+            names.put(to, n);
+        }
+    }
+
     private Set<String> types() {
         ConfigurationSection s = y().getConfigurationSection("types");
         return s == null ? Set.of() : s.getKeys(false);

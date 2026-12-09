@@ -672,6 +672,17 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
+    @Override
+    public void moved(UUID from, UUID to) {
+        Long v = mined.remove(from);
+        if (v != null) {
+            mined.merge(to, v, Long::sum);
+        }
+        if (dirty.remove(from)) {
+            dirty.add(to);
+        }
+    }
+
     public Map<UUID, Long> allBlocks() {
         return java.util.Collections.unmodifiableMap(mined);
     }

@@ -30,6 +30,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 
 public final class EconomyModule implements Module, TabExecutor {
 
@@ -92,6 +93,13 @@ public final class EconomyModule implements Module, TabExecutor {
         }
         if (sapphires != null) {
             HandlerList.unregisterAll(sapphires);
+        }
+    }
+
+    @Override
+    public void moved(UUID from, UUID to) {
+        if (sapphires != null) {
+            sapphires.moved(from, to);
         }
     }
 

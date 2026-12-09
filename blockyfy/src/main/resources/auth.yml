@@ -30,6 +30,9 @@ sounds:
   success: "entity.player.levelup 0.7 1.4"
   fail: "entity.villager.no 0.8 1"
 
+premium:
+  real-uuid: true
+
 messages:
   captcha-title: "<bold><code></bold>"
   captcha-subtitle: "<gray>Напишите эти цифры в чат</gray>"
@@ -83,6 +86,8 @@ messages:
   premium-login-first: "<prefix><red>Сначала зарегистрируйся и войди в аккаунт.</red>"
   premium-unsupported: "<prefix><red>Лицензионный вход на этом сервере недоступен.</red>"
   premium-kick: "<gradient:#7CFC00:#2E8B57><bold>Лицензионный вход включен</bold></gradient>\n\n<gray>Перезайди на сервер с лицензионного аккаунта.\nПароль больше не нужен, вход будет автоматическим.</gray>"
+  premium-off-kick: "<gradient:#FF4E50:#F9D423><bold>Лицензионный вход выключен</bold></gradient>\n\n<gray>Перезайди на сервер и войди по паролю.</gray>"
+  premium-move-failed: "<red>Не удалось перенести данные аккаунта, попробуй зайти еще раз через минуту.</red>"
   premium-login: "<prefix><green>Вход выполнен автоматически: лицензионный аккаунт.</green>"
   premium-required: "<red>Ник <white><name></white> защищён лицензией.</red>\n\n<gray>Зайди с лицензионного аккаунта Minecraft.</gray>"
   premium-not-linked: "<red>Лицензионный вход для этого ника не включен.</red>"
