@@ -110,6 +110,9 @@ commands:
   discord:
     description: Ссылка на Discord
     aliases: [ds, dis]
+  backpack:
+    description: Рюкзак для блоков
+    aliases: [bp]
   trash:
     description: Виртуальная мусорка
     aliases: [disposal]
@@ -187,6 +190,8 @@ permissions:
   blockyfy.warp:
     default: true
   blockyfy.report:
+    default: true
+  blockyfy.backpack:
     default: true
   blockyfy.fix:
     default: true
