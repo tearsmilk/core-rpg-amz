@@ -1,7 +1,11 @@
 settings:
   blocks-per-tick: 15000
   reset-on-start: true
-  warn-seconds: [60, 30, 10, 5]
+  warn-seconds:
+  - 60
+  - 30
+  - 10
+  - 5
   title-seconds: 3
   warn-radius: 24
   percent-reset-delay: 3
@@ -11,11 +15,43 @@ settings:
   default-preset: stone
   auto-pickup: true
   auto-pickup-everywhere: false
+  self-drop:
+  - REINFORCED_DEEPSLATE
   no-gravity: true
   no-suffocation: true
-  self-drop: [REINFORCED_DEEPSLATE]
 
 presets:
+  hard:
+    obsidian: 45
+    crying_obsidian: 30
+    reinforced_deepslate: 20
+    netherite_block: 5
+  farm:
+    oak_leaves: 12
+    birch_leaves: 10
+    spruce_leaves: 10
+    jungle_leaves: 8
+    acacia_leaves: 8
+    dark_oak_leaves: 8
+    cherry_leaves: 6
+    azalea_leaves: 6
+    hay_block: 14
+    moss_block: 8
+    dried_kelp_block: 5
+    nether_wart_block: 3
+    warped_wart_block: 2
+  sand:
+    sand: 70
+    red_sand: 30
+  ore:
+    coal_ore: 35
+    copper_ore: 25
+    iron_ore: 18
+    redstone_ore: 8
+    lapis_ore: 6
+    gold_ore: 5
+    diamond_ore: 2
+    emerald_ore: 1
   dirt:
     dirt: 57
     coarse_dirt: 15
@@ -47,37 +83,6 @@ presets:
     purple_wool: 6
     magenta_wool: 6
     pink_wool: 6
-  sand:
-    sand: 70
-    red_sand: 30
-  farm:
-    oak_leaves: 12
-    birch_leaves: 10
-    spruce_leaves: 10
-    jungle_leaves: 8
-    acacia_leaves: 8
-    dark_oak_leaves: 8
-    cherry_leaves: 6
-    azalea_leaves: 6
-    hay_block: 14
-    moss_block: 8
-    dried_kelp_block: 5
-    nether_wart_block: 3
-    warped_wart_block: 2
-  ore:
-    coal_ore: 35
-    copper_ore: 25
-    iron_ore: 18
-    redstone_ore: 8
-    lapis_ore: 6
-    gold_ore: 5
-    diamond_ore: 2
-    emerald_ore: 1
-  hard:
-    obsidian: 45
-    crying_obsidian: 30
-    reinforced_deepslate: 20
-    netherite_block: 5
 
 # Шахты создаются командой /mine create <имя> (по выделению топором /rg wand).
 # Пример:
@@ -89,89 +94,83 @@ presets:
 #     interval: 10m
 #     percent: 75
 #     display: "<#C08A5A>Земляная шахта</#C08A5A>"
-levels:
-  thresholds: [1000, 3000, 5000, 7000, 10000, 15000, 20000, 25000, 30000, 35000, 41500, 48000, 54500, 61000, 67500, 74000, 80500, 87000, 93500, 100000, 116000, 132000, 148000, 164000, 180000, 196000, 212000, 228000, 244000, 260000, 276000, 292000, 308000, 324000, 340000, 356000, 372000, 388000, 404000, 420000, 436000, 452000, 468000, 484000, 500000]
-  regions:
-    arena: 3
-  unlocks: {}
-  group-rewards:
-    "20": buka
-  tag: " <dark_gray>[</dark_gray><#FFD36E>{level} ур.</#FFD36E><dark_gray>]</dark_gray>"
-  tag-zero: ""
-  max-text: "макс."
-
-level-menu:
-  title: "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
-  rows: 6
-  fill: BLACK_STAINED_GLASS_PANE
-  open-sound: "minecraft:ui.button.click"
-  head-slot: 4
-  slots: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
-  max: "макс."
-  head:
-    name: "<gradient:#FFD36E:#F08A24><bold><player></bold></gradient>"
-    lore:
-      - ""
-      - "<gray>Вскопано блоков: <#FFD36E><blocks></#FFD36E>"
-      - "<gray>Уровень: <#FFD36E><level></#FFD36E>"
-      - "<gray>Следующий уровень: <white><next></white>"
-      - ""
-      - "<bar>"
-  lore:
-    - ""
-    - "<gray>Нужно вскопать: <white><need></white> блоков"
-  unlocks-header: "<gray>Открывает:</gray>"
-  unlocks-line: " <dark_gray>•</dark_gray> <name>"
-  reached:
-    material: LIME_DYE
-    name: "<green><bold><level> уровень</bold></green>"
-    status: "<green>✔ Получен</green>"
-  next:
-    material: YELLOW_DYE
-    name: "<yellow><bold><level> уровень</bold></yellow>"
-    status: "<yellow>Осталось <white><left></white> блоков</yellow><newline><bar>"
-  locked:
-    material: GRAY_DYE
-    name: "<gray><bold><level> уровень</bold></gray>"
-    status: "<red>✖ Ещё не открыт</red>"
-  bar:
-    length: 20
-    symbol: "|"
-    done: "<green>"
-    rest: "<dark_gray>"
-
-mines: {}
-
-default-names:
-  dirt: "<#C08A5A>Земляная шахта</#C08A5A>"
-  stone: "<#A8B0B8>Каменная шахта</#A8B0B8>"
-  wool: "<#F0ABFC>Шерстяная шахта</#F0ABFC>"
-  sand: "<#F4D58D>Песчаная шахта</#F4D58D>"
-  ore: "<#7DD3FC>Рудная шахта</#7DD3FC>"
-  farm: "<#A3E635>Фермерская шахта</#A3E635>"
-  hard: "<gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>"
-
-default-levels:
-  stone: 3
-  farm: 7
-  wool: 10
-  sand: 13
-  ore: 17
-  hard: 20
+mines:
+  dirt:
+    world: world
+    min: -14 26 -58
+    max: 24 55 -20
+    preset: dirt
+    interval: 10m
+    percent: 75
+    display: <#C08A5A>Земляная шахта</#C08A5A>
+  stone:
+    world: world
+    min: -14 28 135
+    max: 24 54 173
+    preset: stone
+    interval: 30m
+    percent: 75
+    display: <#A8B0B8>Каменная шахта</#A8B0B8>
+    level: 3
+  wool:
+    world: world
+    min: 19 65 -219
+    max: 55 88 -183
+    preset: wool
+    interval: 30m
+    percent: 75
+    display: <#F0ABFC>Шерстяная шахта</#F0ABFC>
+    level: 10
+  sand:
+    world: world
+    min: -293 99 -197
+    max: -261 116 -165
+    preset: sand
+    interval: 30m
+    percent: 75
+    display: <#F4D58D>Песчаная шахта</#F4D58D>
+    level: 13
+  ore:
+    world: world
+    min: -411 122 -217
+    max: -381 154 -187
+    preset: ore
+    interval: 30m
+    percent: 75
+    display: <#7DD3FC>Рудная шахта</#7DD3FC>
+    level: 17
+  hard:
+    world: world
+    min: -730 111 -249
+    max: -698 128 -217
+    preset: hard
+    interval: 30m
+    percent: 75
+    display: <gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>
+    level: 20
+  farm:
+    world: world
+    min: 768 85 203
+    max: 798 114 233
+    preset: farm
+    interval: 10m
+    percent: 75
+    display: <#A3E635>Фермерская шахта</#A3E635>
+    level: 7
 
 placeholders:
-  none: "<gray>-</gray>"
-  none-reset: "-"
-  none-left: "-"
-  no-timer: "-"
-  resetting: "сейчас"
+  none: <gray>-</gray>
+  none-reset: '-'
+  none-left: '-'
+  no-timer: '-'
+  resetting: сейчас
 
 sounds:
-  success: "minecraft:entity.experience_orb.pickup"
-  fail: "minecraft:block.note_block.bass"
-  warn: "minecraft:block.note_block.pling"
-  reset: "minecraft:block.beacon.activate"
-  levelup: "minecraft:ui.toast.challenge_complete"
+  success: minecraft:entity.experience_orb.pickup
+  fail: minecraft:block.note_block.bass
+  warn: minecraft:block.note_block.pling
+  reset: minecraft:block.beacon.activate
+  levelup: minecraft:ui.toast.challenge_complete
 
 messages:
   help: |-
@@ -183,65 +182,242 @@ messages:
     <white>/mine interval <имя> <5m|off></white><gray>,</gray> <white>/mine percent <имя> <0-100></white>
     <white>/mine reset <имя></white><gray>,</gray> <white>/mine settp <имя> [reset|мир x y z]</white><gray>,</gray> <white>/mine tp <имя></white>
     <white>/mine display <имя> <текст></white>
-    <white>/mine level <имя> <уровень></white> <dark_gray>-</dark_gray> <gray>с какого уровня можно копать (0 - всем)</gray>
-    <white>/blocks give|take|set <ник> <число></white> <dark_gray>-</dark_gray> <gray>выдать, снять, задать вскопанные блоки</gray>
-    <white>/mine mined <ник> [число]</white> <dark_gray>-</dark_gray> <gray>сколько вскопал игрок, задать вручную</gray>
-  need-name: "<prefix><red>Укажи имя шахты.</red>"
-  invalid-name: "<prefix><red>Имя <white><name></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
-  exists: "<prefix><red>Шахта <white><name></white> уже существует.</red>"
-  not-found: "<prefix><red>Шахта <white><name></white> не найдена.</red>"
-  no-selection: "<prefix><red>Сначала выдели область топором: <white>/rg wand</white>.</red>"
-  world-not-found: "<prefix><red>Мир <white><world></white> не найден.</red>"
-  created: "<prefix><green>Шахта <white><name></white> создана: <gray><world> <box></gray> <dark_gray>(</dark_gray><gray><volume> блоков, пресет <white><preset></white></gray><dark_gray>)</dark_gray>.</green>"
-  redefined: "<prefix><green>Шахта <white><name></white> переопределена: <gray><box></gray> <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
-  deleted: "<prefix><green>Шахта <white><name></white> удалена.</green>"
-  list-header: "<prefix><gray>Шахты <dark_gray>(</dark_gray><white><count></white><dark_gray>)</dark_gray>:</gray>"
-  list-entry: " <dark_gray>•</dark_gray> <#FFD36E><name></#FFD36E> <gray>- <display><gray>, мир <white><world></white>, осталось <white><left>%</white>, сброс через <white><reset></white></gray>"
-  list-empty: "<prefix><gray>Шахт пока нет. Создай: <white>/mine create <имя></white>.</gray>"
-  presets: "<prefix><gray>Пресеты: <white><presets></white></gray>"
-  info-header: "<gradient:#FFD36E:#F08A24><bold>Шахта <name></bold></gradient> <dark_gray>-</dark_gray> <display>"
-  info-box: " <gray>Мир: <white><world></white>, границы: <white><box></white>, объём: <white><volume></white></gray>"
-  info-blocks: " <gray>Состав: <white><blocks></white></gray>"
-  info-reset: " <gray>Таймер: <white><interval></white>, по проценту: <white><percent></white>, осталось блоков: <white><left>%</white>, сброс через: <white><reset></white></gray>"
-  info-tp: " <gray>Точка телепорта: <white><tp></white></gray>"
-  usage-create: "<prefix><red>Использование: <white>/mine create <имя> [мир x1 y1 z1 x2 y2 z2]</white></red>"
-  usage-setblocks: "<prefix><red>Использование: <white>/mine setblocks <имя> dirt:80 coarse_dirt:20</white> или <white>/mine setblocks <имя> <пресет></white></red>"
-  usage-interval: "<prefix><red>Использование: <white>/mine interval <имя> <5m|1h|off></white></red>"
-  usage-percent: "<prefix><red>Использование: <white>/mine percent <имя> <0-100></white></red>"
-  usage-settp: "<prefix><red>Использование: <white>/mine settp <имя> [reset|мир x y z [yaw pitch]]</white></red>"
-  bad-block: "<prefix><red>Неверный блок: <white><value></white>.</red>"
-  bad-time: "<prefix><red>Неверное время: <white><value></white>. Пример: <white>5m</white>, <white>1h30m</white>.</red>"
-  bad-percent: "<prefix><red>Процент от 0 до 100, а не <white><value></white>.</red>"
-  blocks-set: "<prefix><green>Состав шахты <white><name></white>: <gray><blocks></gray>.</green>"
-  interval-set: "<prefix><green>Таймер шахты <white><name></white>: <white><time></white>.</green>"
-  percent-set: "<prefix><green>Сброс шахты <white><name></white> при выкопанных <white><percent></white>.</green>"
-  reset-started: "<prefix><green>Шахта <white><name></white> обновляется <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>"
-  reset-failed: "<prefix><red>Шахту <white><name></white> сейчас нельзя обновить: она уже обновляется, мир не загружен или нет состава.</red>"
-  tp-set: "<prefix><green>Точка телепорта шахты <white><name></white> сохранена.</green>"
-  teleported: "<prefix><green>Телепорт к шахте <mine>.</green>"
-  inventory-full: "<red>Инвентарь полон, блоки падают на землю!</red>"
-  locked: "<red>Шахта <mine> <red>откроется с <white><level></white> уровня, осталось вскопать <white><need></white> блоков</red>"
-  locked-region: "<red>Сюда можно с <white><level></white> уровня, осталось вскопать <white><need></white> блоков</red>"
-  levelup-title: "<gradient:#FFD36E:#F08A24><bold>Уровень <level>!</bold></gradient>"
-  levelup-subtitle: "<gray>Ты становишься опытнее</gray>"
-  levelup-broadcast: "<prefix><white><player></white> <gray>достиг</gray> <#FFD36E><level> уровня</#FFD36E> <gray>шахтёра!</gray>"
-  group-reward: "<prefix><gradient:#A5B4FC:#6366F1><bold>Ты достиг <level> уровня и навсегда получаешь ʙᴜᴋᴀ!</bold></gradient> <gray>Теперь тебе доступна команда <white>/ec</white>.</gray>"
-  levelup-opened: "<prefix><green>Открыта шахта: <mine></green>"
-  blocks-self: "<prefix><gray>Вскопано: <#FFD36E><blocks></#FFD36E>, уровень <#FFD36E><level></#FFD36E>.</gray>"
-  blocks-usage: "<prefix><gray>Команды: <white>/blocks</white>, <white>/blocks <ник></white>, <white>/blocks give|take|set <ник> <число></white></gray>"
-  blocks-bad: "<prefix><red>Неверное число: <white><value></white>.</red>"
-  mined-give: "<prefix><green>Выдано <white><amount></white> блоков игроку <white><player></white>. Теперь <white><blocks></white>, уровень <white><level></white>.</green>"
-  mined-take: "<prefix><green>Снято <white><amount></white> блоков у <white><player></white>. Теперь <white><blocks></white>, уровень <white><level></white>.</green>"
-  mined-set: "<prefix><green>У <white><player></white> теперь <white><blocks></white> блоков, уровень <white><level></white>.</green>"
-  usage-mined: "<prefix><red>Использование: <white>/mine mined <ник> [число]</white></red>"
-  mined-info: "<prefix><gray>Игрок <white><player></white>: вскопано <white><blocks></white>, уровень <white><level></white>.</gray>"
-  usage-level: "<prefix><red>Использование: <white>/mine level <имя> <0-<max>></white></red>"
-  level-set: "<prefix><green>Шахта <white><name></white> открывается с <white><level></white> уровня.</green>"
-  display-set: "<prefix><green>Название шахты <white><name></white> обновлено.</green>"
-  warn: "<prefix><gray>Шахта <mine> <gray>обновится через <#FFD36E><time></#FFD36E>.</gray>"
-  warn-title: "<gradient:#FFD36E:#F08A24><bold><time></bold></gradient>"
-  warn-subtitle: "<gray>Шахта <mine> <gray>обновляется</gray>"
-  percent-reached: "<prefix><gray>Шахта <mine> <gray>выкопана на <white><percent>%</white> и обновится через <#FFD36E><time></#FFD36E>.</gray>"
-  reset-done: "<gradient:#FFD36E:#F08A24>⛏ Шахта <mine> <gradient:#FFD36E:#F08A24>обновлена!</gradient>"
-  teleported-out: "<prefix><gray>Шахта <mine> <gray>обновляется, тебя переместило наверх.</gray>"
-  deny-place: "<red>✖ В шахте нельзя ставить блоки</red>"
+  need-name: <prefix><red>Укажи имя шахты.</red>
+  invalid-name: '<prefix><red>Имя <white><name></white> не подходит: латиница, цифры,
+    _ и -, до 32 символов.</red>'
+  exists: <prefix><red>Шахта <white><name></white> уже существует.</red>
+  not-found: <prefix><red>Шахта <white><name></white> не найдена.</red>
+  no-selection: '<prefix><red>Сначала выдели область топором: <white>/rg wand</white>.</red>'
+  world-not-found: <prefix><red>Мир <white><world></white> не найден.</red>
+  created: '<prefix><green>Шахта <white><name></white> создана: <gray><world> <box></gray>
+    <dark_gray>(</dark_gray><gray><volume> блоков, пресет <white><preset></white></gray><dark_gray>)</dark_gray>.</green>'
+  redefined: '<prefix><green>Шахта <white><name></white> переопределена: <gray><box></gray>
+    <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>'
+  deleted: <prefix><green>Шахта <white><name></white> удалена.</green>
+  list-header: <prefix><gray>Шахты <dark_gray>(</dark_gray><white><count></white><dark_gray>)</dark_gray>:</gray>
+  list-entry: ' <dark_gray>•</dark_gray> <#FFD36E><name></#FFD36E> <gray>- <display><gray>,
+    мир <white><world></white>, осталось <white><left>%</white>, сброс через <white><reset></white></gray>'
+  list-empty: '<prefix><gray>Шахт пока нет. Создай: <white>/mine create <имя></white>.</gray>'
+  presets: '<prefix><gray>Пресеты: <white><presets></white></gray>'
+  info-header: <gradient:#FFD36E:#F08A24><bold>Шахта <name></bold></gradient> <dark_gray>-</dark_gray>
+    <display>
+  info-box: ' <gray>Мир: <white><world></white>, границы: <white><box></white>, объём:
+    <white><volume></white></gray>'
+  info-blocks: ' <gray>Состав: <white><blocks></white></gray>'
+  info-reset: ' <gray>Таймер: <white><interval></white>, по проценту: <white><percent></white>,
+    осталось блоков: <white><left>%</white>, сброс через: <white><reset></white></gray>'
+  info-tp: ' <gray>Точка телепорта: <white><tp></white></gray>'
+  usage-create: '<prefix><red>Использование: <white>/mine create <имя> [мир x1 y1
+    z1 x2 y2 z2]</white></red>'
+  usage-setblocks: '<prefix><red>Использование: <white>/mine setblocks <имя> dirt:80
+    coarse_dirt:20</white> или <white>/mine setblocks <имя> <пресет></white></red>'
+  usage-interval: '<prefix><red>Использование: <white>/mine interval <имя> <5m|1h|off></white></red>'
+  usage-percent: '<prefix><red>Использование: <white>/mine percent <имя> <0-100></white></red>'
+  usage-settp: '<prefix><red>Использование: <white>/mine settp <имя> [reset|мир x
+    y z [yaw pitch]]</white></red>'
+  bad-block: '<prefix><red>Неверный блок: <white><value></white>.</red>'
+  bad-time: '<prefix><red>Неверное время: <white><value></white>. Пример: <white>5m</white>,
+    <white>1h30m</white>.</red>'
+  bad-percent: <prefix><red>Процент от 0 до 100, а не <white><value></white>.</red>
+  blocks-set: '<prefix><green>Состав шахты <white><name></white>: <gray><blocks></gray>.</green>'
+  interval-set: '<prefix><green>Таймер шахты <white><name></white>: <white><time></white>.</green>'
+  percent-set: <prefix><green>Сброс шахты <white><name></white> при выкопанных <white><percent></white>.</green>
+  reset-started: <prefix><green>Шахта <white><name></white> обновляется <dark_gray>(</dark_gray><gray><volume>
+    блоков</gray><dark_gray>)</dark_gray>.</green>
+  reset-failed: '<prefix><red>Шахту <white><name></white> сейчас нельзя обновить:
+    она уже обновляется, мир не загружен или нет состава.</red>'
+  tp-set: <prefix><green>Точка телепорта шахты <white><name></white> сохранена.</green>
+  teleported: <prefix><green>Телепорт к шахте <mine>.</green>
+  display-set: <prefix><green>Название шахты <white><name></white> обновлено.</green>
+  warn: <prefix><gray>Шахта <mine> <gray>обновится через <#FFD36E><time></#FFD36E>.</gray>
+  warn-title: <gradient:#FFD36E:#F08A24><bold><time></bold></gradient>
+  warn-subtitle: <gray>Шахта <mine> <gray>обновляется</gray>
+  percent-reached: <prefix><gray>Шахта <mine> <gray>выкопана на <white><percent>%</white>
+    и обновится через <#FFD36E><time></#FFD36E>.</gray>
+  reset-done: <gradient:#FFD36E:#F08A24>⛏ Шахта <mine> <gradient:#FFD36E:#F08A24>обновлена!</gradient>
+  teleported-out: <prefix><gray>Шахта <mine> <gray>обновляется, тебя переместило наверх.</gray>
+  deny-place: <red>✖ В шахте нельзя ставить блоки</red>
+  inventory-full: <red>Инвентарь полон, блоки падают на землю!</red>
+  locked: <red>Шахта <mine> <red>откроется с <white><level></white> уровня, осталось
+    вскопать <white><need></white> блоков</red>
+  locked-region: <red>Сюда можно с <white><level></white> уровня, осталось вскопать
+    <white><need></white> блоков</red>
+  levelup-title: <gradient:#FFD36E:#F08A24><bold>Уровень <level>!</bold></gradient>
+  levelup-subtitle: <gray>Ты становишься опытнее</gray>
+  levelup-broadcast: <prefix><white><player></white> <gray>достиг</gray> <#FFD36E><level>
+    уровня</#FFD36E> <gray>шахтёра!</gray>
+  group-reward: <prefix><gradient:#A5B4FC:#6366F1><bold>Ты достиг <level> уровня и
+    навсегда получаешь ʙᴜᴋᴀ!</bold></gradient> <gray>Теперь тебе доступна команда
+    <white>/ec</white>.</gray>
+  levelup-opened: '<prefix><green>Открыта шахта: <mine></green>'
+  usage-mined: '<prefix><red>Использование: <white>/mine mined <ник> [число]</white></red>'
+  mined-info: '<prefix><gray>Игрок <white><player></white>: вскопано <white><blocks></white>,
+    уровень <white><level></white>.</gray>'
+  usage-level: '<prefix><red>Использование: <white>/mine level <имя> <0-<max>></white></red>'
+  level-set: <prefix><green>Шахта <white><name></white> открывается с <white><level></white>
+    уровня.</green>
+  blocks-self: '<prefix><gray>Вскопано: <#FFD36E><blocks></#FFD36E>, уровень <#FFD36E><level></#FFD36E>.</gray>'
+  blocks-usage: '<prefix><gray>Команды: <white>/blocks</white>, <white>/blocks <ник></white>,
+    <white>/blocks give|take|set <ник> <число></white></gray>'
+  blocks-bad: '<prefix><red>Неверное число: <white><value></white>.</red>'
+  mined-give: <prefix><green>Выдано <white><amount></white> блоков игроку <white><player></white>.
+    Теперь <white><blocks></white>, уровень <white><level></white>.</green>
+  mined-take: <prefix><green>Снято <white><amount></white> блоков у <white><player></white>.
+    Теперь <white><blocks></white>, уровень <white><level></white>.</green>
+  mined-set: <prefix><green>У <white><player></white> теперь <white><blocks></white>
+    блоков, уровень <white><level></white>.</green>
+levels:
+  thresholds:
+  - 1000
+  - 3000
+  - 5000
+  - 7000
+  - 10000
+  - 15000
+  - 20000
+  - 25000
+  - 30000
+  - 35000
+  - 41500
+  - 48000
+  - 54500
+  - 61000
+  - 67500
+  - 74000
+  - 80500
+  - 87000
+  - 93500
+  - 100000
+  - 116000
+  - 132000
+  - 148000
+  - 164000
+  - 180000
+  - 196000
+  - 212000
+  - 228000
+  - 244000
+  - 260000
+  - 276000
+  - 292000
+  - 308000
+  - 324000
+  - 340000
+  - 356000
+  - 372000
+  - 388000
+  - 404000
+  - 420000
+  - 436000
+  - 452000
+  - 468000
+  - 484000
+  - 500000
+  regions:
+    arena: 3
+  unlocks: {}
+  group-rewards:
+    '20': buka
+  tag: ' <dark_gray>[</dark_gray><#FFD36E>{level} ур.</#FFD36E><dark_gray>]</dark_gray>'
+  tag-zero: ''
+  max-text: макс.
+level-menu:
+  title: <gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>
+  rows: 6
+  fill: BLACK_STAINED_GLASS_PANE
+  open-sound: minecraft:ui.button.click
+  head-slot: 4
+  slots:
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  max: макс.
+  head:
+    name: <gradient:#FFD36E:#F08A24><bold><player></bold></gradient>
+    lore:
+    - ''
+    - '<gray>Вскопано блоков: <#FFD36E><blocks></#FFD36E>'
+    - '<gray>Уровень: <#FFD36E><level></#FFD36E>'
+    - '<gray>Следующий уровень: <white><next></white>'
+    - ''
+    - <bar>
+  lore:
+  - ''
+  - '<gray>Нужно вскопать: <white><need></white> блоков'
+  unlocks-header: <gray>Открывает:</gray>
+  unlocks-line: ' <dark_gray>•</dark_gray> <name>'
+  reached:
+    material: LIME_DYE
+    name: <green><bold><level> уровень</bold></green>
+    status: <green>✔ Получен</green>
+  next:
+    material: YELLOW_DYE
+    name: <yellow><bold><level> уровень</bold></yellow>
+    status: <yellow>Осталось <white><left></white> блоков</yellow><newline><bar>
+  locked:
+    material: GRAY_DYE
+    name: <gray><bold><level> уровень</bold></gray>
+    status: <red>✖ Ещё не открыт</red>
+  bar:
+    length: 20
+    symbol: '|'
+    done: <green>
+    rest: <dark_gray>
+default-names:
+  hard: <gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>
+  farm: <#A3E635>Фермерская шахта</#A3E635>
+  sand: <#F4D58D>Песчаная шахта</#F4D58D>
+  ore: <#7DD3FC>Рудная шахта</#7DD3FC>
+  dirt: <#C08A5A>Земляная шахта</#C08A5A>
+  stone: <#A8B0B8>Каменная шахта</#A8B0B8>
+  wool: <#F0ABFC>Шерстяная шахта</#F0ABFC>
+
+default-levels:
+  stone: 3
+  farm: 7
+  wool: 10
+  sand: 13
+  ore: 17
+  hard: 20
