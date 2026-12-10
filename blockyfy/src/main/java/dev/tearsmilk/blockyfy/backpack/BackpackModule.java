@@ -60,6 +60,8 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
 
     private final BlockyfyPlugin plugin;
     private final Map<UUID, ItemStack[]> cache = new HashMap<>();
+    private final java.util.Set<UUID> dirty = new java.util.HashSet<>();
+    private BukkitTask flushTask;
     private ConfigFile file;
     private Lang lang;
     private NamespacedKey key;
@@ -87,6 +89,7 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
                 ensure(p);
             }
         }, 40L, 40L);
+        flushTask = Bukkit.getScheduler().runTaskTimer(plugin, this::flush, 600L, 600L);
     }
 
     @Override
@@ -102,12 +105,16 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
         if (task != null) {
             task.cancel();
         }
+        if (flushTask != null) {
+            flushTask.cancel();
+        }
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof Holder h) {
                 save(h.owner, h.inv.getContents());
                 p.closeInventory();
             }
         }
+        flush();
         HandlerList.unregisterAll(this);
     }
 
@@ -117,6 +124,95 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
         if (v != null) {
             cache.put(to, v);
         }
+        if (dirty.remove(from)) {
+            dirty.add(to);
+        }
+    }
+
+    private void flush() {
+        for (UUID id : List.copyOf(dirty)) {
+            ItemStack[] items = cache.get(id);
+            if (items != null) {
+                write(id, items);
+            }
+        }
+        dirty.clear();
+    }
+
+    private Holder openHolder(Player p) {
+        if (p.getOpenInventory().getTopInventory().getHolder() instanceof Holder h && h.owner.equals(p.getUniqueId())) {
+            return h;
+        }
+        return null;
+    }
+
+    public boolean available(Player p) {
+        return enabled() && p.hasPermission("blockyfy.backpack");
+    }
+
+    public ItemStack[] storage(Player p) {
+        Holder h = openHolder(p);
+        ItemStack[] src = h != null ? h.inv.getContents() : load(p.getUniqueId());
+        ItemStack[] out = new ItemStack[SIZE];
+        for (int i = 0; i < SIZE && i < src.length; i++) {
+            out[i] = src[i] == null || src[i].getType().isAir() ? null : src[i].clone();
+        }
+        return out;
+    }
+
+    public void setStorage(Player p, ItemStack[] items) {
+        ItemStack[] copy = new ItemStack[SIZE];
+        for (int i = 0; i < SIZE && i < items.length; i++) {
+            copy[i] = items[i] == null || items[i].getType().isAir() ? null : items[i].clone();
+        }
+        Holder h = openHolder(p);
+        if (h != null) {
+            h.inv.setContents(copy);
+            return;
+        }
+        cache.put(p.getUniqueId(), copy);
+        dirty.add(p.getUniqueId());
+    }
+
+    public ItemStack collect(Player p, ItemStack item) {
+        if (item == null || item.getType().isAir() || !available(p) || p.getGameMode() == GameMode.CREATIVE
+                || !file.yaml().getBoolean("auto-collect", true) || !allowed(item)) {
+            return item;
+        }
+        Holder h = openHolder(p);
+        if (h != null) {
+            java.util.Map<Integer, ItemStack> left = h.inv.addItem(item.clone());
+            return left.isEmpty() ? null : left.values().iterator().next();
+        }
+        ItemStack[] items = load(p.getUniqueId());
+        int rest = item.getAmount();
+        int max = item.getMaxStackSize();
+        for (int i = 0; i < SIZE && rest > 0; i++) {
+            ItemStack it = items[i];
+            if (it != null && it.isSimilar(item) && it.getAmount() < max) {
+                int put = Math.min(rest, max - it.getAmount());
+                it.setAmount(it.getAmount() + put);
+                rest -= put;
+            }
+        }
+        for (int i = 0; i < SIZE && rest > 0; i++) {
+            if (items[i] == null || items[i].getType().isAir()) {
+                ItemStack it = item.clone();
+                int put = Math.min(rest, max);
+                it.setAmount(put);
+                items[i] = it;
+                rest -= put;
+            }
+        }
+        if (rest != item.getAmount()) {
+            dirty.add(p.getUniqueId());
+        }
+        if (rest <= 0) {
+            return null;
+        }
+        ItemStack left = item.clone();
+        left.setAmount(rest);
+        return left;
     }
 
     private boolean enabled() {
@@ -206,6 +302,11 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
             copy[i] = contents[i] == null ? null : contents[i].clone();
         }
         cache.put(id, copy);
+        dirty.remove(id);
+        write(id, copy);
+    }
+
+    private void write(UUID id, ItemStack[] copy) {
         ItemStack[] ser = new ItemStack[SIZE];
         for (int i = 0; i < SIZE; i++) {
             ser[i] = copy[i] == null ? ItemStack.empty() : copy[i];
@@ -342,6 +443,14 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
                 ensure(p);
             }
         });
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent e) {
+        UUID id = e.getPlayer().getUniqueId();
+        if (dirty.remove(id) && cache.get(id) != null) {
+            write(id, cache.get(id));
+        }
     }
 
     @EventHandler

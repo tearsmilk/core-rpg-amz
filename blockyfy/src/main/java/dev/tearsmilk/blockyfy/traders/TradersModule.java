@@ -499,10 +499,13 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         order.sort((a, b) -> Integer.compare(total(p.recipes().get(b)), total(p.recipes().get(a))));
         PlayerInventory inv = player.getInventory();
         ItemStack[] storage = inv.getStorageContents();
-        ItemStack[] pool = new ItemStack[storage.length];
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = backpack(player);
+        ItemStack[] bag = bp == null ? new ItemStack[0] : bp.storage(player);
+        ItemStack[] pool = new ItemStack[storage.length + bag.length];
         for (int i = 0; i < storage.length; i++) {
             pool[i] = storage[i] == null || storage[i].getType().isAir() ? null : storage[i].clone();
         }
+        System.arraycopy(bag, 0, pool, storage.length, bag.length);
         Map<String, Integer> got = new LinkedHashMap<>();
         int trades = 0;
         for (int idx : order) {
@@ -529,7 +532,7 @@ public final class TradersModule implements Module, TabExecutor, Listener {
                 for (int i = 0; i < pool.length; i++) {
                     trial[i] = pool[i] == null ? null : pool[i].clone();
                 }
-                if (!removeAll(trial, need) || !addTo(trial, trial.length, r.getResult())) {
+                if (!removeAll(trial, need) || !addTo(trial, storage.length, r.getResult())) {
                     break;
                 }
                 pool = trial;
@@ -542,7 +545,10 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             lang.sound(player, "fail");
             return true;
         }
-        inv.setStorageContents(pool);
+        inv.setStorageContents(Arrays.copyOf(pool, storage.length));
+        if (bp != null) {
+            bp.setStorage(player, Arrays.copyOfRange(pool, storage.length, pool.length));
+        }
         List<String> parts = new ArrayList<>();
         for (Map.Entry<String, Integer> en : got.entrySet()) {
             parts.add("<white>" + en.getValue() + "</white> " + eco.display(en.getKey()));
@@ -644,9 +650,12 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         e.setCancelled(true);
         PlayerInventory inv = player.getInventory();
         ItemStack[] storage = inv.getStorageContents();
-        ItemStack[] pool = Arrays.copyOf(storage, storage.length + 2);
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = backpack(player);
+        ItemStack[] bag = bp == null ? new ItemStack[0] : bp.storage(player);
+        ItemStack[] pool = Arrays.copyOf(storage, storage.length + 2 + bag.length);
         pool[storage.length] = mi.getItem(0);
         pool[storage.length + 1] = mi.getItem(1);
+        System.arraycopy(bag, 0, pool, storage.length + 2, bag.length);
         for (int i = 0; i < pool.length; i++) {
             pool[i] = pool[i] == null || pool[i].getType().isAir() ? null : pool[i].clone();
         }
@@ -691,6 +700,9 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         inv.setStorageContents(Arrays.copyOf(pool, storage.length));
         mi.setItem(0, pool[storage.length]);
         mi.setItem(1, pool[storage.length + 1]);
+        if (bp != null) {
+            bp.setStorage(player, Arrays.copyOfRange(pool, storage.length + 2, pool.length));
+        }
         if (limited) {
             int n = uses.getOrDefault(k, 0) + times;
             uses.put(k, n);
@@ -704,6 +716,11 @@ public final class TradersModule implements Module, TabExecutor, Listener {
                 "currency", virtual ? eco.sapphires().display() : eco.display(eco.currencyOf(result)));
         lang.sound(player, "success");
         Bukkit.getScheduler().runTask(plugin, player::updateInventory);
+    }
+
+    private dev.tearsmilk.blockyfy.backpack.BackpackModule backpack(Player player) {
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = plugin.module(dev.tearsmilk.blockyfy.backpack.BackpackModule.class);
+        return bp != null && bp.available(player) && file.yaml().getBoolean("settings.use-backpack", true) ? bp : null;
     }
 
     private static boolean removeAll(ItemStack[] pool, List<ItemStack> need) {

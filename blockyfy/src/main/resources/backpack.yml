@@ -1,6 +1,7 @@
 enabled: true
 slot: 17
 only-blocks: true
+auto-collect: true
 
 item:
   material: PAPER

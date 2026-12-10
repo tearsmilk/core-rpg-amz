@@ -840,14 +840,19 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             return;
         }
         e.setDropItems(false);
-        ItemStack item = new ItemStack(type);
-        Map<Integer, ItemStack> left = p.getInventory().addItem(item);
+        ItemStack item = toBackpack(p, new ItemStack(type));
+        Map<Integer, ItemStack> left = item == null ? Map.of() : p.getInventory().addItem(item);
         for (ItemStack rest : left.values()) {
             p.getWorld().dropItemNaturally(e.getBlock().getLocation().add(0.5, 0.5, 0.5), rest);
         }
         if (!left.isEmpty()) {
             lang.actionbar(p, "inventory-full");
         }
+    }
+
+    private ItemStack toBackpack(Player p, ItemStack item) {
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = plugin.module(dev.tearsmilk.blockyfy.backpack.BackpackModule.class);
+        return bp == null ? item : bp.collect(p, item);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -863,7 +868,12 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         Iterator<Item> it = e.getItems().iterator();
         while (it.hasNext()) {
             Item item = it.next();
-            Map<Integer, ItemStack> left = p.getInventory().addItem(item.getItemStack());
+            ItemStack rest = toBackpack(p, item.getItemStack());
+            if (rest == null) {
+                it.remove();
+                continue;
+            }
+            Map<Integer, ItemStack> left = p.getInventory().addItem(rest);
             if (left.isEmpty()) {
                 it.remove();
             } else {
