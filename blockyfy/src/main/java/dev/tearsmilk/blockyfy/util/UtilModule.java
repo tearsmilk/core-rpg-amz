@@ -62,6 +62,7 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
         plugin.bind("bc", this);
         plugin.bind("mobkill", this);
         plugin.bind("trash", this);
+        plugin.bind("discord", this);
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         startClear();
         startPost();
@@ -138,6 +139,10 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
         }
         if (command.getName().equalsIgnoreCase("trash")) {
             return trash(sender);
+        }
+        if (command.getName().equalsIgnoreCase("discord")) {
+            sender.sendMessage(lang.format(lang.raw("discord").replace("<url>", file.yaml().getString("discord.url", ""))));
+            return true;
         }
         return mobkill(sender, args);
     }

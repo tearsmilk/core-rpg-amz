@@ -43,6 +43,19 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class HudModule implements Module, Listener {
 
     private static final String OBJECTIVE = "bf_side";
+    private static final java.util.regex.Pattern LINK = java.util.regex.Pattern.compile(
+            "(?i)(?:https?://|www\\.)[^\\s<>\"]+|\\b(?:discord\\.gg|discord\\.com|t\\.me|youtu\\.be|youtube\\.com|vk\\.com)/[^\\s<>\"]*");
+    private static final net.kyori.adventure.text.TextReplacementConfig LINKS = net.kyori.adventure.text.TextReplacementConfig.builder()
+            .match(LINK)
+            .replacement((m, b) -> {
+                String url = m.group();
+                String open = url.regionMatches(true, 0, "http", 0, 4) ? url : "https://" + url;
+                return b.clickEvent(net.kyori.adventure.text.event.ClickEvent.openUrl(open))
+                        .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(Component.text("Открыть ссылку", net.kyori.adventure.text.format.NamedTextColor.GRAY)))
+                        .decorate(net.kyori.adventure.text.format.TextDecoration.UNDERLINED);
+            })
+            .build();
+
     private static final MiniMessage CHAT_MM = MiniMessage.builder()
             .tags(TagResolver.resolver(StandardTags.color(), StandardTags.decorations(), StandardTags.gradient(),
                     StandardTags.rainbow(), StandardTags.reset()))
@@ -341,7 +354,7 @@ public final class HudModule implements Module, Listener {
         if (c.formatting()) {
             message = CHAT_MM.deserialize(PlainTextComponentSerializer.plainText().serialize(message));
         }
-        Component body = message;
+        Component body = message.replaceText(LINKS);
         String format = c.format();
         ChatRenderer renderer = (source, displayName, msg, viewer) ->
                 MiniMessage.miniMessage().deserialize(format, Placeholder.component("message", body));

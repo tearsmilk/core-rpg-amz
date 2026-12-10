@@ -107,6 +107,9 @@ commands:
   bc:
     description: Объявление в чат от твоего имени
     aliases: [broadcast]
+  discord:
+    description: Ссылка на Discord
+    aliases: [ds, dis]
   trash:
     description: Виртуальная мусорка
     aliases: [disposal]
