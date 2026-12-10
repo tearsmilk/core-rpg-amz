@@ -42,6 +42,8 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
     private ConfigFile file;
     private Lang lang;
     private org.bukkit.scheduler.BukkitTask clearTask;
+    private org.bukkit.scheduler.BukkitTask postTask;
+    private int postIndex;
     private long clearLeft;
 
     public UtilModule(BlockyfyPlugin plugin) {
@@ -62,12 +64,14 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
         plugin.bind("trash", this);
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         startClear();
+        startPost();
     }
 
     @Override
     public void reload() {
         file.load();
         startClear();
+        startPost();
     }
 
     @Override
@@ -76,6 +80,54 @@ public final class UtilModule implements Module, TabExecutor, org.bukkit.event.L
         if (clearTask != null) {
             clearTask.cancel();
             clearTask = null;
+        }
+        if (postTask != null) {
+            postTask.cancel();
+            postTask = null;
+        }
+    }
+
+    private void startPost() {
+        if (postTask != null) {
+            postTask.cancel();
+            postTask = null;
+        }
+        if (!file.yaml().getBoolean("autopost.enabled", true)) {
+            return;
+        }
+        long sec = Durations.parseSeconds(file.yaml().getString("autopost.interval", "15m"));
+        if (sec <= 0) {
+            return;
+        }
+        postTask = Bukkit.getScheduler().runTaskTimer(plugin, this::post, sec * 20L, sec * 20L);
+    }
+
+    private void post() {
+        List<?> all = file.yaml().getList("autopost.messages", List.of());
+        if (all.isEmpty() || Bukkit.getOnlinePlayers().isEmpty()) {
+            return;
+        }
+        int i;
+        if (file.yaml().getBoolean("autopost.random", false)) {
+            i = java.util.concurrent.ThreadLocalRandom.current().nextInt(all.size());
+        } else {
+            i = postIndex++ % all.size();
+        }
+        Object o = all.get(i);
+        List<String> lines = new java.util.ArrayList<>();
+        if (o instanceof List<?> l) {
+            for (Object x : l) {
+                lines.add(String.valueOf(x));
+            }
+        } else if (o != null) {
+            lines.addAll(List.of(String.valueOf(o).split("\n", -1)));
+        }
+        String sound = file.yaml().getString("autopost.sound");
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            for (String line : lines) {
+                p.sendMessage(Fx.parse(plugin.placeholders().apply(p, line)));
+            }
+            Fx.sound(p, sound);
         }
     }
 

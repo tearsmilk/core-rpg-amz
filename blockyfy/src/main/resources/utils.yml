@@ -23,6 +23,23 @@ clear-items:
   keep-coins: true
   worlds: []
 
+autopost:
+  enabled: true
+  interval: 15m
+  random: false
+  sound: "block.note_block.chime 1 1.2"
+  messages:
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/menu'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/menu</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>выбрать шахту</#FFE9A8>"
+      - " <click:run_command:'/ec'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/ec</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>эндер-сундук</#FFE9A8>"
+      - " <click:run_command:'/fix'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/fix</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>починить предмет в руке</#FFE9A8>"
+      - " <click:run_command:'/warp arena'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/warp arena</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>арена</#FFE9A8>"
+      - " <click:run_command:'/ah'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/ah</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>аукцион за сапфиры</#FFE9A8>"
+      - " <click:run_command:'/trash'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/trash</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>мусорка</#FFE9A8>"
+      - " <click:suggest_command:'/report '><hover:show_text:'<gray>Нажми, чтобы вписать</gray>'><#FFD700>/report <ник> <причина></#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>пожаловаться на игрока</#FFE9A8>"
+      - ""
+
 messages:
   clear-warn: "<prefix><#FFB347>Предметы на земле будут удалены через <white><time></white> сек.</#FFB347>"
   clear-done: "<prefix><gray>Очистка мира: удалено предметов на земле: <white><count></white>.</gray>"
