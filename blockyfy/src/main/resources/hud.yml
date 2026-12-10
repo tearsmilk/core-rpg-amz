@@ -36,7 +36,6 @@ sidebar:
     - " <gray>Сапфиры: <#4FA8FF>%sapphires% ✦</#4FA8FF>"
     - " <#7CFC00>⛏</#7CFC00> <gray>Шахта: <white>%mine%</white>"
     - " <#7CFC00>⟳</#7CFC00> <gray>Сброс: <white>%mine_reset%</white>"
-    - " <#7CFC00>⚑</#7CFC00> <gray>Регион: <white>%region%</white>"
     - ""
     - " <gray>Онлайн: <#7CFC00>%online%</#7CFC00>"
     - " <gray>Пинг: <white>%ping%</white> мс"
