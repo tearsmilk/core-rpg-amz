@@ -247,6 +247,13 @@ public final class HudModule implements Module, Listener {
             b.title = title;
         }
         List<String> raw = y().getStringList("sidebar.lines");
+        List<String> mineLines = y().getStringList("sidebar.mine-lines");
+        if (!mineLines.isEmpty()) {
+            dev.tearsmilk.blockyfy.mines.MinesModule mm = plugin.module(dev.tearsmilk.blockyfy.mines.MinesModule.class);
+            if (mm != null && mm.mineNear(p.getLocation()) != null) {
+                raw = mineLines;
+            }
+        }
         int n = Math.min(raw.size(), 15);
         for (int i = 0; i < n; i++) {
             String line = text(p, raw.get(i));
