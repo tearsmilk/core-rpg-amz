@@ -1,20 +1,29 @@
-menu:
-  title: "<gradient:#FFB347:#FF5E62><bold>Кейсы</bold></gradient>"
-  rows: 3
+gui:
   fill: BLACK_STAINED_GLASS_PANE
-  lore:
+
+near-radius: 4
+
+hologram:
+  enabled: true
+  height: 0.35
+  scale: 1.0
+  background: "50000000"
+  shadow: true
+  line-width: 300
+  view-range: 32
+  lines:
+    - "<#FFD447>✦</#FFD447> <case> <#FFD447>✦</#FFD447>"
+    - "<gray><description></gray>"
     - ""
-    - "<gray>Ключей: <#FFD447><keys></#FFD447>"
-    - ""
-    - "<#7CFC00>ЛКМ</#7CFC00> <gray>открыть</gray>"
-    - "<#7FE3FF>ПКМ</#7FE3FF> <gray>посмотреть награды</gray>"
-  lore-price:
-    - ""
-    - "<gray>Ключей: <#FFD447><keys></#FFD447>"
-    - "<gray>Без ключа: <#4FA8FF><price> ✦</#4FA8FF>"
-    - ""
-    - "<#7CFC00>ЛКМ</#7CFC00> <gray>открыть</gray>"
-    - "<#7FE3FF>ПКМ</#7FE3FF> <gray>посмотреть награды</gray>"
+    - "<#7CFC00><bold>ПКМ</bold></#7CFC00> <gray>открыть</gray>  <dark_gray>|</dark_gray>  <#7FE3FF><bold>ЛКМ</bold></#7FE3FF> <gray>награды</gray>"
+  lines-price:
+    - "<gray>Без ключа: <#4FA8FF><price> ✦</#4FA8FF></gray>"
+  icon:
+    enabled: true
+    height: 2.0
+    scale: 0.5
+    glow: true
+    spin: true
 
 preview:
   title: "<dark_gray>Награды:</dark_gray> <case>"
@@ -25,12 +34,13 @@ preview:
     - "<dark_gray>Если уже есть: <fallback></dark_gray>"
   back:
     material: ARROW
-    name: "<gray>Назад к кейсам</gray>"
+    name: "<gray>Закрыть</gray>"
 
 roll:
   title: "<dark_gray>Открываем</dark_gray> <case>"
   pointer: HOPPER
   pointer-name: "<#FFD447>▼</#FFD447>"
+  close-after: 50
 
 cases:
   donate:
@@ -39,8 +49,8 @@ cases:
     slot: 13
     price: 0
     description:
-      - "<gray>Привилегии, сапфиры и киты</gray>"
-      - "<gray>Ключи можно получить за донат</gray>"
+      - "Привилегии, сапфиры и киты"
+      - "Ключи можно получить за донат"
     rewards:
       sapphires-10:
         display: "<#4FA8FF>10 сапфиров ✦</#4FA8FF>"
@@ -105,7 +115,6 @@ cases:
           value: "100"
 
 sounds:
-  menu: "block.chest.open"
   tick: "block.note_block.hat"
   win: "entity.player.levelup"
   rare: "ui.toast.challenge_complete"
@@ -113,7 +122,7 @@ sounds:
   fail: "entity.villager.no"
 
 messages:
-  usage: "<prefix><gray>/case</gray> <dark_gray>|</dark_gray> <gray>/case keys [ник]</gray> <dark_gray>|</dark_gray> <gray>/case give|take <ник> <кейс> [кол-во]</gray> <dark_gray>|</dark_gray> <gray>/case reload</gray>"
+  usage: "<prefix><gray>/case keys [ник]</gray> <dark_gray>|</dark_gray> <gray>/case give|take <ник> <кейс> [кол-во]</gray> <dark_gray>|</dark_gray> <gray>/case set <кейс></gray> <dark_gray>|</dark_gray> <gray>/case remove</gray> <dark_gray>|</dark_gray> <gray>/case list</gray> <dark_gray>|</dark_gray> <gray>/case reload</gray>"
   no-keys: "<prefix><red>У тебя нет ключей от кейса</red> <case>"
   no-money: "<prefix><red>Нет ключа и не хватает сапфиров, нужно <price> ✦</red>"
   won: "<prefix><gray>Из кейса</gray> <case> <gray>тебе выпало:</gray> <reward>"
@@ -123,7 +132,15 @@ messages:
   keys-line: "<dark_gray> ●</dark_gray> <case><gray>:</gray> <#FFD447><amount></#FFD447>"
   given: "<prefix><gray>Выдано <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case> <gray>игроку <white><player></white>, всего <#FFD447><total></#FFD447></gray>"
   taken: "<prefix><gray>Забрано <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case> <gray>у <white><player></white>, осталось <#FFD447><total></#FFD447></gray>"
-  received: "<prefix><gray>Ты получил <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case><gray>! Открой: <#FFD447>/case</#FFD447></gray>"
+  received: "<prefix><gray>Ты получил <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case><gray>! Открой его на спавне</gray>"
   unknown-case: "<prefix><red>Кейс <case> не найден</red>"
   invalid-amount: "<prefix><red>Неверное количество: <amount></red>"
+  near: "<case> <dark_gray>|</dark_gray> <gray>Ключей: <#FFD447><keys></#FFD447></gray>"
+  no-block: "<prefix><red>Встань на блок или посмотри на него</red>"
+  not-case-block: "<prefix><red>Это не блок кейса</red>"
+  block-set: "<prefix><gray>Блок <white><block></white> теперь кейс</gray> <case>"
+  block-removed: "<prefix><gray>Кейс</gray> <case> <gray>убран с блока</gray>"
+  list-empty: "<prefix><gray>Блоков кейсов нет</gray>"
+  list-header: "<prefix><gray>Блоки кейсов:</gray>"
+  list-line: "<dark_gray> ●</dark_gray> <case> <gray><where></gray>"
   reloaded: "<prefix><gray>Кейсы перезагружены</gray>"
