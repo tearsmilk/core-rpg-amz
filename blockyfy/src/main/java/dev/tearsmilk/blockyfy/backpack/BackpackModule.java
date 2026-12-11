@@ -435,6 +435,29 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
         e.getDrops().removeIf(this::isBag);
     }
 
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onItemSpawn(org.bukkit.event.entity.ItemSpawnEvent e) {
+        if (isBag(e.getEntity().getItemStack())) {
+            e.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPickup(org.bukkit.event.entity.EntityPickupItemEvent e) {
+        if (isBag(e.getItem().getItemStack())) {
+            e.setCancelled(true);
+            e.getItem().remove();
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onHopper(org.bukkit.event.inventory.InventoryPickupItemEvent e) {
+        if (isBag(e.getItem().getItemStack())) {
+            e.setCancelled(true);
+            e.getItem().remove();
+        }
+    }
+
     @EventHandler
     public void onRespawn(PlayerRespawnEvent e) {
         Player p = e.getPlayer();
