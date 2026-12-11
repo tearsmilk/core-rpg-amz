@@ -12,6 +12,7 @@ import dev.tearsmilk.blockyfy.kits.KitsModule;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -79,7 +80,7 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         }
     }
 
-    private enum View { PREVIEW, ROLL }
+    private enum View { PREVIEW }
 
     private static final class Holder implements InventoryHolder {
         final View view;
@@ -102,31 +103,39 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         final Case kase;
         final List<Reward> strip;
         final Reward win;
-        final Holder holder;
+        final String block;
+        final Location base;
+        ItemDisplay item;
+        TextDisplay label;
         int pos;
+        int ticks;
         BukkitTask task;
+        BukkitTask fx;
         boolean done;
+        boolean cleaned;
 
-        Roll(Player player, Case kase, List<Reward> strip, Reward win, Holder holder) {
+        Roll(Player player, Case kase, List<Reward> strip, Reward win, String block, Location base) {
             this.player = player;
             this.kase = kase;
             this.strip = strip;
             this.win = win;
-            this.holder = holder;
+            this.block = block;
+            this.base = base;
         }
     }
 
-    private static final int CENTER = 13;
-    private static final int STEPS = 34;
+    private static final int STEPS = 30;
 
     private final BlockyfyPlugin plugin;
     private final Map<String, Case> cases = new LinkedHashMap<>();
     private final Map<UUID, Roll> rolls = new HashMap<>();
     private final Map<String, String> blocks = new LinkedHashMap<>();
     private final Map<String, List<Entity>> holos = new HashMap<>();
+    private final Map<String, Float> yaws = new HashMap<>();
     private NamespacedKey holoKey;
     private BukkitTask tickTask;
     private int spin;
+    private boolean stopping;
     private ConfigFile file;
     private Lang lang;
 
@@ -148,8 +157,15 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         holoKey = new NamespacedKey(plugin, "case_holo");
         load();
         blocks.clear();
-        plugin.db().query("SELECT world, x, y, z, case_id FROM case_blocks", rs -> {
-            blocks.put(rs.getString(1) + ";" + rs.getInt(2) + ";" + rs.getInt(3) + ";" + rs.getInt(4), rs.getString(5));
+        try {
+            plugin.db().update("ALTER TABLE case_blocks ADD COLUMN yaw REAL NOT NULL DEFAULT 0");
+        } catch (Exception ignored) {
+        }
+        yaws.clear();
+        plugin.db().query("SELECT world, x, y, z, case_id, yaw FROM case_blocks", rs -> {
+            String bk = rs.getString(1) + ";" + rs.getInt(2) + ";" + rs.getInt(3) + ";" + rs.getInt(4);
+            blocks.put(bk, rs.getString(5));
+            yaws.put(bk, rs.getFloat(6));
             return null;
         });
         for (World w : Bukkit.getWorlds()) {
@@ -177,11 +193,13 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         if (tickTask != null) {
             tickTask.cancel();
         }
-        for (String k : List.copyOf(holos.keySet())) {
-            despawn(k);
-        }
+        stopping = true;
         for (Roll r : List.copyOf(rolls.values())) {
             finish(r);
+            cleanup(r);
+        }
+        for (String k : List.copyOf(holos.keySet())) {
+            despawn(k);
         }
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof Holder) {
@@ -362,8 +380,27 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         return c.rewards().get(c.rewards().size() - 1);
     }
 
-    private void tryOpen(Player p, Case c) {
+    private Roll busy(String block) {
+        for (Roll r : rolls.values()) {
+            if (r.block.equals(block)) {
+                return r;
+            }
+        }
+        return null;
+    }
+
+    private void tryOpen(Player p, Case c, String block) {
         if (rolls.containsKey(p.getUniqueId())) {
+            lang.actionbar(p, "already-opening");
+            return;
+        }
+        Roll other = busy(block);
+        if (other != null) {
+            lang.fail(p, "busy", "player", other.player.getName(), "case", c.display());
+            return;
+        }
+        Location l = loc(block);
+        if (l == null) {
             return;
         }
         if (keys(p.getUniqueId(), c.id()) > 0) {
@@ -371,43 +408,131 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         } else if (c.price() > 0) {
             EconomyModule eco = plugin.module(EconomyModule.class);
             if (eco == null || eco.sapphires() == null || !eco.sapphires().take(p.getUniqueId(), c.price())) {
-                p.closeInventory();
                 lang.fail(p, "no-money", "price", String.valueOf(c.price()), "case", c.display());
                 return;
             }
         } else {
-            p.closeInventory();
             lang.fail(p, "no-keys", "case", c.display());
             return;
         }
-        start(p, c);
+        start(p, c, block, l);
     }
 
-    private void start(Player p, Case c) {
+    private ConfigurationSection anim() {
+        ConfigurationSection a = file.yaml().getConfigurationSection("animation");
+        return a == null ? file.yaml().createSection("animation") : a;
+    }
+
+    private static Particle particle(String name) {
+        if (name == null || name.isBlank()) {
+            return null;
+        }
+        try {
+            Particle pt = Particle.valueOf(name.toUpperCase(Locale.ROOT));
+            return pt.getDataType() == Void.class ? pt : null;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private void sound(Location at, String key, float pitch) {
+        String s = file.yaml().getString("sounds." + key);
+        if (s != null && !s.isEmpty() && at.getWorld() != null) {
+            at.getWorld().playSound(at, s, org.bukkit.SoundCategory.BLOCKS, 1f, pitch);
+        }
+    }
+
+    private void lid(String block, boolean open) {
+        Location l = loc(block);
+        if (l == null || !l.isChunkLoaded()) {
+            return;
+        }
+        if (l.getBlock().getState() instanceof org.bukkit.block.Lidded lid) {
+            if (open) {
+                lid.open();
+            } else {
+                lid.close();
+            }
+        }
+    }
+
+    private ItemStack icon(Reward r) {
+        ItemStack it = new ItemStack(r.icon());
+        ItemMeta meta = it.getItemMeta();
+        meta.setEnchantmentGlintOverride(r.glow() || r.rare());
+        it.setItemMeta(meta);
+        return it;
+    }
+
+    private Transformation pose(float rise, float angle, float scale) {
+        return new Transformation(new Vector3f(0, rise, 0), new AxisAngle4f((float) Math.toRadians(angle), 0, 1, 0),
+                new Vector3f(scale, scale, scale), new AxisAngle4f());
+    }
+
+    private void start(Player p, Case c, String block, Location l) {
         Reward win = pick(c);
         List<Reward> strip = new ArrayList<>();
-        for (int i = 0; i < STEPS + 9; i++) {
+        for (int i = 0; i <= STEPS; i++) {
             strip.add(pick(c));
         }
-        strip.set(STEPS + 4, win);
-        Holder h = holder(View.ROLL, c.id(), 27,
-                Fx.item(Fx.fill(file.yaml().getString("roll.title", "<case>"), "case", c.display())));
-        ItemStack pointer = item(material(file.yaml().getString("roll.pointer"), Material.HOPPER), 1,
-                file.yaml().getString("roll.pointer-name", " "), List.of(), false);
-        h.inv.setItem(4, pointer);
-        h.inv.setItem(22, pointer);
-        Roll r = new Roll(p, c, strip, win, h);
+        strip.set(STEPS, win);
+        Location base = l.clone().add(0.5, 1.0, 0.5);
+        Roll r = new Roll(p, c, strip, win, block, base);
         rolls.put(p.getUniqueId(), r);
-        draw(r);
-        p.openInventory(h.inv);
-        step(r);
-    }
-
-    private void draw(Roll r) {
-        for (int i = 0; i < 9; i++) {
-            Reward w = r.strip.get(r.pos + i);
-            r.holder.inv.setItem(9 + i, item(w.icon(), w.amount(), w.display(), List.of(), w.glow()));
+        List<Entity> list = holos.get(block);
+        if (list != null) {
+            for (Entity e : list) {
+                if (e instanceof ItemDisplay) {
+                    e.remove();
+                } else if (e instanceof TextDisplay td) {
+                    td.text(lang.get("opening", "player", p.getName(), "case", c.display()));
+                    Transformation tr = td.getTransformation();
+                    td.setInterpolationDelay(0);
+                    td.setInterpolationDuration(10);
+                    td.setTransformation(new Transformation(new Vector3f(0, (float) anim().getDouble("text-lift", 1.45), 0),
+                            tr.getLeftRotation(), tr.getScale(), tr.getRightRotation()));
+                }
+            }
         }
+        lid(block, true);
+        sound(base, "open", 1f);
+        float scale = (float) anim().getDouble("item-scale", 0.8);
+        r.item = l.getWorld().spawn(base.clone().add(0, 0.1, 0), ItemDisplay.class, d -> {
+            d.setPersistent(false);
+            d.setItemStack(icon(strip.get(0)));
+            d.setBillboard(Display.Billboard.FIXED);
+            d.setBrightness(new Display.Brightness(15, 15));
+            d.setTransformation(pose(0, 0, 0.05f));
+            d.getPersistentDataContainer().set(holoKey, PersistentDataType.STRING, block);
+        });
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (r.item != null && r.item.isValid() && !r.done) {
+                r.item.setInterpolationDelay(0);
+                r.item.setInterpolationDuration(6);
+                r.item.setTransformation(pose(0.15f, 0, scale));
+            }
+        }, 2L);
+        Particle spiral = particle(anim().getString("spiral", "END_ROD"));
+        Particle spiral2 = particle(anim().getString("spiral-2", "WITCH"));
+        r.fx = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (r.done) {
+                return;
+            }
+            r.ticks++;
+            double radius = 0.75;
+            double y = 0.1 + Math.min(1.2, r.ticks * 0.015);
+            for (int i = 0; i < 2; i++) {
+                double a = r.ticks * 0.45 + i * Math.PI;
+                Location at = base.clone().add(Math.cos(a) * radius, y, Math.sin(a) * radius);
+                if (spiral != null && r.ticks % 3 == 0) {
+                    at.getWorld().spawnParticle(spiral, at, 1, 0, 0, 0, 0);
+                }
+                if (spiral2 != null && r.ticks % 2 == 1) {
+                    at.getWorld().spawnParticle(spiral2, at, 1, 0, 0, 0, 0);
+                }
+            }
+        }, 1L, 1L);
+        step(r);
     }
 
     private void step(Roll r) {
@@ -419,16 +544,21 @@ public final class CasesModule implements Module, Listener, TabExecutor {
             return;
         }
         double t = r.pos / (double) STEPS;
-        long delay = 1 + Math.round(Math.pow(t, 3) * 9);
+        long delay = 1 + Math.round(Math.pow(t, 2.5) * 9);
+        float scale = (float) anim().getDouble("item-scale", 0.8);
         r.task = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (r.done) {
                 return;
             }
             r.pos++;
-            draw(r);
-            if (r.player.isOnline() && r.player.getOpenInventory().getTopInventory() == r.holder.inv) {
-                lang.sound(r.player, "tick");
+            double nt = r.pos / (double) STEPS;
+            if (r.item != null && r.item.isValid()) {
+                r.item.setItemStack(icon(r.strip.get(r.pos)));
+                r.item.setInterpolationDelay(0);
+                r.item.setInterpolationDuration((int) delay);
+                r.item.setTransformation(pose((float) (0.15 + nt * 0.75), r.pos * 45f, scale));
             }
+            sound(r.base, "tick", (float) (0.7 + nt * 1.1));
             step(r);
         }, delay);
     }
@@ -441,26 +571,72 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         if (r.task != null) {
             r.task.cancel();
         }
-        rolls.remove(r.player.getUniqueId());
-        r.pos = STEPS;
-        draw(r);
+        if (r.fx != null) {
+            r.fx.cancel();
+        }
         Reward got = grant(r.player, r.win);
+        boolean rare = r.win.rare() || got.rare();
+        float scale = (float) anim().getDouble("win-scale", 1.15);
+        if (r.item != null && r.item.isValid()) {
+            r.item.setItemStack(icon(r.win));
+            r.item.setInterpolationDelay(0);
+            r.item.setInterpolationDuration(8);
+            r.item.setTransformation(pose(0.95f, STEPS * 45f + 360f, scale));
+        }
+        Location top = r.base.clone().add(0, 1.0, 0);
+        if (r.base.getWorld() != null && r.base.isChunkLoaded()) {
+            List<Entity> hl = holos.get(r.block);
+            if (hl != null) {
+                for (Entity e : hl) {
+                    if (e instanceof TextDisplay td && td.isValid()) {
+                        td.text(lang.get("win-label", "player", r.player.getName(), "reward", got.display()));
+                    }
+                }
+            }
+            Particle burst = particle(anim().getString("burst", "TOTEM_OF_UNDYING"));
+            Particle burst2 = particle(anim().getString(rare ? "burst-rare" : "burst-2", rare ? "FIREWORK" : "HAPPY_VILLAGER"));
+            if (burst != null) {
+                top.getWorld().spawnParticle(burst, top, rare ? 80 : 30, 0.3, 0.3, 0.3, rare ? 0.5 : 0.3);
+            }
+            if (burst2 != null) {
+                top.getWorld().spawnParticle(burst2, top, rare ? 80 : 25, 0.4, 0.4, 0.4, rare ? 0.25 : 0.05);
+            }
+            sound(top, rare ? "rare" : "win", 1f);
+            if (rare) {
+                sound(top, "rare-2", 1f);
+            }
+        }
         if (r.player.isOnline()) {
             lang.ok(r.player, "won", "case", r.kase.display(), "reward", got.display());
-            lang.sound(r.player, got.rare() || r.win.rare() ? "rare" : "win");
         }
-        Holder rh = r.holder;
-        Player rp = r.player;
-        if (plugin.isEnabled()) Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (rp.isOnline() && rp.getOpenInventory().getTopInventory() == rh.inv && !rolls.containsKey(rp.getUniqueId())) {
-                rp.closeInventory();
-            }
-        }, file.yaml().getLong("roll.close-after", 50));
         if (r.win.rare()) {
-            Component msg = lang.get("broadcast", "player", r.player.getName(), "case", r.kase.display(), "reward", got.display());
-            Bukkit.broadcast(msg);
+            Bukkit.broadcast(lang.get("broadcast", "player", r.player.getName(), "case", r.kase.display(), "reward", got.display()));
         }
         plugin.getLogger().info("Кейс " + r.kase.id() + ": " + r.player.getName() + " получил " + got.id());
+        if (!stopping) {
+            Bukkit.getScheduler().runTaskLater(plugin, () -> cleanup(r), anim().getLong("show-ticks", 60));
+        }
+    }
+
+    private void cleanup(Roll r) {
+        if (r.cleaned) {
+            return;
+        }
+        r.cleaned = true;
+        if (r.item != null) {
+            r.item.remove();
+        }
+        if (r.label != null) {
+            r.label.remove();
+        }
+        rolls.remove(r.player.getUniqueId());
+        lid(r.block, false);
+        if (r.base.isChunkLoaded()) {
+            sound(r.base, "close", 1f);
+        }
+        if (blocks.containsKey(r.block) && !stopping) {
+            spawn(r.block);
+        }
     }
 
     private Reward grant(Player p, Reward r) {
@@ -563,6 +739,9 @@ public final class CasesModule implements Module, Listener, TabExecutor {
     }
 
     private void spawn(String k) {
+        if (busy(k) != null) {
+            return;
+        }
         despawn(k);
         Location l = loc(k);
         Case c = cases.get(blocks.get(k));
@@ -592,18 +771,30 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         }
         int bg = (int) Long.parseLong(h.getString("background", "70000000"), 16);
         float scale = (float) h.getDouble("scale", 1.0);
-        list.add(l.getWorld().spawn(base.clone().add(0, h.getDouble("height", 0.35), 0), TextDisplay.class, td -> {
-            td.setPersistent(false);
-            td.text(Fx.parse(String.join("\n", lines)));
-            td.setBillboard(Display.Billboard.VERTICAL);
-            td.setAlignment(TextDisplay.TextAlignment.CENTER);
-            td.setLineWidth(h.getInt("line-width", 300));
-            td.setShadowed(h.getBoolean("shadow", true));
-            td.setBackgroundColor(Color.fromARGB(bg));
-            td.setViewRange(h.getInt("view-range", 32) / 64f);
-            td.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(scale, scale, scale), new AxisAngle4f()));
-            td.getPersistentDataContainer().set(holoKey, PersistentDataType.STRING, k);
-        }));
+        Display.Billboard bb = billboard(h.getString("billboard", "fixed"));
+        float yaw = yaws.getOrDefault(k, 0f);
+        Component text = Fx.parse(String.join("\n", lines));
+        boolean both = bb == Display.Billboard.FIXED && h.getBoolean("double-sided", true);
+        for (int side = 0; side < (both ? 2 : 1); side++) {
+            Location at = base.clone().add(0, h.getDouble("height", 0.35), 0);
+            at.setYaw(yaw + side * 180f);
+            at.setPitch(0f);
+            if (both) {
+                at.add(at.getDirection().multiply(-0.02));
+            }
+            list.add(l.getWorld().spawn(at, TextDisplay.class, td -> {
+                td.setPersistent(false);
+                td.text(text);
+                td.setBillboard(bb);
+                td.setAlignment(TextDisplay.TextAlignment.CENTER);
+                td.setLineWidth(h.getInt("line-width", 300));
+                td.setShadowed(h.getBoolean("shadow", true));
+                td.setBackgroundColor(Color.fromARGB(bg));
+                td.setViewRange(h.getInt("view-range", 32) / 64f);
+                td.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(scale, scale, scale), new AxisAngle4f()));
+                td.getPersistentDataContainer().set(holoKey, PersistentDataType.STRING, k);
+            }));
+        }
         if (h.getBoolean("icon.enabled", true)) {
             float is = (float) h.getDouble("icon.scale", 0.7);
             ItemStack icon = new ItemStack(c.icon());
@@ -622,6 +813,14 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         holos.put(k, list);
     }
 
+    private static Display.Billboard billboard(String name) {
+        try {
+            return Display.Billboard.valueOf(name.toUpperCase(Locale.ROOT));
+        } catch (RuntimeException e) {
+            return Display.Billboard.FIXED;
+        }
+    }
+
     private void tick() {
         spin++;
         ConfigurationSection h = file.yaml().getConfigurationSection("hologram");
@@ -629,6 +828,9 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         float is = h == null ? 0.7f : (float) h.getDouble("icon.scale", 0.7);
         for (Map.Entry<String, String> en : blocks.entrySet()) {
             String k = en.getKey();
+            if (busy(k) != null) {
+                continue;
+            }
             List<Entity> list = holos.get(k);
             boolean ok = list != null && !list.isEmpty();
             if (ok) {
@@ -704,13 +906,8 @@ public final class CasesModule implements Module, Listener, TabExecutor {
             lang.noPermission(p);
             return;
         }
-        Roll r = rolls.get(p.getUniqueId());
-        if (r != null && !r.done) {
-            p.openInventory(r.holder.inv);
-            return;
-        }
         if (e.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            tryOpen(p, c);
+            tryOpen(p, c, key(e.getClickedBlock()));
         } else {
             openPreview(p, c);
         }
@@ -771,8 +968,6 @@ public final class CasesModule implements Module, Listener, TabExecutor {
                 if (slot == h.inv.getSize() - 5) {
                     p.closeInventory();
                 }
-            }
-            case ROLL -> {
             }
         }
     }
@@ -884,9 +1079,11 @@ public final class CasesModule implements Module, Listener, TabExecutor {
                 lang.fail(p, "unknown-case", "case", args[1]);
                 return true;
             }
+            float yaw = (float) ((Math.round(p.getLocation().getYaw() / 90.0) * 90.0 % 360.0 + 360.0) % 360.0);
             blocks.put(k, c.id());
-            plugin.db().updateAsync("INSERT OR REPLACE INTO case_blocks (world, x, y, z, case_id) VALUES (?, ?, ?, ?, ?)",
-                    b.getWorld().getName(), b.getX(), b.getY(), b.getZ(), c.id());
+            yaws.put(k, yaw);
+            plugin.db().updateAsync("INSERT OR REPLACE INTO case_blocks (world, x, y, z, case_id, yaw) VALUES (?, ?, ?, ?, ?, ?)",
+                    b.getWorld().getName(), b.getX(), b.getY(), b.getZ(), c.id(), (double) yaw);
             spawn(k);
             lang.ok(p, "block-set", "case", c.display(), "block", b.getType().getKey().getKey());
             return true;

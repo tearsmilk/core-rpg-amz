@@ -5,6 +5,8 @@ near-radius: 4
 
 hologram:
   enabled: true
+  billboard: fixed
+  double-sided: true
   height: 0.35
   scale: 1.0
   background: "50000000"
@@ -36,11 +38,15 @@ preview:
     material: ARROW
     name: "<gray>Закрыть</gray>"
 
-roll:
-  title: "<dark_gray>Открываем</dark_gray> <case>"
-  pointer: HOPPER
-  pointer-name: "<#FFD447>▼</#FFD447>"
-  close-after: 50
+animation:
+  item-scale: 0.8
+  win-scale: 1.15
+  show-ticks: 60
+  spiral: END_ROD
+  spiral-2: WITCH
+  burst: TOTEM_OF_UNDYING
+  burst-2: HAPPY_VILLAGER
+  burst-rare: FIREWORK
 
 cases:
   donate:
@@ -115,9 +121,12 @@ cases:
           value: "100"
 
 sounds:
+  open: "block.ender_chest.open"
+  close: "block.ender_chest.close"
   tick: "block.note_block.hat"
   win: "entity.player.levelup"
   rare: "ui.toast.challenge_complete"
+  rare-2: "entity.firework_rocket.twinkle"
   success: "entity.experience_orb.pickup"
   fail: "entity.villager.no"
 
@@ -143,4 +152,8 @@ messages:
   list-empty: "<prefix><gray>Блоков кейсов нет</gray>"
   list-header: "<prefix><gray>Блоки кейсов:</gray>"
   list-line: "<dark_gray> ●</dark_gray> <case> <gray><where></gray>"
+  opening: "<#FFD447><bold><player></bold></#FFD447>\n<gray>открывает</gray> <case><gray>...</gray>"
+  win-label: "<white><player></white> <gray>выбил</gray>\n<reward>"
+  busy: "<prefix><red>Кейс сейчас открывает <white><player></white>, подожди немного</red>"
+  already-opening: "<gray>Ты уже открываешь кейс</gray>"
   reloaded: "<prefix><gray>Кейсы перезагружены</gray>"
