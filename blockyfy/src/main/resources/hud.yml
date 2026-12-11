@@ -9,13 +9,16 @@ tab:
   player-name: "%prefix%<white>%player%</white>%suffix%%level_tag%"
   header:
     - ""
-    - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>  ✦ B L O C K Y F Y ✦  </bold></gradient>"
-    - "<gray>Шахты <dark_gray>•</dark_gray> Торговцы <dark_gray>•</dark_gray> PvP</gray>"
+    - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>✦ BLOCKYFY ✦</bold></gradient>"
+    - ""
+    - "<#BFD8C4>Онлайн: <white>%online%</white><dark_gray>/</dark_gray><#BFD8C4>%max_online%</#BFD8C4>     Пинг: <white>%ping%</white> мс</#BFD8C4>"
     - ""
   footer:
     - ""
-    - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
-    - "<dark_gray>Меню: <#7CFC00>/menu</#7CFC00>  Донат: <gold>/donate</gold></dark_gray>"
+    - "<#BFD8C4>TPS: <white>%tps%</white>     Время: <white>%time%</white></#BFD8C4>"
+    - "<#BFD8C4>Группа:</#BFD8C4> %group_display%     <#BFD8C4>Сапфиры:</#BFD8C4> <#4FA8FF>%sapphires% ✦</#4FA8FF>"
+    - ""
+    - "<#7FA088>Меню: <#7CFC00>/menu</#7CFC00>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#7FA088>"
     - ""
 
 nametag:
@@ -33,6 +36,8 @@ sidebar:
     - ""
     - " <gray>Уровень: <#FFD36E>%level%</#FFD36E>"
     - " <gray>Сапфиры: <#4FA8FF>%sapphires% ✦</#4FA8FF>"
+    - " <gray>Коины: <#FFD447>%coins_sun%</#FFD447>"
+    - " <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E>"
     - ""
     - " <gray>Онлайн: <#7CFC00>%online%</#7CFC00>"
     - " <gray>Пинг: <white>%ping%</white> мс"

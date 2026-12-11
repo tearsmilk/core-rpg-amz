@@ -1,0 +1,33 @@
+pack:
+  enabled: true
+  github:
+    repo: "tearsmilk/core-rpg-amz"
+    branch: "main"
+    path: "shadesfy/dist/Shadesfy.zip"
+  url: ""
+  required: false
+  delay-ticks: 20
+  check-minutes: 10
+  resend-on-update: true
+  kick-on-decline: false
+
+placeholders:
+  time-zone: "Europe/Moscow"
+  time-format: "HH:mm"
+  date-format: "dd.MM.yyyy"
+
+messages:
+  prompt: "<gradient:#7CFC00:#2E8B57><bold>Blockyfy</bold></gradient> <gray>использует свой ресурспак: красивый таб, табло и интерфейс.</gray>"
+  declined: "<gray>Ресурспак отключен. Включить можно в списке серверов: <white>Ресурспаки сервера: Включены</white>.</gray>"
+  failed: "<red>Не удалось скачать ресурспак, попробуй перезайти.</red>"
+  kick: "<red>Для игры нужен ресурспак сервера.</red>"
+  usage: "<gray>/shadesfy info</gray> <dark_gray>|</dark_gray> <gray>/shadesfy update</gray> <dark_gray>|</dark_gray> <gray>/shadesfy send [ник|all]</gray> <dark_gray>|</dark_gray> <gray>/shadesfy reload</gray>"
+  info: "<gray>Пак: <white><url></white>\nSHA-1: <white><hash></white>\nРазмер: <white><size></white>, проверен: <white><checked></white></gray>"
+  not-ready: "<red>Пак еще не скачан, подожди или напиши /shadesfy update</red>"
+  updating: "<gray>Проверяю пак на GitHub...</gray>"
+  updated: "<green>Пак обновлен</green> <gray>(<hash>), отправлен игрокам: <white><count></white></gray>"
+  same: "<gray>Пак не изменился (<hash>)</gray>"
+  update-failed: "<red>Не удалось скачать пак: <error></red>"
+  sent: "<green>Пак отправлен:</green> <white><count></white>"
+  reloaded: "<green>Shadesfy перезагружен</green>"
+  player-not-found: "<red>Игрок не найден</red>"

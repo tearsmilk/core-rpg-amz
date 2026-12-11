@@ -1,0 +1,46 @@
+plugins {
+    java
+}
+
+group = "dev.tearsmilk"
+version = "aurum-199"
+
+repositories {
+    maven("https://repo.papermc.io/repository/maven-public/")
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
+    compileOnly(files("../blockyfy/build/libs/Blockyfy-1.0.0.jar"))
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release.set(25)
+    options.compilerArgs.addAll(listOf("-Xlint:all,-processing,-serial", "-parameters"))
+}
+
+tasks.processResources {
+    filteringCharset = "UTF-8"
+}
+
+val packZip by tasks.registering(Zip::class) {
+    from("pack")
+    archiveFileName.set("Shadesfy.zip")
+    destinationDirectory.set(layout.projectDirectory.dir("dist"))
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}
+
+tasks.jar {
+    archiveFileName.set("Shadesfy.jar")
+}
+
+tasks.build {
+    dependsOn(packZip)
+}
