@@ -113,6 +113,9 @@ commands:
   backpack:
     description: Рюкзак для блоков
     aliases: [bp]
+  case:
+    description: Кейсы
+    aliases: [cases, keys]
   trash:
     description: Виртуальная мусорка
     aliases: [disposal]
@@ -151,6 +154,7 @@ permissions:
       blockyfy.spawn.manage: true
       blockyfy.ec.others: true
       blockyfy.group: true
+      blockyfy.case.admin: true
       blockyfy.rg: true
       blockyfy.rg.bypass: true
       blockyfy.mine: true
@@ -191,6 +195,10 @@ permissions:
     default: true
   blockyfy.report:
     default: true
+  blockyfy.case:
+    default: true
+  blockyfy.case.admin:
+    default: op
   blockyfy.backpack:
     default: true
   blockyfy.fix:

@@ -1,0 +1,129 @@
+menu:
+  title: "<gradient:#FFB347:#FF5E62><bold>Кейсы</bold></gradient>"
+  rows: 3
+  fill: BLACK_STAINED_GLASS_PANE
+  lore:
+    - ""
+    - "<gray>Ключей: <#FFD447><keys></#FFD447>"
+    - ""
+    - "<#7CFC00>ЛКМ</#7CFC00> <gray>открыть</gray>"
+    - "<#7FE3FF>ПКМ</#7FE3FF> <gray>посмотреть награды</gray>"
+  lore-price:
+    - ""
+    - "<gray>Ключей: <#FFD447><keys></#FFD447>"
+    - "<gray>Без ключа: <#4FA8FF><price> ✦</#4FA8FF>"
+    - ""
+    - "<#7CFC00>ЛКМ</#7CFC00> <gray>открыть</gray>"
+    - "<#7FE3FF>ПКМ</#7FE3FF> <gray>посмотреть награды</gray>"
+
+preview:
+  title: "<dark_gray>Награды:</dark_gray> <case>"
+  lore:
+    - ""
+    - "<gray>Шанс: <#FFD447><chance></#FFD447>"
+  lore-fallback:
+    - "<dark_gray>Если уже есть: <fallback></dark_gray>"
+  back:
+    material: ARROW
+    name: "<gray>Назад к кейсам</gray>"
+
+roll:
+  title: "<dark_gray>Открываем</dark_gray> <case>"
+  pointer: HOPPER
+  pointer-name: "<#FFD447>▼</#FFD447>"
+
+cases:
+  donate:
+    display: "<gradient:#FFD700:#FF8C00><bold>Донат кейс</bold></gradient>"
+    icon: ENDER_CHEST
+    slot: 13
+    price: 0
+    description:
+      - "<gray>Привилегии, сапфиры и киты</gray>"
+      - "<gray>Ключи можно получить за донат</gray>"
+    rewards:
+      sapphires-10:
+        display: "<#4FA8FF>10 сапфиров ✦</#4FA8FF>"
+        icon: LAPIS_LAZULI
+        amount: 10
+        type: sapphires
+        value: "10"
+        weight: 35
+      sapphires-50:
+        display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+        icon: LAPIS_LAZULI
+        amount: 50
+        glow: true
+        type: sapphires
+        value: "50"
+        weight: 22
+      sapphires-100:
+        display: "<#4FA8FF><bold>100 сапфиров ✦</bold></#4FA8FF>"
+        icon: LAPIS_BLOCK
+        glow: true
+        type: sapphires
+        value: "100"
+        weight: 10
+        rare: true
+      kit-vip:
+        display: "<gradient:#7CFC00:#32CD32><bold>Кит ᴠɪᴘ</bold></gradient>"
+        icon: EMERALD
+        type: kit
+        value: vip
+        weight: 16
+      kit-horu:
+        display: "<gradient:#00E5A0:#00BFFF><bold>Кит ʜᴏʀᴜ</bold></gradient>"
+        icon: DIAMOND
+        type: kit
+        value: horu
+        weight: 9
+      group-buka:
+        display: "<gradient:#A5B4FC:#6366F1><bold>Привилегия ʙᴜᴋᴀ</bold></gradient>"
+        icon: NAME_TAG
+        glow: true
+        type: group
+        value: buka
+        time: ""
+        weight: 6
+        rare: true
+        fallback:
+          display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+          type: sapphires
+          value: "50"
+      group-vip:
+        display: "<gradient:#7CFC00:#32CD32><bold>Привилегия ᴠɪᴘ</bold></gradient>"
+        icon: NAME_TAG
+        glow: true
+        type: group
+        value: vip
+        time: ""
+        weight: 2
+        rare: true
+        fallback:
+          display: "<#4FA8FF>100 сапфиров ✦</#4FA8FF>"
+          type: sapphires
+          value: "100"
+
+sounds:
+  menu: "block.chest.open"
+  tick: "block.note_block.hat"
+  win: "entity.player.levelup"
+  rare: "ui.toast.challenge_complete"
+  success: "entity.experience_orb.pickup"
+  fail: "entity.villager.no"
+
+messages:
+  usage: "<prefix><gray>/case</gray> <dark_gray>|</dark_gray> <gray>/case keys [ник]</gray> <dark_gray>|</dark_gray> <gray>/case give|take <ник> <кейс> [кол-во]</gray> <dark_gray>|</dark_gray> <gray>/case reload</gray>"
+  no-keys: "<prefix><red>У тебя нет ключей от кейса</red> <case>"
+  no-money: "<prefix><red>Нет ключа и не хватает сапфиров, нужно <price> ✦</red>"
+  won: "<prefix><gray>Из кейса</gray> <case> <gray>тебе выпало:</gray> <reward>"
+  already-group: "<prefix><gray>У тебя уже есть</gray> <reward><gray>, вместо неё:</gray> <fallback>"
+  broadcast: "<prefix><#FFD447><player></#FFD447> <gray>открыл</gray> <case> <gray>и выбил</gray> <reward><gray>!</gray>"
+  keys-header: "<prefix><gray>Ключи игрока <white><player></white>:</gray>"
+  keys-line: "<dark_gray> ●</dark_gray> <case><gray>:</gray> <#FFD447><amount></#FFD447>"
+  given: "<prefix><gray>Выдано <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case> <gray>игроку <white><player></white>, всего <#FFD447><total></#FFD447></gray>"
+  taken: "<prefix><gray>Забрано <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case> <gray>у <white><player></white>, осталось <#FFD447><total></#FFD447></gray>"
+  received: "<prefix><gray>Ты получил <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case><gray>! Открой: <#FFD447>/case</#FFD447></gray>"
+  unknown-case: "<prefix><red>Кейс <case> не найден</red>"
+  invalid-amount: "<prefix><red>Неверное количество: <amount></red>"
+  reloaded: "<prefix><gray>Кейсы перезагружены</gray>"

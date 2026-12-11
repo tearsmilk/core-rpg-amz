@@ -166,6 +166,11 @@ public final class KitsModule implements Module, TabExecutor, Listener {
         return out;
     }
 
+    public boolean giveFree(Player p, String id) {
+        Kit kit = kits().get(id == null ? "" : id.toLowerCase(java.util.Locale.ROOT));
+        return kit != null && give(p, kit);
+    }
+
     private boolean give(Player p, Kit kit) {
         List<ItemStack> items;
         try {
