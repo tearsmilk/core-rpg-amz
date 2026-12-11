@@ -1,7 +1,7 @@
 name: Blockyfy
-version: 'error-404'
+version: 'error-502'
 main: dev.tearsmilk.blockyfy.BlockyfyPlugin
-api-version: '1.21'
+api-version: '26.3'
 author: tearsmilk
 authors: [tearsmilk]
 description: Магазин за землю
