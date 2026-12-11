@@ -16,9 +16,11 @@ layout(location = 1) in vec4 Color;
 
 layout(location = 0) out vec4 vertexColor;
 layout(location = 1) flat out int sfKind;
-layout(location = 2) out vec4 sfA;
-layout(location = 3) out vec4 sfC;
-layout(location = 4) out vec2 sfPos;
+layout(location = 2) out vec4 sfP0;
+layout(location = 3) out vec4 sfP1;
+layout(location = 4) out vec4 sfP2;
+layout(location = 5) out vec4 sfP3;
+layout(location = 6) out vec2 sfPos;
 
 const float SF_TAB_PAD_X = 3.0;
 const float SF_TAB_PAD_Y = 2.0;
@@ -46,8 +48,11 @@ void main() {
     int corner = gl_VertexIndex % 4;
     int kind = sf_kind(Color, Position, screenW);
     sfKind = kind;
-    sfA = corner == 0 ? vec4(Position.xy, 0.0, 1.0) : vec4(0.0);
-    sfC = corner == 2 ? vec4(Position.xy, 0.0, 1.0) : vec4(0.0);
+    vec4 own = vec4(Position.xy, 0.0, 1.0);
+    sfP0 = corner == 0 ? own : vec4(0.0);
+    sfP1 = corner == 1 ? own : vec4(0.0);
+    sfP2 = corner == 2 ? own : vec4(0.0);
+    sfP3 = corner == 3 ? own : vec4(0.0);
     if (kind == 1) {
         pos.x += pos.x > screenW * 0.5 ? SF_TAB_PAD_X : -SF_TAB_PAD_X;
         int slot = int(round(pos.y)) % 9;

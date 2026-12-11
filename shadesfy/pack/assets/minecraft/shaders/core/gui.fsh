@@ -10,9 +10,11 @@ layout(std140) uniform DynamicTransforms {
 
 layout(location = 0) in vec4 vertexColor;
 layout(location = 1) flat in int sfKind;
-layout(location = 2) in vec4 sfA;
-layout(location = 3) in vec4 sfC;
-layout(location = 4) in vec2 sfPos;
+layout(location = 2) in vec4 sfP0;
+layout(location = 3) in vec4 sfP1;
+layout(location = 4) in vec4 sfP2;
+layout(location = 5) in vec4 sfP3;
+layout(location = 6) in vec2 sfPos;
 
 layout(location = 0) out vec4 fragColor;
 
@@ -64,16 +66,28 @@ vec4 sf_panel(vec2 lo, vec2 hi, bool top, bool bottom, float spanTop, float span
     return vec4(col, alpha * cover);
 }
 
+void sf_take(vec4 p, inout vec2 lo, inout vec2 hi, inout int found) {
+    if (p.w > 0.0001) {
+        vec2 v = p.xy / p.w;
+        lo = min(lo, v);
+        hi = max(hi, v);
+        found++;
+    }
+}
+
 void main() {
     vec4 color = vertexColor;
     if (sfKind == 2) {
         discard;
     }
-    if (sfKind != 0 && sfA.w > 0.0001 && sfC.w > 0.0001) {
-        vec2 a = sfA.xy / sfA.w;
-        vec2 c = sfC.xy / sfC.w;
-        vec2 lo = min(a, c);
-        vec2 hi = max(a, c);
+    vec2 lo = vec2(1e9);
+    vec2 hi = vec2(-1e9);
+    int found = 0;
+    sf_take(sfP0, lo, hi, found);
+    sf_take(sfP1, lo, hi, found);
+    sf_take(sfP2, lo, hi, found);
+    sf_take(sfP3, lo, hi, found);
+    if (sfKind != 0 && found >= 2 && hi.x - lo.x > 0.5 && hi.y - lo.y > 0.5) {
         if (sfKind == 1) {
             int slot = int(round(lo.y)) % 9;
             bool first = slot == 0;
