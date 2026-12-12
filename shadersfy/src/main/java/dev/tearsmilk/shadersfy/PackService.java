@@ -45,6 +45,14 @@ public final class PackService {
     }
 
     public CompletableFuture<Pack> fetch(String url) {
+        return download(url).thenApply(body -> of(url, body));
+    }
+
+    public static Pack of(String url, byte[] body) {
+        return new Pack(url, sha1(body), body.length, System.currentTimeMillis());
+    }
+
+    public CompletableFuture<byte[]> download(String url) {
         HttpRequest req = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(60))
                 .header("User-Agent", "Shadersfy")
@@ -62,7 +70,7 @@ public final class PackService {
             if (body.length < 4 || body[0] != 'P' || body[1] != 'K') {
                 throw new IllegalStateException("это не zip");
             }
-            return new Pack(url, sha1(body), body.length, System.currentTimeMillis());
+            return body;
         });
     }
 
@@ -91,7 +99,7 @@ public final class PackService {
         return PACK_ID;
     }
 
-    private static String sha1(byte[] data) {
+    public static String sha1(byte[] data) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(data));
         } catch (NoSuchAlgorithmException e) {

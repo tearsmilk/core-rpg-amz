@@ -23,6 +23,11 @@ commands:
   chatcolor:
     description: Цвет сообщений в чате
     aliases: [chatcolors, cc]
+  coreshaders:
+    description: Панорамные окна на шейдерах
+    usage: /coreshaders help
+    aliases: [cs]
+    permission: coreshaders.admin
 permissions:
   shadersfy.nick.tier.buka:
     default: false
@@ -57,4 +62,10 @@ permissions:
     children:
       shadersfy.text.use: true
   shadersfy.admin:
+    default: op
+  coreshaders.admin:
+    description: Команда /cs и палочка coreshaders
+    default: op
+  coreshaders.commands.console:
+    description: Команды от консоли на эффектах
     default: op

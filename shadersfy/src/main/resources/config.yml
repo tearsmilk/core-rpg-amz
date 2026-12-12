@@ -10,6 +10,11 @@ pack:
   check-minutes: 10
   resend-on-update: true
   kick-on-decline: false
+  host:
+    enabled: false
+    bind: "0.0.0.0"
+    port: 0
+    public-url: ""
 
 placeholders:
   time-zone: "Europe/Moscow"
@@ -30,4 +35,5 @@ messages:
   update-failed: "<red>Не удалось скачать пак: <error></red>"
   sent: "<green>Пак отправлен:</green> <white><count></white>"
   reloaded: "<green>Shadersfy перезагружен</green>"
+  host-off: "<yellow>Своих файлов пака: <white><count></white>, но pack.host выключен. Включи его в config.yml, иначе игроки их не получат.</yellow>"
   player-not-found: "<red>Игрок не найден</red>"

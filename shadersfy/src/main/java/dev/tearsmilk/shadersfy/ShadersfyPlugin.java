@@ -30,6 +30,10 @@ import java.util.Locale;
 public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabExecutor {
 
     private final PackService packs = new PackService();
+    private final PackHost host = new PackHost();
+    private volatile byte[] baseZip;
+    private volatile String baseUrl;
+    private dev.tearsmilk.shadersfy.core.CoreShaders core;
     private dev.tearsmilk.shadersfy.text.TextFx text;
     private dev.tearsmilk.shadersfy.titles.Titles titles;
     private dev.tearsmilk.shadersfy.styles.Styles nicks;
@@ -57,7 +61,10 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         nicks.enable();
         chats = new dev.tearsmilk.shadersfy.styles.Styles(this, "chat", "chatcolor");
         chats.enable();
+        core = new dev.tearsmilk.shadersfy.core.CoreShaders(this, this::rebuild);
+        core.enable();
         hookBlockyfy();
+        startHost();
         schedule();
         update(null);
         getLogger().info("Shadersfy aurum-199 запущен");
@@ -74,8 +81,108 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         if (chats != null) {
             chats.disable();
         }
+        if (core != null) {
+            core.disable();
+        }
         if (checkTask != null) {
             checkTask.cancel();
+        }
+        host.stop();
+    }
+
+    private void startHost() {
+        host.stop();
+        if (!getConfig().getBoolean("pack.host.enabled", false)) {
+            return;
+        }
+        String bind = getConfig().getString("pack.host.bind", "0.0.0.0");
+        int port = getConfig().getInt("pack.host.port", 0);
+        if (port <= 0 || hostUrl().isEmpty()) {
+            getLogger().warning("pack.host: не задан port или public-url, свой хостинг пака выключен");
+            return;
+        }
+        try {
+            host.start(bind, port);
+            getLogger().info("Хостинг пака: " + bind + ":" + port + " -> " + hostUrl());
+        } catch (java.io.IOException | RuntimeException e) {
+            getLogger().warning("Не удалось открыть порт " + port + " для пака: " + e.getMessage());
+        }
+    }
+
+    private String hostUrl() {
+        String u = getConfig().getString("pack.host.public-url", "").trim();
+        while (u.endsWith("/")) {
+            u = u.substring(0, u.length() - 1);
+        }
+        return u;
+    }
+
+    private record Built(PackService.Pack pack, byte[] hosted, int extras) {
+    }
+
+    private Built build(String url, byte[] base) {
+        java.util.Map<String, byte[]> extras;
+        try {
+            extras = PackHost.extras(getDataFolder().toPath().resolve("pack"));
+        } catch (java.io.IOException e) {
+            getLogger().warning("Не прочитать plugins/Shadersfy/pack: " + e.getMessage());
+            extras = java.util.Map.of();
+        }
+        if (extras.isEmpty() || !host.running()) {
+            return new Built(PackService.of(url, base), null, extras.size());
+        }
+        try {
+            byte[] merged = PackHost.merge(base, extras);
+            return new Built(PackService.of(hostUrl() + "/Shadersfy.zip", merged), merged, extras.size());
+        } catch (java.io.IOException e) {
+            getLogger().warning("Не удалось собрать пак со своими файлами: " + e.getMessage());
+            return new Built(PackService.of(url, base), null, extras.size());
+        }
+    }
+
+    public void rebuild(CommandSender who) {
+        byte[] base = baseZip;
+        String url = baseUrl;
+        if (base == null || url == null) {
+            update(who);
+            return;
+        }
+        java.util.concurrent.CompletableFuture.supplyAsync(() -> build(url, base))
+                .whenComplete((b, err) -> Bukkit.getScheduler().runTask(this, () -> {
+                    if (err != null) {
+                        getLogger().warning("Пересборка пака: " + err.getMessage());
+                        return;
+                    }
+                    apply(who, b);
+                }));
+    }
+
+    private void apply(CommandSender who, Built b) {
+        PackService.Pack pack = b.pack();
+        if (b.extras() > 0 && b.hosted() == null) {
+            getLogger().warning("Своих файлов пака: " + b.extras() + ", но pack.host выключен: они не попадут к игрокам");
+            if (who != null) {
+                msg(who, "host-off", "count", String.valueOf(b.extras()));
+            }
+        }
+        if (b.hosted() != null) {
+            host.set(b.hosted());
+        }
+        boolean first = packs.pack() == null;
+        boolean changed = packs.set(pack);
+        if (changed) {
+            getLogger().info("Пак " + pack.hash() + " (" + PackService.size(pack.size()) + ") " + pack.url());
+        }
+        int count = 0;
+        if (changed && (first || getConfig().getBoolean("pack.resend-on-update", true))) {
+            count = sendAll();
+        }
+        if (who != null) {
+            if (changed) {
+                msg(who, "updated", "hash", pack.hash().substring(0, 12), "count", String.valueOf(count));
+            } else {
+                msg(who, "same", "hash", pack.hash().substring(0, 12));
+            }
         }
     }
 
@@ -121,7 +228,11 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
             msg(who, "updating");
         }
         String url = url();
-        packs.fetch(url).whenComplete((pack, err) -> Bukkit.getScheduler().runTask(this, () -> {
+        packs.download(url).thenApply(body -> {
+            baseZip = body;
+            baseUrl = url;
+            return build(url, body);
+        }).whenComplete((b, err) -> Bukkit.getScheduler().runTask(this, () -> {
             if (err != null) {
                 String e = PackService.unwrap(err).getMessage();
                 getLogger().warning("Пак не скачан с " + url + ": " + e);
@@ -130,22 +241,7 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 }
                 return;
             }
-            boolean first = packs.pack() == null;
-            boolean changed = packs.set(pack);
-            if (changed) {
-                getLogger().info("Пак " + pack.hash() + " (" + PackService.size(pack.size()) + ") с " + url);
-            }
-            int count = 0;
-            if (changed && (first || getConfig().getBoolean("pack.resend-on-update", true))) {
-                count = sendAll();
-            }
-            if (who != null) {
-                if (changed) {
-                    msg(who, "updated", "hash", pack.hash().substring(0, 12), "count", String.valueOf(count));
-                } else {
-                    msg(who, "same", "hash", pack.hash().substring(0, 12));
-                }
-            }
+            apply(who, b);
         }));
     }
 
@@ -282,6 +378,10 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 if (chats != null) {
                     chats.load();
                 }
+                if (core != null) {
+                    core.reload();
+                }
+                startHost();
                 schedule();
                 msg(sender, "reloaded");
                 update(sender);
