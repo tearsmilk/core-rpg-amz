@@ -23,9 +23,9 @@ const float SF_TAB_PAD_Y = 2.0;
 const float SF_BOARD_PAD_X = 2.0;
 const float SF_RADIUS = 4.0;
 
-const vec3 SF_TOP = vec3(0.243, 0.580, 0.463);
-const vec3 SF_BOTTOM = vec3(0.180, 0.478, 0.380);
-const vec3 SF_EDGE = vec3(0.690, 0.960, 0.820);
+const vec3 SF_TOP = vec3(0.235, 0.243, 0.259);
+const vec3 SF_BOTTOM = vec3(0.165, 0.173, 0.188);
+const vec3 SF_EDGE = vec3(0.560, 0.580, 0.610);
 const float SF_ALPHA = 0.82;
 
 float sf_round_box(vec2 p, vec2 lo, vec2 hi, vec4 r) {

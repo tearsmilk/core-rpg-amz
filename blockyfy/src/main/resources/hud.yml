@@ -11,14 +11,14 @@ tab:
     - ""
     - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>✦ BLOCKYFY ✦</bold></gradient>"
     - ""
-    - "<#BFD8C4>Онлайн: <white>%online%</white><dark_gray>/</dark_gray><#BFD8C4>%max_online%</#BFD8C4>     Пинг: <white>%ping%</white> мс</#BFD8C4>"
+    - "<#C9CDD3>Онлайн: <white>%online%</white><dark_gray>/</dark_gray><#C9CDD3>%max_online%</#C9CDD3>     Пинг: <white>%ping%</white> мс</#C9CDD3>"
     - ""
   footer:
     - ""
-    - "<#BFD8C4>TPS: <white>%tps%</white>     Время: <white>%time%</white></#BFD8C4>"
-    - "<#BFD8C4>Группа:</#BFD8C4> %group_display%     <#BFD8C4>Сапфиры:</#BFD8C4> <#4FA8FF>%sapphires% ✦</#4FA8FF>"
+    - "<#C9CDD3>TPS: <white>%tps%</white>     Время: <white>%time%</white></#C9CDD3>"
+    - "<#C9CDD3>Группа:</#C9CDD3> %group_display%     <#C9CDD3>Сапфиры:</#C9CDD3> <#4FA8FF>%sapphires% ✦</#4FA8FF>"
     - ""
-    - "<#7FA088>Меню: <#7CFC00>/menu</#7CFC00>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#7FA088>"
+    - "<#8E949C>Меню: <#7CFC00>/menu</#7CFC00>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#8E949C>"
     - ""
 
 nametag:
