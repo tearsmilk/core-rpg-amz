@@ -1,4 +1,4 @@
-format: "<dark_gray>[</dark_gray><title><dark_gray>]</dark_gray> "
+format: "<title> <dark_gray>|</dark_gray> "
 
 tiers:
   horu: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
@@ -35,7 +35,7 @@ menu:
 
 titles:
   sakura:
-    text: "春 Сакура"
+    text: "Сакура"
     fx: "shimmer:pink"
     tier: horu
     icon: CHERRY_SAPLING
@@ -43,7 +43,7 @@ titles:
     lore:
       - "<gray>Весна. Лепестки цветущей вишни.</gray>"
   momiji:
-    text: "秋 Момидзи"
+    text: "Момидзи"
     fx: "sunset"
     tier: horu
     icon: ORANGE_TULIP
@@ -51,7 +51,7 @@ titles:
     lore:
       - "<gray>Осень. Огненные листья клёна.</gray>"
   yuki:
-    text: "冬 Юки"
+    text: "Юки"
     fx: "frost"
     tier: horu
     icon: SNOWBALL
@@ -59,7 +59,7 @@ titles:
     lore:
       - "<gray>Зима. Первый снег и иней.</gray>"
   ninja:
-    text: "忍 Ниндзя"
+    text: "Ниндзя"
     fx: "ghost:gray"
     tier: horu
     icon: INK_SAC
@@ -67,7 +67,7 @@ titles:
     lore:
       - "<gray>Тень, которую никто не видит.</gray>"
   samurai:
-    text: "侍 Самурай"
+    text: "Самурай"
     fx: "fire:red"
     tier: horu
     icon: IRON_SWORD
@@ -75,7 +75,7 @@ titles:
     lore:
       - "<gray>Путь меча и чести.</gray>"
   hanabi:
-    text: "夏 Ханаби"
+    text: "Ханаби"
     fx: "rainbowwave"
     tier: block
     icon: FIREWORK_ROCKET
@@ -83,7 +83,7 @@ titles:
     lore:
       - "<gray>Лето. Фейерверки над рекой.</gray>"
   shogun:
-    text: "将軍 Сёгун"
+    text: "Сёгун"
     fx: "gold"
     tier: block
     icon: GOLDEN_HELMET
@@ -91,7 +91,7 @@ titles:
     lore:
       - "<gray>Правитель всех земель.</gray>"
   ryu:
-    text: "龍 Дракон"
+    text: "Дракон"
     fx: "lava"
     tier: block
     icon: DRAGON_HEAD
@@ -99,7 +99,7 @@ titles:
     lore:
       - "<gray>Дыхание пламени и сила неба.</gray>"
   tsukimi:
-    text: "月 Цукими"
+    text: "Цукими"
     fx: "galaxy"
     tier: block
     icon: AMETHYST_SHARD
@@ -107,7 +107,7 @@ titles:
     lore:
       - "<gray>Любование осенней луной.</gray>"
   kitsune:
-    text: "狐 Кицунэ"
+    text: "Кицунэ"
     fx: "neon:orange"
     tier: block
     icon: SWEET_BERRIES

@@ -39,7 +39,6 @@ import org.bukkit.event.entity.VillagerReplenishTradeEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
-import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
@@ -451,6 +450,8 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         return id == null ? null : npcs.get(id);
     }
 
+    private final Map<UUID, Integer> clickTicks = new HashMap<>();
+
     @EventHandler(priority = EventPriority.LOWEST)
     void onInteract(PlayerInteractEntityEvent e) {
         String id = tag(e.getRightClicked());
@@ -458,7 +459,12 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             return;
         }
         e.setCancelled(true);
-        if (e.getHand() != EquipmentSlot.HAND || e instanceof PlayerInteractAtEntityEvent) {
+        if (e.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        int tick = Bukkit.getCurrentTick();
+        Integer last = clickTicks.put(e.getPlayer().getUniqueId(), tick);
+        if (last != null && last == tick) {
             return;
         }
         TraderNpc n = npcs.get(id);
@@ -793,6 +799,7 @@ public final class TradersModule implements Module, TabExecutor, Listener {
     @EventHandler
     void onQuit(PlayerQuitEvent e) {
         sessions.remove(e.getPlayer().getUniqueId());
+        clickTicks.remove(e.getPlayer().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

@@ -142,8 +142,11 @@ public final class Titles implements Listener, TabExecutor {
     }
 
     public String render(Title t) {
-        String body = FxText.miniMessage(t.text(), t.fx());
-        return raw("format").replace("<title>", body);
+        return FxText.miniMessage(t.text(), t.fx());
+    }
+
+    public String prefixOf(Title t) {
+        return raw("format").replace("<title>", render(t));
     }
 
     public Title current(Player p) {
@@ -154,7 +157,7 @@ public final class Titles implements Listener, TabExecutor {
 
     public String prefix(Player p) {
         Title t = current(p);
-        return t == null ? null : render(t);
+        return t == null ? null : prefixOf(t);
     }
 
     private String tierName(String tier) {
