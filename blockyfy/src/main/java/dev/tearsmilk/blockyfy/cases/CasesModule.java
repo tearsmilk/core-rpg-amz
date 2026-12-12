@@ -66,7 +66,7 @@ import java.util.logging.Level;
 public final class CasesModule implements Module, Listener, TabExecutor {
 
     private record Reward(String id, String display, Material icon, int amount, boolean glow, int weight, boolean rare,
-                          String type, String value, String time, Reward fallback) {
+                          String type, String value, String time, String permission, Reward fallback) {
     }
 
     private record Case(String id, String display, Material icon, int slot, long price, List<String> description,
@@ -262,7 +262,7 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         }
         return new Reward(id, r.getString("display", id), material(r.getString("icon"), Material.PAPER),
                 Math.max(1, Math.min(64, r.getInt("amount", 1))), r.getBoolean("glow", false), r.getInt("weight", 1),
-                r.getBoolean("rare", false), type, r.getString("value", ""), r.getString("time", ""), fallback);
+                r.getBoolean("rare", false), type, r.getString("value", ""), r.getString("time", ""), r.getString("permission", ""), fallback);
     }
 
     private static Material material(String name, Material def) {
@@ -640,6 +640,12 @@ public final class CasesModule implements Module, Listener, TabExecutor {
     }
 
     private Reward grant(Player p, Reward r) {
+        if (!r.permission().isBlank() && r.fallback() != null && p.hasPermission(r.permission())) {
+            if (p.isOnline()) {
+                lang.send(p, "already-group", "reward", r.display(), "fallback", r.fallback().display());
+            }
+            return grant(p, r.fallback());
+        }
         try {
             switch (r.type()) {
                 case "sapphires" -> {

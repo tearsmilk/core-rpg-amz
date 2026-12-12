@@ -1,0 +1,245 @@
+sample: "<player>"
+
+tiers:
+  case: "<gradient:#FFD700:#FF8C00>Донат кейс</gradient>"
+  buka: "<gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
+  vip: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
+  horu: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+  block: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
+
+menu:
+  title: "<dark_gray>Оформление ника</dark_gray>"
+  rows: 6
+  fill: GRAY_STAINED_GLASS_PANE
+  locked-material: GRAY_DYE
+  info-slot: 4
+  reset-slot: 45
+  close-slot: 53
+  info:
+    material: NAME_TAG
+    name: "<white><bold>Оформление ника</bold></white>"
+    lore:
+      - "<gray>Стиль ника в чате, табе и над головой.</gray>"
+      - ""
+      - "<gray>2 ряд: выпадают из</gray> <gradient:#FFD700:#FF8C00>Донат кейса</gradient>"
+      - "<gray>3 ряд:</gray> <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient><gray>, 4 ряд:</gray> <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
+      - "<gray>5 ряд:</gray> <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient><gray>, 6 ряд:</gray> <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
+      - ""
+      - "<gray>Сейчас:</gray> <current>"
+  lore-name: "<gray>Стиль:</gray> <white><name></white>"
+  lore-tier: "<gray>Доступ:</gray> <tier>"
+  lore-on: "<green>✔ Выбран</green>"
+  lore-click: "<yellow>Нажми, чтобы выбрать</yellow>"
+  lore-locked: "<red>Нужен донат</red> <tier>"
+  lore-case: "<red>Выпадает из</red> <tier>"
+  reset:
+    name: "<red>Обычный ник</red>"
+    lore:
+      - "<gray>Убрать оформление</gray>"
+  close: "<gray>Закрыть</gray>"
+
+styles:
+  pride:
+    name: "Прайд"
+    fx: "pride"
+    tier: case
+    icon: WHITE_BANNER
+    slot: 12
+    lore:
+      - "<gray>Радужный флаг</gray>"
+  trans:
+    name: "Транс"
+    fx: "trans"
+    tier: case
+    icon: LIGHT_BLUE_BANNER
+    slot: 13
+    lore:
+      - "<gray>Голубой, розовый и белый</gray>"
+  bi:
+    name: "Би"
+    fx: "bi"
+    tier: case
+    icon: PURPLE_BANNER
+    slot: 14
+    lore:
+      - "<gray>Розовый, лиловый и синий</gray>"
+  aurora:
+    name: "Аврора"
+    style: "<gradient:#00F5A0:#00D9F5:#7B61FF><text></gradient>"
+    tier: buka
+    icon: PRISMARINE_CRYSTALS
+    slot: 20
+    lore:
+      - "<gray>Северное сияние</gray>"
+  peach:
+    name: "Персик"
+    style: "<gradient:#FFD3A5:#FD6585><text></gradient>"
+    tier: buka
+    icon: PINK_TULIP
+    slot: 21
+    lore:
+      - "<gray>Тёплый персиковый закат</gray>"
+  lavender:
+    name: "Лаванда"
+    style: "<gradient:#E0C3FC:#8EC5FC><text></gradient>"
+    tier: buka
+    icon: LILAC
+    slot: 22
+    lore:
+      - "<gray>Нежная лаванда</gray>"
+  mint:
+    name: "Мята"
+    style: "<gradient:#D4FC79:#96E6A1:#43E97B><text></gradient>"
+    tier: buka
+    icon: SLIME_BALL
+    slot: 23
+    lore:
+      - "<gray>Свежая мята</gray>"
+  sky:
+    name: "Небо"
+    style: "<gradient:#A1C4FD:#C2E9FB:#6A8DFF><text></gradient>"
+    tier: buka
+    icon: FEATHER
+    slot: 24
+    lore:
+      - "<gray>Летнее небо</gray>"
+  shimmer:
+    name: "Блик"
+    fx: "shimmer:aqua"
+    tier: vip
+    icon: GLOWSTONE_DUST
+    slot: 29
+    lore:
+      - "<gray>Бегущий блик по нику</gray>"
+  glow:
+    name: "Свечение"
+    fx: "glow:pink"
+    tier: vip
+    icon: GLOW_INK_SAC
+    slot: 30
+    lore:
+      - "<gray>Мягкое розовое свечение</gray>"
+  heart:
+    name: "Сердцебиение"
+    fx: "heart:red"
+    tier: vip
+    icon: RED_DYE
+    slot: 31
+    lore:
+      - "<gray>Ник бьётся как сердце</gray>"
+  metal:
+    name: "Сталь"
+    fx: "metal"
+    tier: vip
+    icon: IRON_INGOT
+    slot: 32
+    lore:
+      - "<gray>Холодный металл</gray>"
+  ice:
+    name: "Лёд"
+    fx: "ice"
+    tier: vip
+    icon: BLUE_ICE
+    slot: 33
+    lore:
+      - "<gray>Ледяной ник</gray>"
+  neon:
+    name: "Неон"
+    fx: "neon:cyan"
+    tier: horu
+    icon: SEA_LANTERN
+    slot: 38
+    lore:
+      - "<gray>Вывеска ночного города</gray>"
+  hue:
+    name: "Перелив"
+    fx: "hue"
+    tier: horu
+    icon: AMETHYST_SHARD
+    slot: 39
+    lore:
+      - "<gray>Плавный перелив цветов</gray>"
+  ocean:
+    name: "Океан"
+    fx: "ocean"
+    tier: horu
+    icon: PRISMARINE_SHARD
+    slot: 40
+    lore:
+      - "<gray>Морская волна</gray>"
+  sunset:
+    name: "Закат"
+    fx: "sunset"
+    tier: horu
+    icon: ORANGE_TULIP
+    slot: 41
+    lore:
+      - "<gray>Вечернее солнце</gray>"
+  frost:
+    name: "Иней"
+    fx: "frost"
+    tier: horu
+    icon: PACKED_ICE
+    slot: 42
+    lore:
+      - "<gray>Морозные узоры</gray>"
+  galaxy:
+    name: "Галактика"
+    fx: "galaxy"
+    tier: block
+    icon: ENDER_EYE
+    slot: 47
+    lore:
+      - "<gray>Звёздное небо в нике</gray>"
+  lava:
+    name: "Лава"
+    fx: "lava"
+    tier: block
+    icon: MAGMA_CREAM
+    slot: 48
+    lore:
+      - "<gray>Раскалённая лава</gray>"
+  electric:
+    name: "Электро"
+    fx: "electric"
+    tier: block
+    icon: LIGHTNING_ROD
+    slot: 49
+    lore:
+      - "<gray>Разряды молний</gray>"
+  rainbowwave:
+    name: "Радужная волна"
+    fx: "rainbowwave"
+    tier: block
+    icon: HEART_OF_THE_SEA
+    slot: 50
+    lore:
+      - "<gray>Радуга, бегущая волной</gray>"
+  stardust:
+    name: "Звёздная пыль"
+    fx: "sparkle:gold"
+    tier: block
+    icon: NETHER_STAR
+    slot: 51
+    lore:
+      - "<gray>Золотые искры</gray>"
+
+sounds:
+  open: "block.chest.open"
+  set: "entity.player.levelup"
+  off: "block.lever.click"
+  fail: "entity.villager.no"
+
+messages:
+  none: "<white>обычный</white>"
+  set: "<gray>Оформление ника:</gray> <style>"
+  removed: "<gray>Оформление ника снято</gray>"
+  locked: "<red>Это оформление доступно с доната</red> <tier>"
+  locked-case: "<red>Это оформление выпадает только из Донат кейса</red>"
+  received: "<gray>Новое оформление ника:</gray> <style><gray>! Выбрать:</gray> <yellow><command></yellow>"
+  given: "<gray>Выдано оформление</gray> <white><name></white> <gray>игроку</gray> <white><player></white>"
+  taken: "<gray>Забрано оформление</gray> <white><name></white> <gray>у</gray> <white><player></white>"
+  no-player: "<red>Игрок <player> не в сети</red>"
+  unknown: "<red>Нет оформления <style></red>"
+  players-only: "<red>Только для игрока</red>"
+  reloaded: "<gray>Оформления ников перезагружены</gray>"

@@ -26,6 +26,7 @@ groups:
       - blockyfy.ec
       - blockyfy.kit.buka
       - blockyfy.fix.cd.buka
+      - shadersfy.nick.tier.buka
   vip:
     display: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
     prefix: "<gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient> <dark_gray>|</dark_gray> "
@@ -37,6 +38,8 @@ groups:
       - blockyfy.warp.delay.bypass
       - blockyfy.kit.vip
       - blockyfy.fixall
+      - shadersfy.nick.tier.vip
+      - shadersfy.chat.tier.vip
   horu:
     display: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
     prefix: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <dark_gray>|</dark_gray> "
@@ -49,6 +52,7 @@ groups:
       - blockyfy.kit.horu
       - blockyfy.bc
       - shadersfy.title.horu
+      - shadersfy.nick.tier.horu
   block:
     display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
     prefix: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> "
@@ -62,6 +66,7 @@ groups:
       - shadersfy.text.use
       - shadersfy.text.effect.*
       - shadersfy.title.block
+      - shadersfy.nick.tier.block
   helper:
     display: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient>"
     prefix: "<gradient:#7FE3FF:#3BA7FF><bold>ʜᴇʟᴘᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "

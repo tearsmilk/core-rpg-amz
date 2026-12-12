@@ -55,7 +55,7 @@ cases:
     slot: 13
     price: 0
     description:
-      - "Привилегии, сапфиры и киты"
+      - "Оформления ников, сапфиры и киты"
       - "Ключи можно получить за донат"
     rewards:
       sapphires-10:
@@ -93,32 +93,45 @@ cases:
         type: kit
         value: horu
         weight: 9
-      group-buka:
-        display: "<gradient:#A5B4FC:#6366F1><bold>Привилегия ʙᴜᴋᴀ</bold></gradient>"
-        icon: NAME_TAG
+      nick-pride:
+        display: "<gradient:#E40303:#FF8C00:#FFED00:#008026:#24408E:#732982><bold>Ник: Прайд</bold></gradient>"
+        icon: WHITE_BANNER
         glow: true
-        type: group
-        value: buka
-        time: ""
-        weight: 6
+        type: command
+        value: "nicks give <player> pride"
+        permission: shadersfy.nick.pride
+        weight: 3
         rare: true
         fallback:
           display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
           type: sapphires
           value: "50"
-      group-vip:
-        display: "<gradient:#7CFC00:#32CD32><bold>Привилегия ᴠɪᴘ</bold></gradient>"
-        icon: NAME_TAG
+      nick-trans:
+        display: "<gradient:#5BCEFA:#F5A9B8:#FFFFFF:#F5A9B8:#5BCEFA><bold>Ник: Транс</bold></gradient>"
+        icon: LIGHT_BLUE_BANNER
         glow: true
-        type: group
-        value: vip
-        time: ""
-        weight: 2
+        type: command
+        value: "nicks give <player> trans"
+        permission: shadersfy.nick.trans
+        weight: 3
         rare: true
         fallback:
-          display: "<#4FA8FF>100 сапфиров ✦</#4FA8FF>"
+          display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
           type: sapphires
-          value: "100"
+          value: "50"
+      nick-bi:
+        display: "<gradient:#D60270:#9B4F96:#0038A8><bold>Ник: Би</bold></gradient>"
+        icon: PURPLE_BANNER
+        glow: true
+        type: command
+        value: "nicks give <player> bi"
+        permission: shadersfy.nick.bi
+        weight: 3
+        rare: true
+        fallback:
+          display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+          type: sapphires
+          value: "50"
 
 sounds:
   open: "block.ender_chest.open"
@@ -135,7 +148,7 @@ messages:
   no-keys: "<prefix><red>У тебя нет ключей от кейса</red> <case>"
   no-money: "<prefix><red>Нет ключа и не хватает сапфиров, нужно <price> ✦</red>"
   won: "<prefix><gray>Из кейса</gray> <case> <gray>тебе выпало:</gray> <reward>"
-  already-group: "<prefix><gray>У тебя уже есть</gray> <reward><gray>, вместо неё:</gray> <fallback>"
+  already-group: "<prefix><gray>У тебя уже есть</gray> <reward><gray>, вместо этого:</gray> <fallback>"
   broadcast: "<prefix><#FFD447><player></#FFD447> <gray>открыл</gray> <case> <gray>и выбил</gray> <reward><gray>!</gray>"
   keys-header: "<prefix><gray>Ключи игрока <white><player></white>:</gray>"
   keys-line: "<dark_gray> ●</dark_gray> <case><gray>:</gray> <#FFD447><amount></#FFD447>"

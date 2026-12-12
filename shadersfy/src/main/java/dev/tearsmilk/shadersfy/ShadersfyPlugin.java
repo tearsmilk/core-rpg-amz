@@ -32,6 +32,8 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
     private final PackService packs = new PackService();
     private dev.tearsmilk.shadersfy.text.TextFx text;
     private dev.tearsmilk.shadersfy.titles.Titles titles;
+    private dev.tearsmilk.shadersfy.styles.Styles nicks;
+    private dev.tearsmilk.shadersfy.styles.Styles chats;
     private BukkitTask checkTask;
     private ZoneId zone = ZoneId.of("Europe/Moscow");
     private DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
@@ -51,6 +53,10 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         text.enable();
         titles = new dev.tearsmilk.shadersfy.titles.Titles(this);
         titles.enable();
+        nicks = new dev.tearsmilk.shadersfy.styles.Styles(this, "nick", "nicks");
+        nicks.enable();
+        chats = new dev.tearsmilk.shadersfy.styles.Styles(this, "chat", "chatcolor");
+        chats.enable();
         hookBlockyfy();
         schedule();
         update(null);
@@ -61,6 +67,12 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
     public void onDisable() {
         if (text != null) {
             text.disable();
+        }
+        if (nicks != null) {
+            nicks.disable();
+        }
+        if (chats != null) {
+            chats.disable();
         }
         if (checkTask != null) {
             checkTask.cancel();
@@ -200,10 +212,22 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
             ph.register("date", p -> ZonedDateTime.now(zone).format(dateFormat));
             ph.register("mspt", p -> String.format(Locale.ROOT, "%.1f", Bukkit.getAverageTickTime()));
             ph.register("nick_fx", p -> {
+                var st = nicks == null ? null : nicks.current(p);
+                if (st != null) {
+                    return nicks.render(st, p.getName());
+                }
                 String mm = text == null ? null : text.nickMiniMessage(p);
                 return mm == null ? "<white>" + p.getName() + "</white>" : mm;
             });
             var groupPrefix = ph.all().get("prefix");
+            var groupChat = ph.all().get("chat_color");
+            ph.register("chat_style", p -> {
+                var st = chats == null ? null : chats.current(p);
+                if (st != null) {
+                    return chats.opening(st);
+                }
+                return groupChat == null ? "" : groupChat.apply(p);
+            });
             ph.register("title", p -> {
                 String t = titles == null ? null : titles.prefix(p);
                 return t == null ? "" : t;
@@ -215,7 +239,7 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 }
                 return groupPrefix == null ? "" : groupPrefix.apply(p);
             });
-            getLogger().info("Плейсхолдеры для Blockyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%, %title%, %title_or_prefix%");
+            getLogger().info("Плейсхолдеры для Blockyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%, %title%, %title_or_prefix%, %chat_style%");
         } catch (LinkageError | ClassCastException e) {
             getLogger().warning("Не удалось подключиться к Blockyfy: " + e.getMessage());
         }
@@ -251,6 +275,12 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 applyConfig();
                 if (titles != null) {
                     titles.load();
+                }
+                if (nicks != null) {
+                    nicks.load();
+                }
+                if (chats != null) {
+                    chats.load();
                 }
                 schedule();
                 msg(sender, "reloaded");

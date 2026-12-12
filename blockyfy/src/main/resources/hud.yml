@@ -56,7 +56,7 @@ sidebar:
 chat:
   enabled: true
   format-permission: blockyfy.chat.format
-  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <#F0ABFC>%coins_wool%</#F0ABFC><newline><gray>Коины: <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%title_or_prefix%%nick_fx%%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_color%<message>"
+  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <#F0ABFC>%coins_wool%</#F0ABFC><newline><gray>Коины: <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%title_or_prefix%%nick_fx%%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_style%<message>"
 
 join:
   announce-permission: blockyfy.join.announce

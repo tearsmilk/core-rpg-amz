@@ -17,7 +17,29 @@ commands:
   tituls:
     description: Меню титулов
     aliases: [titles, titul, prefixes]
+  nicks:
+    description: Оформление ника
+    aliases: [nickstyle, nickstyles, nickcolor]
+  chatcolor:
+    description: Цвет сообщений в чате
+    aliases: [chatcolors, cc]
 permissions:
+  shadersfy.nick.tier.buka:
+    default: false
+  shadersfy.nick.tier.vip:
+    default: false
+    children:
+      shadersfy.nick.tier.buka: true
+  shadersfy.nick.tier.horu:
+    default: false
+    children:
+      shadersfy.nick.tier.vip: true
+  shadersfy.nick.tier.block:
+    default: false
+    children:
+      shadersfy.nick.tier.horu: true
+  shadersfy.chat.tier.vip:
+    default: false
   shadersfy.title.horu:
     description: Первые 5 титулов
     default: false
