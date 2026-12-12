@@ -51,9 +51,7 @@ void ts_vertex(vec4 color, vec2 uv, vec4 light, inout vec4 outColor) {
         tsC3 = own;
         tsW.w = 1.0;
     }
-    vec2 side = vec2(corner >= 2 ? 1.0 : -1.0, (corner == 1 || corner == 2) ? -1.0 : 1.0);
-    gl_Position.xy += side * abs(vec2(ProjMat[0][0], ProjMat[1][1])) * ts_margin(code.x) * gl_Position.w;
-    tsScreen = gl_Position.xy / gl_Position.w;
+    tsScreen = ndc;
 #endif
 }
 
