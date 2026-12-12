@@ -6,48 +6,57 @@ animation:
 tab:
   enabled: true
   sort-by-weight: true
-  player-name: "%prefix%<white>%player%</white>%suffix%%level_tag%"
+  player-name: "%title_or_prefix%%nick_fx%%suffix%%level_tag%"
   header:
     - ""
-    - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>  ✦ B L O C K Y F Y ✦  </bold></gradient>"
-    - "<gray>Шахты <dark_gray>•</dark_gray> Торговцы <dark_gray>•</dark_gray> PvP</gray>"
+    - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>✦ BLOCKYFY ✦</bold></gradient>"
+    - ""
+    - "<#C9CDD3>Онлайн: <white>%online%</white><dark_gray>/</dark_gray><#C9CDD3>%max_online%</#C9CDD3>     Пинг: <white>%ping%</white> мс</#C9CDD3>"
     - ""
   footer:
     - ""
-    - "<gray>Группа: %group_display% <dark_gray>|</dark_gray> <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E> <dark_gray>|</dark_gray> <gray>Пинг: <white>%ping%</white>"
-    - "<gray>Онлайн: <#7CFC00>%online%</#7CFC00><dark_gray>/</dark_gray><white>%max_online%</white>"
-    - "<dark_gray>Меню: <#7CFC00>/menu</#7CFC00>  Донат: <gold>/donate</gold></dark_gray>"
+    - "<#C9CDD3>TPS: <white>%tps%</white>     Время: <white>%time%</white></#C9CDD3>"
+    - "<#C9CDD3>Группа:</#C9CDD3> %group_display%     <#C9CDD3>Сапфиры:</#C9CDD3> <#4FA8FF>%sapphires% ✦</#4FA8FF>"
+    - ""
+    - "<#8E949C>Меню: <#7CFC00>/menu</#7CFC00>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#8E949C>"
     - ""
 
 nametag:
   enabled: true
-  prefix: "%prefix%"
+  prefix: "%title_or_prefix%"
   suffix: "%suffix%%level_tag%"
 
 sidebar:
   enabled: true
   title: "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>BLOCKYFY</bold></gradient>"
   lines:
-    - "<dark_gray>━━━━━━━━━━━━━━━━</dark_gray>"
-    - " <gray>Игрок: <white>%player%</white>"
+    - " <gray>Ник: <white>%player%</white>"
     - " <gray>Группа: %group_display%"
     - ""
-    - " <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E>"
-    - " <gray>Уровень: <#FFD36E>%level%</#FFD36E> <dark_gray>(</dark_gray><gray>след.: <white>%level_next%</white></gray><dark_gray>)</dark_gray>"
+    - " <gray>Уровень: <#FFD36E>%level%</#FFD36E>"
     - " <gray>Сапфиры: <#4FA8FF>%sapphires% ✦</#4FA8FF>"
-    - " <#7CFC00>⛏</#7CFC00> <gray>Шахта: <white>%mine%</white>"
-    - " <#7CFC00>⟳</#7CFC00> <gray>Сброс: <white>%mine_reset%</white>"
-    - " <#7CFC00>⚑</#7CFC00> <gray>Регион: <white>%region%</white>"
+    - " <gray>Коины: <#FFD447>%coins_sun%</#FFD447>"
+    - " <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E>"
     - ""
     - " <gray>Онлайн: <#7CFC00>%online%</#7CFC00>"
     - " <gray>Пинг: <white>%ping%</white> мс"
-    - "<dark_gray>━━━━━━━━━━━━━━━━</dark_gray>"
+    - ""
+    - " <gradient:#7CFC00:#2E8B57>play.blockyfy</gradient>"
+  mine-lines:
+    - " <#7CFC00>⛏</#7CFC00> <gray>Шахта: <white>%mine%</white>"
+    - ""
+    - " <gray>Вскопано: <#FFD36E>%blocks%</#FFD36E>"
+    - " <gray>Уровень: <#FFD36E>%level%</#FFD36E> <dark_gray>(</dark_gray><gray>след.: <white>%level_next%</white></gray><dark_gray>)</dark_gray>"
+    - ""
+    - " <#7CFC00>⟳</#7CFC00> <gray>Сброс через: <white>%mine_reset%</white>"
+    - " <#7CFC00>▣</#7CFC00> <gray>Осталось блоков: <white>%mine_left%%</white>"
+    - ""
     - " <gradient:#7CFC00:#2E8B57>play.blockyfy</gradient>"
 
 chat:
   enabled: true
   format-permission: blockyfy.chat.format
-  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43><newline><gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%prefix%<white>%player%</white>%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_color%<message>"
+  format: "<hover:show_text:'<gray>Группа: %group_display%<newline><gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <#F0ABFC>%coins_wool%</#F0ABFC><newline><gray>Коины: <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%title_or_prefix%%nick_fx%%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_style%<message>"
 
 join:
   announce-permission: blockyfy.join.announce

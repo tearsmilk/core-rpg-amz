@@ -1,7 +1,9 @@
 package dev.tearsmilk.blockyfy;
 
+import dev.tearsmilk.blockyfy.auction.AuctionModule;
 import dev.tearsmilk.blockyfy.auth.AuthModule;
 import dev.tearsmilk.blockyfy.charka.CharkaModule;
+import dev.tearsmilk.blockyfy.chat.ChatGuardModule;
 import dev.tearsmilk.blockyfy.core.ConfigFile;
 import dev.tearsmilk.blockyfy.core.Database;
 import dev.tearsmilk.blockyfy.core.Module;
@@ -15,6 +17,7 @@ import dev.tearsmilk.blockyfy.kits.KitsModule;
 import dev.tearsmilk.blockyfy.menus.MenusModule;
 import dev.tearsmilk.blockyfy.mines.MinesModule;
 import dev.tearsmilk.blockyfy.regions.RegionsModule;
+import dev.tearsmilk.blockyfy.top.TopModule;
 import dev.tearsmilk.blockyfy.traders.TradersModule;
 import dev.tearsmilk.blockyfy.warps.WarpsModule;
 import dev.tearsmilk.blockyfy.worlds.WorldsModule;
@@ -68,6 +71,19 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new TradersModule(this));
         add(new KitsModule(this));
         add(new CharkaModule(this));
+        add(new AuctionModule(this));
+        add(new TopModule(this));
+        add(new dev.tearsmilk.blockyfy.portals.PortalsModule(this));
+        add(new dev.tearsmilk.blockyfy.holo.HologramsModule(this));
+        add(new dev.tearsmilk.blockyfy.util.UtilModule(this));
+        add(new dev.tearsmilk.blockyfy.motd.MotdModule(this));
+        add(new dev.tearsmilk.blockyfy.skins.SkinsModule(this));
+        add(new dev.tearsmilk.blockyfy.we.WorldEditModule(this));
+        add(new ChatGuardModule(this));
+        add(new dev.tearsmilk.blockyfy.mod.ModerationModule(this));
+        add(new dev.tearsmilk.blockyfy.util.FixModule(this));
+        add(new dev.tearsmilk.blockyfy.backpack.BackpackModule(this));
+        add(new dev.tearsmilk.blockyfy.cases.CasesModule(this));
         add(new WarpsModule(this));
         add(new EnderChestModule(this));
         add(new MenusModule(this));
@@ -101,6 +117,16 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
 
     private void add(Module m) {
         modules.put(m.getClass(), m);
+    }
+
+    public void moved(java.util.UUID from, java.util.UUID to) {
+        for (Module m : modules.values()) {
+            try {
+                m.moved(from, to);
+            } catch (RuntimeException e) {
+                getLogger().warning("Перенос данных " + from + " -> " + to + " в модуле " + m.name() + ": " + e.getMessage());
+            }
+        }
     }
 
     public <T extends Module> T module(Class<T> type) {

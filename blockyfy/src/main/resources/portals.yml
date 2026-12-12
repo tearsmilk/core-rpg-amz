@@ -1,0 +1,46 @@
+settings:
+  default-particle: PORTAL
+  particle-period: 5
+  particle-range: 48
+  particle-density: 1.5
+  particle-max: 60
+  cooldown-ms: 1500
+  max-volume: 4096
+
+sounds:
+  teleport: "minecraft:entity.enderman.teleport"
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+
+messages:
+  spawn-name: "спавн"
+  help: |-
+    <gradient:#B388FF:#6366F1><bold>Порталы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <white>/portal create <id> <куда></white> <dark_gray>-</dark_gray> <gray>портал по выделению <white>/rg wand</white></gray>
+    <white>/portal redefine <id></white> <dark_gray>-</dark_gray> <gray>перенести на новое выделение</gray>
+    <white>/portal dest <id> <куда></white> <dark_gray>-</dark_gray> <gray>сменить, куда ведёт</gray>
+    <white>/portal particle <id> <частица|off></white> <dark_gray>-</dark_gray> <gray>например <white>PORTAL</white>, <white>END_ROD</white>, <white>DUST:#FF00AA</white></gray>
+    <white>/portal remove <id></white><gray>,</gray> <white>/portal list</white><gray>,</gray> <white>/portal tp <id></white>
+    <gray>Куда: <white>spawn</white>, имя варпа (<white>arena</white>) или <white>cmd:команда</white> от имени игрока.</gray>
+  usage-create: "<prefix><red>Использование: <white>/portal create <id> <spawn|варп|cmd:команда></white></red>"
+  usage-redefine: "<prefix><red>Использование: <white>/portal redefine <id></white></red>"
+  usage-dest: "<prefix><red>Использование: <white>/portal dest <id> <spawn|варп|cmd:команда></white></red>"
+  usage-particle: "<prefix><red>Использование: <white>/portal particle <id> <частица|off></white></red>"
+  usage-remove: "<prefix><red>Использование: <white>/portal remove <id></white></red>"
+  usage-tp: "<prefix><red>Использование: <white>/portal tp <id></white></red>"
+  invalid-id: "<prefix><red>Id <white><id></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
+  no-selection: "<prefix><red>Сначала выдели область топором <white>/rg wand</white> (ЛКМ и ПКМ по углам).</red>"
+  too-big: "<prefix><red>Слишком большой портал, максимум <white><max></white> блоков.</red>"
+  exists: "<prefix><red>Портал <white><id></white> уже есть.</red>"
+  not-found: "<prefix><red>Портал <white><id></white> не найден.</red>"
+  bad-particle: "<prefix><red>Частица <white><particle></white> не подходит.</red>"
+  created: "<prefix><green>Портал <white><id></white> (<white><size></white>) создан, ведёт: <white><dest></white>.</green>"
+  redefined: "<prefix><green>Портал <white><id></white> перенесён (<white><size></white>).</green>"
+  dest-set: "<prefix><green>Портал <white><id></white> теперь ведёт: <white><dest></white>.</green>"
+  particle-set: "<prefix><green>Частицы портала <white><id></white>: <white><particle></white>.</green>"
+  removed: "<prefix><green>Портал <white><id></white> удалён.</green>"
+  list-empty: "<prefix><gray>Порталов нет.</gray>"
+  list-header: "<prefix><gray>Порталы:</gray>"
+  list-line: " <dark_gray>•</dark_gray> <white><id></white> <gray>→ <white><dest></white> <dark_gray>(<particle>)</dark_gray> <gray><where></gray>"
+  broken: "<prefix><red>Портал никуда не ведёт: <white><dest></white> не найден.</red>"
+  teleported: "<gradient:#B388FF:#6366F1>Телепорт: <white><dest></white></gradient>"

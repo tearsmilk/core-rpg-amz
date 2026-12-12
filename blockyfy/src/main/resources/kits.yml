@@ -3,78 +3,99 @@ menu:
   rows: 3
   fill: BLACK_STAINED_GLASS_PANE
 
+preview:
+  title: "<dark_gray>Кит:</dark_gray> <kit>"
+  claim: "<kit>"
+  back:
+    material: ARROW
+    name: "<gray>← Назад к китам</gray>"
+
 kits:
   start:
     display: "<gradient:#9fb59f:#7d8f7d><bold>Стартовый</bold></gradient>"
     icon: STONE_SHOVEL
-    slot: 10
+    slot: 11
     permission: blockyfy.kit.start
     cooldown: 12h
     description:
-      - "<gray>Каменные инструменты и еда"
-      - "<gray>для первых шагов в шахте."
+      - "<gray>Каменные лопата и кирка, немного хлеба."
     items:
       - stone_shovel
-      - {material: stone_pickaxe, enchants: {silk_touch: 1}}
+      - stone_pickaxe
+      - bread:8
+
+  buka:
+    display: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient>"
+    icon: IRON_SHOVEL
+    slot: 12
+    permission: blockyfy.kit.buka
+    cooldown: 1d
+    description:
+      - "<gray>Железные лопата и кирка, хлеб"
+      - "<gray>и <#FFD447>2 подсолнуха</#FFD447>."
+    items:
+      - iron_shovel
+      - iron_pickaxe
       - bread:16
+      - coin:2
 
   vip:
-    display: "<gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient>"
+    display: "<gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
     icon: EMERALD
-    slot: 12
+    slot: 13
     permission: blockyfy.kit.vip
     cooldown: 1d
     description:
-      - "<gray>Железные инструменты с эффективностью,"
-      - "<gray>шлем, ботинки, еда и <#FFD447>8 подсолнухов</#FFD447>."
+      - "<gray>Железные инструменты с эффективностью I,"
+      - "<gray>железный шлем, еда и <#FFD447>4 подсолнуха</#FFD447>."
     items:
-      - {material: iron_shovel, enchants: {efficiency: 2}}
-      - {material: iron_pickaxe, enchants: {efficiency: 2, silk_touch: 1}}
+      - {material: iron_shovel, enchants: {efficiency: 1}}
+      - {material: iron_pickaxe, enchants: {efficiency: 1}}
+      - iron_helmet
+      - cooked_beef:8
+      - coin:4
+
+  horu:
+    display: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient>"
+    icon: DIAMOND
+    slot: 14
+    permission: blockyfy.kit.horu
+    cooldown: 48h
+    description:
+      - "<gray>Железные инструменты с эффективностью II,"
+      - "<gray>железные шлем и ботинки, золотое яблоко"
+      - "<gray>и <#FFD447>8 подсолнухов</#FFD447>."
+    items:
+      - {material: iron_shovel, enchants: {efficiency: 2, unbreaking: 1}}
+      - {material: iron_pickaxe, enchants: {efficiency: 2, unbreaking: 1}}
       - iron_helmet
       - iron_boots
+      - golden_apple:1
       - cooked_beef:16
       - coin:8
 
-  premium:
-    display: "<gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient>"
-    icon: DIAMOND
-    slot: 14
-    permission: blockyfy.kit.premium
-    cooldown: 1d
+  block:
+    display: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient>"
+    icon: NETHERITE_INGOT
+    slot: 15
+    permission: blockyfy.kit.block
+    cooldown: 48h
     description:
-      - "<gray>Алмазные инструменты, полная железная броня,"
-      - "<gray>золотые яблоки и <#FFD447>16 подсолнухов</#FFD447>."
+      - "<gray>Алмазные лопата и кирка, железная броня,"
+      - "<gray>железный меч, яблоки, жемчуг"
+      - "<gray>и <#FFD447>16 подсолнухов</#FFD447>."
     items:
-      - {material: diamond_shovel, enchants: {efficiency: 3, unbreaking: 2}}
-      - {material: diamond_pickaxe, enchants: {efficiency: 3, unbreaking: 2, silk_touch: 1}}
+      - {material: diamond_shovel, enchants: {efficiency: 2, unbreaking: 1}}
+      - {material: diamond_pickaxe, enchants: {efficiency: 2, unbreaking: 1}}
+      - {material: iron_sword, enchants: {sharpness: 1}}
       - iron_helmet
       - iron_chestplate
       - iron_leggings
       - iron_boots
       - golden_apple:2
-      - cooked_beef:32
+      - ender_pearl:2
+      - cooked_beef:16
       - coin:16
-
-  legend:
-    display: "<gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient>"
-    icon: NETHERITE_INGOT
-    slot: 16
-    permission: blockyfy.kit.legend
-    cooldown: 1d
-    description:
-      - "<gray>Незеритовая лопата, алмазная броня,"
-      - "<gray>меч, жемчуг, яблоки и <#FFD447>32 подсолнуха</#FFD447>."
-    items:
-      - {material: netherite_shovel, name: "<gradient:#FFD700:#FF8C00><bold>Лопата легенды</bold></gradient>", enchants: {efficiency: 4, unbreaking: 3}}
-      - {material: diamond_sword, enchants: {sharpness: 3}}
-      - {material: diamond_helmet, enchants: {protection: 2}}
-      - {material: diamond_chestplate, enchants: {protection: 2}}
-      - {material: diamond_leggings, enchants: {protection: 2}}
-      - {material: diamond_boots, enchants: {protection: 2}}
-      - golden_apple:4
-      - ender_pearl:4
-      - cooked_beef:32
-      - coin:32
 
 sounds:
   open: "block.chest.open 0.7 1.2"
@@ -93,6 +114,7 @@ messages:
   reset: "<prefix><green>Задержка китов игрока <white><player></white> сброшена.</green>"
   admin-help: "<prefix><gray>/kit give <ник> <кит>, /kit reset <ник> [кит]</gray>"
   lore-cooldown: "<gray>Перезарядка: <white><time></white>"
-  lore-ready: "<#7CFC00>▶ Нажми, чтобы забрать"
+  lore-preview: "<yellow>ПКМ <gray>- посмотреть содержимое"
+  lore-ready: "<#7CFC00>▶ ЛКМ, чтобы забрать"
   lore-wait: "<red>Доступен через <white><time></white>"
   lore-locked: "<red>✖ Нужна привилегия <dark_gray>(/donate)</dark_gray>"

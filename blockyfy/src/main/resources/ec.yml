@@ -1,6 +1,34 @@
+settings:
+  title: "<dark_purple><bold>Эндер-сундук</bold></dark_purple>"
+  free-slots: 18
+  slot-price: 1
+  replace-block: true
+
+locked:
+  next:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<green><bold>Открыть слот <slot></bold></green>"
+    lore:
+      - "<gray>Слот откроется навсегда."
+      - "<gray>Цена: <#4FA8FF><price></#4FA8FF>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы купить"
+  later:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "<gray>Слот <slot> закрыт"
+    lore:
+      - "<dark_gray>Слоты открываются по порядку,"
+      - "<dark_gray>по <#4FA8FF><price></#4FA8FF> за каждый."
+
 sounds:
   open: "block.ender_chest.open 0.8 1"
+  unlock: "entity.player.levelup 0.8 1.2"
+  fail: "entity.villager.no"
 
 messages:
+  no-command: "<prefix><red>Команда <white>/ec</white> доступна с привилегии <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient><red>: её дают навсегда за <white>20 уровень</white> или в <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00>. Эндер-сундук как блок работает у всех.</red>"
   opened: ""
   opened-other: "<prefix><gray>Открыт эндер-сундук игрока <white><player></white>. Изменения сохраняются сразу.</gray>"
+  unlocked: "<prefix><green>Слот <white><slot></white> открыт навсегда за <#4FA8FF><price></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  no-money: "<prefix><red>Не хватает сапфиров: нужно <#4FA8FF><price></#4FA8FF>, у тебя <#4FA8FF><balance></#4FA8FF>.</red>"
+  locked-order: "<prefix><red>Слоты открываются по порядку, нажми на зелёный.</red>"

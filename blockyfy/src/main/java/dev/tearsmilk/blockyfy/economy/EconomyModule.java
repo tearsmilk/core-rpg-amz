@@ -30,6 +30,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 
 public final class EconomyModule implements Module, TabExecutor {
 
@@ -92,6 +93,13 @@ public final class EconomyModule implements Module, TabExecutor {
         }
         if (sapphires != null) {
             HandlerList.unregisterAll(sapphires);
+        }
+    }
+
+    @Override
+    public void moved(UUID from, UUID to) {
+        if (sapphires != null) {
+            sapphires.moved(from, to);
         }
     }
 
@@ -203,6 +211,55 @@ public final class EconomyModule implements Module, TabExecutor {
             return "sun";
         }
         return null;
+    }
+
+    public int convertLegacy(org.bukkit.inventory.Inventory inv, org.bukkit.entity.Player owner) {
+        ConfigurationSection legacy = file.yaml().getConfigurationSection("legacy");
+        if (legacy == null || inv == null) {
+            return 0;
+        }
+        int converted = 0;
+        List<ItemStack> extra = new ArrayList<>();
+        for (int slot = 0; slot < inv.getSize(); slot++) {
+            ItemStack item = inv.getItem(slot);
+            if (item == null || !item.hasItemMeta()) {
+                continue;
+            }
+            String id = item.getItemMeta().getPersistentDataContainer().get(idKey, PersistentDataType.STRING);
+            if (id == null || currencies.containsKey(id) || !legacy.isList(id)) {
+                continue;
+            }
+            List<String> parts = new ArrayList<>();
+            for (String r : legacy.getStringList(id)) {
+                if (currencies.containsKey(r.toLowerCase(Locale.ROOT))) {
+                    parts.add(r.toLowerCase(Locale.ROOT));
+                }
+            }
+            if (parts.isEmpty()) {
+                continue;
+            }
+            int n = item.getAmount();
+            converted += n;
+            inv.setItem(slot, coins(parts.get(0), n));
+            for (int k = 1; k < parts.size(); k++) {
+                extra.add(coins(parts.get(k), n));
+            }
+        }
+        for (ItemStack e : extra) {
+            for (ItemStack rest : inv.addItem(e).values()) {
+                if (owner != null && inv != owner.getInventory()) {
+                    for (ItemStack r2 : owner.getInventory().addItem(rest).values()) {
+                        owner.getWorld().dropItemNaturally(owner.getLocation(), r2);
+                    }
+                } else if (owner != null) {
+                    owner.getWorld().dropItemNaturally(owner.getLocation(), rest);
+                }
+            }
+        }
+        if (converted > 0 && owner != null) {
+            lang.send(owner, "legacy-converted", "old", String.valueOf(converted));
+        }
+        return converted;
     }
 
     public boolean isCoin(ItemStack item) {

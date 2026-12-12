@@ -1,0 +1,67 @@
+settings:
+  height: 2.0
+  scale: 1.0
+  billboard: fixed
+  double-sided: true
+  yaw-snap: 45
+  side-gap: 0.02
+  shadow: true
+  background: "60000000"
+  line-width: 400
+  view-range: 48
+
+templates:
+  dirt-portal:
+    - "<gradient:#C08A5A:#8B5A2B><bold>⛏ Земляная шахта ⛏</bold></gradient>"
+    - "<gray>Доступ: <white>сразу</white>"
+    - ""
+    - "<#7CFC00><bold>▼ Войти ▼</bold></#7CFC00>"
+  cases:
+    - "<gradient:#FFD700:#FF8C00><bold>✦ КЕЙСЫ ✦</bold></gradient>"
+    - "<gray>Привилегии <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> и <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>,</gray>"
+    - "<gray>сапфиры <#4FA8FF>✦</#4FA8FF> и киты</gray>"
+    - ""
+    - "<gray>Ключи: <#FFD447>/case</#FFD447></gray>"
+    - "<#FFD447><bold>▼ Открыть ▼</bold></#FFD447>"
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+
+messages:
+  help: |-
+    <gradient:#B388FF:#6366F1><bold>Голограммы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <white>/holo create <id> <текст></white> <dark_gray>-</dark_gray> <gray>строки через <white>|</white>, или <white>template:dirt-portal</white></gray>
+    <white>/holo text <id> <текст></white><gray>,</gray> <white>/holo addline <id> <текст></white><gray>,</gray> <white>/holo setline <id> <N> <текст></white><gray>,</gray> <white>/holo removeline <id> <N></white>
+    <white>/holo move <id></white> <dark_gray>-</dark_gray> <gray>сюда, повернуть к тебе</gray><gray>,</gray> <white>/holo nudge <id> <x> <y> <z></white> <dark_gray>-</dark_gray> <gray>сдвинуть, например 0 0.5 0</gray>
+    <white>/holo rotate <id> <угол> [наклон]</white> <dark_gray>-</dark_gray> <gray>повернуть на точный угол</gray><gray>,</gray> <white>/holo turn <id> <градусы></white> <dark_gray>-</dark_gray> <gray>довернуть</gray>
+    <white>/holo face <id></white> <dark_gray>-</dark_gray> <gray>развернуть лицом к тебе</gray>
+    <white>/holo billboard <id> <fixed|vertical|center></white><gray>,</gray> <white>/holo scale <id> <размер></white>
+    <white>/holo remove <id></white><gray>,</gray> <white>/holo list</white><gray>,</gray> <white>/holo tp <id></white>
+  usage-create: "<prefix><red>Использование: <white>/holo create <id> <текст|template:имя></white>, строки через <white>|</white></red>"
+  usage-text: "<prefix><red>Использование: <white>/holo text <id> <текст|template:имя></white></red>"
+  usage-addline: "<prefix><red>Использование: <white>/holo addline <id> <текст></white></red>"
+  usage-setline: "<prefix><red>Использование: <white>/holo setline <id> <N> <текст></white></red>"
+  usage-removeline: "<prefix><red>Использование: <white>/holo removeline <id> <N></white></red>"
+  usage-move: "<prefix><red>Использование: <white>/holo move <id></white></red>"
+  usage-nudge: "<prefix><red>Использование: <white>/holo nudge <id> <x> <y> <z></white></red>"
+  usage-rotate: "<prefix><red>Использование: <white>/holo rotate <id> <угол 0-360> [наклон -90..90]</white></red>"
+  usage-turn: "<prefix><red>Использование: <white>/holo turn <id> <градусы> [наклон]</white></red>"
+  usage-face: "<prefix><red>Использование: <white>/holo face <id></white></red>"
+  usage-billboard: "<prefix><red>Использование: <white>/holo billboard <id> <fixed|vertical|horizontal|center></white></red>"
+  usage-scale: "<prefix><red>Использование: <white>/holo scale <id> <0.1-10></white></red>"
+  usage-remove: "<prefix><red>Использование: <white>/holo remove <id></white></red>"
+  usage-tp: "<prefix><red>Использование: <white>/holo tp <id></white></red>"
+  invalid-id: "<prefix><red>Id <white><id></white> не подходит: латиница, цифры, _ и -, до 32 символов.</red>"
+  exists: "<prefix><red>Голограмма <white><id></white> уже есть.</red>"
+  not-found: "<prefix><red>Голограмма <white><id></white> не найдена.</red>"
+  bad-line: "<prefix><red>Номер строки от <white>1</white> до <white><max></white>.</red>"
+  last-line: "<prefix><red>Нельзя удалить последнюю строку, удали голограмму.</red>"
+  created: "<prefix><green>Голограмма <white><id></white> создана, угол <white><yaw>°</white>.</green>"
+  changed: "<prefix><green>Голограмма <white><id></white> обновлена.</green>"
+  moved: "<prefix><green>Голограмма <white><id></white> перенесена, угол <white><yaw>°</white>.</green>"
+  rotated: "<prefix><green>Голограмма <white><id></white>: угол <white><yaw>°</white>, наклон <white><pitch>°</white>.</green>"
+  removed: "<prefix><green>Голограмма <white><id></white> удалена.</green>"
+  list-empty: "<prefix><gray>Голограмм нет.</gray>"
+  list-header: "<prefix><gray>Голограммы:</gray>"
+  list-line: " <dark_gray>•</dark_gray> <white><id></white> <gray>- <where>, угол <yaw>°</gray>"

@@ -39,7 +39,6 @@ import org.bukkit.event.entity.VillagerReplenishTradeEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
-import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
@@ -263,6 +262,14 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         if (s.glint()) {
             meta.setEnchantmentGlintOverride(true);
         }
+        if (!s.only().isEmpty()) {
+            for (String b : s.only()) {
+                if (Material.matchMaterial(b) == null) {
+                    throw new IllegalArgumentException("only: неизвестный блок " + b);
+                }
+            }
+            meta.getPersistentDataContainer().set(onlyKey(), org.bukkit.persistence.PersistentDataType.STRING, String.join(",", s.only()));
+        }
         i.setItemMeta(meta);
         return i;
     }
@@ -443,6 +450,8 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         return id == null ? null : npcs.get(id);
     }
 
+    private final Map<UUID, Integer> clickTicks = new HashMap<>();
+
     @EventHandler(priority = EventPriority.LOWEST)
     void onInteract(PlayerInteractEntityEvent e) {
         String id = tag(e.getRightClicked());
@@ -450,13 +459,119 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             return;
         }
         e.setCancelled(true);
-        if (e.getHand() != EquipmentSlot.HAND || e instanceof PlayerInteractAtEntityEvent) {
+        if (e.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        int tick = Bukkit.getCurrentTick();
+        Integer last = clickTicks.put(e.getPlayer().getUniqueId(), tick);
+        if (last != null && last == tick) {
             return;
         }
         TraderNpc n = npcs.get(id);
-        if (n != null) {
-            open(e.getPlayer(), n);
+        if (n == null) {
+            return;
         }
+        if (e.getPlayer().isSneaking() && file.yaml().getBoolean("settings.sneak-sell-all", true) && sellAll(e.getPlayer(), n)) {
+            return;
+        }
+        open(e.getPlayer(), n);
+    }
+
+    private boolean sellAll(Player player, TraderNpc n) {
+        Profile p = profiles.get(n.profile);
+        EconomyModule eco = economy();
+        if (p == null || eco == null) {
+            return false;
+        }
+        List<Integer> order = new ArrayList<>();
+        for (int i = 0; i < p.recipes().size(); i++) {
+            MerchantRecipe r = p.recipes().get(i);
+            if (p.trades().get(i).limited() || !eco.isCoin(r.getResult())) {
+                continue;
+            }
+            boolean coinIn = false;
+            for (ItemStack in : r.getIngredients()) {
+                if (in != null && !in.getType().isAir() && (eco.isCoin(in) || (eco.sapphires() != null && eco.sapphires().isToken(in)))) {
+                    coinIn = true;
+                }
+            }
+            if (!coinIn) {
+                order.add(i);
+            }
+        }
+        if (order.isEmpty()) {
+            return false;
+        }
+        order.sort((a, b) -> Integer.compare(total(p.recipes().get(b)), total(p.recipes().get(a))));
+        PlayerInventory inv = player.getInventory();
+        ItemStack[] storage = inv.getStorageContents();
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = backpack(player);
+        ItemStack[] bag = bp == null ? new ItemStack[0] : bp.storage(player);
+        ItemStack[] pool = new ItemStack[storage.length + bag.length];
+        for (int i = 0; i < storage.length; i++) {
+            pool[i] = storage[i] == null || storage[i].getType().isAir() ? null : storage[i].clone();
+        }
+        System.arraycopy(bag, 0, pool, storage.length, bag.length);
+        Map<String, Integer> got = new LinkedHashMap<>();
+        int trades = 0;
+        for (int idx : order) {
+            MerchantRecipe r = p.recipes().get(idx);
+            List<ItemStack> need = new ArrayList<>();
+            for (ItemStack in : r.getIngredients()) {
+                if (in == null || in.getType().isAir()) {
+                    continue;
+                }
+                ItemStack found = null;
+                for (ItemStack x : need) {
+                    if (x.isSimilar(in)) {
+                        found = x;
+                    }
+                }
+                if (found != null) {
+                    found.setAmount(found.getAmount() + in.getAmount());
+                } else {
+                    need.add(in.clone());
+                }
+            }
+            while (true) {
+                ItemStack[] trial = new ItemStack[pool.length];
+                for (int i = 0; i < pool.length; i++) {
+                    trial[i] = pool[i] == null ? null : pool[i].clone();
+                }
+                if (!removeAll(trial, need) || !addTo(trial, storage.length, r.getResult())) {
+                    break;
+                }
+                pool = trial;
+                trades++;
+                got.merge(eco.currencyOf(r.getResult()), r.getResult().getAmount(), Integer::sum);
+            }
+        }
+        if (trades == 0) {
+            lang.fail(player, "sell-all-nothing");
+            lang.sound(player, "fail");
+            return true;
+        }
+        inv.setStorageContents(Arrays.copyOf(pool, storage.length));
+        if (bp != null) {
+            bp.setStorage(player, Arrays.copyOfRange(pool, storage.length, pool.length));
+        }
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Integer> en : got.entrySet()) {
+            parts.add("<white>" + en.getValue() + "</white> " + eco.display(en.getKey()));
+        }
+        lang.ok(player, "sell-all", "times", String.valueOf(trades), "balances", String.join("<gray>, </gray>", parts));
+        lang.sound(player, "success");
+        return true;
+    }
+
+    private static int total(MerchantRecipe r) {
+        int t = 0;
+        for (ItemStack in : r.getIngredients()) {
+            if (in != null) {
+                t += in.getAmount();
+            }
+        }
+        return t;
     }
 
     private void open(Player player, TraderNpc n) {
@@ -541,9 +656,12 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         e.setCancelled(true);
         PlayerInventory inv = player.getInventory();
         ItemStack[] storage = inv.getStorageContents();
-        ItemStack[] pool = Arrays.copyOf(storage, storage.length + 2);
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = backpack(player);
+        ItemStack[] bag = bp == null ? new ItemStack[0] : bp.storage(player);
+        ItemStack[] pool = Arrays.copyOf(storage, storage.length + 2 + bag.length);
         pool[storage.length] = mi.getItem(0);
         pool[storage.length + 1] = mi.getItem(1);
+        System.arraycopy(bag, 0, pool, storage.length + 2, bag.length);
         for (int i = 0; i < pool.length; i++) {
             pool[i] = pool[i] == null || pool[i].getType().isAir() ? null : pool[i].clone();
         }
@@ -588,6 +706,9 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         inv.setStorageContents(Arrays.copyOf(pool, storage.length));
         mi.setItem(0, pool[storage.length]);
         mi.setItem(1, pool[storage.length + 1]);
+        if (bp != null) {
+            bp.setStorage(player, Arrays.copyOfRange(pool, storage.length + 2, pool.length));
+        }
         if (limited) {
             int n = uses.getOrDefault(k, 0) + times;
             uses.put(k, n);
@@ -601,6 +722,11 @@ public final class TradersModule implements Module, TabExecutor, Listener {
                 "currency", virtual ? eco.sapphires().display() : eco.display(eco.currencyOf(result)));
         lang.sound(player, "success");
         Bukkit.getScheduler().runTask(plugin, player::updateInventory);
+    }
+
+    private dev.tearsmilk.blockyfy.backpack.BackpackModule backpack(Player player) {
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = plugin.module(dev.tearsmilk.blockyfy.backpack.BackpackModule.class);
+        return bp != null && bp.available(player) && file.yaml().getBoolean("settings.use-backpack", true) ? bp : null;
     }
 
     private static boolean removeAll(ItemStack[] pool, List<ItemStack> need) {
@@ -673,6 +799,7 @@ public final class TradersModule implements Module, TabExecutor, Listener {
     @EventHandler
     void onQuit(PlayerQuitEvent e) {
         sessions.remove(e.getPlayer().getUniqueId());
+        clickTicks.remove(e.getPlayer().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -941,4 +1068,29 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         }
         return List.of();
     }
+
+    private org.bukkit.NamespacedKey onlyKey() {
+        return new org.bukkit.NamespacedKey(plugin, "tool_only");
+    }
+
+    @EventHandler(priority = org.bukkit.event.EventPriority.LOW, ignoreCancelled = true)
+    public void onOnlyBreak(org.bukkit.event.block.BlockBreakEvent e) {
+        ItemStack tool = e.getPlayer().getInventory().getItemInMainHand();
+        if (!tool.hasItemMeta()) {
+            return;
+        }
+        String only = tool.getItemMeta().getPersistentDataContainer().get(onlyKey(), org.bukkit.persistence.PersistentDataType.STRING);
+        if (only == null || only.isEmpty()) {
+            return;
+        }
+        String type = e.getBlock().getType().name();
+        for (String b : only.split(",")) {
+            if (b.equals(type)) {
+                return;
+            }
+        }
+        e.setCancelled(true);
+        lang.actionbar(e.getPlayer(), "only-break");
+    }
+
 }

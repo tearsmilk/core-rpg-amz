@@ -17,8 +17,8 @@ items:
       - ""
       - "<gray>Группа: %group_display%"
       - "<gray>Срок: <white>%group_expire%</white>"
-      - "<gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
-      - "<gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
+      - "<gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <#F0ABFC>%coins_wool%</#F0ABFC>"
+      - "<gray>Коины: <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF>"
       - "<gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E>"
       - "<gray>Регион: <white>%region%</white>"
       - "<gray>Пинг: <white>%ping%</white> мс"
@@ -27,11 +27,12 @@ items:
 
   dirt:
     material: DIRT
-    slot: 20
+    slot: 19
     name: "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
     lore:
       - "<gray>Первая шахта: копай <white>землю</white>"
-      - "<gray>и продавай её торговцу за коины."
+      - "<gray>и продавай Фёдору за <#FFD447>подсолнухи</#FFD447>."
+      - "<gray>Доступ: <white>сразу</white>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
@@ -40,11 +41,12 @@ items:
 
   stone:
     material: STONE
-    slot: 22
+    slot: 20
     name: "<gradient:#D3D3D3:#808080><bold>Локация 2 - Камень</bold></gradient>"
     lore:
       - "<gray>Вторая шахта: <white>камень</white> дороже,"
-      - "<gray>но и снаряжение нужно лучше."
+      - "<gray>Глеб платит <#4FC3F7>сердцами моря</#4FC3F7>."
+      - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
@@ -53,16 +55,74 @@ items:
 
   wool:
     material: WHITE_WOOL
-    slot: 24
-    name: "<gradient:#FFFFFF:#FFB6E1><bold>Локация 3 - Шерсть</bold></gradient>"
+    slot: 22
+    name: "<gradient:#FFFFFF:#FFB6E1><bold>Локация 4 - Шерсть</bold></gradient>"
     lore:
-      - "<gray>Третья шахта: <white>шерсть</white>,"
-      - "<gray>самый дорогой блок на сервере."
+      - "<gray>Шерстяная шахта: <white>шерсть</white>"
+      - "<gray>Мила платит <#F0ABFC>клубками</#F0ABFC>."
+      - "<gray>Доступ: с <#FFD36E>10 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
       - "[close]"
       - "[player] warp wool"
+
+  farm:
+    material: HAY_BLOCK
+    slot: 21
+    name: "<gradient:#A3E635:#4D7C0F><bold>Локация 3 - Ферма</bold></gradient>"
+    lore:
+      - "<gray>Фермерская шахта: <white>листва, сено, мох</white>."
+      - "<gray>Копай мотыгой, Ермолай платит <#FF9F43>морковкой</#FF9F43>."
+      - "<gray>Доступ: с <#FFD36E>7 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp farm"
+
+  sand:
+    material: SAND
+    slot: 23
+    name: "<gradient:#F4D58D:#D97706><bold>Локация 5 - Песок</bold></gradient>"
+    lore:
+      - "<gray>Песчаная шахта: <white>песок и красный песок</white>."
+      - "<gray>Савелий платит <#F4D58D>песчинками</#F4D58D>."
+      - "<gray>Доступ: с <#FFD36E>13 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp sand"
+
+  ore:
+    material: DIAMOND_ORE
+    slot: 24
+    name: "<gradient:#7DD3FC:#2563EB><bold>Локация 6 - Руды</bold></gradient>"
+    lore:
+      - "<gray>Рудная шахта: <white>уголь, железо, золото, алмазы</white>."
+      - "<gray>Митрофан платит <#7DD3FC>кристаллами</#7DD3FC>."
+      - "<gray>Доступ: с <#FFD36E>17 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp ore"
+
+  hard:
+    material: CRYING_OBSIDIAN
+    slot: 25
+    name: "<gradient:#B388FF:#3B2F3F><bold>Локация 7 - Прочные блоки</bold></gradient>"
+    lore:
+      - "<gray>Обсидиан, плачущий обсидиан,"
+      - "<gray>укреплённый сланец и <white>незерит</white>."
+      - "<gray>Тихон платит <#B388FF>осколками</#B388FF>."
+      - "<gray>Доступ: с <#FFD36E>20 уровня</#FFD36E>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp hard"
 
   spawn:
     material: RED_BED
@@ -84,6 +144,7 @@ items:
     lore:
       - "<gray>Сражайся с другими игроками."
       - "<red>При смерти выпадает всё, включая коины!</red>"
+      - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
     actions:
@@ -132,16 +193,18 @@ items:
     slot: 13
     name: "<gradient:#FFD700:#FFA500><bold>Валюта</bold></gradient>"
     lore:
+      - "<gray>У каждой локации свой коин:"
       - "<#FFD447>Подсолнух</#FFD447> <gray>- земля, <#4FC3F7>Сердце моря</#4FC3F7> <gray>- камень,"
-      - "<#FF9F43>Морковка</#FF9F43> <gray>- шерсть. Копай все шахты!"
+      - "<#FF9F43>Морковка</#FF9F43> <gray>- ферма, <#F0ABFC>Клубок</#F0ABFC> <gray>- шерсть,"
+      - "<#F4D58D>Песчинка</#F4D58D> <gray>- песок, <#7DD3FC>Кристалл</#7DD3FC> <gray>- руда,"
+      - "<#B388FF>Осколок</#B388FF> <gray>- прочные блоки."
       - ""
-      - "<gray>Меняла меняет 32 + 32 на коины:"
-      - "<#B388FF>брони</#B388FF> <gray>(подсолнух + сердце),"
-      - "<#FF5C5C>оружия</#FF5C5C> <gray>(сердце + морковка),"
-      - "<#7CFC00>расходников</#7CFC00> <gray>(подсолнух + морковка)."
+      - "<gray>Инструменты локации - за её коины."
+      - "<gray>Для PvP: чем дальше локация,"
+      - "<gray>тем лучше броня, оружие и зелья."
       - ""
-      - "<gray>У тебя: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
-      - "<gray>Коины: <#B388FF>%coins_armor%</#B388FF> <dark_gray>|</dark_gray> <#FF5C5C>%coins_weapon%</#FF5C5C> <dark_gray>|</dark_gray> <#7CFC00>%coins_supply%</#7CFC00>"
+      - "<gray>У тебя: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <#F0ABFC>%coins_wool%</#F0ABFC>"
+      - "<gray>         <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF>"
 
   donate:
     material: NETHER_STAR
@@ -149,12 +212,26 @@ items:
     glow: true
     name: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient>"
     lore:
-      - "<gray>Привилегии <gradient:#7CFC00:#32CD32>VIP</gradient><gray>,"
-      - "<gradient:#00E5A0:#00BFFF>PREMIUM</gradient> <gray>и <gradient:#FFD700:#FF8C00>LEGEND</gradient><gray>."
+      - "<gray>Привилегии <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient><gray>, <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient><gray>,"
+      - "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>и <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient><gray>."
       - ""
       - "<#7CFC00>▶ Нажми, чтобы посмотреть"
     actions:
       - "[open] donate"
+
+  auction:
+    material: AMETHYST_SHARD
+    slot: 15
+    glow: true
+    name: "<gradient:#4FA8FF:#7B61FF><bold>Аукцион ✦</bold></gradient>"
+    lore:
+      - "<gray>Покупай и продавай предметы"
+      - "<gray>за <#4FA8FF>сапфиры ✦</#4FA8FF>. Баланс: <#4FA8FF>%sapphires%</#4FA8FF>"
+      - "<gray>Выставить: <white>/ah sell <цена></white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] ah"
 
   levels:
     material: EXPERIENCE_BOTTLE

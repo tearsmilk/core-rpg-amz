@@ -12,23 +12,25 @@ netherite:
 drill:
   enabled: true
   display: "<gradient:#FFB347:#FF6B35><bold>Бур</bold></gradient>"
-  icon: PISTON
-  price: 128
-  currency: sun
-  lore: "<gradient:#FFB347:#FF6B35>⛏ Бур</gradient> <gray>(копает 3x3)</gray>"
+  icon: ENCHANTED_BOOK
+  price: 5
+  currency: sapphire
+  for: "кирка, лопата, топор или мотыга"
+  lore: "<gradient:#FFB347:#FF6B35>⛏ Бур</gradient> <gray>(копает 3x3x1)</gray>"
   tools: [PICKAXE, SHOVEL, AXE, HOE, SHEARS]
   sneak-single: true
   description:
-    - "<gray>Копает сразу 3x3 блока."
-    - "<gray>Ставится на любой инструмент."
+    - "<gray>Копает сразу <white>3x3x1</white> блока."
+    - "<gray>Для кирок, лопат, топоров, мотыг и ножниц."
     - "<dark_gray>С шифтом копает по одному блоку.</dark_gray>"
 
 autorepair:
   enabled: true
   display: "<gradient:#7CFC00:#2E8B57><bold>Авто-починка</bold></gradient>"
-  icon: ANVIL
-  price: 256
-  currency: sun
+  icon: ENCHANTED_BOOK
+  price: 3
+  currency: sapphire
+  for: "инструмент, оружие или броня"
   charges: 10
   marker: "Авто-починка"
   lore: "<gradient:#7CFC00:#2E8B57>⚒ Авто-починка</gradient> <gray>(<white><left>/<max></white>)</gray>"
@@ -38,6 +40,22 @@ autorepair:
     - "<gray>предмет сам чинится до полной."
     - "<gray>Хватает на <white><max></white> починок."
     - "<gray>Инструменты, оружие и броня."
+
+poison:
+  enabled: true
+  display: "<gradient:#7CFC00:#1B5E20><bold>Яд</bold></gradient>"
+  icon: ENCHANTED_BOOK
+  price: 3
+  currency: sapphire
+  for: "меч"
+  lore: "<gradient:#7CFC00:#1B5E20>☠ Яд</gradient> <gray>(отравляет при ударе)</gray>"
+  seconds: 3
+  level: 1
+  players-only: true
+  description:
+    - "<gray>При ударе игрок получает"
+    - "<gray>отравление на <white>3</white> секунды."
+    - "<gray>Только для мечей."
 
 enchants: {}
 
@@ -65,7 +83,8 @@ messages:
   none: "нет"
   ench-current: "<gray>Сейчас: <white><level></white> <dark_gray>/ <max></dark_gray>"
   ench-next: "<gray>Уровень <white><level></white> за <white><price></white> <currency>"
-  drill-owned: "<#7CFC00>✔ Бур уже стоит на предмете</#7CFC00>"
+  drill-owned: "<#7CFC00>✔ Уже стоит на предмете</#7CFC00>"
+  custom-need: "<red>✖ Возьми в руку: <white><tools></white></red>"
   drill-price: "<gray>Цена: <white><price></white> <currency>"
   autorepair-charges: "<gray>Осталось починок: <white><left>/<max></white>"
   autorepair-full: "<#7CFC00>✔ Заряды полные</#7CFC00>"

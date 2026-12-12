@@ -1,0 +1,24 @@
+fix:
+  cooldown: 10m
+  groups:
+    buka: 1m
+fixall:
+  cooldown: 10m
+  groups: {}
+
+sounds:
+  success: "block.anvil.use"
+  fail: "entity.villager.no"
+
+messages:
+  fix-no-permission: "<prefix><red>Нет доступа к /fix.</red>"
+  fixall-no-permission: "<prefix><red>/fixall доступен от доната <gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient>.</red>"
+  cooldown: "<prefix><red>Снова можно через <white><time></white>.</red>"
+  empty-hand: "<prefix><red>Возьми предмет в руку.</red>"
+  not-repairable: "<prefix><red>Этот предмет нельзя починить.</red>"
+  already-fixed: "<prefix><gray>Предмет уже целый.</gray>"
+  nothing-to-fix: "<prefix><gray>Нечего чинить, все предметы целые.</gray>"
+  fixed: "<prefix><green>Предмет починен.</green> <gray>Следующий раз через <white><time></white>.</gray>"
+  fixed-all: "<prefix><green>Починено предметов: <white><count></white>.</green> <gray>Следующий раз через <white><time></white>.</gray>"
+  fixed-free: "<prefix><green>Предмет починен.</green>"
+  fixed-all-free: "<prefix><green>Починено предметов: <white><count></white>.</green>"

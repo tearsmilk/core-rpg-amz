@@ -1,0 +1,68 @@
+schematics-folder: schematics
+max-blocks: 2000000
+blocks-per-tick: 20000
+max-radius: 64
+history: 15
+keep-session: true
+show-selection: true
+
+wand:
+  material: WOODEN_AXE
+  name: "<gradient:#FFB347:#FF6B35><bold>Топор выделения</bold></gradient>"
+  lore:
+    - "<gray>ЛКМ по блоку - <white>точка 1</white>"
+    - "<gray>ПКМ по блоку - <white>точка 2</white>"
+
+sounds:
+  fail: "entity.villager.no"
+
+messages:
+  help: |-
+    <gradient:#FFB347:#FF6B35><bold>WorldEdit</bold></gradient> <dark_gray>-</dark_gray> <gray>команды /we:</gray>
+    <white>wand</white><gray>, </gray><white>pos1</white><gray>, </gray><white>pos2</white><gray>, </gray><white>hpos1</white><gray>, </gray><white>hpos2</white><gray>, </gray><white>sel</white><gray>, </gray><white>size</white> <dark_gray>-</dark_gray> <gray>выделение</gray>
+    <white>set <блок></white><gray>, </gray><white>replace <что> <на что></white><gray>, </gray><white>walls</white><gray>, </gray><white>outline</white><gray>, </gray><white>count</white>
+    <white>expand</white><gray>/</gray><white>contract</white><gray>/</gray><white>shift <n> [направление]</white><gray>, </gray><white>expand vert</white>
+    <white>copy</white><gray>, </gray><white>cut</white><gray>, </gray><white>paste [-a] [-o]</white><gray>, </gray><white>rotate <90|180|270></white><gray>, </gray><white>flip [направление]</white>
+    <white>move <n> [направление]</white><gray>, </gray><white>stack <n> [направление]</white><gray>, </gray><white>undo [n]</white><gray>, </gray><white>redo [n]</white><gray>, </gray><white>cancel</white>
+    <white>sphere</white><gray>/</gray><white>hsphere <блок> <r></white><gray>, </gray><white>cyl</white><gray>/</gray><white>hcyl <блок> <r> [h]</white>
+    <white>schem save|load|list|delete <имя></white> <dark_gray>-</dark_gray> <gray>схематики .schem</gray>
+    <dark_gray>Блоки: stone, 50%stone,50%dirt, oak_stairs[facing=east]. Направления: me, up, down, north, south, east, west.</dark_gray>
+  wand: "<prefix><green>Топор выделения выдан.</green>"
+  pos1: "<prefix><gray>Точка 1: <white><x> <y> <z></white> <dark_gray>(<size> блоков)</dark_gray></gray>"
+  pos2: "<prefix><gray>Точка 2: <white><x> <y> <z></white> <dark_gray>(<size> блоков)</dark_gray></gray>"
+  no-target: "<prefix><red>Посмотри на блок.</red>"
+  sel-cleared: "<prefix><green>Выделение сброшено.</green>"
+  size: "<prefix><gray>Размер: <white><w>x<h>x<l></white>, блоков: <white><count></white></gray>"
+  counted: "<prefix><gray>Найдено блоков: <white><count></white></gray>"
+  no-selection: "<prefix><red>Сначала выдели область: <white>/we wand</white> или <white>/we pos1</white>, <white>/we pos2</white>.</red>"
+  other-world: "<prefix><red>Выделение в другом мире.</red>"
+  too-big: "<prefix><red>Слишком большая область, максимум <white><max></white> блоков.</red>"
+  bad-block: "<prefix><red>Неизвестный блок: <white><block></white></red>"
+  usage: "<prefix><red>Использование: <white><usage></white></red>"
+  queued: "<prefix><gray>В очереди <white><count></white> блоков, выполняю по частям...</gray>"
+  done: "<prefix><green>Изменено блоков: <white><count></white>.</green>"
+  nothing-changed: "<prefix><red>Нечего менять.</red>"
+  resized: "<prefix><green>Выделение изменено, блоков: <white><count></white>.</green>"
+  copied: "<prefix><green>Скопировано блоков: <white><count></white>.</green>"
+  cut: "<prefix><green>Вырезано блоков: <white><count></white>.</green>"
+  pasted: "<prefix><green>Вставлено блоков: <white><count></white>.</green>"
+  no-clipboard: "<prefix><red>Буфер пуст: сначала <white>/we copy</white> или <white>/we schem load</white>.</red>"
+  rotated: "<prefix><green>Буфер повёрнут на <white><deg>°</white>.</green>"
+  flipped: "<prefix><green>Буфер отражён по оси <white><axis></white>.</green>"
+  moved: "<prefix><green>Сдвинуто, изменено блоков: <white><count></white>.</green>"
+  stacked: "<prefix><green>Повторено, изменено блоков: <white><count></white>.</green>"
+  undone: "<prefix><green>Отменено действий: <white><count></white>.</green>"
+  redone: "<prefix><green>Повторено действий: <white><count></white>.</green>"
+  nothing-undo: "<prefix><red>Нечего отменять.</red>"
+  nothing-redo: "<prefix><red>Нечего повторять.</red>"
+  cancelled: "<prefix><green>Убрано из очереди: <white><count></white>.</green>"
+  schem-empty: "<prefix><gray>Схематик нет. Положи .schem в <white>plugins/Blockyfy/schematics</white>.</gray>"
+  schem-list: "<prefix><gray>Схематики (<white><count></white>): <white><list></white></gray>"
+  schem-exists: "<prefix><red>Схематика <white><name></white> уже есть. Перезаписать: <white>/we schem save <имя> -f</white></red>"
+  schem-saved: "<prefix><green>Схематика <white><name></white> сохранена.</green>"
+  schem-loaded: "<prefix><green>Схематика <white><name></white> загружена в буфер (<white><count></white> блоков). Вставка: <white>/we paste</white></green>"
+  schem-unknown: "<prefix><#FFB347>Неизвестных блоков в схематике: <white><count></white>, они будут пропущены.</#FFB347>"
+  schem-missing: "<prefix><red>Схематика <white><name></white> не найдена.</red>"
+  schem-legacy: "<prefix><red>Схематика <white><name></white> старого формата (.schematic до 1.13), нужна .schem.</red>"
+  schem-error: "<prefix><red>Ошибка со схематикой <white><name></white>.</red>"
+  schem-deleted: "<prefix><green>Схематика <white><name></white> удалена.</green>"

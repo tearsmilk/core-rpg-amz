@@ -1,0 +1,104 @@
+settings:
+  duration: 2d
+  limit: 5
+  limit-permissions: [10, 15, 20]
+  min-price: 1
+  max-price: 1000000
+  tax: 5
+  allowed-tiers: [DIAMOND, NETHERITE]
+  allowed-types: [SWORD, AXE, SPEAR, PICKAXE, SHOVEL, HOE, HELMET, CHESTPLATE, LEGGINGS, BOOTS]
+  allowed-items: [MACE, TRIDENT]
+
+menu:
+  title: "<#4FA8FF><bold>Аукцион ✦</bold></#4FA8FF> <dark_gray>стр. <page>/<pages></dark_gray>"
+  title-my: "<#4FA8FF><bold>Мои лоты</bold></#4FA8FF> <dark_gray>стр. <page>/<pages></dark_gray>"
+  fill: BLACK_STAINED_GLASS_PANE
+  prev:
+    material: ARROW
+    name: "<yellow>← Страница <page>"
+  next:
+    material: ARROW
+    name: "<yellow>Страница <page> →"
+  refresh:
+    material: SUNFLOWER
+    name: "<green>Обновить"
+  info:
+    material: PLAYER_HEAD
+    name: "<#4FA8FF><bold>Аукцион ✦</bold></#4FA8FF>"
+    lore:
+      - "<gray>Баланс: <#4FA8FF><balance></#4FA8FF>"
+      - "<gray>Лотов на аукционе: <white><lots></white>"
+      - "<gray>Твоих лотов: <white><mine>/<limit></white>"
+      - "<gray>Комиссия с продажи: <white><tax>%</white>"
+      - ""
+      - "<gray>Выставить предмет из руки:"
+      - "<white>/ah sell <цена></white>"
+      - ""
+      - "<gray>Только алмазные и незеритовые"
+      - "<gray>инструменты, броня и оружие,"
+      - "<gray>а также булава и трезубец."
+  my:
+    material: CHEST
+    name: "<gold><bold>Мои лоты</bold></gold>"
+    lore:
+      - "<gray>Выставлено: <white><mine>/<limit></white>"
+      - "<gray>Снять лот или забрать истёкшие"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+  back:
+    material: SPYGLASS
+    name: "<yellow>← Ко всем лотам"
+  lot:
+    lore:
+      - ""
+      - "<dark_gray>────────────</dark_gray>"
+      - "<gray>Продавец: <white><seller></white>"
+      - "<gray>Цена: <#4FA8FF><price></#4FA8FF>"
+      - "<gray>Осталось: <white><time></white>"
+    buy:
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы купить"
+    own:
+      - ""
+      - "<gold>Это твой лот</gold>"
+      - "<yellow>▶ Нажми, чтобы снять"
+    mine:
+      - ""
+      - "<yellow>▶ Нажми, чтобы снять"
+    expired:
+      - ""
+      - "<red>Время вышло, лот не продан</red>"
+      - "<yellow>▶ Нажми, чтобы забрать"
+    admin:
+      - "<dark_gray>Shift+ПКМ - снять лот (#<id>)</dark_gray>"
+  confirm:
+    title: "<#4FA8FF><bold>Купить лот?</bold></#4FA8FF>"
+    buy:
+      material: LIME_STAINED_GLASS_PANE
+      name: "<green><bold>Купить</bold></green>"
+      lore:
+        - "<gray>Спишется: <#4FA8FF><price></#4FA8FF>"
+    cancel:
+      material: RED_STAINED_GLASS_PANE
+      name: "<red><bold>Отмена</bold></red>"
+
+sounds:
+  success: "entity.experience_orb.pickup"
+  fail: "entity.villager.no"
+
+messages:
+  usage: "<prefix><gray>Аукцион: <white>/ah</white>, <white>/ah sell <цена></white> - выставить предмет из руки, <white>/ah my</white> - мои лоты</gray>"
+  bad-price: "<prefix><red>Цена должна быть от <#4FA8FF><min></#4FA8FF> до <#4FA8FF><max></#4FA8FF>.</red>"
+  empty-hand: "<prefix><red>Возьми предмет в руку.</red>"
+  not-allowed: "<prefix><red>На аукционе можно продавать только алмазные и незеритовые инструменты, броню и оружие, а также булаву и трезубец.</red>"
+  limit: "<prefix><red>У тебя уже <white><limit></white> лотов. Сними или забери старые: <white>/ah my</white></red>"
+  listed: "<prefix><green>Выставлено <white><item> x<amount></white> за <#4FA8FF><price></#4FA8FF> на <white><time></white>.</green>"
+  gone: "<prefix><red>Этот лот уже продан или снят.</red>"
+  own: "<prefix><red>Нельзя купить свой лот.</red>"
+  no-money: "<prefix><red>Не хватает сапфиров: нужно <#4FA8FF><price></#4FA8FF>, у тебя <#4FA8FF><balance></#4FA8FF>.</red>"
+  bought: "<prefix><green>Куплено <white><item> x<amount></white> у <white><seller></white> за <#4FA8FF><price></#4FA8FF>.</green>"
+  sold: "<prefix><green><white><buyer></white> купил <white><item> x<amount></white>, тебе <#4FA8FF>+<price></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  withdrawn: "<prefix><green>Лот снят, <white><item> x<amount></white> в инвентаре.</green>"
+  dropped: "<prefix><yellow>Инвентарь полон, предмет выпал под ноги.</yellow>"
+  expired-notice: "<prefix><yellow>У тебя <white><count></white> непроданных лотов на аукционе. Забери: <white>/ah my</white></yellow>"
+  admin-removed: "<prefix><green>Лот #<id> игрока <white><seller></white> снят, он вернётся владельцу.</green>"

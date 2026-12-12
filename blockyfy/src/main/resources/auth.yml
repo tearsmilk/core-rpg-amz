@@ -9,8 +9,14 @@ password:
   iterations: 120000
 
 max-attempts: 5
-max-accounts-per-ip: 3
+max-accounts-per-ip: 0
 protect-name-case: true
+
+captcha:
+  enabled: true
+  length: 4
+  max-attempts: 3
+  colors: ["<#7CFC00>", "<#FFD36E>", "<#4FA8FF>", "<#FF7AB6>", "<white>"]
 
 lock:
   timeout-seconds: 90
@@ -24,7 +30,17 @@ sounds:
   success: "entity.player.levelup 0.7 1.4"
   fail: "entity.villager.no 0.8 1"
 
+premium:
+  real-uuid: true
+
 messages:
+  captcha-title: "<bold><code></bold>"
+  captcha-subtitle: "<gray>Напишите эти цифры в чат</gray>"
+  captcha-remind: "<prefix><gray>Напишите в чат цифры: <reset><code> <dark_gray>(осталось <white><seconds></white> с)</dark_gray>"
+  captcha-first: "<prefix><red>Сначала напишите в чат цифры с экрана.</red>"
+  captcha-wrong: "<prefix><red>Неверно. Новые цифры: <reset><code> <red>Осталось попыток: <white><left></white></red>"
+  captcha-ok: "<prefix><green>Проверка пройдена!</green>"
+  kick-captcha: "<red>Проверка не пройдена.</red>"
   remind-register: "<prefix><gray>Зарегистрируйтесь: <gradient:#7CFC00:#2E8B57>/reg пароль пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
   remind-login: "<prefix><gray>Войдите: <gradient:#7CFC00:#2E8B57>/l пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
   title-register: "<gradient:#7CFC00:#2E8B57><bold>Регистрация</bold></gradient>"
@@ -60,7 +76,25 @@ messages:
   kick-attempts: "<red>Слишком много неверных попыток ввода пароля.</red>"
   kick-unregistered: "<red>Ваш аккаунт удален администратором. Зайдите и зарегистрируйтесь заново.</red>"
   kick-name-taken: "<red>Ник уже занят игроком <white><name></white>.</red>\n<gray>Заходите с точно таким же ником, с учетом регистра.</gray>"
-  admin-help: "<prefix><gray>/auth info|unregister|resetsession <ник>, /auth setpassword <ник> <пароль></gray>"
+  admin-help: "<prefix><gray>/auth info|unregister|resetsession|premium|unpremium <ник>, /auth setpassword <ник> <пароль></gray>"
+  admin-premium: ", лицензия"
+  premium-warn: "<prefix><#FFD447>Лицензионный вход</#FFD447><gray>: после этого заходить под ником <white><player></white> можно будет только с лицензионного аккаунта Minecraft с таким же ником, без пароля. С пиратки зайти будет нельзя.</gray>\n<gray>Если точно хочешь, напиши <#7CFC00><click:run_command:'/premium confirm'><u>/premium confirm</u></click></#7CFC00> в течение минуты.</gray>"
+  premium-checking: "<prefix><gray>Проверяю ник в базе Mojang...</gray>"
+  premium-not-licensed: "<prefix><red>Лицензионного аккаунта с ником <white><name></white> нет, лицензионный вход включить нельзя.</red>"
+  premium-api-error: "<prefix><red>Сервис Mojang не отвечает, попробуй позже.</red>"
+  premium-already: "<prefix><gray>У тебя уже включен лицензионный вход.</gray>"
+  premium-login-first: "<prefix><red>Сначала зарегистрируйся и войди в аккаунт.</red>"
+  premium-unsupported: "<prefix><red>Лицензионный вход на этом сервере недоступен.</red>"
+  premium-kick: "<gradient:#7CFC00:#2E8B57><bold>Лицензионный вход включен</bold></gradient>\n\n<gray>Перезайди на сервер с лицензионного аккаунта.\nПароль больше не нужен, вход будет автоматическим.</gray>"
+  premium-off-kick: "<gradient:#FF4E50:#F9D423><bold>Лицензионный вход выключен</bold></gradient>\n\n<gray>Перезайди на сервер и войди по паролю.</gray>"
+  premium-move-failed: "<red>Не удалось перенести данные аккаунта, попробуй зайти еще раз через минуту.</red>"
+  premium-login: "<prefix><green>Вход выполнен автоматически: лицензионный аккаунт.</green>"
+  premium-required: "<red>Ник <white><name></white> защищён лицензией.</red>\n\n<gray>Зайди с лицензионного аккаунта Minecraft.</gray>"
+  premium-not-linked: "<red>Лицензионный вход для этого ника не включен.</red>"
+  premium-removed: "<prefix><green>Лицензионный вход для <white><player></white> выключен, снова нужен пароль.</green>"
+  premium-set: "<prefix><green>Лицензионный вход для <white><player></white> включен.</green>"
+  premium-not-set: "<prefix><red>У <white><player></white> лицензионный вход не включен.</red>"
+  premium-usage-remove: "<prefix><red>Использование: <white>/premium remove <ник></white></red>"
   admin-not-found: "<prefix><red>Аккаунт <white><player></white> не найден.</red>"
   admin-info: "<prefix><gray>Аккаунт <white><player></white> <dark_gray>(<uuid>)</dark_gray>\n <gray>Статус: <white><status></white>, IP регистрации: <white><reg_ip></white>, IP сессии: <white><session_ip></white>, сессия: <white><session></white></gray>"
   admin-no-session: "нет"

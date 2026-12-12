@@ -28,8 +28,17 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.NamespacedKey;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.event.block.BlockDamageAbortEvent;
+import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.NotNull;
 
@@ -551,6 +560,45 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         if (!opened.isEmpty()) {
             lang.send(p, "levelup-opened", "mine", opened.toString());
         }
+        rewards(p);
+    }
+
+    void rewards(Player p) {
+        ConfigurationSection rs = file.yaml().getConfigurationSection("levels.group-rewards");
+        dev.tearsmilk.blockyfy.groups.GroupsModule g = plugin.module(dev.tearsmilk.blockyfy.groups.GroupsModule.class);
+        if (rs == null || g == null || !p.isOnline()) {
+            return;
+        }
+        int lvl = level(blocks(p.getUniqueId()));
+        for (String key : rs.getKeys(false)) {
+            int need;
+            try {
+                need = Integer.parseInt(key);
+            } catch (NumberFormatException ex) {
+                continue;
+            }
+            String group = rs.getString(key);
+            if (group == null || lvl < need || g.group(group) == null) {
+                continue;
+            }
+            boolean has = false;
+            for (dev.tearsmilk.blockyfy.groups.GroupsModule.Membership m : g.memberships(p)) {
+                if (m.group().equalsIgnoreCase(group) && m.expiresAt() == null) {
+                    has = true;
+                    break;
+                }
+            }
+            if (!has) {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "group add " + p.getName() + " " + group);
+                lang.send(p, "group-reward", "level", key);
+            }
+        }
+    }
+
+    @EventHandler
+    void onRewardJoin(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> rewards(p), 60L);
     }
 
     private static boolean canBuild(Player p) {
@@ -624,6 +672,21 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
+    @Override
+    public void moved(UUID from, UUID to) {
+        Long v = mined.remove(from);
+        if (v != null) {
+            mined.merge(to, v, Long::sum);
+        }
+        if (dirty.remove(from)) {
+            dirty.add(to);
+        }
+    }
+
+    public Map<UUID, Long> allBlocks() {
+        return java.util.Collections.unmodifiableMap(mined);
+    }
+
     public long blocks(UUID id) {
         return mined.getOrDefault(id, 0L);
     }
@@ -691,6 +754,107 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         }
     }
 
+    private boolean selfDrop(Material type) {
+        for (String s : file.yaml().getStringList("settings.self-drop")) {
+            if (type == Material.matchMaterial(s)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static float tierSpeed(Material tool) {
+        String n = tool.name();
+        if (!n.endsWith("_PICKAXE")) {
+            return 0;
+        }
+        if (n.startsWith("NETHERITE")) {
+            return 9;
+        }
+        if (n.startsWith("DIAMOND")) {
+            return 8;
+        }
+        if (n.startsWith("GOLDEN")) {
+            return 12;
+        }
+        if (n.startsWith("IRON")) {
+            return 6;
+        }
+        if (n.startsWith("COPPER")) {
+            return 5;
+        }
+        if (n.startsWith("STONE")) {
+            return 4;
+        }
+        return 2;
+    }
+
+    private NamespacedKey speedKey() {
+        return new NamespacedKey(plugin, "hard_speed");
+    }
+
+    private void clearSpeed(Player p) {
+        AttributeInstance a = p.getAttribute(Attribute.BLOCK_BREAK_SPEED);
+        if (a != null) {
+            a.removeModifier(speedKey());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    void onHardDamage(BlockDamageEvent e) {
+        Player p = e.getPlayer();
+        clearSpeed(p);
+        if (!selfDrop(e.getBlock().getType()) || mineAt(e.getBlock().getLocation()) == null) {
+            return;
+        }
+        ItemStack tool = e.getItemInHand();
+        float speed = tierSpeed(tool.getType());
+        if (speed <= 0) {
+            return;
+        }
+        int eff = tool.getEnchantmentLevel(Enchantment.EFFICIENCY);
+        if (eff > 0) {
+            speed += eff * eff + 1;
+        }
+        AttributeInstance a = p.getAttribute(Attribute.BLOCK_BREAK_SPEED);
+        if (a != null) {
+            a.addTransientModifier(new AttributeModifier(speedKey(), speed - 1,
+                    AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.ANY));
+        }
+    }
+
+    @EventHandler
+    void onHardAbort(BlockDamageAbortEvent e) {
+        clearSpeed(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    void onSelfDrop(BlockBreakEvent e) {
+        Player p = e.getPlayer();
+        clearSpeed(p);
+        if (p.getGameMode() == GameMode.CREATIVE || mineAt(e.getBlock().getLocation()) == null) {
+            return;
+        }
+        Material type = e.getBlock().getType();
+        if (!selfDrop(type)) {
+            return;
+        }
+        e.setDropItems(false);
+        ItemStack item = toBackpack(p, new ItemStack(type));
+        Map<Integer, ItemStack> left = item == null ? Map.of() : p.getInventory().addItem(item);
+        for (ItemStack rest : left.values()) {
+            p.getWorld().dropItemNaturally(e.getBlock().getLocation().add(0.5, 0.5, 0.5), rest);
+        }
+        if (!left.isEmpty()) {
+            lang.actionbar(p, "inventory-full");
+        }
+    }
+
+    private ItemStack toBackpack(Player p, ItemStack item) {
+        dev.tearsmilk.blockyfy.backpack.BackpackModule bp = plugin.module(dev.tearsmilk.blockyfy.backpack.BackpackModule.class);
+        return bp == null ? item : bp.collect(p, item);
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     void onDrop(BlockDropItemEvent e) {
         Player p = e.getPlayer();
@@ -704,7 +868,12 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         Iterator<Item> it = e.getItems().iterator();
         while (it.hasNext()) {
             Item item = it.next();
-            Map<Integer, ItemStack> left = p.getInventory().addItem(item.getItemStack());
+            ItemStack rest = toBackpack(p, item.getItemStack());
+            if (rest == null) {
+                it.remove();
+                continue;
+            }
+            Map<Integer, ItemStack> left = p.getInventory().addItem(rest);
             if (left.isEmpty()) {
                 it.remove();
             } else {
@@ -1165,4 +1334,27 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             }
         }
     }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFall(org.bukkit.event.entity.EntityChangeBlockEvent e) {
+        if (!(e.getEntity() instanceof org.bukkit.entity.FallingBlock) || e.getTo() != Material.AIR) {
+            return;
+        }
+        if (file.yaml().getBoolean("settings.no-gravity", true) && mineAt(e.getBlock().getLocation()) != null) {
+            e.setCancelled(true);
+        }
+    }
+
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSuffocate(org.bukkit.event.entity.EntityDamageEvent e) {
+        if (e.getCause() != org.bukkit.event.entity.EntityDamageEvent.DamageCause.SUFFOCATION || !(e.getEntity() instanceof Player)) {
+            return;
+        }
+        Player p = (Player) e.getEntity();
+        if (file.yaml().getBoolean("settings.no-suffocation", true) && (mineAt(p.getLocation()) != null || mineAt(p.getEyeLocation()) != null)) {
+            e.setCancelled(true);
+        }
+    }
+
 }

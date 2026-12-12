@@ -1,9 +1,10 @@
 settings:
   look-range: 8
   look-period-ticks: 4
+  sneak-sell-all: true
 
-# Предмет: "material:кол-во", валюта: "coin:5" (подсолнух), "coin.heart:5", "coin.carrot:5",
-# "coin.armor:1", "coin.weapon:1", "coin.supply:1", или подробно: {material: iron_sword, name: "...", enchants: {sharpness: 1}}
+# Предмет: "material:кол-во", валюта: "coin:5" (подсолнух, земля), "coin.heart:5" (камень), "coin.carrot:5" (ферма),
+# "coin.wool:5" (шерсть), "coin.sand:5" (песок), "coin.ore:5" (руда), "coin.hard:5" (прочные блоки), или подробно: {material: iron_sword, name: "...", enchants: {sharpness: 1}}
 profiles:
   dirt:
     name: "<gradient:#C08A5A:#8B5A2B><bold>Землекоп Фёдор</bold></gradient>"
@@ -17,38 +18,10 @@ profiles:
       - {in: "coarse_dirt:16", out: "coin:1"}
       - {in: "rooted_dirt:16", out: "coin:1"}
       - {in: "grass_block:16", out: "coin:1"}
-      - {in: "podzol:16", out: "coin:1"}
-      - {in: "mud:16", out: "coin:1"}
-      - {in: "gravel:16", out: "coin:1"}
+      - {in: "podzol:16", out: "coin:2"}
+      - {in: "mud:16", out: "coin:2"}
+      - {in: "gravel:16", out: "coin:2"}
       - {in: ["dirt:64", "dirt:64"], out: "coin:8"}
-  sand:
-    name: "<gradient:#F4D58D:#D9A441><bold>Песочник Савелий</bold></gradient>"
-    title: "<#D9A441>Песок за подсолнухи</#D9A441>"
-    profession: mason
-    type: desert
-    level: 2
-    look-at-player: true
-    trades:
-      - {in: "sand:16", out: "coin:1"}
-      - {in: "red_sand:16", out: "coin:1"}
-      - {in: ["sand:64", "sand:64"], out: "coin:8"}
-      - {in: ["red_sand:64", "red_sand:64"], out: "coin:8"}
-  ores:
-    name: "<gradient:#7DD3FC:#3B82F6><bold>Рудокоп Митрофан</bold></gradient>"
-    title: "<#3B82F6>Руда за сердца моря</#3B82F6>"
-    profession: toolsmith
-    type: plains
-    level: 4
-    look-at-player: true
-    trades:
-      - {in: "coal_ore:8", out: "coin.heart:1"}
-      - {in: "copper_ore:8", out: "coin.heart:1"}
-      - {in: "iron_ore:4", out: "coin.heart:1"}
-      - {in: "redstone_ore:4", out: "coin.heart:1"}
-      - {in: "lapis_ore:4", out: "coin.heart:1"}
-      - {in: "gold_ore:2", out: "coin.heart:1"}
-      - {in: "diamond_ore:1", out: "coin.heart:2"}
-      - {in: "emerald_ore:1", out: "coin.heart:3"}
   stone:
     name: "<gradient:#B0B7C3:#6B7280><bold>Каменщик Глеб</bold></gradient>"
     title: "<#4FC3F7>Камень за сердца моря</#4FC3F7>"
@@ -65,187 +38,6 @@ profiles:
       - {in: "tuff:16", out: "coin.heart:1"}
       - {in: "deepslate:16", out: "coin.heart:1"}
       - {in: ["stone:64", "stone:64"], out: "coin.heart:8"}
-  wool:
-    name: "<gradient:#FF9AC1:#A78BFA><bold>Пастушка Мила</bold></gradient>"
-    title: "<#FF9F43>Шерсть за морковки</#FF9F43>"
-    profession: shepherd
-    type: snow
-    level: 3
-    look-at-player: true
-    trades:
-      - {in: "white_wool:16", out: "coin.carrot:1"}
-      - {in: "light_gray_wool:16", out: "coin.carrot:1"}
-      - {in: "gray_wool:16", out: "coin.carrot:1"}
-      - {in: "yellow_wool:16", out: "coin.carrot:1"}
-      - {in: "orange_wool:16", out: "coin.carrot:1"}
-      - {in: "red_wool:16", out: "coin.carrot:1"}
-      - {in: "lime_wool:16", out: "coin.carrot:1"}
-      - {in: "light_blue_wool:16", out: "coin.carrot:1"}
-      - {in: "purple_wool:16", out: "coin.carrot:1"}
-      - {in: "pink_wool:16", out: "coin.carrot:1"}
-      - {in: "black_wool:16", out: "coin.carrot:1"}
-      - {in: "brown_wool:16", out: "coin.carrot:1"}
-      - {in: "green_wool:16", out: "coin.carrot:1"}
-      - {in: "cyan_wool:16", out: "coin.carrot:1"}
-      - {in: "blue_wool:16", out: "coin.carrot:1"}
-      - {in: "magenta_wool:16", out: "coin.carrot:1"}
-  exchange:
-    name: "<gradient:#FFD447:#B388FF><bold>Меняла Савва</bold></gradient>"
-    title: "<#FFD447>Обмен на коины</#FFD447>"
-    profession: librarian
-    type: desert
-    level: 5
-    look-at-player: true
-    trades:
-      - {in: ["coin:1", "coin.heart:1"], out: "coin.armor:1"}
-      - {in: ["coin.heart:1", "coin.carrot:1"], out: "coin.weapon:1"}
-      - {in: ["coin:1", "coin.carrot:1"], out: "coin.supply:1"}
-      - {in: "coin.weapon:16", out: "sapphire:1"}
-  armor:
-    name: "<gradient:#B388FF:#7C4DFF><bold>Бронник Ярослав</bold></gradient>"
-    title: "<#B388FF>Броня за коины брони</#B388FF>"
-    profession: armorer
-    type: plains
-    level: 5
-    look-at-player: true
-    trades:
-      - {in: "coin.armor:1", out: "chainmail_helmet"}
-      - {in: "coin.armor:2", out: "chainmail_chestplate"}
-      - {in: "coin.armor:2", out: "chainmail_leggings"}
-      - {in: "coin.armor:1", out: "chainmail_boots"}
-      - {in: "coin.armor:2", out: "iron_helmet"}
-      - {in: "coin.armor:4", out: "iron_chestplate"}
-      - {in: "coin.armor:3", out: "iron_leggings"}
-      - {in: "coin.armor:2", out: "iron_boots"}
-      - {in: "coin.armor:5", out: "diamond_helmet"}
-      - {in: "coin.armor:8", out: "diamond_chestplate"}
-      - {in: "coin.armor:7", out: "diamond_leggings"}
-      - {in: "coin.armor:5", out: "diamond_boots"}
-      - {in: "coin.armor:12", out: {material: diamond_chestplate, name: "<gradient:#B388FF:#7C4DFF><bold>Кираса стража</bold></gradient>", enchants: {protection: 3, unbreaking: 3}}}
-      - {in: "coin.armor:10", out: {material: diamond_helmet, name: "<gradient:#B388FF:#7C4DFF><bold>Шлем стража</bold></gradient>", enchants: {protection: 3, unbreaking: 3}}}
-      - {in: "coin.armor:10", out: {material: diamond_leggings, name: "<gradient:#B388FF:#7C4DFF><bold>Поножи стража</bold></gradient>", enchants: {protection: 3, unbreaking: 3}}}
-      - {in: "coin.armor:10", out: {material: diamond_boots, name: "<gradient:#B388FF:#7C4DFF><bold>Сапоги стража</bold></gradient>", enchants: {protection: 3, feather_falling: 4}}}
-      - {in: "coin.armor:2", out: "shield"}
-  gear:
-    name: "<gradient:#FF8A80:#E53935><bold>Оружейник Борис</bold></gradient>"
-    title: "<#FF5C5C>Оружие за коины оружия</#FF5C5C>"
-    profession: weaponsmith
-    type: savanna
-    level: 5
-    look-at-player: true
-    trades:
-      - {in: "coin.weapon:1", out: "stone_sword"}
-      - {in: "coin.weapon:2", out: "iron_sword"}
-      - {in: "coin.weapon:2", out: "iron_axe"}
-      - {in: "coin.weapon:5", out: "diamond_sword"}
-      - {in: "coin.weapon:5", out: "diamond_axe"}
-      - {in: "coin.weapon:12", out: "netherite_sword"}
-      - {in: "coin.weapon:8", out: {material: diamond_sword, name: "<gradient:#FF8A80:#E53935><bold>Клинок арены</bold></gradient>", enchants: {sharpness: 3, unbreaking: 3}}}
-      - {in: "coin.weapon:14", out: {material: diamond_sword, name: "<gradient:#FF8A80:#E53935><bold>Клинок чемпиона</bold></gradient>", enchants: {sharpness: 5, fire_aspect: 1, unbreaking: 3}}}
-      - {in: "coin.weapon:2", out: "bow"}
-      - {in: "coin.weapon:6", out: {material: bow, name: "<gradient:#FF8A80:#E53935><bold>Лук охотника</bold></gradient>", enchants: {power: 3, unbreaking: 3}}}
-      - {in: "coin.weapon:3", out: "crossbow"}
-      - {in: "coin.weapon:1", out: "arrow:32"}
-      - {in: "coin.weapon:2", out: "spectral_arrow:16"}
-      - {in: "coin.weapon:6", out: "trident"}
-      - {in: "coin.weapon:10", out: "mace"}
-  supply:
-    name: "<gradient:#B2FF59:#43A047><bold>Снабженец Макар</bold></gradient>"
-    title: "<#7CFC00>Расходники за коины</#7CFC00>"
-    profession: butcher
-    type: jungle
-    level: 5
-    look-at-player: true
-    trades:
-      - {in: "coin.supply:1", out: "cooked_beef:16"}
-      - {in: "coin.supply:1", out: "golden_carrot:16"}
-      - {in: "coin.supply:2", out: "golden_apple:2"}
-      - {in: "coin.supply:16", out: "enchanted_golden_apple"}
-      - {in: "coin.supply:2", out: "ender_pearl:4"}
-      - {in: "coin.supply:8", out: "totem_of_undying"}
-      - {in: "coin.supply:12", out: "elytra"}
-      - {in: "coin.supply:2", out: {material: firework_rocket, amount: 16}}
-      - {in: "coin.supply:1", out: "cobweb:8"}
-      - {in: "coin.supply:2", out: "water_bucket"}
-      - {in: "coin.supply:1", out: "oak_planks:64"}
-      - {in: "coin.supply:2", out: "experience_bottle:16"}
-  arena:
-    name: "<gradient:#FF5F6D:#FFC371><bold>Алхимик арены</bold></gradient>"
-    title: "<#FF5F6D>Зелья за коины расходников</#FF5F6D>"
-    profession: cleric
-    type: swamp
-    level: 4
-    look-at-player: true
-    trades:
-      - {in: "coin.supply:1", out: {material: splash_potion, potion: healing}}
-      - {in: "coin.supply:2", out: {material: splash_potion, potion: strong_healing}}
-      - {in: "coin.supply:2", out: {material: potion, potion: strength}}
-      - {in: "coin.supply:3", out: {material: potion, potion: strong_strength}}
-      - {in: "coin.supply:1", out: {material: potion, potion: swiftness}}
-      - {in: "coin.supply:2", out: {material: potion, potion: regeneration}}
-      - {in: "coin.supply:1", out: {material: potion, potion: fire_resistance}}
-      - {in: "coin.supply:2", out: {material: splash_potion, potion: poison}}
-      - {in: "coin.supply:2", out: {material: splash_potion, potion: slowness}}
-  shovels:
-    name: "<gradient:#C8A26B:#7A5230><bold>Копатель Степан</bold></gradient>"
-    title: "<#C8A26B>Лопаты за подсолнухи</#C8A26B>"
-    profession: toolsmith
-    type: plains
-    level: 5
-    look-at-player: true
-    trades:
-      - in: "coin:2"
-        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin:4"
-        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin:12"
-        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin:16"
-        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin:40"
-        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: ["coin:64", "coin:64"]
-        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-  pickaxes:
-    name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
-    title: "<#9CA3AF>Кирки за подсолнухи и сердца моря</#9CA3AF>"
-    profession: toolsmith
-    type: snow
-    level: 5
-    look-at-player: true
-    trades:
-      - in: "coin:2"
-        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:4"
-        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:12"
-        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:16"
-        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:40"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: ["coin.heart:64", "coin.heart:64"]
-        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-  hoes:
-    name: "<gradient:#A3E635:#4D7C0F><bold>Садовник Прохор</bold></gradient>"
-    title: "<#A3E635>Мотыги за подсолнухи и сердца моря</#A3E635>"
-    profession: farmer
-    type: savanna
-    level: 5
-    look-at-player: true
-    trades:
-      - in: "coin:2"
-        out: {material: wooden_hoe, name: "<#C8A26B>Деревянная мотыга</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:4"
-        out: {material: stone_hoe, name: "<gray>Каменная мотыга</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:12"
-        out: {material: iron_hoe, name: "<white>Железная мотыга</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:16"
-        out: {material: golden_hoe, name: "<gold>Золотая мотыга</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: "coin.heart:40"
-        out: {material: diamond_hoe, name: "<aqua>Алмазная мотыга</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
-      - in: ["coin.heart:64", "coin.heart:64"]
-        out: {material: netherite_hoe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая мотыга</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 3}}
   farm:
     name: "<gradient:#A3E635:#65A30D><bold>Фермер Ермолай</bold></gradient>"
     title: "<#65A30D>Урожай за морковки</#65A30D>"
@@ -267,24 +59,349 @@ profiles:
       - {in: "dried_kelp_block:8", out: "coin.carrot:1"}
       - {in: "nether_wart_block:8", out: "coin.carrot:1"}
       - {in: "warped_wart_block:8", out: "coin.carrot:1"}
+  sand:
+    name: "<gradient:#F4D58D:#D9A441><bold>Песочник Савелий</bold></gradient>"
+    title: "<#D9A441>Песок за песчинки</#D9A441>"
+    profession: mason
+    type: desert
+    level: 2
+    look-at-player: true
+    trades:
+      - {in: "sand:16", out: "coin.sand:1"}
+      - {in: "red_sand:16", out: "coin.sand:1"}
+      - {in: ["sand:64", "sand:64"], out: "coin.sand:8"}
+      - {in: ["red_sand:64", "red_sand:64"], out: "coin.sand:8"}
+  ores:
+    name: "<gradient:#7DD3FC:#3B82F6><bold>Рудокоп Митрофан</bold></gradient>"
+    title: "<#3B82F6>Руда за кристаллы</#3B82F6>"
+    profession: toolsmith
+    type: plains
+    level: 4
+    look-at-player: true
+    trades:
+      - {in: "coal_ore:8", out: "coin.ore:1"}
+      - {in: "copper_ore:8", out: "coin.ore:1"}
+      - {in: "iron_ore:4", out: "coin.ore:1"}
+      - {in: "redstone_ore:4", out: "coin.ore:1"}
+      - {in: "lapis_ore:4", out: "coin.ore:1"}
+      - {in: "gold_ore:2", out: "coin.ore:1"}
+      - {in: "diamond_ore:1", out: "coin.ore:2"}
+      - {in: "emerald_ore:1", out: "coin.ore:3"}
+  wool:
+    name: "<gradient:#FF9AC1:#A78BFA><bold>Пастушка Мила</bold></gradient>"
+    title: "<#F0ABFC>Шерсть за клубки</#F0ABFC>"
+    profession: shepherd
+    type: snow
+    level: 3
+    look-at-player: true
+    trades:
+      - {in: "white_wool:16", out: "coin.wool:1"}
+      - {in: "light_gray_wool:16", out: "coin.wool:1"}
+      - {in: "gray_wool:16", out: "coin.wool:1"}
+      - {in: "yellow_wool:16", out: "coin.wool:1"}
+      - {in: "orange_wool:16", out: "coin.wool:1"}
+      - {in: "red_wool:16", out: "coin.wool:1"}
+      - {in: "lime_wool:16", out: "coin.wool:1"}
+      - {in: "light_blue_wool:16", out: "coin.wool:1"}
+      - {in: "purple_wool:16", out: "coin.wool:1"}
+      - {in: "pink_wool:16", out: "coin.wool:1"}
+      - {in: "black_wool:16", out: "coin.wool:1"}
+      - {in: "brown_wool:16", out: "coin.wool:1"}
+      - {in: "green_wool:16", out: "coin.wool:1"}
+      - {in: "cyan_wool:16", out: "coin.wool:1"}
+      - {in: "blue_wool:16", out: "coin.wool:1"}
+      - {in: "magenta_wool:16", out: "coin.wool:1"}
+  exchange:
+    name: "<gradient:#FFD447:#B388FF><bold>Меняла Савва</bold></gradient>"
+    title: "<#4FA8FF>Коины поздних локаций на сапфиры</#4FA8FF>"
+    profession: librarian
+    type: desert
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin.ore:32", out: "sapphire:1"}
+      - {in: "coin.hard:8", out: "sapphire:1"}
+  coinex:
+    name: "<gradient:#FFD447:#4FC3F7><bold>Обменщик Тимофей</bold></gradient>"
+    title: "<#FFD447>Обмен коинов между локациями</#FFD447>"
+    profession: cartographer
+    type: savanna
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin:4", out: "coin.heart:1"}
+      - {in: "coin.heart:1", out: "coin:3"}
+      - {in: "coin.heart:4", out: "coin.carrot:1"}
+      - {in: "coin.carrot:1", out: "coin.heart:3"}
+      - {in: "coin.carrot:4", out: "coin.wool:1"}
+      - {in: "coin.wool:1", out: "coin.carrot:3"}
+      - {in: "coin.wool:4", out: "coin.sand:1"}
+      - {in: "coin.sand:1", out: "coin.wool:3"}
+      - {in: "coin.sand:4", out: "coin.ore:1"}
+      - {in: "coin.ore:1", out: "coin.sand:3"}
+      - {in: "coin.ore:4", out: "coin.hard:1"}
+      - {in: "coin.hard:1", out: "coin.ore:3"}
+  supply:
+    name: "<gradient:#B2FF59:#43A047><bold>Снабженец Макар</bold></gradient>"
+    title: "<#7CFC00>Еда и расходники</#7CFC00>"
+    profession: butcher
+    type: jungle
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin:1", out: "bread:8"}
+      - {in: "coin:1", out: "baked_potato:8"}
+      - {in: "coin:2", out: "cooked_chicken:8"}
+      - {in: "coin:3", out: "cooked_beef:8"}
+      - {in: "coin:3", out: "cooked_porkchop:8"}
+      - {in: "coin:2", out: "oak_planks:64"}
+      - {in: "coin:2", out: "torch:32"}
+      - {in: "coin.heart:2", out: "cooked_beef:32"}
+      - {in: "coin.heart:3", out: "golden_carrot:16"}
+      - {in: "coin.heart:2", out: "water_bucket"}
+      - {in: "coin.heart:3", out: "cobweb:8"}
+      - {in: "coin.carrot:4", out: "golden_apple:2"}
+      - {in: "coin.carrot:3", out: "ender_pearl:4"}
+      - {in: "coin.carrot:4", out: "experience_bottle:16"}
+      - {in: "coin.wool:6", out: "golden_apple:4"}
+      - {in: "coin.wool:6", out: "ender_pearl:8"}
+      - {in: "coin.sand:8", out: {material: firework_rocket, amount: 32}}
+      - {in: "coin.sand:16", out: "totem_of_undying"}
+      - {in: "coin.ore:24", out: "elytra"}
+      - {in: "coin.ore:16", out: "enchanted_golden_apple"}
+      - {in: "coin.hard:6", out: "enchanted_golden_apple:2"}
+      - {in: "coin.hard:4", out: "totem_of_undying"}
+  arena:
+    name: "<gradient:#FF5F6D:#FFC371><bold>Алхимик арены</bold></gradient>"
+    title: "<#FF5F6D>Зелья для PvP</#FF5F6D>"
+    profession: cleric
+    type: swamp
+    level: 4
+    look-at-player: true
+    trades:
+      - {in: "coin.heart:2", out: {material: splash_potion, potion: healing}}
+      - {in: "coin.heart:2", out: {material: potion, potion: swiftness}}
+      - {in: "coin.heart:2", out: {material: potion, potion: fire_resistance}}
+      - {in: "coin.carrot:3", out: {material: potion, potion: strength}}
+      - {in: "coin.carrot:3", out: {material: potion, potion: regeneration}}
+      - {in: "coin.carrot:3", out: {material: splash_potion, potion: slowness}}
+      - {in: "coin.wool:4", out: {material: splash_potion, potion: strong_healing}}
+      - {in: "coin.wool:4", out: {material: splash_potion, potion: poison}}
+      - {in: "coin.sand:5", out: {material: potion, potion: strong_strength}}
+      - {in: "coin.sand:5", out: {material: potion, potion: strong_regeneration}}
+  armor:
+    name: "<gradient:#B388FF:#7C4DFF><bold>Бронник Ярослав</bold></gradient>"
+    title: "<#B388FF>Броня: от кольчуги до незерита</#B388FF>"
+    profession: armorer
+    type: plains
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin:4", out: {material: chainmail_helmet, name: "<gray>Нищая кольчуга</gray>"}}
+      - {in: "coin:6", out: {material: chainmail_chestplate, name: "<gray>Нищая кольчуга</gray>"}}
+      - {in: "coin:5", out: {material: chainmail_leggings, name: "<gray>Нищая кольчуга</gray>"}}
+      - {in: "coin:4", out: {material: chainmail_boots, name: "<gray>Нищая кольчуга</gray>"}}
+      - {in: "coin.heart:4", out: iron_helmet}
+      - {in: "coin.heart:7", out: iron_chestplate}
+      - {in: "coin.heart:6", out: iron_leggings}
+      - {in: "coin.heart:4", out: iron_boots}
+      - {in: "coin.heart:3", out: shield}
+      - {in: "coin.carrot:6", out: {material: iron_helmet, enchants: {protection: 2, unbreaking: 2}}}
+      - {in: "coin.carrot:9", out: {material: iron_chestplate, enchants: {protection: 2, unbreaking: 2}}}
+      - {in: "coin.carrot:8", out: {material: iron_leggings, enchants: {protection: 2, unbreaking: 2}}}
+      - {in: "coin.carrot:6", out: {material: iron_boots, enchants: {protection: 2, unbreaking: 2}}}
+      - {in: "coin.wool:8", out: diamond_helmet}
+      - {in: "coin.wool:12", out: diamond_chestplate}
+      - {in: "coin.wool:10", out: diamond_leggings}
+      - {in: "coin.wool:8", out: diamond_boots}
+      - {in: "coin.sand:10", out: {material: diamond_helmet, enchants: {protection: 3, unbreaking: 3}}}
+      - {in: "coin.sand:16", out: {material: diamond_chestplate, enchants: {protection: 3, unbreaking: 3}}}
+      - {in: "coin.sand:14", out: {material: diamond_leggings, enchants: {protection: 3, unbreaking: 3}}}
+      - {in: "coin.sand:10", out: {material: diamond_boots, enchants: {protection: 3, unbreaking: 3, feather_falling: 2}}}
+      - {in: "coin.ore:12", out: {material: diamond_helmet, name: "<aqua><bold>Шлем стража</bold></aqua>", enchants: {protection: 4, unbreaking: 3}}}
+      - {in: "coin.ore:20", out: {material: diamond_chestplate, name: "<aqua><bold>Кираса стража</bold></aqua>", enchants: {protection: 4, unbreaking: 3}}}
+      - {in: "coin.ore:18", out: {material: diamond_leggings, name: "<aqua><bold>Поножи стража</bold></aqua>", enchants: {protection: 4, unbreaking: 3}}}
+      - {in: "coin.ore:12", out: {material: diamond_boots, name: "<aqua><bold>Сапоги стража</bold></aqua>", enchants: {protection: 4, unbreaking: 3, feather_falling: 4}}}
+      - {in: "coin.hard:12", out: {material: netherite_helmet, name: "<gradient:#B388FF:#3B2F3F><bold>Незеритовый шлем</bold></gradient>", enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3}}}
+      - {in: "coin.hard:20", out: {material: netherite_chestplate, name: "<gradient:#B388FF:#3B2F3F><bold>Незеритовая кираса</bold></gradient>", enchants: {protection: 4, unbreaking: 3, mending: 1}}}
+      - {in: "coin.hard:18", out: {material: netherite_leggings, name: "<gradient:#B388FF:#3B2F3F><bold>Незеритовые поножи</bold></gradient>", enchants: {protection: 4, unbreaking: 3, mending: 1}}}
+      - {in: "coin.hard:12", out: {material: netherite_boots, name: "<gradient:#B388FF:#3B2F3F><bold>Незеритовые сапоги</bold></gradient>", enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3}}}
+  gear:
+    name: "<gradient:#FF8A80:#E53935><bold>Оружейник Борис</bold></gradient>"
+    title: "<#FF5C5C>Оружие: от камня до незерита</#FF5C5C>"
+    profession: weaponsmith
+    type: savanna
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "coin:3", out: stone_sword}
+      - {in: "coin:3", out: stone_axe}
+      - {in: "coin.heart:4", out: iron_sword}
+      - {in: "coin.heart:4", out: iron_axe}
+      - {in: "coin.heart:3", out: bow}
+      - {in: "coin.heart:2", out: "arrow:32"}
+      - {in: "coin.carrot:5", out: {material: iron_sword, enchants: {sharpness: 2, unbreaking: 2}}}
+      - {in: "coin.carrot:5", out: crossbow}
+      - {in: "coin.carrot:5", out: {material: bow, enchants: {power: 2}}}
+      - {in: "coin.wool:8", out: diamond_sword}
+      - {in: "coin.wool:8", out: diamond_axe}
+      - {in: "coin.wool:3", out: "spectral_arrow:16"}
+      - {in: "coin.sand:10", out: {material: diamond_sword, enchants: {sharpness: 3, unbreaking: 3}}}
+      - {in: "coin.sand:10", out: {material: bow, name: "<gradient:#FF8A80:#E53935><bold>Лук охотника</bold></gradient>", enchants: {power: 4, unbreaking: 3}}}
+      - {in: "coin.ore:16", out: {material: diamond_sword, name: "<gradient:#FF8A80:#E53935><bold>Клинок чемпиона</bold></gradient>", enchants: {sharpness: 5, fire_aspect: 1, unbreaking: 3}}}
+      - {in: "coin.ore:16", out: trident}
+      - {in: "coin.ore:24", out: mace}
+      - {in: "coin.hard:16", out: {material: netherite_sword, name: "<gradient:#B388FF:#3B2F3F><bold>Незеритовый клинок</bold></gradient>", enchants: {sharpness: 5, fire_aspect: 2, looting: 3, unbreaking: 3, mending: 1}}}
+      - {in: "coin.hard:16", out: {material: netherite_axe, name: "<gradient:#B388FF:#3B2F3F><bold>Незеритовый топор</bold></gradient>", enchants: {sharpness: 5, unbreaking: 3, mending: 1}}}
+      - {in: "coin.hard:12", out: {material: bow, name: "<gradient:#B388FF:#3B2F3F><bold>Лук бездны</bold></gradient>", enchants: {power: 5, punch: 2, flame: 1, infinity: 1, unbreaking: 3}}}
+  shovels:
+    name: "<gradient:#C8A26B:#7A5230><bold>Копатель Степан</bold></gradient>"
+    title: "<#FFD447>Лопаты за подсолнухи</#FFD447>"
+    profession: toolsmith
+    type: plains
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin:2"
+        out: {material: wooden_shovel, name: "<#C8A26B>Деревянная лопата</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
+      - in: "coin:4"
+        out: {material: stone_shovel, name: "<gray>Каменная лопата</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
+      - in: "coin:12"
+        out: {material: iron_shovel, name: "<white>Железная лопата</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
+      - in: "coin:16"
+        out: {material: golden_shovel, name: "<gold>Золотая лопата</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
+      - in: "coin:40"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
+      - in: ["coin:64", "coin:64"]
+        out: {material: netherite_shovel, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая лопата</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [dirt, coarse_dirt, rooted_dirt, grass_block, gravel, mud, podzol, farmland, dirt_path], lore: ["<gray>Копает только блоки <#C8A26B>земляной шахты</#C8A26B></gray>"]}
+  pickaxes:
+    name: "<gradient:#9CA3AF:#4B5563><bold>Кузнец Игнат</bold></gradient>"
+    title: "<#4FC3F7>Кирки за сердца моря</#4FC3F7>"
+    profession: toolsmith
+    type: snow
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin:2"
+        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+      - in: "coin.heart:4"
+        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+      - in: "coin.heart:12"
+        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+      - in: "coin.heart:16"
+        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+      - in: "coin.heart:40"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+      - in: ["coin.heart:64", "coin.heart:16"]
+        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+      - in: ["coin.heart:64", "coin.heart:64"]
+        out: {material: netherite_pickaxe, name: "<gradient:#4FC3F7:#6B4E71><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, silk_touch: 1, unbreaking: 4}, glint: true, only: [stone, cobblestone, andesite, diorite, granite], lore: ["<gray>Копает только блоки <#9CA3AF>каменной шахты</#9CA3AF></gray>"]}
+  hoes:
+    name: "<gradient:#A3E635:#4D7C0F><bold>Садовник Прохор</bold></gradient>"
+    title: "<#FF9F43>Мотыги за морковку</#FF9F43>"
+    profession: farmer
+    type: savanna
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.heart:2"
+        out: {material: wooden_hoe, name: "<#C8A26B>Деревянная мотыга</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}}
+      - in: "coin.carrot:4"
+        out: {material: stone_hoe, name: "<gray>Каменная мотыга</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}}
+      - in: "coin.carrot:12"
+        out: {material: iron_hoe, name: "<white>Железная мотыга</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}}
+      - in: "coin.carrot:16"
+        out: {material: golden_hoe, name: "<gold>Золотая мотыга</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}}
+      - in: "coin.carrot:40"
+        out: {material: diamond_hoe, name: "<aqua>Алмазная мотыга</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}}
+      - in: ["coin.carrot:64", "coin.carrot:64"]
+        out: {material: netherite_hoe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая мотыга</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}}
   shears:
     name: "<gradient:#F0ABFC:#A78BFA><bold>Стригаль Тимофей</bold></gradient>"
-    title: "<#F0ABFC>Ножницы за сердца моря и морковки</#F0ABFC>"
+    title: "<#F0ABFC>Ножницы за клубки</#F0ABFC>"
     profession: shepherd
     type: taiga
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.heart:3"
-        out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1, unbreaking: 3}}
-      - in: "coin.carrot:8"
-        out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2, unbreaking: 3}}
-      - in: "coin.carrot:16"
-        out: {material: shears, name: "<#E879F9>Ножницы мастера</#E879F9>", enchants: {efficiency: 3, unbreaking: 3}}
-      - in: "coin.carrot:32"
-        out: {material: shears, name: "<#C084FC>Ножницы стригаля</#C084FC>", enchants: {efficiency: 4, unbreaking: 3}}
-      - in: "coin.carrot:64"
-        out: {material: shears, name: "<gradient:#F0ABFC:#A78BFA><bold>Золотое руно</bold></gradient>", enchants: {efficiency: 5, unbreaking: 3}}
+      - in: "coin.carrot:3"
+        out: {material: shears, name: "<white>Ножницы</white>", enchants: {efficiency: 1, unbreaking: 4}}
+      - in: "coin.wool:8"
+        out: {material: shears, name: "<#F0ABFC>Острые ножницы</#F0ABFC>", enchants: {efficiency: 2, unbreaking: 4}}
+      - in: "coin.wool:16"
+        out: {material: shears, name: "<#E879F9>Ножницы мастера</#E879F9>", enchants: {efficiency: 3, unbreaking: 4}}
+      - in: "coin.wool:32"
+        out: {material: shears, name: "<#C084FC>Ножницы стригаля</#C084FC>", enchants: {efficiency: 4, unbreaking: 4}}
+      - in: "coin.wool:64"
+        out: {material: shears, name: "<gradient:#F0ABFC:#A78BFA><bold>Золотое руно</bold></gradient>", enchants: {efficiency: 5, unbreaking: 4}}
+  sandtools:
+    name: "<gradient:#F4D58D:#D9A441><bold>Лопатник Ефим</bold></gradient>"
+    title: "<#F4D58D>Лопаты за песчинки</#F4D58D>"
+    profession: toolsmith
+    type: desert
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.wool:8"
+        out: {material: iron_shovel, name: "<white>Железная лопата <#F4D58D>IV</#F4D58D></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 4}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
+      - in: "coin.sand:24"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>IV</#F4D58D></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 4}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
+      - in: "coin.sand:40"
+        out: {material: diamond_shovel, name: "<aqua>Алмазная лопата <#F4D58D>V</#F4D58D></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 4}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
+      - in: ["coin.sand:64", "coin.sand:32"]
+        out: {material: netherite_shovel, name: "<gradient:#F4D58D:#3B2F3F><bold>Незеритовая лопата VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 4}, only: [sand, red_sand], lore: ["<gray>Копает только <#F4D58D>песок</#F4D58D></gray>"]}
+  oretools:
+    name: "<gradient:#7DD3FC:#2563EB><bold>Рудознатец Прокоп</bold></gradient>"
+    title: "<#7DD3FC>Кирки за кристаллы</#7DD3FC>"
+    profession: toolsmith
+    type: plains
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.sand:8"
+        out: {material: iron_pickaxe, name: "<white>Железная кирка <#7DD3FC>IV</#7DD3FC></white>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 4}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
+      - in: "coin.ore:24"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>IV</#7DD3FC></aqua>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 4}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
+      - in: "coin.ore:40"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <#7DD3FC>V</#7DD3FC></aqua>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 4}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
+      - in: ["coin.ore:64", "coin.ore:32"]
+        out: {material: netherite_pickaxe, name: "<gradient:#7DD3FC:#3B2F3F><bold>Незеритовая кирка VI</bold></gradient>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 4}, only: [coal_ore, copper_ore, iron_ore, redstone_ore, lapis_ore, gold_ore, diamond_ore, emerald_ore], lore: ["<gray>Копает только <#7DD3FC>руду</#7DD3FC></gray>"]}
+  hard:
+    name: "<gradient:#B388FF:#6B4E71><bold>Скупщик Тихон</bold></gradient>"
+    title: "<#B388FF>Прочные блоки за осколки</#B388FF>"
+    profession: mason
+    type: swamp
+    level: 5
+    look-at-player: true
+    trades:
+      - {in: "obsidian:4", out: "coin.hard:1"}
+      - {in: "crying_obsidian:2", out: "coin.hard:1"}
+      - {in: "reinforced_deepslate:1", out: "coin.hard:1"}
+      - {in: "netherite_block:1", out: "coin.hard:8"}
+  hardpicks:
+    name: "<gradient:#B388FF:#3B2F3F><bold>Кузнец Добрыня</bold></gradient>"
+    title: "<#B388FF>Кирки для прочных блоков</#B388FF>"
+    profession: toolsmith
+    type: swamp
+    level: 5
+    look-at-player: true
+    trades:
+      - in: "coin.ore:16"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: "coin.hard:16"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>IV</white></aqua>", enchants: {efficiency: 4, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: "coin.hard:24"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VI</white></aqua>", enchants: {efficiency: 6, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: "coin.hard:32"
+        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка <white>VIII</white></aqua>", enchants: {efficiency: 8, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: "coin.hard:48"
+        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка VIII</bold></gradient>", enchants: {efficiency: 8, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: "coin.hard:56"
+        out: {material: netherite_pickaxe, name: "<gradient:#B388FF:#6B4E71><bold>Незеритовая кирка IX</bold></gradient>", enchants: {efficiency: 9, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: "coin.hard:64"
+        out: {material: netherite_pickaxe, name: "<gradient:#FFD700:#B388FF><bold>Незеритовая кирка X</bold></gradient>", enchants: {efficiency: 10, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"]}
+      - in: ["coin.hard:64", "coin.hard:64"]
+        out: {material: netherite_pickaxe, name: "<gradient:#FF4FD8:#FFD700><bold>Незеритовая кирка XXV</bold></gradient>", enchants: {efficiency: 25, unbreaking: 4}, only: [obsidian, crying_obsidian, reinforced_deepslate, netherite_block], lore: ["<gray>Копает только <#B388FF>прочные блоки</#B388FF></gray>"], glint: true}
 
 sounds:
   success: "minecraft:entity.experience_orb.pickup"
@@ -319,4 +436,7 @@ messages:
   list-entry: " <dark_gray>•</dark_gray> <#FFD36E><id></#FFD36E> <gray>профиль <white><profile></white>, <world> <x> <y> <z> <dark_gray>[<status>]</dark_gray></gray>"
   list-empty: "<prefix><gray>Торговцев пока нет.</gray>"
   profiles: "<prefix><gray>Профили: <white><profiles></white></gray>"
+  only-break: "<red>Этим инструментом такое не вскопать</red>"
+  sell-all: "<prefix><green>Продано всё (<white><times></white> обменов): получено <balances></green>"
+  sell-all-nothing: "<prefix><red>Нечего продать этому торговцу. Шифт + ПКМ продаёт сразу все подходящие блоки.</red>"
   no-trades: "<prefix><red>У этого торговца сейчас нет товаров.</red>"

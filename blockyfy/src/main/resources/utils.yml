@@ -1,0 +1,77 @@
+bc:
+  cooldown: 5m
+  max-length: 200
+  console-name: "Сервер"
+  sound: "block.note_block.chime 1 1.2"
+  format:
+    - ""
+    - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient> <dark_gray>|</dark_gray> <gprefix><white><author></white>"
+    - " <#FFE9A8><message></#FFE9A8>"
+    - ""
+
+trash:
+  title: "<gradient:#9CA3AF:#4B5563><bold>Мусорка</bold></gradient> <dark_gray>- удалится</dark_gray>"
+  rows: 6
+  open-sound: "block.barrel.open 0.8 1"
+  sound: "block.lava.extinguish 0.6 1.4"
+
+clear-items:
+  enabled: true
+  interval: 10m
+  warn-seconds: [5]
+  warn-sound: "block.note_block.pling 0.8 1.2"
+  keep-coins: true
+  worlds: []
+
+discord:
+  url: "https://discord.gg/usC9sMnm4C"
+
+autopost:
+  enabled: true
+  interval: 15m
+  random: true
+  sound: "block.note_block.chime 1 1.2"
+  messages:
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/menu'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/menu</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Открой меню сервера и выбери шахту, в которой будешь копать.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/ec'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/ec</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Эндер-сундук всегда с тобой, доступен от ʙᴜᴋᴀ или с 20 уровня.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/fix'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/fix</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Починит предмет в руке. Донатерам перезарядка меньше.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/warp arena'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/warp arena</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Арена для сражений с другими игроками.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/ah'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/ah</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Аукцион: продавай и покупай предметы за сапфиры.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:run_command:'/trash'><hover:show_text:'<gray>Нажми, чтобы выполнить</gray>'><#FFD700>/trash</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Мусорка: выкинь ненужные предметы, они удалятся.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:suggest_command:'/report '><hover:show_text:'<gray>Нажми, чтобы вписать</gray>'><#FFD700>/report <ник> <причина></#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Увидел нарушителя? Отправь репорт, модераторы проверят.</#FFE9A8>"
+      - ""
+    - - ""
+      - "<gradient:#FFD700:#FF8C00><bold>» ОБЪЯВЛЕНИЕ «</bold></gradient>"
+      - " <click:open_url:'https://discord.gg/usC9sMnm4C'><hover:show_text:'<gray>Открыть Discord</gray>'><#FFD700>/discord</#FFD700></hover></click> <dark_gray>-</dark_gray> <#FFE9A8>Заходи в наш Discord: новости, конкурсы и общение.</#FFE9A8>"
+      - ""
+
+messages:
+  discord: "<prefix><gray>Наш Discord:</gray> <click:open_url:'<url>'><hover:show_text:'<gray>Открыть ссылку</gray>'><#7289DA><u><url></u></#7289DA></hover></click>"
+  clear-warn: "<prefix><#FFB347>Предметы на земле будут удалены через <white><time></white> сек.</#FFB347>"
+  clear-done: "<prefix><gray>Очистка мира: удалено предметов на земле: <white><count></white>.</gray>"
+  trash-done: "<prefix><gray>Удалено предметов: <white><count></white>.</gray>"
+  bc-usage: "<prefix><red>Использование: <white>/bc <сообщение></white></red>"
+  bc-no-permission: "<prefix><red>Объявления доступны с привилегии <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><red>. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"
+  bc-cooldown: "<prefix><red>Следующее объявление через <white><time></white>.</red>"
+  mobkill-usage: "<prefix><red>Использование: <white>/mobkill all</white> или <white>/mobkill <радиус></white></red>"
+  mobkill-done: "<prefix><green>Убрано мобов: <white><count></white>. Жители и прирученные не тронуты.</green>"

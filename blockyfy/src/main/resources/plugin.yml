@@ -1,10 +1,10 @@
 name: Blockyfy
-version: '${version}'
+version: 'error-502'
 main: dev.tearsmilk.blockyfy.BlockyfyPlugin
-api-version: '1.21'
+api-version: '26.3'
 author: tearsmilk
 authors: [tearsmilk]
-description: Шахты, торговцы, коины, регионы, группы, меню, таб и скорборд.
+description: Магазин за землю
 load: POSTWORLD
 commands:
   blockyfy:
@@ -23,6 +23,8 @@ commands:
     description: Выйти из аккаунта и сбросить сессию
   auth:
     description: Управление аккаунтами
+  premium:
+    description: Лицензионный вход без пароля
   charka:
     description: Чарка - зачарование и книги за коины
     aliases: [enchant, ench]
@@ -72,6 +74,72 @@ commands:
   sapphires:
     description: Сапфиры
     aliases: [sapphire, sap]
+  unmute:
+    description: Снять мут
+  mute:
+    description: Выдать мут
+  ban:
+    description: Забанить игрока
+  unban:
+    description: Разбанить игрока
+    aliases: [pardon]
+  warn:
+    description: Выдать предупреждение
+  unwarn:
+    description: Снять предупреждение
+  vanish:
+    description: Ваниш
+    aliases: [v]
+  '0':
+    description: Режим выживания
+  '3':
+    description: Режим наблюдателя
+  report:
+    description: Отправить репорт на игрока
+  reports:
+    description: Меню репортов
+  fix:
+    description: Починить предмет в руке
+    aliases: [repair]
+  fixall:
+    description: Починить все предметы
+    aliases: [repairall]
+  bc:
+    description: Объявление в чат от твоего имени
+    aliases: [broadcast]
+  discord:
+    description: Ссылка на Discord
+    aliases: [ds, dis]
+  backpack:
+    description: Рюкзак для блоков
+    aliases: [bp]
+  case:
+    description: Кейсы
+    aliases: [cases, keys]
+  trash:
+    description: Виртуальная мусорка
+    aliases: [disposal]
+  mobkill:
+    description: Убрать мобов, кроме жителей и прирученных
+    aliases: [killmobs]
+  holo:
+    description: Голограммы с текстом
+    aliases: [hologram, holograms, hd]
+  portal:
+    description: Порталы на варпы и спавн
+    aliases: [portals]
+  top:
+    description: Топ игроков
+    aliases: [tops, leaderboard, lb]
+  ah:
+    description: Аукцион за сапфиры
+    aliases: [auction, auc]
+  we:
+    description: Редактирование мира и схематики
+    aliases: [worldedit, bwe]
+  skin:
+    description: Скины
+    aliases: [skins]
   trader:
     description: Торговцы
     aliases: [traders]
@@ -86,21 +154,104 @@ permissions:
       blockyfy.spawn.manage: true
       blockyfy.ec.others: true
       blockyfy.group: true
+      blockyfy.case.admin: true
       blockyfy.rg: true
       blockyfy.rg.bypass: true
       blockyfy.mine: true
       blockyfy.coins: true
       blockyfy.sapphires.admin: true
+      blockyfy.auction.admin: true
+      blockyfy.top.admin: true
+      blockyfy.portal.admin: true
+      blockyfy.holo.admin: true
+      blockyfy.mobkill: true
+      blockyfy.bc: true
+      blockyfy.bc.bypass: true
+      blockyfy.chat.unmute: true
+      blockyfy.mod.warn: true
+      blockyfy.mod.unwarn: true
+      blockyfy.mod.mute: true
+      blockyfy.mod.mute.perm: true
+      blockyfy.mod.unmute: true
+      blockyfy.mod.ban: true
+      blockyfy.mod.ban.perm: true
+      blockyfy.mod.unban: true
+      blockyfy.mod.vanish: true
+      blockyfy.mod.vanish.see: true
+      blockyfy.mod.vanish.others: true
+      blockyfy.mod.gamemode: true
+      blockyfy.mod.reports: true
+      blockyfy.mod.exempt: true
+      blockyfy.fix.bypass: true
+      blockyfy.fixall: true
+      blockyfy.chat.bypass: true
       blockyfy.trader: true
+      blockyfy.skin.other: true
+      blockyfy.we: true
+      blockyfy.skin.bypass: true
       blockyfy.warp.delay.bypass: true
       blockyfy.chat.format: true
   blockyfy.warp:
     default: true
+  blockyfy.report:
+    default: true
+  blockyfy.case:
+    default: true
+  blockyfy.case.admin:
+    default: op
+  blockyfy.backpack:
+    default: true
+  blockyfy.fix:
+    default: true
+  blockyfy.fixall:
+    default: false
+  blockyfy.fix.bypass:
+    default: false
+  blockyfy.fix.cd.buka:
+    default: false
+  blockyfy.mod.warn:
+    default: false
+  blockyfy.mod.unwarn:
+    default: false
+  blockyfy.mod.mute:
+    default: false
+  blockyfy.mod.mute.perm:
+    default: false
+  blockyfy.mod.unmute:
+    default: false
+  blockyfy.mod.ban:
+    default: false
+  blockyfy.mod.ban.perm:
+    default: false
+  blockyfy.mod.unban:
+    default: false
+  blockyfy.mod.vanish:
+    default: false
+  blockyfy.mod.vanish.see:
+    default: false
+  blockyfy.mod.vanish.others:
+    default: false
+  blockyfy.mod.gamemode:
+    default: false
+  blockyfy.mod.reports:
+    default: false
+  blockyfy.mod.exempt:
+    default: false
+  blockyfy.mod.notify:
+    default: false
   blockyfy.spawn:
     default: true
   blockyfy.ec:
-    default: true
+    default: false
   blockyfy.charka:
+    default: true
+  blockyfy.skin:
+    default: true
+  blockyfy.we:
+    default: op
+  blockyfy.we.unlimited:
+    default: false
+  blockyfy.skin.url:
     default: true
   blockyfy.level:
     default: true

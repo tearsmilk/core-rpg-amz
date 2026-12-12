@@ -1,0 +1,21 @@
+enabled: true
+slot: 17
+only-blocks: true
+auto-collect: true
+
+item:
+  material: PAPER
+  model: "minecraft:bundle"
+  name: "<gradient:#E8A86B:#B5652F><bold>Рюкзак</bold></gradient>"
+  lore:
+    - "<gray>Хранилище для блоков на 54 слота</gray>"
+    - ""
+    - "<#E8A86B>Нажми, чтобы открыть</#E8A86B>"
+
+sounds:
+  open: "item.bundle.drop_contents"
+  close: "item.bundle.insert"
+
+messages:
+  title: "<dark_gray>Рюкзак</dark_gray>"
+  only-blocks: "<red>В рюкзак можно положить только блоки</red>"

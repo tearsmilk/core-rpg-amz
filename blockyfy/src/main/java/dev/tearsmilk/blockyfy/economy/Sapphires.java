@@ -69,6 +69,17 @@ public final class Sapphires implements Listener, TabExecutor {
         return Fx.fill(file.yaml().getString("sapphires.format", "<amount> ✦"), "amount", String.valueOf(amount));
     }
 
+    public Map<UUID, Long> all() {
+        return java.util.Collections.unmodifiableMap(balances);
+    }
+
+    void moved(UUID from, UUID to) {
+        Long v = balances.remove(from);
+        if (v != null) {
+            balances.merge(to, v, Long::sum);
+        }
+    }
+
     public long balance(UUID id) {
         return balances.getOrDefault(id, 0L);
     }

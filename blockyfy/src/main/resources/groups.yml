@@ -12,47 +12,99 @@ groups:
     permissions:
       - blockyfy.warp
       - blockyfy.spawn
-      - blockyfy.ec
       - blockyfy.menu
       - blockyfy.donate
       - blockyfy.kit.start
+  buka:
+    display: "<gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
+    prefix: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<#e0e4ff>"
+    weight: 5
+    inherits: [default]
+    permissions:
+      - blockyfy.ec
+      - blockyfy.kit.buka
+      - blockyfy.fix.cd.buka
+      - shadersfy.nick.tier.buka
   vip:
-    display: "<gradient:#7CFC00:#32CD32>VIP</gradient>"
-    prefix: "<gradient:#7CFC00:#32CD32><bold>VIP</bold></gradient> <dark_gray>|</dark_gray> "
+    display: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
+    prefix: "<gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<white>"
     weight: 10
-    inherits: [default]
+    inherits: [buka]
     permissions:
       - blockyfy.warp.delay.bypass
       - blockyfy.kit.vip
-  premium:
-    display: "<gradient:#00E5A0:#00BFFF>PREMIUM</gradient>"
-    prefix: "<gradient:#00E5A0:#00BFFF><bold>PREMIUM</bold></gradient> <dark_gray>|</dark_gray> "
+      - blockyfy.fixall
+      - shadersfy.nick.tier.vip
+      - shadersfy.chat.tier.vip
+  horu:
+    display: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+    prefix: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#bff7ff>"
     weight: 20
     inherits: [vip]
     permissions:
       - blockyfy.chat.format
-      - blockyfy.kit.premium
-  legend:
-    display: "<gradient:#FFD700:#FF8C00>LEGEND</gradient>"
-    prefix: "<gradient:#FFD700:#FF8C00><bold>LEGEND</bold></gradient> <dark_gray>|</dark_gray> "
+      - blockyfy.kit.horu
+      - blockyfy.bc
+      - shadersfy.title.horu
+      - shadersfy.nick.tier.horu
+  block:
+    display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
+    prefix: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> "
     suffix: " <#FFD700>✦</#FFD700>"
     chat-color: "<#fff1b8>"
     weight: 30
-    inherits: [premium]
+    inherits: [horu]
     permissions:
       - blockyfy.join.announce
-      - blockyfy.kit.legend
+      - blockyfy.kit.block
+      - shadersfy.text.use
+      - shadersfy.text.effect.*
+      - shadersfy.title.block
+      - shadersfy.nick.tier.block
+  helper:
+    display: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient>"
+    prefix: "<gradient:#7FE3FF:#3BA7FF><bold>ʜᴇʟᴘᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<#d6f3ff>"
+    weight: 40
+    inherits: [default]
+    permissions:
+      - blockyfy.mod.warn
+      - blockyfy.mod.mute
+      - blockyfy.mod.reports
+      - blockyfy.mod.notify
+      - blockyfy.chat.bypass
+  moderator:
+    display: "<gradient:#B388FF:#7C4DFF>ᴍᴏᴅᴇʀ</gradient>"
+    prefix: "<gradient:#B388FF:#7C4DFF><bold>ᴍᴏᴅᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "
+    suffix: ""
+    chat-color: "<#ece0ff>"
+    weight: 50
+    inherits: [helper]
+    permissions:
+      - blockyfy.mod.unwarn
+      - blockyfy.mod.mute.perm
+      - blockyfy.mod.unmute
+      - blockyfy.chat.unmute
+      - blockyfy.mod.ban
+      - blockyfy.mod.unban
+      - blockyfy.mod.vanish
+      - blockyfy.mod.vanish.see
+      - blockyfy.mod.gamemode
+      - blockyfy.mod.exempt
   admin:
     display: "<gradient:#FF4E50:#F9D423>АДМИН</gradient>"
     prefix: "<gradient:#FF4E50:#F9D423><bold>АДМИН</bold></gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#ffd9d0>"
     weight: 100
-    inherits: [legend]
+    inherits: [block]
     permissions:
       - "*"
       - blockyfy.admin

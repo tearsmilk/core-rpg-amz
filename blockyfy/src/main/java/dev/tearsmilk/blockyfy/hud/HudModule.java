@@ -43,6 +43,19 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class HudModule implements Module, Listener {
 
     private static final String OBJECTIVE = "bf_side";
+    private static final java.util.regex.Pattern LINK = java.util.regex.Pattern.compile(
+            "(?i)(?:https?://|www\\.)[^\\s<>\"]+|\\b(?:discord\\.gg|discord\\.com|t\\.me|youtu\\.be|youtube\\.com|vk\\.com)/[^\\s<>\"]*");
+    private static final net.kyori.adventure.text.TextReplacementConfig LINKS = net.kyori.adventure.text.TextReplacementConfig.builder()
+            .match(LINK)
+            .replacement((m, b) -> {
+                String url = m.group();
+                String open = url.regionMatches(true, 0, "http", 0, 4) ? url : "https://" + url;
+                return b.clickEvent(net.kyori.adventure.text.event.ClickEvent.openUrl(open))
+                        .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(Component.text("Открыть ссылку", net.kyori.adventure.text.format.NamedTextColor.GRAY)))
+                        .decorate(net.kyori.adventure.text.format.TextDecoration.UNDERLINED);
+            })
+            .build();
+
     private static final MiniMessage CHAT_MM = MiniMessage.builder()
             .tags(TagResolver.resolver(StandardTags.color(), StandardTags.decorations(), StandardTags.gradient(),
                     StandardTags.rainbow(), StandardTags.reset()))
@@ -234,6 +247,13 @@ public final class HudModule implements Module, Listener {
             b.title = title;
         }
         List<String> raw = y().getStringList("sidebar.lines");
+        List<String> mineLines = y().getStringList("sidebar.mine-lines");
+        if (!mineLines.isEmpty()) {
+            dev.tearsmilk.blockyfy.mines.MinesModule mm = plugin.module(dev.tearsmilk.blockyfy.mines.MinesModule.class);
+            if (mm != null && mm.mineNear(p.getLocation()) != null) {
+                raw = mineLines;
+            }
+        }
         int n = Math.min(raw.size(), 15);
         for (int i = 0; i < n; i++) {
             String line = text(p, raw.get(i));
@@ -331,20 +351,23 @@ public final class HudModule implements Module, Listener {
         Bukkit.getScheduler().runTask(plugin, this::updateTeams);
     }
 
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onChatFormat(AsyncChatEvent e) {
+        ChatCache c = chat.get(e.getPlayer().getUniqueId());
+        if (c != null && c.formatting()) {
+            e.message(CHAT_MM.deserialize(PlainTextComponentSerializer.plainText().serialize(e.message())));
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncChatEvent e) {
         ChatCache c = chat.get(e.getPlayer().getUniqueId());
         if (c == null) {
             return;
         }
-        Component message = e.message();
-        if (c.formatting()) {
-            message = CHAT_MM.deserialize(PlainTextComponentSerializer.plainText().serialize(message));
-        }
-        Component body = message;
         String format = c.format();
         ChatRenderer renderer = (source, displayName, msg, viewer) ->
-                MiniMessage.miniMessage().deserialize(format, Placeholder.component("message", body));
+                MiniMessage.miniMessage().deserialize(format, Placeholder.component("message", msg.replaceText(LINKS)));
         e.renderer(renderer);
     }
 

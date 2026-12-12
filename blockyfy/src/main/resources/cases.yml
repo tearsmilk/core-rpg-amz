@@ -1,0 +1,172 @@
+gui:
+  fill: BLACK_STAINED_GLASS_PANE
+
+near-radius: 4
+
+hologram:
+  enabled: true
+  billboard: fixed
+  double-sided: true
+  height: 0.35
+  scale: 1.0
+  background: "50000000"
+  shadow: true
+  line-width: 300
+  view-range: 32
+  lines:
+    - "<#FFD447>✦</#FFD447> <case> <#FFD447>✦</#FFD447>"
+    - "<gray><description></gray>"
+    - ""
+    - "<#7CFC00><bold>ПКМ</bold></#7CFC00> <gray>открыть</gray>  <dark_gray>|</dark_gray>  <#7FE3FF><bold>ЛКМ</bold></#7FE3FF> <gray>награды</gray>"
+  lines-price:
+    - "<gray>Без ключа: <#4FA8FF><price> ✦</#4FA8FF></gray>"
+  icon:
+    enabled: true
+    height: 2.0
+    scale: 0.5
+    glow: true
+    spin: true
+
+preview:
+  title: "<dark_gray>Награды:</dark_gray> <case>"
+  lore:
+    - ""
+    - "<gray>Шанс: <#FFD447><chance></#FFD447>"
+  lore-fallback:
+    - "<dark_gray>Если уже есть: <fallback></dark_gray>"
+  back:
+    material: ARROW
+    name: "<gray>Закрыть</gray>"
+
+animation:
+  item-scale: 0.8
+  win-scale: 1.15
+  show-ticks: 60
+  spiral: END_ROD
+  spiral-2: WITCH
+  burst: TOTEM_OF_UNDYING
+  burst-2: HAPPY_VILLAGER
+  burst-rare: FIREWORK
+
+cases:
+  donate:
+    display: "<gradient:#FFD700:#FF8C00><bold>Донат кейс</bold></gradient>"
+    icon: ENDER_CHEST
+    slot: 13
+    price: 0
+    description:
+      - "Оформления ников, сапфиры и киты"
+      - "Ключи можно получить за донат"
+    rewards:
+      sapphires-10:
+        display: "<#4FA8FF>10 сапфиров ✦</#4FA8FF>"
+        icon: LAPIS_LAZULI
+        amount: 10
+        type: sapphires
+        value: "10"
+        weight: 35
+      sapphires-50:
+        display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+        icon: LAPIS_LAZULI
+        amount: 50
+        glow: true
+        type: sapphires
+        value: "50"
+        weight: 22
+      sapphires-100:
+        display: "<#4FA8FF><bold>100 сапфиров ✦</bold></#4FA8FF>"
+        icon: LAPIS_BLOCK
+        glow: true
+        type: sapphires
+        value: "100"
+        weight: 10
+        rare: true
+      kit-vip:
+        display: "<gradient:#7CFC00:#32CD32><bold>Кит ᴠɪᴘ</bold></gradient>"
+        icon: EMERALD
+        type: kit
+        value: vip
+        weight: 16
+      kit-horu:
+        display: "<gradient:#00E5A0:#00BFFF><bold>Кит ʜᴏʀᴜ</bold></gradient>"
+        icon: DIAMOND
+        type: kit
+        value: horu
+        weight: 9
+      nick-pride:
+        display: "<gradient:#E40303:#FF8C00:#FFED00:#008026:#24408E:#732982><bold>Ник: Прайд</bold></gradient>"
+        icon: WHITE_BANNER
+        glow: true
+        type: command
+        value: "nicks give <player> pride"
+        permission: shadersfy.nick.pride
+        weight: 3
+        rare: true
+        fallback:
+          display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+          type: sapphires
+          value: "50"
+      nick-trans:
+        display: "<gradient:#5BCEFA:#F5A9B8:#FFFFFF:#F5A9B8:#5BCEFA><bold>Ник: Транс</bold></gradient>"
+        icon: LIGHT_BLUE_BANNER
+        glow: true
+        type: command
+        value: "nicks give <player> trans"
+        permission: shadersfy.nick.trans
+        weight: 3
+        rare: true
+        fallback:
+          display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+          type: sapphires
+          value: "50"
+      nick-bi:
+        display: "<gradient:#D60270:#9B4F96:#0038A8><bold>Ник: Би</bold></gradient>"
+        icon: PURPLE_BANNER
+        glow: true
+        type: command
+        value: "nicks give <player> bi"
+        permission: shadersfy.nick.bi
+        weight: 3
+        rare: true
+        fallback:
+          display: "<#4FA8FF>50 сапфиров ✦</#4FA8FF>"
+          type: sapphires
+          value: "50"
+
+sounds:
+  open: "block.ender_chest.open"
+  close: "block.ender_chest.close"
+  tick: "block.note_block.hat"
+  win: "entity.player.levelup"
+  rare: "ui.toast.challenge_complete"
+  rare-2: "entity.firework_rocket.twinkle"
+  success: "entity.experience_orb.pickup"
+  fail: "entity.villager.no"
+
+messages:
+  usage: "<prefix><gray>/case keys [ник]</gray> <dark_gray>|</dark_gray> <gray>/case give|take <ник> <кейс> [кол-во]</gray> <dark_gray>|</dark_gray> <gray>/case set <кейс></gray> <dark_gray>|</dark_gray> <gray>/case remove</gray> <dark_gray>|</dark_gray> <gray>/case list</gray> <dark_gray>|</dark_gray> <gray>/case reload</gray>"
+  no-keys: "<prefix><red>У тебя нет ключей от кейса</red> <case>"
+  no-money: "<prefix><red>Нет ключа и не хватает сапфиров, нужно <price> ✦</red>"
+  won: "<prefix><gray>Из кейса</gray> <case> <gray>тебе выпало:</gray> <reward>"
+  already-group: "<prefix><gray>У тебя уже есть</gray> <reward><gray>, вместо этого:</gray> <fallback>"
+  broadcast: "<prefix><#FFD447><player></#FFD447> <gray>открыл</gray> <case> <gray>и выбил</gray> <reward><gray>!</gray>"
+  keys-header: "<prefix><gray>Ключи игрока <white><player></white>:</gray>"
+  keys-line: "<dark_gray> ●</dark_gray> <case><gray>:</gray> <#FFD447><amount></#FFD447>"
+  given: "<prefix><gray>Выдано <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case> <gray>игроку <white><player></white>, всего <#FFD447><total></#FFD447></gray>"
+  taken: "<prefix><gray>Забрано <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case> <gray>у <white><player></white>, осталось <#FFD447><total></#FFD447></gray>"
+  received: "<prefix><gray>Ты получил <#FFD447><amount></#FFD447> ключ(ей) от</gray> <case><gray>! Открой его на спавне</gray>"
+  unknown-case: "<prefix><red>Кейс <case> не найден</red>"
+  invalid-amount: "<prefix><red>Неверное количество: <amount></red>"
+  near: "<case> <dark_gray>|</dark_gray> <gray>Ключей: <#FFD447><keys></#FFD447></gray>"
+  no-block: "<prefix><red>Встань на блок или посмотри на него</red>"
+  not-case-block: "<prefix><red>Это не блок кейса</red>"
+  block-set: "<prefix><gray>Блок <white><block></white> теперь кейс</gray> <case>"
+  block-removed: "<prefix><gray>Кейс</gray> <case> <gray>убран с блока</gray>"
+  list-empty: "<prefix><gray>Блоков кейсов нет</gray>"
+  list-header: "<prefix><gray>Блоки кейсов:</gray>"
+  list-line: "<dark_gray> ●</dark_gray> <case> <gray><where></gray>"
+  opening: "<#FFD447><bold><player></bold></#FFD447>\n<gray>открывает</gray> <case><gray>...</gray>"
+  win-label: "<white><player></white> <gray>выбил</gray>\n<reward>"
+  busy: "<prefix><red>Кейс сейчас открывает <white><player></white>, подожди немного</red>"
+  already-opening: "<gray>Ты уже открываешь кейс</gray>"
+  reloaded: "<prefix><gray>Кейсы перезагружены</gray>"
