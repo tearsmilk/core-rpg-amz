@@ -58,6 +58,8 @@ groups:
     permissions:
       - blockyfy.join.announce
       - blockyfy.kit.block
+      - shadersfy.text.use
+      - shadersfy.text.effect.*
   helper:
     display: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient>"
     prefix: "<gradient:#7FE3FF:#3BA7FF><bold>ʜᴇʟᴘᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "

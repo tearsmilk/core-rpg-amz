@@ -351,20 +351,23 @@ public final class HudModule implements Module, Listener {
         Bukkit.getScheduler().runTask(plugin, this::updateTeams);
     }
 
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onChatFormat(AsyncChatEvent e) {
+        ChatCache c = chat.get(e.getPlayer().getUniqueId());
+        if (c != null && c.formatting()) {
+            e.message(CHAT_MM.deserialize(PlainTextComponentSerializer.plainText().serialize(e.message())));
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncChatEvent e) {
         ChatCache c = chat.get(e.getPlayer().getUniqueId());
         if (c == null) {
             return;
         }
-        Component message = e.message();
-        if (c.formatting()) {
-            message = CHAT_MM.deserialize(PlainTextComponentSerializer.plainText().serialize(message));
-        }
-        Component body = message.replaceText(LINKS);
         String format = c.format();
         ChatRenderer renderer = (source, displayName, msg, viewer) ->
-                MiniMessage.miniMessage().deserialize(format, Placeholder.component("message", body));
+                MiniMessage.miniMessage().deserialize(format, Placeholder.component("message", msg.replaceText(LINKS)));
         e.renderer(renderer);
     }
 

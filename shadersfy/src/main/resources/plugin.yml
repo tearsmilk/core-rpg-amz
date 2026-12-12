@@ -1,0 +1,27 @@
+name: Shadersfy
+version: 'aurum-199'
+main: dev.tearsmilk.shadersfy.ShadersfyPlugin
+api-version: '26.3'
+author: tearsmilk
+authors: [tearsmilk]
+description: Ресурспак с GitHub, стиль HUD и эффекты текста для Blockyfy
+softdepend: [Blockyfy]
+commands:
+  shadersfy:
+    description: Управление ресурспаком Shadersfy
+    aliases: [sfy]
+    permission: shadersfy.admin
+  fx:
+    description: Эффекты текста в чате и на нике
+    aliases: [ts, textfx, effects]
+permissions:
+  shadersfy.text.use:
+    description: Эффекты текста в чате, меню /fx
+    default: false
+  shadersfy.text.admin:
+    description: Админ-команды эффектов текста
+    default: op
+    children:
+      shadersfy.text.use: true
+  shadersfy.admin:
+    default: op
