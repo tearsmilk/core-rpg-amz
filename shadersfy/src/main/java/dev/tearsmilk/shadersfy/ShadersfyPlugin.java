@@ -61,8 +61,19 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         nicks.enable();
         chats = new dev.tearsmilk.shadersfy.styles.Styles(this, "chat", "chatcolor");
         chats.enable();
-        core = new dev.tearsmilk.shadersfy.core.CoreShaders(this, this::rebuild);
-        core.enable();
+        if (getConfig().getBoolean("coreshaders.enabled", false)) {
+            core = new dev.tearsmilk.shadersfy.core.CoreShaders(this, this::rebuild);
+            core.enable();
+        } else {
+            var cs = getCommand("coreshaders");
+            if (cs != null) {
+                cs.setExecutor((sender, c, l, a) -> {
+                    msg(sender, "coreshaders-off");
+                    return true;
+                });
+                cs.setTabCompleter((sender, c, l, a) -> List.of());
+            }
+        }
         hookBlockyfy();
         startHost();
         schedule();

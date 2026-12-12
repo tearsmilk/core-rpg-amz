@@ -34,8 +34,20 @@ tasks.processResources {
 }
 
 val packZip by tasks.registering(Zip::class) {
-    from("pack")
+    from("pack") {
+        exclude("assets/coreshaders/**")
+        exclude("assets/minecraft/shaders/core/item.vsh")
+        exclude("assets/minecraft/shaders/core/item.fsh")
+    }
     archiveFileName.set("Shadersfy.zip")
+    destinationDirectory.set(layout.projectDirectory.dir("dist"))
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}
+
+val packZipCore by tasks.registering(Zip::class) {
+    from("pack")
+    archiveFileName.set("Shadersfy-coreshaders.zip")
     destinationDirectory.set(layout.projectDirectory.dir("dist"))
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true
@@ -50,5 +62,5 @@ tasks.test {
 }
 
 tasks.build {
-    dependsOn(packZip)
+    dependsOn(packZip, packZipCore)
 }
