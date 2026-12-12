@@ -2,6 +2,14 @@
 #define SF_TS_EFFECTS_GLSL
 #include <shadersfy:sf_ts_common.glsl>
 
+vec4 ts_tex(vec2 uv) {
+#ifdef IS_GRAYSCALE
+    return texture(Sampler0, uv).rrrr;
+#else
+    return texture(Sampler0, uv);
+#endif
+}
+
 #define TS_PI 3.14159265359
 #define TS_TAU 6.28318530718
 #define TS_EDGE 0.0001
@@ -29,7 +37,7 @@ bool ts_outside(vec2 uv) {
 }
 
 float ts_alpha(vec2 uv) {
-    return ts_outside(uv) ? 0.0 : texture(Sampler0, uv).a;
+    return ts_outside(uv) ? 0.0 : ts_tex(uv).a;
 }
 
 bool ts_solid(vec2 uv) {
@@ -222,8 +230,8 @@ void fx_chroma() {
     vec2 off = vec2(0.5 / tsAtlas.x, 0.0) + vec2(0.5, 1.0) * vec2(nx, ny) / tsAtlas;
     vec2 a = tsUv + off;
     vec2 b = tsUv - off;
-    vec4 ra = ts_outside(a) ? vec4(0.0) : texture(Sampler0, a);
-    vec4 rb = ts_outside(b) ? vec4(0.0) : texture(Sampler0, b);
+    vec4 ra = ts_outside(a) ? vec4(0.0) : ts_tex(a);
+    vec4 rb = ts_outside(b) ? vec4(0.0) : ts_tex(b);
     ra.rgb *= ra.a;
     rb.rgb *= rb.a;
     tsBack = ra * vec4(1.0, 0.25, 0.0, 1.0) + rb * vec4(0.0, 0.75, 1.0, 1.0);

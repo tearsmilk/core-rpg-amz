@@ -48,6 +48,7 @@ groups:
       - blockyfy.chat.format
       - blockyfy.kit.horu
       - blockyfy.bc
+      - shadersfy.title.horu
   block:
     display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
     prefix: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> "
@@ -60,6 +61,7 @@ groups:
       - blockyfy.kit.block
       - shadersfy.text.use
       - shadersfy.text.effect.*
+      - shadersfy.title.block
   helper:
     display: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient>"
     prefix: "<gradient:#7FE3FF:#3BA7FF><bold>ʜᴇʟᴘᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "

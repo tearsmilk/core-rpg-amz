@@ -31,6 +31,7 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
 
     private final PackService packs = new PackService();
     private dev.tearsmilk.shadersfy.text.TextFx text;
+    private dev.tearsmilk.shadersfy.titles.Titles titles;
     private BukkitTask checkTask;
     private ZoneId zone = ZoneId.of("Europe/Moscow");
     private DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
@@ -48,6 +49,8 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         }
         text = new dev.tearsmilk.shadersfy.text.TextFx(this);
         text.enable();
+        titles = new dev.tearsmilk.shadersfy.titles.Titles(this);
+        titles.enable();
         hookBlockyfy();
         schedule();
         update(null);
@@ -200,7 +203,19 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 String mm = text == null ? null : text.nickMiniMessage(p);
                 return mm == null ? "<white>" + p.getName() + "</white>" : mm;
             });
-            getLogger().info("Плейсхолдеры для Blockyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%");
+            var groupPrefix = ph.all().get("prefix");
+            ph.register("title", p -> {
+                String t = titles == null ? null : titles.prefix(p);
+                return t == null ? "" : t;
+            });
+            ph.register("title_or_prefix", p -> {
+                String t = titles == null ? null : titles.prefix(p);
+                if (t != null) {
+                    return t;
+                }
+                return groupPrefix == null ? "" : groupPrefix.apply(p);
+            });
+            getLogger().info("Плейсхолдеры для Blockyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%, %title%, %title_or_prefix%");
         } catch (LinkageError | ClassCastException e) {
             getLogger().warning("Не удалось подключиться к Blockyfy: " + e.getMessage());
         }
@@ -234,6 +249,9 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
             case "reload" -> {
                 reloadConfig();
                 applyConfig();
+                if (titles != null) {
+                    titles.load();
+                }
                 schedule();
                 msg(sender, "reloaded");
                 update(sender);

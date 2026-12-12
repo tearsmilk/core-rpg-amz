@@ -1,0 +1,130 @@
+format: "<dark_gray>[</dark_gray><title><dark_gray>]</dark_gray> "
+
+tiers:
+  horu: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+  block: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
+
+menu:
+  title: "<dark_gray>Титулы</dark_gray>"
+  rows: 5
+  fill: GRAY_STAINED_GLASS_PANE
+  locked-material: GRAY_DYE
+  info-slot: 4
+  reset-slot: 39
+  close-slot: 41
+  info:
+    material: BOOK
+    name: "<white><bold>Титулы</bold></white>"
+    lore:
+      - "<gray>Титул заменяет префикс группы</gray>"
+      - "<gray>в чате, табе и над головой.</gray>"
+      - ""
+      - "<gray>Первые 5 титулов: донат</gray> <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+      - "<gray>Все 10 титулов: донат</gray> <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
+      - ""
+      - "<gray>Сейчас:</gray> <current>"
+  lore-tier: "<gray>Доступ:</gray> <tier>"
+  lore-on: "<green>✔ Надет</green>"
+  lore-click: "<yellow>Нажми, чтобы надеть</yellow>"
+  lore-locked: "<red>Нужен донат</red> <tier>"
+  reset:
+    name: "<red>Снять титул</red>"
+    lore:
+      - "<gray>Вернуть префикс группы</gray>"
+  close: "<gray>Закрыть</gray>"
+
+titles:
+  sakura:
+    text: "春 Сакура"
+    fx: "shimmer:pink"
+    tier: horu
+    icon: CHERRY_SAPLING
+    slot: 11
+    lore:
+      - "<gray>Весна. Лепестки цветущей вишни.</gray>"
+  momiji:
+    text: "秋 Момидзи"
+    fx: "sunset"
+    tier: horu
+    icon: ORANGE_TULIP
+    slot: 12
+    lore:
+      - "<gray>Осень. Огненные листья клёна.</gray>"
+  yuki:
+    text: "冬 Юки"
+    fx: "frost"
+    tier: horu
+    icon: SNOWBALL
+    slot: 13
+    lore:
+      - "<gray>Зима. Первый снег и иней.</gray>"
+  ninja:
+    text: "忍 Ниндзя"
+    fx: "ghost:gray"
+    tier: horu
+    icon: INK_SAC
+    slot: 14
+    lore:
+      - "<gray>Тень, которую никто не видит.</gray>"
+  samurai:
+    text: "侍 Самурай"
+    fx: "fire:red"
+    tier: horu
+    icon: IRON_SWORD
+    slot: 15
+    lore:
+      - "<gray>Путь меча и чести.</gray>"
+  hanabi:
+    text: "夏 Ханаби"
+    fx: "rainbowwave"
+    tier: block
+    icon: FIREWORK_ROCKET
+    slot: 29
+    lore:
+      - "<gray>Лето. Фейерверки над рекой.</gray>"
+  shogun:
+    text: "将軍 Сёгун"
+    fx: "gold"
+    tier: block
+    icon: GOLDEN_HELMET
+    slot: 30
+    lore:
+      - "<gray>Правитель всех земель.</gray>"
+  ryu:
+    text: "龍 Дракон"
+    fx: "lava"
+    tier: block
+    icon: DRAGON_HEAD
+    slot: 31
+    lore:
+      - "<gray>Дыхание пламени и сила неба.</gray>"
+  tsukimi:
+    text: "月 Цукими"
+    fx: "galaxy"
+    tier: block
+    icon: AMETHYST_SHARD
+    slot: 32
+    lore:
+      - "<gray>Любование осенней луной.</gray>"
+  kitsune:
+    text: "狐 Кицунэ"
+    fx: "neon:orange"
+    tier: block
+    icon: SWEET_BERRIES
+    slot: 33
+    lore:
+      - "<gray>Девятихвостая лиса-оборотень.</gray>"
+
+sounds:
+  open: "block.chest.open"
+  set: "entity.player.levelup"
+  off: "ui.button.click"
+  fail: "entity.villager.no"
+
+messages:
+  set: "<gray>Титул надет:</gray> <title>"
+  removed: "<gray>Титул снят, снова префикс группы.</gray>"
+  locked: "<red>Этот титул доступен с донатом</red> <tier><red>.</red>"
+  none: "<gray>без титула</gray>"
+  reloaded: "<green>Титулы перезагружены.</green>"
+  players-only: "<red>Только для игрока.</red>"

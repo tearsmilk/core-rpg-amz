@@ -14,7 +14,18 @@ commands:
   fx:
     description: Эффекты текста в чате и на нике
     aliases: [ts, textfx, effects]
+  tituls:
+    description: Меню титулов
+    aliases: [titles, titul, prefixes]
 permissions:
+  shadersfy.title.horu:
+    description: Первые 5 титулов
+    default: false
+  shadersfy.title.block:
+    description: Все 10 титулов
+    default: false
+    children:
+      shadersfy.title.horu: true
   shadersfy.text.use:
     description: Эффекты текста в чате, меню /fx
     default: false

@@ -63,7 +63,7 @@ vec4 ts_fragment(vec4 color, vec4 vertexColor, vec4 modulator) {
     if (palette > 0 && TS_OWN[effect]) {
         ts_tint(tone);
     }
-    vec4 glyph = tsLookup && !ts_outside(tsUv) ? texture(Sampler0, tsUv) : vec4(0.0);
+    vec4 glyph = tsLookup && !ts_outside(tsUv) ? ts_tex(tsUv) : vec4(0.0);
     vec4 result = mix(vec4(tsBack.rgb, tsBack.a * tsFill.a), glyph * tsFill, glyph.a);
     result.rgb = mix(result.rgb, tsTop.rgb, tsTop.a);
     result.a = max(result.a, tsTop.a * tsFill.a);

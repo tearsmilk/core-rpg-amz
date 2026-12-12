@@ -52,7 +52,7 @@ void main() {
 
     vec4 color = texColor * vertexColor * ColorModulator;
 
-    #if defined(IS_GUI) && !defined(IS_GRAYSCALE)
+    #if defined(IS_GUI)
     color = ts_fragment(color, vertexColor, ColorModulator);
     #endif
 

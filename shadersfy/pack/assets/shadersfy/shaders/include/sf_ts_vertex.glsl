@@ -27,7 +27,7 @@ void ts_vertex(vec4 color, vec2 uv, vec4 light, inout vec4 outColor) {
     if (code.x < 0) {
         return;
     }
-#if !defined(IS_GUI) || defined(IS_GRAYSCALE)
+#if !defined(IS_GUI)
     ts_plain(code, color, light, outColor);
 #else
     if (ProjMat[2][3] != 0.0) {
