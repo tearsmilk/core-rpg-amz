@@ -142,7 +142,7 @@ public final class WorldsModule implements Module, TabExecutor {
             return w;
         }
         File folder = new File(Bukkit.getWorldContainer(), k.name());
-        if (!WorldFolders.isWorldFolder(folder)) {
+        if (!WorldFolders.isWorldFolder(folder) && !WorldFolders.isDimension(Bukkit.getWorldContainer(), k.name())) {
             plugin.getLogger().warning("Папка мира " + k.name() + " не найдена, пропускаю");
             return null;
         }

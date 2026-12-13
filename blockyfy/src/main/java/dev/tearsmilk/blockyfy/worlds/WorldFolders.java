@@ -21,6 +21,19 @@ public final class WorldFolders {
         return dir != null && dir.isDirectory() && new File(dir, "level.dat").isFile();
     }
 
+    public static boolean isDimension(File root, String name) {
+        File[] dirs = root == null || name == null ? null : root.listFiles(File::isDirectory);
+        if (dirs == null) {
+            return false;
+        }
+        for (File d : dirs) {
+            if (new File(d, "dimensions/minecraft/" + name.toLowerCase(Locale.ROOT) + "/region").isDirectory()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static List<String> scan(File root, Collection<String> exclude) {
         Set<String> ex = exclude.stream().map(s -> s.toLowerCase(Locale.ROOT)).collect(Collectors.toSet());
         List<String> out = new ArrayList<>();
