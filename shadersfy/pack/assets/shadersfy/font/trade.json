@@ -1,0 +1,56 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/trade/center.png",
+      "ascent": 53,
+      "height": 100,
+      "chars": [
+        "\ue300"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/trade/left.png",
+      "ascent": -7,
+      "height": 130,
+      "chars": [
+        "\ue301"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/trade/right.png",
+      "ascent": -7,
+      "height": 130,
+      "chars": [
+        "\ue302"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\uf810": -1,
+        "\uf830": 1,
+        "\uf811": -2,
+        "\uf831": 2,
+        "\uf812": -4,
+        "\uf832": 4,
+        "\uf813": -8,
+        "\uf833": 8,
+        "\uf814": -16,
+        "\uf834": 16,
+        "\uf815": -32,
+        "\uf835": 32,
+        "\uf816": -64,
+        "\uf836": 64,
+        "\uf817": -128,
+        "\uf837": 128,
+        "\uf818": -256,
+        "\uf838": 256,
+        "\uf819": -512,
+        "\uf839": 512
+      }
+    }
+  ]
+}

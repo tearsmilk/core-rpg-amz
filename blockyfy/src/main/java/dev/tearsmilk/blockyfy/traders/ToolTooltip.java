@@ -46,6 +46,13 @@ public final class ToolTooltip {
         return tier < 0 || type < 0 ? -1 : type * 6 + tier;
     }
 
+    private static String iconChar(ItemSpec s, int icon) {
+        if (s.icon() != null && !s.icon().isEmpty()) {
+            return s.icon();
+        }
+        return String.valueOf((char) (0xE010 + icon));
+    }
+
     private static Component glyph(String s) {
         return Component.text(s).font(FONT).color(NamedTextColor.WHITE).shadowColor(ShadowColor.none())
                 .decoration(TextDecoration.ITALIC, false);
@@ -92,7 +99,7 @@ public final class ToolTooltip {
         }
         Component name = s.name() != null ? Texts.parse(s.name()) : Component.translatable(m.translationKey());
         meta.displayName(line(Component.empty()
-                .append(glyph("" + (char) (0xE010 + icon) + ""))
+                .append(glyph("" + iconChar(s, icon) + ""))
                 .append(name)));
 
         List<Component> lore = new ArrayList<>();

@@ -262,6 +262,13 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         if (s.glint()) {
             meta.setEnchantmentGlintOverride(true);
         }
+        if (s.model() != null) {
+            NamespacedKey mk = NamespacedKey.fromString(s.model());
+            if (mk == null) {
+                throw new IllegalArgumentException("неверная model " + s.model());
+            }
+            meta.setItemModel(mk);
+        }
         if (!s.only().isEmpty()) {
             for (String b : s.only()) {
                 if (Material.matchMaterial(b) == null) {
@@ -600,7 +607,7 @@ public final class TradersModule implements Module, TabExecutor, Listener {
         Merchant m = Bukkit.createMerchant();
         m.setRecipes(list);
         sessions.put(player.getUniqueId(), new Session(p.id(), list));
-        MenuType.MERCHANT.builder().merchant(m).title(Texts.parse(title)).checkReachable(false).build(player).open();
+        MenuType.MERCHANT.builder().merchant(m).title(file.yaml().getBoolean("gui.enabled", true) ? TradeGui.title(Texts.parse(title)) : Texts.parse(title)).checkReachable(false).build(player).open();
         lang.sound(player, "open");
     }
 

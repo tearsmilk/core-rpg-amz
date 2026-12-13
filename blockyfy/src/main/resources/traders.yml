@@ -8,6 +8,9 @@ tooltip:
   durability: "<#b4b4bc>Прочность: <white>{v}"
   unbreakable: "<#b4b4bc>Прочность: <white>вечная"
 
+gui:
+  enabled: true
+
 settings:
   look-range: 8
   look-period-ticks: 4
@@ -298,18 +301,26 @@ profiles:
     level: 5
     look-at-player: true
     trades:
-      - in: "coin.heart:2"
-        out: {material: wooden_pickaxe, name: "<#C8A26B>Деревянная кирка</#C8A26B>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+      - in: "coin.heart:4"
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка I</#E8574A>", enchants: {efficiency: 1, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
       - in: "coin.carrot:4"
-        out: {material: stone_pickaxe, name: "<gray>Каменная кирка</gray>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка II</#E8574A>", enchants: {efficiency: 2, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+      - in: "coin.carrot:8"
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка III</#E8574A>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
       - in: "coin.carrot:12"
-        out: {material: iron_pickaxe, name: "<white>Железная кирка</white>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка IV</#E8574A>", enchants: {efficiency: 4, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
       - in: "coin.carrot:16"
-        out: {material: golden_pickaxe, name: "<gold>Золотая кирка</gold>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
-      - in: "coin.carrot:40"
-        out: {material: diamond_pickaxe, name: "<aqua>Алмазная кирка</aqua>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка V</#E8574A>", enchants: {efficiency: 5, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+      - in: "coin.carrot:24"
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка VI</#E8574A>", enchants: {efficiency: 6, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+      - in: "coin.carrot:32"
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка VII</#E8574A>", enchants: {efficiency: 7, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+      - in: "coin.carrot:48"
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка VIII</#E8574A>", enchants: {efficiency: 8, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+      - in: "coin.carrot:64"
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<#E8574A>Киноварная кирка IX</#E8574A>", enchants: {efficiency: 9, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
       - in: ["coin.carrot:64", "coin.carrot:64"]
-        out: {material: netherite_pickaxe, name: "<gradient:#6B4E71:#3B2F3F><bold>Незеритовая кирка</bold></gradient>", enchants: {efficiency: 3, silk_touch: 1, unbreaking: 4}, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
+        out: {material: iron_pickaxe, model: "shadersfy:cinnabar_pickaxe", icon: "\uE029", name: "<gradient:#FF6B5A:#B3261E><bold>Киноварная кирка X</bold></gradient>", enchants: {efficiency: 10, silk_touch: 1, unbreaking: 4}, glint: true, only: [cinnabar, polished_cinnabar, cinnabar_bricks, sulfur, polished_sulfur, sulfur_bricks], lore: ["<gray>Копает только блоки <#E8D44D>серной шахты</#E8D44D></gray>"]}
   copperpicks:
     name: "<gradient:#E77C56:#4FA88A><bold>Медных дел мастер Тимофей</bold></gradient>"
     title: "<#E07A4A>Кирки для меди за медные осколки</#E07A4A>"

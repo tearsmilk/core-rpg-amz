@@ -7,7 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 
 public record ItemSpec(boolean coin, String material, int amount, String name, List<String> lore, Map<String, Integer> enchants,
-                       String potion, boolean unbreakable, boolean glint, String currency, List<String> only) {
+                       String potion, boolean unbreakable, boolean glint, String currency, List<String> only, String model, String icon) {
 
     public static ItemSpec parse(Object o) {
         if (o == null) {
@@ -58,7 +58,7 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
                 throw new IllegalArgumentException("неверная валюта: " + raw);
             }
         }
-        return new ItemSpec(coin, coin ? "sunflower" : mat, amount, null, List.of(), Map.of(), null, false, false, currency, List.of());
+        return new ItemSpec(coin, coin ? "sunflower" : mat, amount, null, List.of(), Map.of(), null, false, false, currency, List.of(), null, null);
     }
 
     static ItemSpec parseMap(Map<?, ?> m) {
@@ -120,7 +120,8 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
                 only.add(x.trim().toUpperCase(java.util.Locale.ROOT));
             }
         }
-        return new ItemSpec(base.coin(), base.material(), amount, name, List.copyOf(lore), Map.copyOf(ench), potion, unbreakable, glint, base.currency(), List.copyOf(only));
+        return new ItemSpec(base.coin(), base.material(), amount, name, List.copyOf(lore), Map.copyOf(ench), potion, unbreakable, glint, base.currency(), List.copyOf(only),
+                m.get("model") == null ? null : String.valueOf(m.get("model")), m.get("icon") == null ? null : String.valueOf(m.get("icon")));
     }
 
     private static String key(String s) {
