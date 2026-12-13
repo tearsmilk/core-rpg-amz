@@ -419,6 +419,13 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                     msg(sender, "player-not-found");
                     return true;
                 }
+                String gcmd = items.command(args[2]);
+                if (gcmd != null) {
+                    String amount = args.length > 3 ? args[3] : "1";
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), gcmd.replace("{player}", p.getName()).replace("{amount}", amount));
+                    msg(sender, "item-given", "item", args[2], "player", p.getName());
+                    return true;
+                }
                 org.bukkit.inventory.ItemStack it = items.item(args[2]);
                 if (it == null) {
                     msg(sender, "unknown-item", "item", args[2]);

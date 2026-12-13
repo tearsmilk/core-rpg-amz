@@ -215,8 +215,11 @@ public final class EconomyModule implements Module, TabExecutor {
 
     public int convertLegacy(org.bukkit.inventory.Inventory inv, org.bukkit.entity.Player owner) {
         ConfigurationSection legacy = file.yaml().getConfigurationSection("legacy");
-        if (legacy == null || inv == null) {
+        if (inv == null) {
             return 0;
+        }
+        if (legacy == null) {
+            legacy = new org.bukkit.configuration.MemoryConfiguration();
         }
         int converted = 0;
         List<ItemStack> extra = new ArrayList<>();
@@ -226,7 +229,14 @@ public final class EconomyModule implements Module, TabExecutor {
                 continue;
             }
             String id = item.getItemMeta().getPersistentDataContainer().get(idKey, PersistentDataType.STRING);
-            if (id == null || currencies.containsKey(id) || !legacy.isList(id)) {
+            if (id != null && currencies.containsKey(id)) {
+                ItemStack fresh = coins(id, item.getAmount());
+                if (!fresh.isSimilar(item)) {
+                    inv.setItem(slot, fresh);
+                }
+                continue;
+            }
+            if (id == null || !legacy.isList(id)) {
                 continue;
             }
             List<String> parts = new ArrayList<>();

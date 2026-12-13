@@ -13,8 +13,8 @@ items:
       - ""
       - "<gray>Группа: %group_display%"
       - "<gray>Срок: <white>%group_expire%</white>"
-      - "<gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
-      - "<gray>Коины: <#F0ABFC>%coins_wool%</#F0ABFC> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF>"
+      - "<gray>Валюта: <#B07A48>%coins_sun%</#B07A48> <dark_gray>|</dark_gray> <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#B0B7C3>%coins_heart%</#B0B7C3> <dark_gray>|</dark_gray> <#F2D43A>%coins_carrot%</#F2D43A>"
+      - "<gray>Коины: <#E07A4A>%coins_wool%</#E07A4A> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF>"
       - "<gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E>"
       - "<gray>Регион: <white>%region%</white>"
       - "<gray>Пинг: <white>%ping%</white> мс"
@@ -27,7 +27,7 @@ items:
     name: "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
     lore:
       - "<gray>Первая шахта: копай <white>землю</white>"
-      - "<gray>и продавай Фёдору за <#FFD447>подсолнухи</#FFD447>."
+      - "<gray>и продавай Фёдору за <#B07A48>горсти земли</#B07A48>."
       - "<gray>Доступ: <white>сразу</white>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
@@ -41,7 +41,7 @@ items:
     name: "<gradient:#D3D3D3:#808080><bold>Локация 3 - Камень</bold></gradient>"
     lore:
       - "<gray>Каменная шахта: <white>камень</white> дороже,"
-      - "<gray>Глеб платит <#4FC3F7>сердцами моря</#4FC3F7>."
+      - "<gray>Глеб платит <#B0B7C3>камешками</#B0B7C3>."
       - "<gray>Доступ: с <#FFD36E>7 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
@@ -56,7 +56,7 @@ items:
     lore:
       - "<gray>Серная шахта: <white>сера и киноварь</white>,"
       - "<gray>кирпичи и полированные блоки."
-      - "<gray>Ермолай платит <#FF9F43>морковкой</#FF9F43>."
+      - "<gray>Ермолай платит <#F2D43A>серой</#F2D43A>."
       - "<gray>Доступ: с <#FFD36E>10 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
@@ -71,7 +71,7 @@ items:
     lore:
       - "<gray>Медная шахта: <white>медь</white> обычная,"
       - "<gray>потемневшая, состаренная и окисленная."
-      - "<gray>Мила платит <#F0ABFC>клубками</#F0ABFC>."
+      - "<gray>Мила платит <#E07A4A>медными осколками</#E07A4A>."
       - "<gray>Доступ: с <#FFD36E>13 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
@@ -99,7 +99,7 @@ items:
     name: "<gradient:#7DD3FC:#2563EB><bold>Локация 6 - Руды</bold></gradient>"
     lore:
       - "<gray>Рудная шахта: <white>уголь, железо, золото, алмазы</white>."
-      - "<gray>Митрофан платит <#7DD3FC>кристаллами</#7DD3FC>."
+      - "<gray>Митрофан платит <#7DD3FC>рудой</#7DD3FC>."
       - "<gray>Доступ: с <#FFD36E>17 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
@@ -114,7 +114,7 @@ items:
     lore:
       - "<gray>Обсидиан, плачущий обсидиан,"
       - "<gray>укреплённый сланец и <white>незерит</white>."
-      - "<gray>Тихон платит <#B388FF>осколками</#B388FF>."
+      - "<gray>Тихон платит <#B388FF>осколками обсидиана</#B388FF>."
       - "<gray>Доступ: с <#FFD36E>20 уровня</#FFD36E>"
       - ""
       - "<#7CFC00>▶ Нажми, чтобы перейти"
@@ -201,8 +201,8 @@ items:
       - "<gray>Для PvP: чем дальше локация,"
       - "<gray>тем лучше броня, оружие и зелья."
       - ""
-      - "<gray>У тебя: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43>"
-      - "<gray>         <#F0ABFC>%coins_wool%</#F0ABFC> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF>"
+      - "<gray>У тебя: <#B07A48>%coins_sun%</#B07A48> <dark_gray>|</dark_gray> <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#B0B7C3>%coins_heart%</#B0B7C3> <dark_gray>|</dark_gray> <#F2D43A>%coins_carrot%</#F2D43A>"
+      - "<gray>         <#E07A4A>%coins_wool%</#E07A4A> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF>"
 
   donate:
     material: NETHER_STAR

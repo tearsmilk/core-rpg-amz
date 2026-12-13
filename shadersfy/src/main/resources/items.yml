@@ -18,3 +18,59 @@ items:
       - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#d0d0d8>Особенности:"
       - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#b4b4bc>Выкована из <#FF7A5C>киновари</#FF7A5C>"
       - "<white><shadow:#00000000><font:shadersfy:tip></font></shadow></white>"
+  coin_dirt:
+    material: SUNFLOWER
+    model: "shadersfy:coin_dirt"
+    name: "<gradient:#C08A5A:#6B4423>Горсть земли</gradient>"
+    lore:
+      - "<gray>Коин: 1-я локация (земля)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} sun"
+  coin_sand:
+    material: GOLD_NUGGET
+    model: "shadersfy:coin_sand"
+    name: "<gradient:#F4D58D:#D9A441>Песчинка</gradient>"
+    lore:
+      - "<gray>Коин: 2-я локация (песок)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} sand"
+  coin_stone:
+    material: HEART_OF_THE_SEA
+    model: "shadersfy:coin_stone"
+    name: "<gradient:#C9CED6:#6B7280>Камешек</gradient>"
+    lore:
+      - "<gray>Коин: 3-я локация (камень)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} heart"
+  coin_sulfur:
+    material: CARROT
+    model: "shadersfy:coin_sulfur"
+    name: "<gradient:#FFF07A:#C9A21C>Сера</gradient>"
+    lore:
+      - "<gray>Коин: 4-я локация (сера)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} carrot"
+  coin_copper:
+    material: STRING
+    model: "shadersfy:coin_copper"
+    name: "<gradient:#FFB98A:#A84E2A>Медный осколок</gradient>"
+    lore:
+      - "<gray>Коин: 5-я локация (медь)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} wool"
+  coin_ore:
+    material: PRISMARINE_CRYSTALS
+    model: "shadersfy:coin_ore"
+    name: "<gradient:#7DD3FC:#2563EB>Руда</gradient>"
+    lore:
+      - "<gray>Коин: 6-я локация (руды)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} ore"
+  coin_obsidian:
+    material: NETHERITE_SCRAP
+    model: "shadersfy:coin_obsidian"
+    name: "<gradient:#B388FF:#3B2F3F>Осколок обсидиана</gradient>"
+    lore:
+      - "<gray>Коин: 7-я локация (прочные блоки)</gray>"
+      - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
+    command: "coins give {player} {amount} hard"

@@ -38,6 +38,7 @@ public final class CustomItems implements Listener {
     private final JavaPlugin plugin;
     private final NamespacedKey idKey;
     private final Map<String, ItemStack> items = new LinkedHashMap<>();
+    private final Map<String, String> commands = new LinkedHashMap<>();
     private YamlConfiguration config;
 
     public CustomItems(JavaPlugin plugin) {
@@ -61,12 +62,17 @@ public final class CustomItems implements Listener {
             config.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8)));
         }
         items.clear();
+        commands.clear();
         ConfigurationSection s = config.getConfigurationSection("items");
         if (s != null) {
             for (String id : s.getKeys(false)) {
                 ItemStack it = build(id, s.getConfigurationSection(id));
                 if (it != null) {
                     items.put(id.toLowerCase(Locale.ROOT), it);
+                    String cmd = s.getString(id + ".command");
+                    if (cmd != null && !cmd.isBlank()) {
+                        commands.put(id.toLowerCase(Locale.ROOT), cmd);
+                    }
                 }
             }
         }
@@ -137,6 +143,10 @@ public final class CustomItems implements Listener {
         return new ArrayList<>(items.keySet());
     }
 
+    public String command(String id) {
+        return commands.get(id.toLowerCase(Locale.ROOT));
+    }
+
     public ItemStack item(String id) {
         ItemStack it = items.get(id.toLowerCase(Locale.ROOT));
         return it == null ? null : it.clone();
@@ -170,6 +180,12 @@ public final class CustomItems implements Listener {
         String id = h.ids.get(e.getSlot());
         ItemStack it = id == null ? null : item(id);
         if (it == null) {
+            return;
+        }
+        String cmd = commands.get(id);
+        if (cmd != null) {
+            int amount = e.isShiftClick() ? 64 : 1;
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("{player}", p.getName()).replace("{amount}", String.valueOf(amount)));
             return;
         }
         if (e.isShiftClick()) {
