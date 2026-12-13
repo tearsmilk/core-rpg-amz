@@ -39,6 +39,7 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
     private dev.tearsmilk.shadersfy.styles.Styles nicks;
     private dev.tearsmilk.shadersfy.styles.Styles chats;
     private BukkitTask checkTask;
+    private dev.tearsmilk.shadersfy.items.CustomItems items;
     private ZoneId zone = ZoneId.of("Europe/Moscow");
     private DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm");
     private DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy");
@@ -61,6 +62,8 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         nicks.enable();
         chats = new dev.tearsmilk.shadersfy.styles.Styles(this, "chat", "chatcolor");
         chats.enable();
+        items = new dev.tearsmilk.shadersfy.items.CustomItems(this);
+        items.enable();
         if (getConfig().getBoolean("coreshaders.enabled", false)) {
             core = new dev.tearsmilk.shadersfy.core.CoreShaders(this, this::rebuild);
             core.enable();
@@ -392,12 +395,38 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 if (core != null) {
                     core.reload();
                 }
+                items.load();
                 startHost();
                 schedule();
                 msg(sender, "reloaded");
                 update(sender);
             }
             case "update" -> update(sender);
+            case "menu" -> {
+                if (sender instanceof Player p) {
+                    items.open(p);
+                } else {
+                    msg(sender, "players-only");
+                }
+            }
+            case "give" -> {
+                if (args.length < 3) {
+                    msg(sender, "usage");
+                    return true;
+                }
+                Player p = Bukkit.getPlayerExact(args[1]);
+                if (p == null) {
+                    msg(sender, "player-not-found");
+                    return true;
+                }
+                org.bukkit.inventory.ItemStack it = items.item(args[2]);
+                if (it == null) {
+                    msg(sender, "unknown-item", "item", args[2]);
+                    return true;
+                }
+                p.getInventory().addItem(it).values().forEach(left -> p.getWorld().dropItemNaturally(p.getLocation(), left));
+                msg(sender, "item-given", "item", args[2], "player", p.getName());
+            }
             case "send" -> {
                 if (packs.pack() == null) {
                     msg(sender, "not-ready");
@@ -432,7 +461,17 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, String @NotNull [] args) {
         if (args.length == 1) {
-            return filter(List.of("info", "update", "send", "reload"), args[0]);
+            return filter(List.of("info", "update", "send", "reload", "menu", "give"), args[0]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
+            List<String> names = new ArrayList<>();
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                names.add(p.getName());
+            }
+            return filter(names, args[1]);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
+            return filter(items.ids(), args[2]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("send")) {
             List<String> names = new ArrayList<>();

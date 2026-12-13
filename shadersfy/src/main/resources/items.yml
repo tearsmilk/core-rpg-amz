@@ -1,0 +1,11 @@
+menu:
+  title: "<gradient:#7CFC00:#2E8B57>Кастомные предметы</gradient>"
+  given: "<gray>Выдано: <white><item></white></gray>"
+
+items:
+  cinnabar_pickaxe:
+    material: IRON_PICKAXE
+    model: "shadersfy:cinnabar_pickaxe"
+    name: "<gradient:#FF7A5C:#B3001B>Киноварная кирка</gradient>"
+    lore:
+      - "<gray>Кирка из киновари</gray>"
