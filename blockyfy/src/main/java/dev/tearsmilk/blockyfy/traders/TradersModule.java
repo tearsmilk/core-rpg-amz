@@ -270,6 +270,9 @@ public final class TradersModule implements Module, TabExecutor, Listener {
             }
             meta.getPersistentDataContainer().set(onlyKey(), org.bukkit.persistence.PersistentDataType.STRING, String.join(",", s.only()));
         }
+        if (file.yaml().getBoolean("tooltip.enabled", true) && ToolTooltip.isTool(m)) {
+            ToolTooltip.apply(meta, m, s, file.yaml().getConfigurationSection("tooltip"));
+        }
         i.setItemMeta(meta);
         return i;
     }

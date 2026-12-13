@@ -111,6 +111,16 @@ public final class CustomItems implements Listener {
                 }
             }
         }
+        String style = c.getString("tooltip-style");
+        if (style != null) {
+            NamespacedKey sk = NamespacedKey.fromString(style);
+            if (sk != null) {
+                meta.setTooltipStyle(sk);
+            }
+        }
+        if (c.getBoolean("hide-enchants", false)) {
+            meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS, org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES);
+        }
         if (c.getBoolean("unbreakable", false)) {
             meta.setUnbreakable(true);
         }

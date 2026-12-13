@@ -6,6 +6,15 @@ items:
   cinnabar_pickaxe:
     material: IRON_PICKAXE
     model: "shadersfy:cinnabar_pickaxe"
-    name: "<gradient:#FF7A5C:#B3001B>Киноварная кирка</gradient>"
+    tooltip-style: "shadersfy:miner"
+    hide-enchants: true
+    name: "<white><shadow:#00000000><font:shadersfy:tip></font></shadow></white><gradient:#FF7A5C:#B3001B>Кирка из киновари</gradient>"
     lore:
-      - "<gray>Кирка из киновари</gray>"
+      - "<font:shadersfy:tip></font><#8c8c96>Инструмент шахтёра"
+      - "<white><shadow:#00000000><font:shadersfy:tip></font></shadow></white>"
+      - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#d0d0d8>Характеристики:"
+      - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#b4b4bc>Скорость добычи: <#7CFC00>+100%"
+      - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#b4b4bc>Прочность: <white>250"
+      - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#d0d0d8>Особенности:"
+      - "<white><shadow:#00000000><font:shadersfy:tip> </font></shadow></white><#b4b4bc>Выкована из <#FF7A5C>киновари</#FF7A5C>"
+      - "<white><shadow:#00000000><font:shadersfy:tip></font></shadow></white>"
