@@ -6,6 +6,7 @@ animation:
 tab:
   enabled: true
   sort-by-weight: true
+  head: true
   player-name: "%title_or_prefix%%nick_fx%%suffix%%level_tag%"
   header:
     - ""

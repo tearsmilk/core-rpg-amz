@@ -56,7 +56,7 @@ groups:
   block:
     display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
     prefix: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> "
-    suffix: " <#FFD700>✦</#FFD700>"
+    suffix: ""
     chat-color: "<#fff1b8>"
     weight: 30
     inherits: [horu]

@@ -1,5 +1,6 @@
 package dev.tearsmilk.blockyfy.hud;
 
+import com.destroystokyo.paper.profile.ProfileProperty;
 import dev.tearsmilk.blockyfy.BlockyfyPlugin;
 import dev.tearsmilk.blockyfy.core.ConfigFile;
 import dev.tearsmilk.blockyfy.core.Module;
@@ -10,6 +11,7 @@ import io.papermc.paper.event.player.AsyncChatEvent;
 import io.papermc.paper.scoreboard.numbers.NumberFormat;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.object.ObjectContents;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
@@ -216,9 +218,14 @@ public final class HudModule implements Module, Listener {
                 p.sendPlayerListHeaderAndFooter(Fx.parse(header), Fx.parse(footer));
             }
             String name = text(p, y().getString("tab.player-name", "%player%"));
-            if (!name.equals(b.listName)) {
-                b.listName = name;
-                p.playerListName(Fx.parse(name));
+            String head = y().getBoolean("tab.head", true) ? headKey(p) : "";
+            if (!(head + name).equals(b.listName)) {
+                b.listName = head + name;
+                Component list = Fx.parse(name);
+                if (!head.isEmpty()) {
+                    list = Component.object(ObjectContents.playerHead(p.getPlayerProfile())).append(Component.space()).append(list);
+                }
+                p.playerListName(list);
             }
             if (y().getBoolean("tab.sort-by-weight", true)) {
                 GroupsModule g = plugin.module(GroupsModule.class);
@@ -374,4 +381,15 @@ public final class HudModule implements Module, Listener {
     public Texts texts() {
         return texts;
     }
+
+    private static String headKey(Player p) {
+        String tex = "";
+        for (ProfileProperty pp : p.getPlayerProfile().getProperties()) {
+            if ("textures".equals(pp.getName())) {
+                tex = pp.getValue();
+            }
+        }
+        return "head:" + tex.hashCode() + ":";
+    }
+
 }
