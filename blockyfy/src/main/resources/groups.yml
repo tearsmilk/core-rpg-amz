@@ -17,7 +17,7 @@ groups:
       - blockyfy.kit.start
   buka:
     display: "<gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
-    prefix: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <dark_gray>|</dark_gray> "
+    prefix: "<gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#e0e4ff>"
     weight: 5
@@ -29,7 +29,7 @@ groups:
       - shadersfy.nick.tier.buka
   vip:
     display: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
-    prefix: "<gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient> <dark_gray>|</dark_gray> "
+    prefix: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<white>"
     weight: 10
@@ -42,7 +42,7 @@ groups:
       - shadersfy.chat.tier.vip
   horu:
     display: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
-    prefix: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <dark_gray>|</dark_gray> "
+    prefix: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#bff7ff>"
     weight: 20
@@ -55,7 +55,7 @@ groups:
       - shadersfy.nick.tier.horu
   block:
     display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
-    prefix: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> "
+    prefix: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#fff1b8>"
     weight: 30
@@ -69,7 +69,7 @@ groups:
       - shadersfy.nick.tier.block
   helper:
     display: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient>"
-    prefix: "<gradient:#7FE3FF:#3BA7FF><bold>ʜᴇʟᴘᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "
+    prefix: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#d6f3ff>"
     weight: 40
@@ -82,7 +82,7 @@ groups:
       - blockyfy.chat.bypass
   moderator:
     display: "<gradient:#B388FF:#7C4DFF>ᴍᴏᴅᴇʀ</gradient>"
-    prefix: "<gradient:#B388FF:#7C4DFF><bold>ᴍᴏᴅᴇʀ</bold></gradient> <dark_gray>|</dark_gray> "
+    prefix: "<gradient:#B388FF:#7C4DFF>ᴍᴏᴅᴇʀ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
     chat-color: "<#ece0ff>"
     weight: 50
@@ -99,10 +99,10 @@ groups:
       - blockyfy.mod.gamemode
       - blockyfy.mod.exempt
   admin:
-    display: "<gradient:#FF4E50:#F9D423>АДМИН</gradient>"
-    prefix: "<gradient:#FF4E50:#F9D423><bold>АДМИН</bold></gradient> <dark_gray>|</dark_gray> "
+    display: "<gradient:#FF3B3B:#B3001B>ᴀᴅᴍɪɴ</gradient>"
+    prefix: "<gradient:#FF3B3B:#B3001B>ᴀᴅᴍɪɴ</gradient> <dark_gray>|</dark_gray> "
     suffix: ""
-    chat-color: "<#ffd9d0>"
+    chat-color: "<#ffc9c9>"
     weight: 100
     inherits: [block]
     permissions:
@@ -115,7 +115,7 @@ sounds:
 
 messages:
   help: |-
-    <gradient:#7CFC00:#2E8B57><bold>Группы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <gradient:#7CFC00:#2E8B57>Группы</gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
     <#7CFC00>/<label> add <white><игрок> <группа></white> <gray>[время]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>добавить группу</gray>
     <#7CFC00>/<label> set <white><игрок> <группа></white> <gray>[время]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>заменить все группы</gray>
     <#7CFC00>/<label> take <white><игрок> <группа></white></#7CFC00> <dark_gray>-</dark_gray> <gray>забрать группу</gray>
@@ -149,7 +149,7 @@ messages:
   info-primary: " <gray>Основная группа: <group> <dark_gray>|</dark_gray> <gray>префикс:</gray> <gprefix><white>Ник</white>"
   info-line: " <dark_gray>•</dark_gray> <group> <dark_gray>(<id>)</dark_gray> <gray>- <white><time></white></gray>"
   info-line-unknown: " <dark_gray>•</dark_gray> <red><group></red> <dark_gray>(нет в groups.yml)</dark_gray> <gray>- <white><time></white></gray>"
-  list-header: "<prefix><gradient:#7CFC00:#2E8B57><bold>Группы</bold></gradient> <dark_gray>(<count>)</dark_gray>"
+  list-header: "<prefix><gradient:#7CFC00:#2E8B57>Группы</gradient> <dark_gray>(<count>)</dark_gray>"
   list-line: " <dark_gray>•</dark_gray> <group> <dark_gray>id:</dark_gray> <white><id></white> <dark_gray>вес:</dark_gray> <white><weight></white> <dark_gray>прав:</dark_gray> <white><perms></white> <dark_gray>наследует:</dark_gray> <white><inherits></white> <dark_gray>|</dark_gray> <gprefix><white>Ник</white>"
   reloaded: "<prefix><green>groups.yml перечитан, групп: <white><count></white>.</green>"
   error: "<prefix><red>Ошибка, подробности в консоли.</red>"
