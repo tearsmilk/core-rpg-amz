@@ -128,7 +128,7 @@ public final class MinesModule implements Module, TabExecutor, Listener {
         plugin.placeholders().register("level_tag", p -> {
             int lvl = level(blocks(p.getUniqueId()));
             String f = lvl <= 0 ? file.yaml().getString("levels.tag-zero", "") : file.yaml().getString("levels.tag", "");
-            return f.replace("{level}", String.valueOf(lvl));
+            return f.replace("{level}", String.valueOf(lvl)).replace("{icon}", icon(lvl));
         });
         plugin.placeholders().register("mine", p -> {
             Mine m = mineNear(p.getLocation());
@@ -699,6 +699,14 @@ public final class MinesModule implements Module, TabExecutor, Listener {
             }
         }
         return l;
+    }
+
+    public String icon(int level) {
+        List<String> icons = file.yaml().getStringList("levels.icons");
+        if (level <= 0 || icons.isEmpty()) {
+            return "";
+        }
+        return icons.get(Math.min(level, icons.size()) - 1);
     }
 
     void flush() {

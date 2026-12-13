@@ -1,0 +1,409 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_01.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_02.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_03.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_04.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_05.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_06.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_07.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_08.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_09.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_10.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_11.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_12.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_13.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_14.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_15.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_16.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_17.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_18.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_19.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_20.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_21.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_22.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_23.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_24.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue117"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_25.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_26.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_27.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_28.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_29.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_30.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_31.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue11e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_32.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue11f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_33.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_34.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_35.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_36.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_37.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_38.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_39.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_40.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue127"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_41.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue128"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_42.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue129"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_43.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue12a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_44.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue12b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "miner:font/miner_45.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue12c"
+      ]
+    }
+  ]
+}
