@@ -11,13 +11,23 @@ currencies:
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
+  sand:
+    material: GOLD_NUGGET
+    display: "<#F4D58D>Песчинка</#F4D58D>"
+    name: "<gradient:#F4D58D:#D9A441><bold>Песчинка</bold></gradient>"
+    lore:
+      - "<gray>Валюта 2-й локации <white>(песок)</white>.</gray>"
+      - "<gray>Лопаты для песка, железо, лук, первые зелья.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: true
   heart:
     material: HEART_OF_THE_SEA
     display: "<#4FC3F7>Сердце моря</#4FC3F7>"
     name: "<gradient:#4FC3F7:#1E88E5><bold>Сердце моря</bold></gradient>"
     lore:
-      - "<gray>Валюта 2-й локации <white>(камень)</white>.</gray>"
-      - "<gray>Кирки, железо, лук, первые зелья.</gray>"
+      - "<gray>Валюта 3-й локации <white>(камень)</white>.</gray>"
+      - "<gray>Кирки для камня, железо с чарами.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -26,8 +36,8 @@ currencies:
     display: "<#FF9F43>Морковка</#FF9F43>"
     name: "<gradient:#FFB347:#FF7F11><bold>Морковка</bold></gradient>"
     lore:
-      - "<gray>Валюта 3-й локации <white>(ферма)</white>.</gray>"
-      - "<gray>Мотыги, железо с чарами, яблоки.</gray>"
+      - "<gray>Валюта 4-й локации <white>(сера)</white>.</gray>"
+      - "<gray>Кирки для серы, алмазная броня и оружие.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true
@@ -36,18 +46,8 @@ currencies:
     display: "<#F0ABFC>Клубок</#F0ABFC>"
     name: "<gradient:#F0ABFC:#A78BFA><bold>Клубок</bold></gradient>"
     lore:
-      - "<gray>Валюта 4-й локации <white>(шерсть)</white>.</gray>"
-      - "<gray>Ножницы, алмазная броня и оружие.</gray>"
-      - ""
-      - "<dark_gray>Выпадает при смерти!</dark_gray>"
-    glint: true
-  sand:
-    material: GOLD_NUGGET
-    display: "<#F4D58D>Песчинка</#F4D58D>"
-    name: "<gradient:#F4D58D:#D9A441><bold>Песчинка</bold></gradient>"
-    lore:
-      - "<gray>Валюта 5-й локации <white>(песок)</white>.</gray>"
-      - "<gray>Лопаты для песка, алмаз с чарами, тотемы.</gray>"
+      - "<gray>Валюта 5-й локации <white>(медь)</white>.</gray>"
+      - "<gray>Кирки для меди, алмаз с чарами, тотемы.</gray>"
       - ""
       - "<dark_gray>Выпадает при смерти!</dark_gray>"
     glint: true

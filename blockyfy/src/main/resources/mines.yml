@@ -21,25 +21,23 @@ settings:
   no-suffocation: true
 
 presets:
+  sulfur:
+    cinnabar: 25
+    polished_cinnabar: 12
+    cinnabar_bricks: 13
+    sulfur: 25
+    polished_sulfur: 12
+    sulfur_bricks: 13
+  copper:
+    copper_block: 35
+    exposed_copper: 25
+    weathered_copper: 22
+    oxidized_copper: 18
   hard:
     obsidian: 45
     crying_obsidian: 30
     reinforced_deepslate: 20
     netherite_block: 5
-  farm:
-    oak_leaves: 12
-    birch_leaves: 10
-    spruce_leaves: 10
-    jungle_leaves: 8
-    acacia_leaves: 8
-    dark_oak_leaves: 8
-    cherry_leaves: 6
-    azalea_leaves: 6
-    hay_block: 14
-    moss_block: 8
-    dried_kelp_block: 5
-    nether_wart_block: 3
-    warped_wart_block: 2
   sand:
     sand: 70
     red_sand: 30
@@ -66,23 +64,6 @@ presets:
     andesite: 12
     diorite: 9
     granite: 9
-  wool:
-    white_wool: 10
-    light_gray_wool: 6
-    gray_wool: 6
-    black_wool: 6
-    brown_wool: 6
-    red_wool: 6
-    orange_wool: 6
-    yellow_wool: 6
-    lime_wool: 6
-    green_wool: 6
-    cyan_wool: 6
-    light_blue_wool: 6
-    blue_wool: 6
-    purple_wool: 6
-    magenta_wool: 6
-    pink_wool: 6
 
 # Шахты создаются командой /mine create <имя> (по выделению топором /rg wand).
 # Пример:
@@ -95,14 +76,6 @@ presets:
 #     percent: 75
 #     display: "<#C08A5A>Земляная шахта</#C08A5A>"
 mines:
-  dirt:
-    world: world
-    min: -14 26 -58
-    max: 24 55 -20
-    preset: dirt
-    interval: 10m
-    percent: 75
-    display: <#C08A5A>Земляная шахта</#C08A5A>
   stone:
     world: world
     min: -14 28 135
@@ -111,25 +84,7 @@ mines:
     interval: 30m
     percent: 75
     display: <#A8B0B8>Каменная шахта</#A8B0B8>
-    level: 3
-  wool:
-    world: world
-    min: 19 65 -219
-    max: 55 88 -183
-    preset: wool
-    interval: 30m
-    percent: 75
-    display: <#F0ABFC>Шерстяная шахта</#F0ABFC>
-    level: 10
-  sand:
-    world: world
-    min: -293 99 -197
-    max: -261 116 -165
-    preset: sand
-    interval: 30m
-    percent: 75
-    display: <#F4D58D>Песчаная шахта</#F4D58D>
-    level: 13
+    level: 7
   ore:
     world: world
     min: -411 122 -217
@@ -148,15 +103,23 @@ mines:
     percent: 75
     display: <gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>
     level: 20
-  farm:
-    world: world
-    min: 768 85 203
-    max: 798 114 233
-    preset: farm
+  dirt:
+    world: Mirage
+    min: -339 -43 23
+    max: -320 -31 42
+    preset: dirt
     interval: 10m
     percent: 75
-    display: <#A3E635>Фермерская шахта</#A3E635>
-    level: 7
+    display: <#C08A5A>Земляная шахта</#C08A5A>
+  sand:
+    world: Mirage
+    min: -479 -46 -201
+    max: -460 -31 -182
+    preset: sand
+    interval: 10m
+    percent: 75
+    display: <#F4D58D>Песчаная шахта</#F4D58D>
+    level: 3
 
 placeholders:
   none: <gray>-</gray>
@@ -406,18 +369,18 @@ level-menu:
     done: <green>
     rest: <dark_gray>
 default-names:
-  hard: <gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>
-  farm: <#A3E635>Фермерская шахта</#A3E635>
-  sand: <#F4D58D>Песчаная шахта</#F4D58D>
-  ore: <#7DD3FC>Рудная шахта</#7DD3FC>
   dirt: <#C08A5A>Земляная шахта</#C08A5A>
+  sand: <#F4D58D>Песчаная шахта</#F4D58D>
   stone: <#A8B0B8>Каменная шахта</#A8B0B8>
-  wool: <#F0ABFC>Шерстяная шахта</#F0ABFC>
+  sulfur: <gradient:#E8D44D:#C2410C>Серная шахта</gradient>
+  copper: <gradient:#E77C56:#4FA88A>Медная шахта</gradient>
+  ore: <#7DD3FC>Рудная шахта</#7DD3FC>
+  hard: <gradient:#6B4E71:#3B2F3F>Шахта прочных блоков</gradient>
 
 default-levels:
-  stone: 3
-  farm: 7
-  wool: 10
-  sand: 13
+  sand: 3
+  stone: 7
+  sulfur: 10
+  copper: 13
   ore: 17
   hard: 20
