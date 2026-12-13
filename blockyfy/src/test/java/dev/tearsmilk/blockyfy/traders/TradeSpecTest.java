@@ -81,7 +81,7 @@ class TradeSpecTest {
         YamlConfiguration y = YamlConfiguration.loadConfiguration(f);
         var profiles = y.getConfigurationSection("profiles");
         assertNotNull(profiles);
-        assertTrue(profiles.getKeys(false).containsAll(List.of("dirt", "stone", "wool", "gear", "arena")));
+        assertTrue(profiles.getKeys(false).containsAll(List.of("dirt", "sand", "stone", "sulfur", "copper", "gear", "arena")));
         for (String id : profiles.getKeys(false)) {
             List<Map<?, ?>> list = profiles.getMapList(id + ".trades");
             assertFalse(list.isEmpty(), id);
