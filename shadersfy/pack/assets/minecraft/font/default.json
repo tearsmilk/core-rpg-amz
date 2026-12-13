@@ -404,6 +404,21 @@
       "chars": [
         "\ue12c"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "blockyfy:font/menu_main.png",
+      "ascent": 43,
+      "height": 234,
+      "chars": [
+        "\ue200"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ue201": -30
+      }
     }
   ]
 }

@@ -1,10 +1,6 @@
-title: "<gradient:#7CFC00:#2E8B57><bold>Blockyfy</bold></gradient> <dark_gray>- меню сервера</dark_gray>"
+title: "<white>\uE201\uE200</white>"
 rows: 5
 update: 2
-
-fill:
-  material: BLACK_STAINED_GLASS_PANE
-  name: " "
 
 items:
   profile:
@@ -254,9 +250,3 @@ items:
     name: "<red><bold>Закрыть</bold></red>"
     actions:
       - "[close]"
-
-  border:
-    material: LIME_STAINED_GLASS_PANE
-    priority: 10
-    slots: [0-8, 9, 17, 18, 26, 27, 35, 36-44]
-    name: " "
