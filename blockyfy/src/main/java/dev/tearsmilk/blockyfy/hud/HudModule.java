@@ -262,10 +262,11 @@ public final class HudModule implements Module, Listener {
             }
         }
         int n = Math.min(raw.size(), 15);
+        boolean resize = n != b.lines.size();
         for (int i = 0; i < n; i++) {
             String line = text(p, raw.get(i));
             String entry = "bf#" + i;
-            if (i < b.lines.size() && line.equals(b.lines.get(i))) {
+            if (!resize && i < b.lines.size() && line.equals(b.lines.get(i))) {
                 continue;
             }
             Score s = o.getScore(entry);
