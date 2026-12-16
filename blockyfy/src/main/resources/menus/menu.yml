@@ -244,6 +244,35 @@ items:
     actions:
       - "[player] level"
 
+  battlepass:
+    material: NETHER_STAR
+    slot: 27
+    glow: true
+    name: "<gradient:#7CFC00:#2E8B57><bold>Боевой пропуск</bold></gradient>"
+    lore:
+      - "<gray>Сезонные награды за опыт пропуска."
+      - "<gray>Уровень: <#7CFC00>%bp_level%</#7CFC00> <dark_gray>(</dark_gray><white>%bp_xp%</white><dark_gray>/</dark_gray><white>%bp_need%</white><dark_gray>)</dark_gray>"
+      - "<gray>Пропуск: %bp_premium%"
+      - "<gray>Команда: <white>/bp</white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] battlepass"
+
+  quests:
+    material: WRITABLE_BOOK
+    slot: 35
+    name: "<gradient:#FFD447:#FF8C00><bold>Ежедневные квесты</bold></gradient>"
+    lore:
+      - "<gray>Новые задания каждый день."
+      - "<gray>Выполнено: <white>%quests_done%</white><dark_gray>/</dark_gray><white>%quests_total%</white>"
+      - "<gray>Дают опыт боевого пропуска."
+      - "<gray>Команда: <white>/quest</white>"
+      - ""
+      - "<#7CFC00>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] quest"
+
   close:
     material: BARRIER
     slot: 44
