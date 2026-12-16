@@ -608,6 +608,10 @@ public final class CasesModule implements Module, Listener, TabExecutor {
         }
         if (r.player.isOnline()) {
             lang.ok(r.player, "won", "case", r.kase.display(), "reward", got.display());
+            dev.tearsmilk.blockyfy.pass.QuestsModule quests = plugin.module(dev.tearsmilk.blockyfy.pass.QuestsModule.class);
+            if (quests != null) {
+                quests.progress(r.player, "case", r.kase.id(), 1);
+            }
         }
         if (r.win.rare()) {
             Bukkit.broadcast(lang.get("broadcast", "player", r.player.getName(), "case", r.kase.display(), "reward", got.display()));

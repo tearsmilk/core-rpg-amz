@@ -112,7 +112,13 @@ commands:
     aliases: [ds, dis]
   backpack:
     description: Рюкзак для блоков
-    aliases: [bp]
+    aliases: [bag]
+  battlepass:
+    description: Боевой пропуск
+    aliases: [bp, pass]
+  quest:
+    description: Ежедневные квесты
+    aliases: [quests, daily]
   case:
     description: Кейсы
     aliases: [cases, keys]
@@ -155,6 +161,8 @@ permissions:
       blockyfy.ec.others: true
       blockyfy.group: true
       blockyfy.case.admin: true
+      blockyfy.battlepass.admin: true
+      blockyfy.quest.admin: true
       blockyfy.rg: true
       blockyfy.rg.bypass: true
       blockyfy.mine: true
@@ -198,6 +206,12 @@ permissions:
   blockyfy.case:
     default: true
   blockyfy.case.admin:
+    default: op
+  blockyfy.battlepass.admin:
+    default: op
+  blockyfy.battlepass.premium:
+    default: false
+  blockyfy.quest.admin:
     default: op
   blockyfy.backpack:
     default: true

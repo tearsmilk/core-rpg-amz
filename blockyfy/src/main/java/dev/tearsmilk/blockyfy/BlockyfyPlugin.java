@@ -84,6 +84,8 @@ public final class BlockyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new dev.tearsmilk.blockyfy.util.FixModule(this));
         add(new dev.tearsmilk.blockyfy.backpack.BackpackModule(this));
         add(new dev.tearsmilk.blockyfy.cases.CasesModule(this));
+        add(new dev.tearsmilk.blockyfy.pass.BattlePassModule(this));
+        add(new dev.tearsmilk.blockyfy.pass.QuestsModule(this));
         add(new WarpsModule(this));
         add(new EnderChestModule(this));
         add(new MenusModule(this));
