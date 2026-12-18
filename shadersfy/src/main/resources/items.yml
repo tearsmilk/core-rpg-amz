@@ -3,6 +3,36 @@ menu:
   given: "<gray>Выдано: <white><item></white></gray>"
 
 items:
+  gun_glock_17:
+    material: IRON_HORSE_ARMOR
+    model: "gunfy:glock_17"
+    name: "<#C9CDD3>Glock 17</#C9CDD3>"
+    lore:
+      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
+  gun_usp:
+    material: IRON_HORSE_ARMOR
+    model: "gunfy:usp"
+    name: "<#C9CDD3>USP</#C9CDD3>"
+    lore:
+      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
+  gun_deagle:
+    material: IRON_HORSE_ARMOR
+    model: "gunfy:deagle"
+    name: "<#C9CDD3>Desert Eagle</#C9CDD3>"
+    lore:
+      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
+  gun_ak47:
+    material: IRON_HORSE_ARMOR
+    model: "gunfy:ak47"
+    name: "<#C9CDD3>AK-47</#C9CDD3>"
+    lore:
+      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
+  gun_awp:
+    material: IRON_HORSE_ARMOR
+    model: "gunfy:awp"
+    name: "<#C9CDD3>AWP</#C9CDD3>"
+    lore:
+      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
   faction_bandits:
     material: PAPER
     model: "shadersfy:faction_bandits"
