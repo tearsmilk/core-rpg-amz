@@ -200,6 +200,15 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         return i;
     }
 
+    private ItemStack noTooltip(ItemStack i) {
+        if (file.yaml().getBoolean("menu.hide-list-tooltips", true)) {
+            ItemMeta m = i.getItemMeta();
+            m.setHideTooltip(true);
+            i.setItemMeta(m);
+        }
+        return i;
+    }
+
     private String model(Faction f, String kind) {
         return Fx.fill(file.yaml().getString("models." + kind, ""), "id", f.id());
     }
@@ -221,11 +230,11 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         List<String> lore = new ArrayList<>(f.description());
         lore.add("");
         lore.add(raw("lore-select"));
-        return modeled(item(f.icon(), f.display(), lore, false), model(f, "flag"));
+        return noTooltip(modeled(item(f.icon(), f.display(), lore, false), model(f, "flag")));
     }
 
     private ItemStack cost(Faction f) {
-        return modeled(item(Material.PAPER, raw("cost-name", "faction", f.display()), List.of(raw("cost-lore")), false), model(f, "cost"));
+        return noTooltip(modeled(item(Material.PAPER, raw("cost-name", "faction", f.display()), List.of(raw("cost-lore")), false), model(f, "cost")));
     }
 
     private final org.bukkit.NamespacedKey stashKey = new org.bukkit.NamespacedKey("blockyfy", "faction_stash");

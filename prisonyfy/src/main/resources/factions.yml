@@ -12,7 +12,7 @@ menu:
   overlay-width: 124
 
 models:
-  flag: "shadersfy:faction_<id>"
+  flag: "shadersfy:hidden"
   cost: "shadersfy:faction_tile_<id>"
   choose: "shadersfy:faction_panel_choose_<id>"
   confirm: "shadersfy:faction_panel_confirm_<id>"
