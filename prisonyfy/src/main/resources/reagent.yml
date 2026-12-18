@@ -51,3 +51,11 @@ messages:
   bucket-given: "<prefix><green>Выдано вёдер реактивов: <white><amount></white> игроку <white><player></white>.</green>"
   bucket-received: "<prefix><green>Ты получил вёдра реактивов: <white><amount></white>.</green>"
   bad-amount: "<prefix><red>Неверное количество: <white><amount></white>.</red>"
+
+bubbles:
+  enabled: true
+  radius-cells: 2
+  scan-ticks: 10
+  fade-per-tick: 0.05
+  marker-model: "shadersfy:reagent_marker"
+  marker-size: 48.0

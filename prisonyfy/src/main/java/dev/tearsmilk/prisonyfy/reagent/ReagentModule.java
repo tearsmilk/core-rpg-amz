@@ -120,6 +120,7 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
     private NamespacedKey axeKey;
     private NamespacedKey bucketKey;
     private Biome reagent;
+    private ReagentBubbles bubbles;
     private Biome resetBiome;
     private BukkitTask task;
     private int ticker;
@@ -142,6 +143,7 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
         load();
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.bind("biomize", this);
+        bubbles = new ReagentBubbles(plugin);
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
     }
 
@@ -160,6 +162,9 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
         }
         jobs.clear();
         flush(Integer.MAX_VALUE);
+        if (bubbles != null) {
+            bubbles.clear();
+        }
     }
 
     private void load() {
@@ -293,6 +298,9 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
 
     private void tick() {
         runJobs();
+        if (bubbles != null) {
+            bubbles.tick(Bukkit.getOnlinePlayers(), file.yaml().getConfigurationSection("bubbles"), b -> reagent != null && isReagent(b));
+        }
         int interval = Math.max(1, file.yaml().getInt("refresh.interval-ticks", 1));
         if (++ticker >= interval) {
             ticker = 0;
@@ -468,6 +476,9 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         selections.remove(e.getPlayer().getUniqueId());
+        if (bubbles != null) {
+            bubbles.forget(e.getPlayer().getUniqueId());
+        }
     }
 
     private void fill(Player p, Biome biome) {
