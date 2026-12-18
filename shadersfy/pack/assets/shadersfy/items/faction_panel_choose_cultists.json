@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "shadersfy:item/faction/confirm_cultists"
+    "model": "shadersfy:item/faction/panel_choose_cultists"
   },
   "oversized_in_gui": true
 }

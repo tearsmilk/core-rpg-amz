@@ -1,7 +1,7 @@
 {
   "textures": {
     "b": "shadersfy:item/faction/btn_choose",
-    "c": "shadersfy:item/faction/card_cultists",
+    "c": "shadersfy:item/faction/card_traders",
     "particle": "shadersfy:item/faction/btn_choose"
   },
   "gui_light": "front",
@@ -79,7 +79,7 @@
         0
       ],
       "translation": [
-        -28,
+        56,
         -28,
         0
       ],

@@ -211,6 +211,9 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         lore.add("");
         lore.add(raw(confirm ? "lore-confirm" : "lore-choose"));
         ItemStack i = modeled(item(confirm ? Material.RED_DYE : Material.LIME_DYE, raw(confirm ? "button-confirm" : "button-choose", "faction", f.display()), lore, false), model(f, confirm ? "confirm" : "choose"));
+        ItemMeta m = i.getItemMeta();
+        m.getPersistentDataContainer().set(panelKey, org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
+        i.setItemMeta(m);
         return i;
     }
 
@@ -226,6 +229,23 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     }
 
     private final org.bukkit.NamespacedKey stashKey = new org.bukkit.NamespacedKey("blockyfy", "faction_stash");
+    private final org.bukkit.NamespacedKey panelKey = new org.bukkit.NamespacedKey("blockyfy", "faction_panel");
+
+    private boolean isPanel(ItemStack i) {
+        return i != null && i.hasItemMeta() && i.getItemMeta().getPersistentDataContainer().has(panelKey, org.bukkit.persistence.PersistentDataType.BYTE);
+    }
+
+    private void purge(Player p) {
+        ItemStack[] c = p.getInventory().getContents();
+        for (int i = 0; i < c.length; i++) {
+            if (isPanel(c[i])) {
+                p.getInventory().setItem(i, null);
+            }
+        }
+        if (isPanel(p.getItemOnCursor())) {
+            p.setItemOnCursor(null);
+        }
+    }
 
     private void stash(Player p) {
         if (!file.yaml().getBoolean("menu.hide-inventory", true)) {
@@ -250,6 +270,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     }
 
     private void unstash(Player p) {
+        purge(p);
         org.bukkit.persistence.PersistentDataContainer pdc = p.getPersistentDataContainer();
         byte[] data = pdc.get(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY);
         if (data == null) {
@@ -324,7 +345,8 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         Faction f = factions.get(s.ids().get(idx));
         if (f != null) {
-            mi.setItem(2, result(f, confirm));
+            purge(p);
+            mi.setItem(0, result(f, confirm));
             p.updateInventory();
         }
     }
@@ -380,10 +402,15 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         if (!(e.getPlayer() instanceof Player p) || !sessions.containsKey(p.getUniqueId())) {
             return;
         }
+        if (e.getInventory() instanceof org.bukkit.inventory.MerchantInventory mi) {
+            mi.setItem(0, null);
+            mi.setItem(1, null);
+        }
         if (switching.contains(p.getUniqueId())) {
             return;
         }
         sessions.remove(p.getUniqueId());
+        Bukkit.getScheduler().runTask(plugin, () -> purge(p));
         unstash(p);
         if (!required(p)) {
             return;
@@ -418,7 +445,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
             return;
         }
         e.setCancelled(true);
-        if (e.getRawSlot() != 2) {
+        if (e.getRawSlot() != 2 && e.getRawSlot() != 0) {
             Bukkit.getScheduler().runTask(plugin, () -> showResult(p, mi, sessions.containsKey(p.getUniqueId()) && sessions.get(p.getUniqueId()).pending() >= 0));
             return;
         }

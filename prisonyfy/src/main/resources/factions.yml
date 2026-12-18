@@ -14,8 +14,8 @@ menu:
 models:
   flag: "shadersfy:faction_<id>"
   cost: "shadersfy:faction_tile_<id>"
-  choose: "shadersfy:faction_choose_<id>"
-  confirm: "shadersfy:faction_confirm_<id>"
+  choose: "shadersfy:faction_panel_choose_<id>"
+  confirm: "shadersfy:faction_panel_confirm_<id>"
 
 factions:
   bandits:

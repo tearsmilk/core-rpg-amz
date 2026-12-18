@@ -1,7 +1,7 @@
 {
   "textures": {
     "b": "shadersfy:item/faction/btn_confirm",
-    "c": "shadersfy:item/faction/card_engineers",
+    "c": "shadersfy:item/faction/card_mercenaries",
     "particle": "shadersfy:item/faction/btn_confirm"
   },
   "gui_light": "front",
@@ -79,7 +79,7 @@
         0
       ],
       "translation": [
-        -28,
+        56,
         -28,
         0
       ],

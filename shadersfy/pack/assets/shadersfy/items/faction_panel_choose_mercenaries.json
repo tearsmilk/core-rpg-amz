@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "shadersfy:item/faction/choose_bandits"
+    "model": "shadersfy:item/faction/panel_choose_mercenaries"
   },
   "oversized_in_gui": true
 }

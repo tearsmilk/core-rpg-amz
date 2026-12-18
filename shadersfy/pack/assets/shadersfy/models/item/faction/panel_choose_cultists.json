@@ -1,8 +1,8 @@
 {
   "textures": {
-    "b": "shadersfy:item/faction/btn_confirm",
-    "c": "shadersfy:item/faction/card_stalkers",
-    "particle": "shadersfy:item/faction/btn_confirm"
+    "b": "shadersfy:item/faction/btn_choose",
+    "c": "shadersfy:item/faction/card_cultists",
+    "particle": "shadersfy:item/faction/btn_choose"
   },
   "gui_light": "front",
   "elements": [
@@ -79,7 +79,7 @@
         0
       ],
       "translation": [
-        -28,
+        56,
         -28,
         0
       ],
