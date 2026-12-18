@@ -22,8 +22,6 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -43,19 +41,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class FactionsModule implements Module, TabExecutor, Listener {
 
     public record Faction(String id, String display, String prefix, int order, Material icon, int slot, List<String> description) {
-    }
-
-    private static final class Holder implements InventoryHolder {
-        final Map<Integer, String> slots = new HashMap<>();
-        String confirm;
-        int yes = -1;
-        int no = -1;
-        Inventory inv;
-
-        @Override
-        public @NotNull Inventory getInventory() {
-            return inv;
-        }
     }
 
     private final PrisonyfyPlugin plugin;
@@ -187,64 +172,65 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         return i;
     }
 
-    private Inventory base(Holder h, String title) {
-        Inventory inv = Bukkit.createInventory(h, 27, Fx.parse(title));
-        h.inv = inv;
-        Material fill = Material.matchMaterial(file.yaml().getString("menu.fill", "BLACK_STAINED_GLASS_PANE"));
-        if (fill != null && fill.isItem() && !fill.isAir()) {
-            ItemStack f = new ItemStack(fill);
-            ItemMeta m = f.getItemMeta();
-            m.displayName(Component.text(" "));
-            m.setHideTooltip(true);
-            f.setItemMeta(m);
-            for (int i = 0; i < 27; i++) {
-                inv.setItem(i, f);
-            }
-        }
-        return inv;
+    private record Session(List<String> ids, int pending, long at) {
+    }
+
+    private final Map<UUID, Session> sessions = new ConcurrentHashMap<>();
+
+    private ItemStack result(Faction f, boolean confirm) {
+        List<String> lore = new ArrayList<>(f.description());
+        lore.add("");
+        lore.add(raw("lore-members", "count", String.valueOf(count(f.id())), "online", String.valueOf(online(f.id()))));
+        lore.add("");
+        lore.add(raw(confirm ? "lore-confirm" : "lore-choose"));
+        return item(f.icon(), f.display(), lore, confirm);
+    }
+
+    private ItemStack cost(Faction f) {
+        return item(Material.PAPER, raw("cost-name", "faction", f.display()), List.of(raw("cost-lore")), false);
     }
 
     private void openChoose(Player p) {
-        Holder h = new Holder();
-        Inventory inv = base(h, file.yaml().getString("menu.title", "Выбор фракции"));
-        int auto = 11;
-        for (Faction f : factions.values()) {
-            int slot = f.slot() >= 0 && f.slot() < 27 ? f.slot() : auto;
-            auto += 2;
-            List<String> lore = new ArrayList<>(f.description());
-            lore.add("");
-            lore.add(raw("lore-members", "count", String.valueOf(count(f.id())), "online", String.valueOf(online(f.id()))));
-            lore.add("");
-            lore.add(raw("lore-choose"));
-            inv.setItem(slot, item(f.icon(), f.display(), lore, false));
-            h.slots.put(slot, f.id());
+        List<String> ids = new ArrayList<>();
+        List<org.bukkit.inventory.MerchantRecipe> recipes = new ArrayList<>();
+        List<Faction> list = new ArrayList<>(factions.values());
+        list.sort(java.util.Comparator.comparingInt(Faction::order));
+        for (Faction f : list) {
+            org.bukkit.inventory.MerchantRecipe r = new org.bukkit.inventory.MerchantRecipe(result(f, false), 0, Integer.MAX_VALUE, false, 0, 0f, 0, 0, true);
+            r.addIngredient(cost(f));
+            recipes.add(r);
+            ids.add(f.id());
         }
-        inv.setItem(22, item(Material.PAPER, raw("info-name"), List.of(raw("info-lore")), false));
-        show(p, inv);
-    }
-
-    private void openConfirm(Player p, Faction f) {
-        Holder h = new Holder();
-        h.confirm = f.id();
-        Inventory inv = base(h, Fx.fill(file.yaml().getString("menu.confirm-title", "<faction>"), "faction", f.display()));
-        h.yes = 11;
-        h.no = 15;
-        inv.setItem(13, item(f.icon(), f.display(), f.description(), true));
-        inv.setItem(h.yes, item(Material.LIME_CONCRETE, raw("confirm-yes", "faction", f.display()), List.of(raw("confirm-yes-lore")), false));
-        inv.setItem(h.no, item(Material.RED_CONCRETE, raw("confirm-no"), List.of(raw("confirm-no-lore")), false));
-        show(p, inv);
-    }
-
-    private void show(Player p, Inventory inv) {
+        org.bukkit.inventory.Merchant m = Bukkit.createMerchant();
+        m.setRecipes(recipes);
         switching.add(p.getUniqueId());
-        p.openInventory(inv);
+        sessions.put(p.getUniqueId(), new Session(ids, -1, 0));
+        Component title = Fx.parse(file.yaml().getString("menu.title", "Выбор фракции"));
+        org.bukkit.inventory.MenuType.MERCHANT.builder().merchant(m)
+                .title(file.yaml().getBoolean("menu.trade-gui", true) ? dev.tearsmilk.prisonyfy.traders.TradeGui.title(title) : title)
+                .checkReachable(false).build(p).open();
         switching.remove(p.getUniqueId());
         Fx.sound(p, file.yaml().getString("sounds.open"));
     }
 
+    private void showResult(Player p, org.bukkit.inventory.MerchantInventory mi, boolean confirm) {
+        Session s = sessions.get(p.getUniqueId());
+        if (s == null) {
+            return;
+        }
+        int idx = mi.getSelectedRecipeIndex();
+        if (idx < 0 || idx >= s.ids().size()) {
+            return;
+        }
+        Faction f = factions.get(s.ids().get(idx));
+        if (f != null) {
+            mi.setItem(2, result(f, confirm));
+        }
+    }
+
     private void choose(Player p, Faction f) {
-        if (members.containsKey(p.getUniqueId())) {
-            send(p, "already", "faction", of(p.getUniqueId()) == null ? "" : of(p.getUniqueId()).display());
+        if (of(p.getUniqueId()) != null) {
+            send(p, "already", "faction", of(p.getUniqueId()).display());
             p.closeInventory();
             return;
         }
@@ -262,18 +248,18 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     }
 
     private boolean required(Player p) {
-        return file.yaml().getBoolean("required", true) && !factions.isEmpty() && !members.containsKey(p.getUniqueId())
+        return file.yaml().getBoolean("required", true) && !factions.isEmpty() && of(p.getUniqueId()) == null
                 && !p.hasPermission("prisonyfy.faction.bypass");
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
-        if (members.containsKey(p.getUniqueId()) || factions.isEmpty()) {
+        if (of(p.getUniqueId()) != null || factions.isEmpty()) {
             return;
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (p.isOnline() && !members.containsKey(p.getUniqueId())) {
+            if (p.isOnline() && of(p.getUniqueId()) == null) {
                 send(p, "need");
                 openChoose(p);
             }
@@ -283,55 +269,78 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         switching.remove(e.getPlayer().getUniqueId());
+        sessions.remove(e.getPlayer().getUniqueId());
     }
 
     @EventHandler
     public void onClose(InventoryCloseEvent e) {
-        if (!(e.getInventory().getHolder() instanceof Holder) || !(e.getPlayer() instanceof Player p)) {
+        if (!(e.getPlayer() instanceof Player p) || !sessions.containsKey(p.getUniqueId())) {
             return;
         }
-        if (switching.contains(p.getUniqueId()) || !required(p)) {
+        if (switching.contains(p.getUniqueId())) {
+            return;
+        }
+        sessions.remove(p.getUniqueId());
+        if (!required(p)) {
             return;
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (p.isOnline() && required(p) && !(p.getOpenInventory().getTopInventory().getHolder() instanceof Holder)) {
+            if (p.isOnline() && required(p) && !sessions.containsKey(p.getUniqueId())) {
                 openChoose(p);
             }
         }, 10L);
     }
 
     @EventHandler
+    public void onSelect(org.bukkit.event.inventory.TradeSelectEvent e) {
+        if (!(e.getWhoClicked() instanceof Player p) || !sessions.containsKey(p.getUniqueId())) {
+            return;
+        }
+        Session s = sessions.get(p.getUniqueId());
+        sessions.put(p.getUniqueId(), new Session(s.ids(), -1, 0));
+        org.bukkit.inventory.MerchantInventory mi = e.getInventory();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (mi != null && sessions.containsKey(p.getUniqueId())) {
+                showResult(p, mi, false);
+                Fx.sound(p, file.yaml().getString("sounds.select"));
+            }
+        });
+    }
+
+    @EventHandler
     public void onClick(InventoryClickEvent e) {
-        if (!(e.getInventory().getHolder() instanceof Holder h)) {
+        if (!(e.getWhoClicked() instanceof Player p) || !sessions.containsKey(p.getUniqueId())
+                || !(e.getView().getTopInventory() instanceof org.bukkit.inventory.MerchantInventory mi)) {
             return;
         }
         e.setCancelled(true);
-        if (!(e.getWhoClicked() instanceof Player p) || e.getClickedInventory() != e.getInventory()) {
+        if (e.getRawSlot() != 2) {
             return;
         }
-        if (h.confirm != null) {
-            Faction f = factions.get(h.confirm);
-            if (e.getSlot() == h.yes && f != null) {
-                choose(p, f);
-            } else if (e.getSlot() == h.no) {
-                openChoose(p);
-            }
+        Session s = sessions.get(p.getUniqueId());
+        int idx = mi.getSelectedRecipeIndex();
+        if (idx < 0 || idx >= s.ids().size()) {
             return;
         }
-        String id = h.slots.get(e.getSlot());
-        Faction f = id == null ? null : factions.get(id);
-        if (f != null) {
-            if (members.containsKey(p.getUniqueId())) {
-                send(p, "already", "faction", of(p.getUniqueId()).display());
-                return;
-            }
-            openConfirm(p, f);
+        Faction f = factions.get(s.ids().get(idx));
+        if (f == null) {
+            return;
         }
+        long now = System.currentTimeMillis();
+        if (s.pending() != idx || now - s.at() > 6000) {
+            sessions.put(p.getUniqueId(), new Session(s.ids(), idx, now));
+            send(p, "confirm", "faction", f.display());
+            Fx.sound(p, file.yaml().getString("sounds.select"));
+            Bukkit.getScheduler().runTask(plugin, () -> showResult(p, mi, true));
+            return;
+        }
+        Bukkit.getScheduler().runTask(plugin, () -> choose(p, f));
     }
 
     @EventHandler
     public void onDrag(InventoryDragEvent e) {
-        if (e.getInventory().getHolder() instanceof Holder) {
+        if (e.getWhoClicked() instanceof Player p && sessions.containsKey(p.getUniqueId())
+                && e.getView().getTopInventory() instanceof org.bukkit.inventory.MerchantInventory) {
             e.setCancelled(true);
         }
     }
@@ -340,6 +349,27 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
         if (args.length >= 1 && args[0].equalsIgnoreCase("set")) {
             return set(sender, args);
+        }
+        if (args.length >= 1 && args[0].equalsIgnoreCase("resetall")) {
+            if (!sender.hasPermission("prisonyfy.faction.admin")) {
+                plugin.texts().send(sender, "no-permission");
+                return true;
+            }
+            if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
+                send(sender, "resetall-confirm");
+                return true;
+            }
+            int n = members.size();
+            members.clear();
+            plugin.db().updateAsync("DELETE FROM factions");
+            send(sender, "resetall-done", "count", String.valueOf(n));
+            for (Player online : Bukkit.getOnlinePlayers()) {
+                if (required(online)) {
+                    send(online, "need");
+                    openChoose(online);
+                }
+            }
+            return true;
         }
         if (!(sender instanceof Player p)) {
             plugin.texts().send(sender, "only-players");
@@ -381,7 +411,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
             members.remove(t.getUniqueId());
             plugin.db().updateAsync("DELETE FROM factions WHERE uuid = ?", t.getUniqueId().toString());
             send(sender, "admin-cleared", "player", name);
-            if (t instanceof Player online) {
+            if (t instanceof Player online && required(online)) {
                 openChoose(online);
             }
             return true;
@@ -395,7 +425,8 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         plugin.db().updateAsync("INSERT OR REPLACE INTO factions (uuid, faction, chosen_at) VALUES (?, ?, ?)",
                 t.getUniqueId().toString(), f.id(), System.currentTimeMillis());
         send(sender, "admin-set", "player", name, "faction", f.display());
-        if (t instanceof Player online && online.getOpenInventory().getTopInventory().getHolder() instanceof Holder) {
+        if (t instanceof Player online && sessions.containsKey(online.getUniqueId())) {
+            sessions.remove(online.getUniqueId());
             online.closeInventory();
         }
         return true;
@@ -407,7 +438,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
             return List.of();
         }
         if (args.length == 1) {
-            return Fx.filter(List.of("set"), args[0]);
+            return Fx.filter(List.of("set", "resetall"), args[0]);
         }
         if (args.length == 2) {
             return Fx.filter(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[1]);

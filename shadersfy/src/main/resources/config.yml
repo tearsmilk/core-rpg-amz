@@ -23,15 +23,24 @@ factions:
   enabled: true
   format: "<faction> <dark_gray>|</dark_gray> "
   styles:
-    red:
-      text: "Красные"
+    bandits:
+      text: "Бандиты"
       fx: "fire:red"
-    black:
-      text: "Черные"
+    mercenaries:
+      text: "Наёмники"
       fx: "metal:gray"
-    yellow:
-      text: "Желтые"
+    traders:
+      text: "Торговцы"
       fx: "gold"
+    engineers:
+      text: "Инженеры"
+      fx: "toxic"
+    stalkers:
+      text: "Сталкеры"
+      fx: "glitch:aqua"
+    cultists:
+      text: "Культисты"
+      fx: "ghost:purple"
 
 placeholders:
   time-zone: "Europe/Moscow"
