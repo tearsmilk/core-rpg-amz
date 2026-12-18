@@ -417,9 +417,34 @@ void fx_jeb() {
 }
 
 void fx_toxic() {
-    float f = ts_noise(tsPos * vec2(0.3, -0.3) + vec2(0.0, tsT * 3000.0));
-    ts_set(mix(vec3(0.3, 1.0, 0.2), vec3(0.75, 1.0, 0.1), f));
-    fx_wave(0.5);
+    fx_wave(0.35);
+    vec3 a = vec3(0.50, 1.00, 0.22);
+    vec3 b = vec3(0.85, 1.00, 0.45);
+    float flow = ts_noise(tsPos * vec2(0.35, 0.55) + vec2(0.0, -tsSec * 2.4));
+    vec3 c = mix(a, b, flow);
+    int row = ts_row();
+    if (row <= 1) {
+        c = mix(c, vec3(1.0), 0.4);
+    }
+    float shine = mod(tsPos.x * 0.7 + tsPos.y - tsSec * 30.0, 40.0);
+    if (shine < 1.5) {
+        c = mix(c, vec3(1.0), 0.5);
+    }
+    ts_set(c);
+    if (tsIsShadow) {
+        tsFill.rgb = vec3(0.03, 0.14, 0.02);
+        return;
+    }
+    float col = floor(tsUv.x * tsAtlas.x);
+    if (ts_hash(col + 0.37) > 0.45) {
+        float len = mod(tsSec * 1.4 + ts_hash(col * 1.7) * 5.0, 5.0);
+        for (int i = 1; i <= 5; i++) {
+            vec2 uv = tsUv - vec2(0.0, float(i) / tsAtlas.y);
+            if (float(i) <= len && ts_solid(uv) && !ts_solid(tsUv)) {
+                tsBack = vec4(mix(vec3(0.62, 1.0, 0.30), vec3(0.25, 0.70, 0.12), float(i) / 5.0), 0.95);
+            }
+        }
+    }
 }
 
 void fx_vampire() {

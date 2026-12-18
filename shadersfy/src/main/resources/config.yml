@@ -25,16 +25,16 @@ factions:
   styles:
     bandits:
       text: "Бандиты"
-      fx: "neon:red"
+      fx: "vampire"
     mercenaries:
       text: "Наёмники"
-      fx: "shimmer:gray"
+      fx: "extrude:gray"
     traders:
       text: "Торговцы"
       fx: "gold"
     engineers:
       text: "Инженеры"
-      fx: "matrix"
+      fx: "toxic"
     stalkers:
       text: "Сталкеры"
       fx: "glitch:aqua"
