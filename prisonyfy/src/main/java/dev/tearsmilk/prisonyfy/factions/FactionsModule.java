@@ -44,6 +44,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     }
 
     private final PrisonyfyPlugin plugin;
+    private org.bukkit.scheduler.BukkitTask checkTask;
     private final Map<String, Faction> factions = new LinkedHashMap<>();
     private final Map<UUID, String> members = new ConcurrentHashMap<>();
     private final Set<UUID> switching = ConcurrentHashMap.newKeySet();
@@ -83,6 +84,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.bind("faction", this);
+        checkTask = Bukkit.getScheduler().runTaskTimer(plugin, this::checkUnlocks, 100L, 100L);
     }
 
     @Override
@@ -94,6 +96,9 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     @Override
     public void disable() {
         HandlerList.unregisterAll(this);
+        if (checkTask != null) {
+            checkTask.cancel();
+        }
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (sessions.remove(p.getUniqueId()) != null) {
                 p.closeInventory();
@@ -399,20 +404,43 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         Fx.sound(p, file.yaml().getString("sounds.chosen"));
     }
 
+    private int minerLevel(Player p) {
+        dev.tearsmilk.prisonyfy.mines.MinesModule m = plugin.module(dev.tearsmilk.prisonyfy.mines.MinesModule.class);
+        return m == null ? Integer.MAX_VALUE : m.level(m.blocks(p.getUniqueId()));
+    }
+
+    private int minLevel() {
+        return Math.max(0, file.yaml().getInt("min-level", 5));
+    }
+
+    private boolean unlocked(Player p) {
+        return minerLevel(p) >= minLevel();
+    }
+
     private boolean required(Player p) {
         return file.yaml().getBoolean("required", true) && !factions.isEmpty() && of(p.getUniqueId()) == null
-                && !p.hasPermission("prisonyfy.faction.bypass");
+                && !p.hasPermission("prisonyfy.faction.bypass") && unlocked(p);
+    }
+
+    private void checkUnlocks() {
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!sessions.containsKey(p.getUniqueId()) && !switching.contains(p.getUniqueId()) && required(p)) {
+                send(p, "unlocked", "level", String.valueOf(minLevel()));
+                send(p, "need");
+                openChoose(p);
+            }
+        }
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
         unstash(p);
-        if (of(p.getUniqueId()) != null || factions.isEmpty()) {
+        if (of(p.getUniqueId()) != null || factions.isEmpty() || !unlocked(p)) {
             return;
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (p.isOnline() && of(p.getUniqueId()) == null) {
+            if (p.isOnline() && required(p) && !sessions.containsKey(p.getUniqueId())) {
                 send(p, "need");
                 openChoose(p);
             }
@@ -538,6 +566,10 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         Faction f = of(p.getUniqueId());
         if (f == null) {
+            if (!unlocked(p) && !p.hasPermission("prisonyfy.faction.admin")) {
+                send(p, "locked", "level", String.valueOf(minLevel()), "current", String.valueOf(minerLevel(p)));
+                return true;
+            }
             openChoose(p);
             return true;
         }

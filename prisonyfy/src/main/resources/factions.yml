@@ -1,4 +1,5 @@
 required: true
+min-level: 5
 open-delay-ticks: 40
 
 no-faction:
@@ -73,6 +74,8 @@ sounds:
   chosen: "ui.toast.challenge_complete 0.9 0.9"
 
 messages:
+  unlocked: "<prefix><#8FB8DE>Ты достиг <level> уровня шахтёра и можешь вступить во фракцию!</#8FB8DE>"
+  locked: "<prefix><gray>Фракцию можно выбрать с <white><level></white> уровня шахтёра, у тебя <white><current></white>.</gray>"
   need: "<prefix><gray>Выбери свою фракцию. <red>Сменить ее потом будет нельзя!</red></gray>"
   chosen: "<prefix><gray>Теперь ты в фракции</gray> <faction><gray>. Это навсегда.</gray>"
   broadcast: "<prefix><white><player></white> <gray>вступил во фракцию</gray> <faction>"
