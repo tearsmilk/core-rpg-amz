@@ -94,6 +94,12 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     @Override
     public void disable() {
         HandlerList.unregisterAll(this);
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (sessions.remove(p.getUniqueId()) != null) {
+                p.closeInventory();
+            }
+            unstash(p);
+        }
     }
 
     @Override
@@ -126,6 +132,10 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     public Faction of(UUID id) {
         String f = members.get(id);
         return f == null ? null : factions.get(f);
+    }
+
+    public boolean choosing(Player p) {
+        return sessions.containsKey(p.getUniqueId()) || p.getPersistentDataContainer().has(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY);
     }
 
     public int rank(Player p) {
@@ -215,7 +225,59 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         return modeled(item(Material.PAPER, raw("cost-name", "faction", f.display()), List.of(raw("cost-lore")), false), model(f, "cost"));
     }
 
+    private final org.bukkit.NamespacedKey stashKey = new org.bukkit.NamespacedKey("blockyfy", "faction_stash");
+
+    private void stash(Player p) {
+        if (!file.yaml().getBoolean("menu.hide-inventory", true)) {
+            return;
+        }
+        org.bukkit.persistence.PersistentDataContainer pdc = p.getPersistentDataContainer();
+        if (pdc.has(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY)) {
+            return;
+        }
+        ItemStack[] items = p.getInventory().getStorageContents();
+        boolean any = false;
+        ItemStack[] copy = new ItemStack[items.length];
+        for (int i = 0; i < items.length; i++) {
+            copy[i] = items[i] == null ? ItemStack.empty() : items[i].clone();
+            any |= items[i] != null && !items[i].getType().isAir();
+        }
+        if (!any) {
+            return;
+        }
+        pdc.set(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY, ItemStack.serializeItemsAsBytes(copy));
+        p.getInventory().setStorageContents(new ItemStack[items.length]);
+    }
+
+    private void unstash(Player p) {
+        org.bukkit.persistence.PersistentDataContainer pdc = p.getPersistentDataContainer();
+        byte[] data = pdc.get(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY);
+        if (data == null) {
+            return;
+        }
+        pdc.remove(stashKey);
+        ItemStack[] saved = ItemStack.deserializeItemsFromBytes(data);
+        ItemStack[] now = p.getInventory().getStorageContents();
+        java.util.List<ItemStack> extra = new ArrayList<>();
+        for (int i = 0; i < now.length; i++) {
+            if (now[i] != null && !now[i].getType().isAir()) {
+                extra.add(now[i]);
+            }
+        }
+        ItemStack[] put = new ItemStack[now.length];
+        for (int i = 0; i < put.length && i < saved.length; i++) {
+            put[i] = saved[i] == null || saved[i].isEmpty() ? null : saved[i];
+        }
+        p.getInventory().setStorageContents(put);
+        for (ItemStack e : extra) {
+            for (ItemStack rest : p.getInventory().addItem(e).values()) {
+                p.getWorld().dropItemNaturally(p.getLocation(), rest);
+            }
+        }
+    }
+
     private void openChoose(Player p) {
+        stash(p);
         List<String> ids = new ArrayList<>();
         List<org.bukkit.inventory.MerchantRecipe> recipes = new ArrayList<>();
         List<Faction> list = new ArrayList<>(factions.values());
@@ -294,6 +356,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
+        unstash(p);
         if (of(p.getUniqueId()) != null || factions.isEmpty()) {
             return;
         }
@@ -309,6 +372,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     public void onQuit(PlayerQuitEvent e) {
         switching.remove(e.getPlayer().getUniqueId());
         sessions.remove(e.getPlayer().getUniqueId());
+        unstash(e.getPlayer());
     }
 
     @EventHandler
@@ -320,6 +384,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
             return;
         }
         sessions.remove(p.getUniqueId());
+        unstash(p);
         if (!required(p)) {
             return;
         }

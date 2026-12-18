@@ -255,6 +255,10 @@ public final class BackpackModule implements Module, Listener, org.bukkit.comman
         if (!enabled() || !p.hasPermission("prisonyfy.backpack") || p.getGameMode() == GameMode.CREATIVE) {
             return;
         }
+        dev.tearsmilk.prisonyfy.factions.FactionsModule fm = plugin.module(dev.tearsmilk.prisonyfy.factions.FactionsModule.class);
+        if (fm != null && fm.choosing(p)) {
+            return;
+        }
         PlayerInventory inv = p.getInventory();
         int s = slot();
         for (int i = 0; i < inv.getSize(); i++) {

@@ -2,5 +2,6 @@
   "model": {
     "type": "minecraft:model",
     "model": "shadersfy:item/faction/choose_stalkers"
-  }
+  },
+  "oversized_in_gui": true
 }
