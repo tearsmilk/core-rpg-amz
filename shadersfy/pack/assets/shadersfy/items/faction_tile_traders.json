@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "shadersfy:item/faction/card_traders"
+    "model": "shadersfy:item/faction/tile_traders"
   }
 }

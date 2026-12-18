@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "shadersfy:item/faction/card_bandits"
+    "model": "shadersfy:item/faction/confirm"
   }
 }

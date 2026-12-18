@@ -1,19 +1,19 @@
 {
   "textures": {
-    "card": "shadersfy:item/faction/card_cultists",
-    "particle": "shadersfy:item/faction/card_cultists"
+    "t": "shadersfy:item/faction/choose",
+    "particle": "shadersfy:item/faction/choose"
   },
   "gui_light": "front",
   "elements": [
     {
       "from": [
-        -12.25,
-        -2.5,
+        -6.0,
+        3.0,
         8
       ],
       "to": [
-        28.25,
-        18.5,
+        22.0,
+        13.0,
         8.01
       ],
       "faces": {
@@ -24,7 +24,7 @@
             16,
             16
           ],
-          "texture": "#card"
+          "texture": "#t"
         },
         "north": {
           "uv": [
@@ -33,7 +33,7 @@
             16,
             16
           ],
-          "texture": "#card"
+          "texture": "#t"
         }
       }
     }
@@ -46,14 +46,14 @@
         0
       ],
       "translation": [
-        -39,
-        -76,
+        0,
+        0,
         0
       ],
       "scale": [
-        4,
-        4,
-        4
+        2,
+        2,
+        2
       ]
     }
   }

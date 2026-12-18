@@ -200,7 +200,8 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         lore.add(raw("lore-members", "count", String.valueOf(count(f.id())), "online", String.valueOf(online(f.id()))));
         lore.add("");
         lore.add(raw(confirm ? "lore-confirm" : "lore-choose"));
-        return modeled(item(f.icon(), f.display(), lore, confirm), model(f, "card"));
+        ItemStack i = modeled(item(confirm ? Material.RED_DYE : Material.LIME_DYE, raw(confirm ? "button-confirm" : "button-choose", "faction", f.display()), lore, false), model(f, confirm ? "confirm" : "choose"));
+        return i;
     }
 
     private ItemStack flag(Faction f) {
@@ -235,6 +236,12 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
                 .checkReachable(false).build(p).open();
         switching.remove(p.getUniqueId());
         Fx.sound(p, file.yaml().getString("sounds.open"));
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline() && sessions.containsKey(p.getUniqueId())
+                    && p.getOpenInventory().getTopInventory() instanceof org.bukkit.inventory.MerchantInventory mi) {
+                showResult(p, mi, false);
+            }
+        }, 2L);
     }
 
     private void showResult(Player p, org.bukkit.inventory.MerchantInventory mi, boolean confirm) {
@@ -242,13 +249,14 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         if (s == null) {
             return;
         }
-        int idx = mi.getSelectedRecipeIndex();
-        if (idx < 0 || idx >= s.ids().size()) {
+        int idx = Math.max(0, mi.getSelectedRecipeIndex());
+        if (idx >= s.ids().size()) {
             return;
         }
         Faction f = factions.get(s.ids().get(idx));
         if (f != null) {
             mi.setItem(2, result(f, confirm));
+            p.updateInventory();
         }
     }
 
@@ -339,10 +347,11 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         e.setCancelled(true);
         if (e.getRawSlot() != 2) {
+            Bukkit.getScheduler().runTask(plugin, () -> showResult(p, mi, sessions.containsKey(p.getUniqueId()) && sessions.get(p.getUniqueId()).pending() >= 0));
             return;
         }
         Session s = sessions.get(p.getUniqueId());
-        int idx = mi.getSelectedRecipeIndex();
+        int idx = Math.max(0, mi.getSelectedRecipeIndex());
         if (idx < 0 || idx >= s.ids().size()) {
             return;
         }

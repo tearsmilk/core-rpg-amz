@@ -11,8 +11,9 @@ menu:
 
 models:
   flag: "shadersfy:faction_<id>"
-  card: "shadersfy:faction_card_<id>"
-  cost: "shadersfy:hidden"
+  cost: "shadersfy:faction_tile_<id>"
+  choose: "shadersfy:faction_choose"
+  confirm: "shadersfy:faction_confirm"
 
 factions:
   bandits:
@@ -78,9 +79,11 @@ messages:
   already: "<prefix><gray>Ты уже в фракции</gray> <faction><gray>, сменить нельзя</gray>"
   lore-members: "<gray>Участников: <white><count></white>, онлайн: <white><online></white></gray>"
   lore-select: "<#8FB8DE>Выбери, чтобы посмотреть</#8FB8DE>"
+  button-choose: "<#7CE84A><bold>Выбрать</bold></#7CE84A> <dark_gray>|</dark_gray> <faction>"
+  button-confirm: "<red><bold>Подтвердить</bold></red> <dark_gray>|</dark_gray> <faction>"
   lore-choose: "<#8FB8DE>Нажми, чтобы вступить</#8FB8DE>"
   lore-confirm: "<red><bold>Нажми еще раз: вступить навсегда</bold></red>"
-  cost-name: "<gray>Вступить:</gray> <faction>"
+  cost-name: "<faction>"
   cost-lore: "<gray>Выбери фракцию справа</gray>"
   confirm: "<prefix><gray>Нажми на</gray> <faction> <gray>еще раз, чтобы вступить. <red>Сменить фракцию потом будет нельзя!</red></gray>"
   resetall-confirm: "<prefix><red>Сбросит фракции у всех игроков. Подтверди: <white>/faction resetall confirm</white></red>"

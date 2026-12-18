@@ -1,0 +1,60 @@
+{
+  "textures": {
+    "t": "shadersfy:item/faction/confirm",
+    "particle": "shadersfy:item/faction/confirm"
+  },
+  "gui_light": "front",
+  "elements": [
+    {
+      "from": [
+        -10.5,
+        3.0,
+        8
+      ],
+      "to": [
+        26.5,
+        13.0,
+        8.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ]
+    }
+  }
+}
