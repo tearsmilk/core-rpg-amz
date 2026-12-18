@@ -28,6 +28,15 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "shadersfy:font/trade/faction_title.png",
+      "ascent": -130,
+      "height": 18,
+      "chars": [
+        "\ue303"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\uf810": -1,

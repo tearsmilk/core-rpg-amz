@@ -230,9 +230,16 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         m.setRecipes(recipes);
         switching.add(p.getUniqueId());
         sessions.put(p.getUniqueId(), new Session(ids, -1, 0));
-        Component title = Fx.parse(file.yaml().getString("menu.title", "Выбор фракции"));
+        Component title = Fx.parse(file.yaml().getString("menu.title", ""));
+        if (file.yaml().getBoolean("menu.trade-gui", true)) {
+            title = dev.tearsmilk.prisonyfy.traders.TradeGui.title(title);
+            String g = file.yaml().getString("menu.overlay", "");
+            if (!g.isEmpty()) {
+                title = title.append(dev.tearsmilk.prisonyfy.traders.TradeGui.overlay(g.charAt(0), file.yaml().getInt("menu.overlay-width", 124)));
+            }
+        }
         org.bukkit.inventory.MenuType.MERCHANT.builder().merchant(m)
-                .title(file.yaml().getBoolean("menu.trade-gui", true) ? dev.tearsmilk.prisonyfy.traders.TradeGui.title(title) : title)
+                .title(title)
                 .checkReachable(false).build(p).open();
         switching.remove(p.getUniqueId());
         Fx.sound(p, file.yaml().getString("sounds.open"));

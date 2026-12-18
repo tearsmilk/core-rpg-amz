@@ -6,14 +6,16 @@ no-faction:
   display: "<gray>Без фракции</gray>"
 
 menu:
-  title: "<#C9CDD3>Классы фракций</#C9CDD3>"
+  title: ""
   trade-gui: true
+  overlay: "\ue303"
+  overlay-width: 124
 
 models:
   flag: "shadersfy:faction_<id>"
   cost: "shadersfy:faction_tile_<id>"
-  choose: "shadersfy:faction_choose"
-  confirm: "shadersfy:faction_confirm"
+  choose: "shadersfy:faction_choose_<id>"
+  confirm: "shadersfy:faction_confirm_<id>"
 
 factions:
   bandits:

@@ -88,4 +88,9 @@ public final class TradeGui {
                 + shift(XR - (XC + WC + 1)) + '' + shift(CENTER - tw / 2 - (XR + WR + 1));
         return Component.empty().append(glyphs(pre)).append(t).append(glyphs(shift(tw / 2 - tw)));
     }
+
+    public static Component overlay(char glyph, int width) {
+        int half = width / 2;
+        return glyphs(shift(-half) + glyph + shift(half - width - 1));
+    }
 }
