@@ -7,6 +7,10 @@ authors: [tearsmilk]
 description: Магазин за землю
 load: POSTWORLD
 commands:
+  biomize:
+    description: Биомизация и реактивы
+    aliases: [biome]
+    permission: prisonyfy.reagent.admin
   prisonyfy:
     description: Главная команда Prisonyfy
     aliases: [bf]
@@ -158,11 +162,15 @@ commands:
     description: Торговцы
     aliases: [traders]
 permissions:
+  prisonyfy.reagent.admin:
+    description: Топорик биомизации, /biomize и вёдра реактивов
+    default: op
   prisonyfy.admin:
     default: op
     children:
       prisonyfy.world: true
       prisonyfy.kit.admin: true
+      prisonyfy.reagent.admin: true
       prisonyfy.auth.admin: true
       prisonyfy.warp.manage: true
       prisonyfy.spawn.manage: true

@@ -90,6 +90,7 @@ public final class PrisonyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new dev.tearsmilk.prisonyfy.backpack.BackpackModule(this));
         add(new dev.tearsmilk.prisonyfy.cases.CasesModule(this));
         add(new dev.tearsmilk.prisonyfy.factions.FactionsModule(this));
+        add(new dev.tearsmilk.prisonyfy.reagent.ReagentModule(this));
         add(new dev.tearsmilk.prisonyfy.pass.BattlePassModule(this));
         add(new dev.tearsmilk.prisonyfy.pass.QuestsModule(this));
         add(new WarpsModule(this));
