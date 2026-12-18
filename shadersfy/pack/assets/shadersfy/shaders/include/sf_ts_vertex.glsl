@@ -36,10 +36,17 @@ void ts_vertex(vec4 color, vec2 uv, vec4 light, inout vec4 outColor) {
     }
     if (code.x == 61) {
         float h = -2.0 / ProjMat[1][1];
-        float y = (1.0 - gl_Position.y / gl_Position.w) * h * 0.5;
+        float w = 2.0 / ProjMat[0][0];
+        vec2 nd = gl_Position.xy / gl_Position.w;
+        float x = (nd.x + 1.0) * w * 0.5;
+        float y = (1.0 - nd.y) * h * 0.5;
         float k = floor((y - 3.0 + 9.5) / 19.0);
-        float shift = h - 33.0 - 19.0 * k;
-        gl_Position.y -= 2.0 * shift / h * gl_Position.w;
+        float rel = y - 3.0 - 19.0 * k;
+        float sc = 1.5;
+        float nx = w * 0.5 + (x - w * 0.5) * sc;
+        float ny = h - 64.5 + rel * sc;
+        gl_Position.x = (nx * 2.0 / w - 1.0) * gl_Position.w;
+        gl_Position.y = (1.0 - ny * 2.0 / h) * gl_Position.w;
     }
     tsCode = code;
     int corner = gl_VertexIndex % 4;
