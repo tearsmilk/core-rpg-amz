@@ -7,7 +7,7 @@ no-faction:
 
 menu:
   title: ""
-  trade-gui: true
+  trade-gui: false
   overlay: "\ue303"
   overlay-width: 124
 
