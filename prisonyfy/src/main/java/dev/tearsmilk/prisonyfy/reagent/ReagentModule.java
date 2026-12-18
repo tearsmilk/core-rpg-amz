@@ -395,6 +395,26 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
         markCell(w, to.getX(), to.getY(), to.getZ(), reagent);
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onLevel(org.bukkit.event.block.FluidLevelChangeEvent e) {
+        if (reagent == null || !file.yaml().getBoolean("spread.enabled", true) || e.getNewData().getMaterial() != Material.WATER) {
+            return;
+        }
+        Block b = e.getBlock();
+        World w = b.getWorld();
+        if (!worldAllowed(w) || isReagent(w.getBiome(b.getX(), b.getY(), b.getZ()))) {
+            return;
+        }
+        for (org.bukkit.block.BlockFace f : new org.bukkit.block.BlockFace[]{org.bukkit.block.BlockFace.NORTH, org.bukkit.block.BlockFace.SOUTH,
+                org.bukkit.block.BlockFace.EAST, org.bukkit.block.BlockFace.WEST, org.bukkit.block.BlockFace.UP, org.bukkit.block.BlockFace.DOWN}) {
+            Block n = b.getRelative(f);
+            if (n.getType() == Material.WATER && isReagent(w.getBiome(n.getX(), n.getY(), n.getZ()))) {
+                markCell(w, b.getX(), b.getY(), b.getZ(), reagent);
+                return;
+            }
+        }
+    }
+
     @EventHandler(priority = EventPriority.LOW)
     public void onAxe(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND || e.getClickedBlock() == null) {
