@@ -25,10 +25,10 @@ factions:
   styles:
     bandits:
       text: "Бандиты"
-      fx: "shake:red"
+      fx: "lava:red"
     mercenaries:
       text: "Наёмники"
-      fx: "echo:gray"
+      fx: "matrix:gray"
     traders:
       text: "Торговцы"
       fx: "gold"
