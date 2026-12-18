@@ -417,33 +417,26 @@ void fx_jeb() {
 }
 
 void fx_toxic() {
-    fx_wave(0.35);
-    vec3 a = vec3(0.50, 1.00, 0.22);
-    vec3 b = vec3(0.85, 1.00, 0.45);
-    float flow = ts_noise(tsPos * vec2(0.35, 0.55) + vec2(0.0, -tsSec * 2.4));
-    vec3 c = mix(a, b, flow);
-    int row = ts_row();
-    if (row <= 1) {
-        c = mix(c, vec3(1.0), 0.4);
-    }
-    float shine = mod(tsPos.x * 0.7 + tsPos.y - tsSec * 30.0, 40.0);
-    if (shine < 1.5) {
-        c = mix(c, vec3(1.0), 0.5);
-    }
-    ts_set(c);
+    ts_set(vec3(0.62, 1.00, 0.38));
     if (tsIsShadow) {
-        tsFill.rgb = vec3(0.03, 0.14, 0.02);
+        tsFill.rgb = vec3(0.04, 0.16, 0.03);
         return;
     }
-    float col = floor(tsUv.x * tsAtlas.x);
-    if (ts_hash(col + 0.37) > 0.45) {
-        float len = mod(tsSec * 1.4 + ts_hash(col * 1.7) * 5.0, 5.0);
-        for (int i = 1; i <= 5; i++) {
-            vec2 uv = tsUv - vec2(0.0, float(i) / tsAtlas.y);
-            if (float(i) <= len && ts_solid(uv) && !ts_solid(tsUv)) {
-                tsBack = vec4(mix(vec3(0.62, 1.0, 0.30), vec3(0.25, 0.70, 0.12), float(i) / 5.0), 0.95);
-            }
-        }
+    if (ts_solid(tsUv)) {
+        return;
+    }
+    vec2 p = floor(tsPos) + 0.5;
+    float cx = floor(p.x / 3.0);
+    float h = ts_hash(vec2(cx, 1.7));
+    if (h < 0.45) {
+        return;
+    }
+    float period = 9.0;
+    float yb = mod(-tsSec * (3.0 + h * 4.0) + h * 37.0, period);
+    vec2 c = vec2(cx * 3.0 + 1.5, floor(p.y / period) * period + yb);
+    float r = length(p - c);
+    if (r < 1.25) {
+        tsBack = vec4(vec3(0.72, 1.00, 0.52), r > 0.6 ? 0.9 : 0.35);
     }
 }
 
