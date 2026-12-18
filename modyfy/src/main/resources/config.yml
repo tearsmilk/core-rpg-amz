@@ -1,0 +1,15 @@
+modules:
+  voice:
+    enabled: false
+    mode: faction-groups
+
+messages:
+  prefix: "<gradient:#8FB8DE:#4E6A85><bold>Modyfy</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<prefix><red>Недостаточно прав.</red>"
+  usage: "<prefix><gray>/modyfy status</gray> <dark_gray>|</dark_gray> <gray>/modyfy reload</gray>"
+  reloaded: "<prefix><gray>Конфиг перезагружен</gray>"
+  status-header: "<prefix><gray>Модули:</gray>"
+  status-line: " <dark_gray>▪</dark_gray> <white><module></white> <dark_gray>|</dark_gray> <state>"
+  state-on: "<#8FB8DE>включен</#8FB8DE>"
+  state-off: "<gray>выключен</gray>"
+  state-missing: "<red>нет зависимости</red>"
