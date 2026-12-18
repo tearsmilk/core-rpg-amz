@@ -30,7 +30,7 @@
     {
       "type": "bitmap",
       "file": "shadersfy:font/trade/faction_title.png",
-      "ascent": -130,
+      "ascent": 1,
       "height": 18,
       "chars": [
         "\ue303"

@@ -17,7 +17,6 @@ tab:
   footer:
     - ""
     - "<#C9CDD3>TPS: <white>%tps%</white>     Время: <white>%time%</white></#C9CDD3>"
-    - "<#C9CDD3>Группа:</#C9CDD3> %group_display%     <#C9CDD3>Сапфиры:</#C9CDD3> <#4FA8FF>%sapphires% ✦</#4FA8FF>"
     - ""
     - "<#8E949C>Меню: <#8FB8DE>/menu</#8FB8DE>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#8E949C>"
     - ""
