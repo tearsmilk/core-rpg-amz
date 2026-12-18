@@ -256,17 +256,38 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
             return;
         }
         ItemStack[] items = p.getInventory().getStorageContents();
+        if (items.length > 0 && isPanel(items[0])) {
+            return;
+        }
         boolean any = false;
         ItemStack[] copy = new ItemStack[items.length];
         for (int i = 0; i < items.length; i++) {
             copy[i] = items[i] == null ? ItemStack.empty() : items[i].clone();
             any |= items[i] != null && !items[i].getType().isAir();
         }
-        if (!any) {
-            return;
+        if (any) {
+            pdc.set(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY, ItemStack.serializeItemsAsBytes(copy));
         }
-        pdc.set(stashKey, org.bukkit.persistence.PersistentDataType.BYTE_ARRAY, ItemStack.serializeItemsAsBytes(copy));
-        p.getInventory().setStorageContents(new ItemStack[items.length]);
+        ItemStack[] fill = new ItemStack[items.length];
+        for (int i = 0; i < fill.length; i++) {
+            fill[i] = filler();
+        }
+        p.getInventory().setStorageContents(fill);
+    }
+
+    private ItemStack filler() {
+        ItemStack i = new ItemStack(Material.PAPER);
+        ItemMeta m = i.getItemMeta();
+        String model = file.yaml().getString("models.filler", "shadersfy:hidden");
+        org.bukkit.NamespacedKey k = org.bukkit.NamespacedKey.fromString(model);
+        if (k != null) {
+            m.setItemModel(k);
+        }
+        m.setHideTooltip(true);
+        m.setMaxStackSize(1);
+        m.getPersistentDataContainer().set(panelKey, org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
+        i.setItemMeta(m);
+        return i;
     }
 
     private void unstash(Player p) {
@@ -345,7 +366,6 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         Faction f = factions.get(s.ids().get(idx));
         if (f != null) {
-            purge(p);
             mi.setItem(0, result(f, confirm));
             p.updateInventory();
         }
