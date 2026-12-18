@@ -6,8 +6,13 @@ no-faction:
   display: "<gray>Без фракции</gray>"
 
 menu:
-  title: "<dark_gray>Выбери фракцию</dark_gray>"
+  title: "<#C9CDD3>Классы фракций</#C9CDD3>"
   trade-gui: true
+
+models:
+  flag: "shadersfy:faction_<id>"
+  card: "shadersfy:faction_card_<id>"
+  cost: "shadersfy:hidden"
 
 factions:
   bandits:
@@ -72,6 +77,7 @@ messages:
   subtitle: "<gray>Твоя фракция навсегда</gray>"
   already: "<prefix><gray>Ты уже в фракции</gray> <faction><gray>, сменить нельзя</gray>"
   lore-members: "<gray>Участников: <white><count></white>, онлайн: <white><online></white></gray>"
+  lore-select: "<#8FB8DE>Выбери, чтобы посмотреть</#8FB8DE>"
   lore-choose: "<#8FB8DE>Нажми, чтобы вступить</#8FB8DE>"
   lore-confirm: "<red><bold>Нажми еще раз: вступить навсегда</bold></red>"
   cost-name: "<gray>Вступить:</gray> <faction>"

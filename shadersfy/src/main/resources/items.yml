@@ -3,6 +3,42 @@ menu:
   given: "<gray>Выдано: <white><item></white></gray>"
 
 items:
+  faction_bandits:
+    material: PAPER
+    model: "shadersfy:faction_bandits"
+    name: "<#E5484D>Флаг фракции: Бандиты</#E5484D>"
+    lore:
+      - "<gray>Флаг фракции</gray> <#E5484D>Бандиты</#E5484D>"
+  faction_mercenaries:
+    material: PAPER
+    model: "shadersfy:faction_mercenaries"
+    name: "<#9AA3AF>Флаг фракции: Наёмники</#9AA3AF>"
+    lore:
+      - "<gray>Флаг фракции</gray> <#9AA3AF>Наёмники</#9AA3AF>"
+  faction_traders:
+    material: PAPER
+    model: "shadersfy:faction_traders"
+    name: "<#FFD447>Флаг фракции: Торговцы</#FFD447>"
+    lore:
+      - "<gray>Флаг фракции</gray> <#FFD447>Торговцы</#FFD447>"
+  faction_engineers:
+    material: PAPER
+    model: "shadersfy:faction_engineers"
+    name: "<#7CE84A>Флаг фракции: Инженеры</#7CE84A>"
+    lore:
+      - "<gray>Флаг фракции</gray> <#7CE84A>Инженеры</#7CE84A>"
+  faction_stalkers:
+    material: PAPER
+    model: "shadersfy:faction_stalkers"
+    name: "<#3FE0D0>Флаг фракции: Сталкеры</#3FE0D0>"
+    lore:
+      - "<gray>Флаг фракции</gray> <#3FE0D0>Сталкеры</#3FE0D0>"
+  faction_cultists:
+    material: PAPER
+    model: "shadersfy:faction_cultists"
+    name: "<#B07CFF>Флаг фракции: Культисты</#B07CFF>"
+    lore:
+      - "<gray>Флаг фракции</gray> <#B07CFF>Культисты</#B07CFF>"
   cinnabar_pickaxe:
     material: IRON_PICKAXE
     model: "shadersfy:cinnabar_pickaxe"

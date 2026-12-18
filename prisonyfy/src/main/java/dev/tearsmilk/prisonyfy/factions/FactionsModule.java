@@ -177,17 +177,41 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
 
     private final Map<UUID, Session> sessions = new ConcurrentHashMap<>();
 
+    private ItemStack modeled(ItemStack i, String model) {
+        if (model == null || model.isEmpty()) {
+            return i;
+        }
+        org.bukkit.NamespacedKey k = org.bukkit.NamespacedKey.fromString(model);
+        if (k != null) {
+            ItemMeta m = i.getItemMeta();
+            m.setItemModel(k);
+            i.setItemMeta(m);
+        }
+        return i;
+    }
+
+    private String model(Faction f, String kind) {
+        return Fx.fill(file.yaml().getString("models." + kind, ""), "id", f.id());
+    }
+
     private ItemStack result(Faction f, boolean confirm) {
         List<String> lore = new ArrayList<>(f.description());
         lore.add("");
         lore.add(raw("lore-members", "count", String.valueOf(count(f.id())), "online", String.valueOf(online(f.id()))));
         lore.add("");
         lore.add(raw(confirm ? "lore-confirm" : "lore-choose"));
-        return item(f.icon(), f.display(), lore, confirm);
+        return modeled(item(f.icon(), f.display(), lore, confirm), model(f, "card"));
+    }
+
+    private ItemStack flag(Faction f) {
+        List<String> lore = new ArrayList<>(f.description());
+        lore.add("");
+        lore.add(raw("lore-select"));
+        return modeled(item(f.icon(), f.display(), lore, false), model(f, "flag"));
     }
 
     private ItemStack cost(Faction f) {
-        return item(Material.PAPER, raw("cost-name", "faction", f.display()), List.of(raw("cost-lore")), false);
+        return modeled(item(Material.PAPER, raw("cost-name", "faction", f.display()), List.of(raw("cost-lore")), false), model(f, "cost"));
     }
 
     private void openChoose(Player p) {
@@ -196,7 +220,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         List<Faction> list = new ArrayList<>(factions.values());
         list.sort(java.util.Comparator.comparingInt(Faction::order));
         for (Faction f : list) {
-            org.bukkit.inventory.MerchantRecipe r = new org.bukkit.inventory.MerchantRecipe(result(f, false), 0, Integer.MAX_VALUE, false, 0, 0f, 0, 0, true);
+            org.bukkit.inventory.MerchantRecipe r = new org.bukkit.inventory.MerchantRecipe(flag(f), 0, Integer.MAX_VALUE, false, 0, 0f, 0, 0, true);
             r.addIngredient(cost(f));
             recipes.add(r);
             ids.add(f.id());
