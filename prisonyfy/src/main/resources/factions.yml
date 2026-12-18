@@ -1,0 +1,66 @@
+required: true
+open-delay-ticks: 40
+
+no-faction:
+  prefix: ""
+  display: "<gray>Без фракции</gray>"
+
+menu:
+  title: "<dark_gray>Выбери фракцию</dark_gray>"
+  confirm-title: "<dark_gray>Вступить:</dark_gray> <faction>"
+  fill: BLACK_STAINED_GLASS_PANE
+
+factions:
+  red:
+    display: "<#E5484D><bold>Красные</bold></#E5484D>"
+    prefix: "<#E5484D>Красные</#E5484D> <dark_gray>|</dark_gray> "
+    order: 1
+    icon: RED_BANNER
+    slot: 11
+    description:
+      - "<gray>Те, кто держит зону силой.</gray>"
+      - "<gray>Не прощают долгов и обид.</gray>"
+  black:
+    display: "<#9AA3AF><bold>Черные</bold></#9AA3AF>"
+    prefix: "<#9AA3AF>Черные</#9AA3AF> <dark_gray>|</dark_gray> "
+    order: 2
+    icon: BLACK_BANNER
+    slot: 13
+    description:
+      - "<gray>Живут по своим понятиям.</gray>"
+      - "<gray>Решают тихо и без свидетелей.</gray>"
+  yellow:
+    display: "<#FFD447><bold>Желтые</bold></#FFD447>"
+    prefix: "<#FFD447>Желтые</#FFD447> <dark_gray>|</dark_gray> "
+    order: 3
+    icon: YELLOW_BANNER
+    slot: 15
+    description:
+      - "<gray>Торгуют, договариваются</gray>"
+      - "<gray>и всегда в плюсе.</gray>"
+
+sounds:
+  open: "block.iron_door.open 0.6 0.9"
+  chosen: "ui.toast.challenge_complete 0.9 0.9"
+
+messages:
+  need: "<prefix><gray>Выбери свою фракцию. <red>Сменить ее потом будет нельзя!</red></gray>"
+  chosen: "<prefix><gray>Теперь ты в фракции</gray> <faction><gray>. Это навсегда.</gray>"
+  broadcast: "<prefix><white><player></white> <gray>вступил во фракцию</gray> <faction>"
+  title: "<faction>"
+  subtitle: "<gray>Твоя фракция навсегда</gray>"
+  already: "<prefix><gray>Ты уже в фракции</gray> <faction><gray>, сменить нельзя</gray>"
+  lore-members: "<gray>Участников: <white><count></white>, онлайн: <white><online></white></gray>"
+  lore-choose: "<#7CFC00>Нажми, чтобы выбрать</#7CFC00>"
+  info-name: "<#FF7A00><bold>Выбор фракции</bold></#FF7A00>"
+  info-lore: "<gray>Фракция станет твоим префиксом</gray>\n<gray>в чате, табе и над головой.</gray>\n\n<red>Выбор делается один раз и навсегда.</red>"
+  confirm-yes: "<#7CFC00><bold>Вступить</bold></#7CFC00> <dark_gray>|</dark_gray> <faction>"
+  confirm-yes-lore: "<red>Сменить фракцию потом будет нельзя!</red>"
+  confirm-no: "<red><bold>Назад</bold></red>"
+  confirm-no-lore: "<gray>Вернуться к выбору</gray>"
+  info: "<prefix><gray>Твоя фракция:</gray> <faction>\n<list>"
+  info-line: " <dark_gray>▪</dark_gray> <faction> <gray>участников: <white><count></white>, онлайн: <white><online></white></gray>"
+  unknown: "<prefix><red>Нет фракции <faction></red>"
+  admin-help: "<prefix><gray>/faction set <ник> <red|black|yellow|none></gray>"
+  admin-set: "<prefix><gray>Игрок <white><player></white> теперь в</gray> <faction>"
+  admin-cleared: "<prefix><gray>Фракция игрока <white><player></white> сброшена</gray>"

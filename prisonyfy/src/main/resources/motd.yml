@@ -1,0 +1,27 @@
+enabled: true
+
+icon: server-icon.png
+
+max-players: 0
+
+motds:
+  - line1: "<gradient:#FFB347:#FF7A00><bold>PRISONYFY</bold></gradient> <dark_gray><bold>|</bold></dark_gray> <gradient:#C9CDD3:#8E949C><bold>Призон Classic</bold></gradient>"
+    line2: "<gray>Выбери фракцию:</gray> <#E5484D><bold>Красные</bold></#E5484D><dark_gray>,</dark_gray> <#9AA3AF><bold>Черные</bold></#9AA3AF> <gray>или</gray> <#FFD447><bold>Желтые</bold></#FFD447>"
+  - line1: "<gradient:#FFB347:#FF7A00><bold>PRISONYFY</bold></gradient> <dark_gray><bold>|</bold></dark_gray> <gradient:#C9CDD3:#8E949C><bold>Призон Classic</bold></gradient>"
+    line2: "<gray>Копай в шахтах, качай уровень и выбирайся на</gray> <#FF7A00><bold>волю</bold></#FF7A00>"
+  - line1: "<gradient:#FFB347:#FF7A00><bold>PRISONYFY</bold></gradient> <dark_gray><bold>|</bold></dark_gray> <gradient:#C9CDD3:#8E949C><bold>Призон Classic</bold></gradient>"
+    line2: "<gray>Сейчас сидят</gray> <#FF7A00><bold><online></bold></#FF7A00> <gray>- залетай!</gray>"
+
+hover:
+  - "<#FF7A00><bold>PRISONYFY</bold></#FF7A00> <dark_gray>|</dark_gray> <gray>Призон Classic</gray>"
+  - ""
+  - "<dark_gray>•</dark_gray> <gray>Три фракции:</gray> <#E5484D>Красные</#E5484D><dark_gray>,</dark_gray> <#9AA3AF>Черные</#9AA3AF><dark_gray>,</dark_gray> <#FFD447>Желтые</#FFD447>"
+  - "<dark_gray>•</dark_gray> <gray>Копай блоки в</gray> <white>7 шахтах</white>"
+  - "<dark_gray>•</dark_gray> <gray>Боевой пропуск и</gray> <white>ежедневные квесты</white>"
+  - "<dark_gray>•</dark_gray> <gray>Сражайся на</gray> <red>арене</red>"
+  - ""
+  - "<gray>Онлайн:</gray> <#FF7A00><online></#FF7A00><dark_gray>/</dark_gray><white><max></white>"
+
+version:
+  enabled: false
+  text: "<gradient:#FFB347:#FF7A00>Prisonyfy</gradient>"

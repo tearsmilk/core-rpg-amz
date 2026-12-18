@@ -1,0 +1,263 @@
+season:
+  id: "s1"
+  name: "<gradient:#7CFC00:#2E8B57><bold>Сезон 1</bold></gradient>"
+  ends: "31.01.2027"
+  levels: 30
+  xp-per-level: 100
+
+premium:
+  permission: "prisonyfy.battlepass.premium"
+  price-sapphires: 299
+
+xp-actionbar: true
+
+xp-sources:
+  mine-blocks:
+    per: 100
+    xp: 5
+
+auto-currency:
+  0: sun
+  3: sand
+  7: heart
+  10: carrot
+  17: ore
+  20: hard
+
+menu:
+  title: "<dark_gray>Боевой пропуск</dark_gray> <gray>(<page>/<pages>)</gray>"
+  fill: BLACK_STAINED_GLASS_PANE
+  bar-length: 20
+  bar-on: "<#7CFC00>|</#7CFC00>"
+  bar-off: "<#3A3F47>|</#3A3F47>"
+
+rewards:
+  1:
+    free:
+      - {type: coins, currency: auto, amount: 8}
+    premium:
+      - {type: coins, currency: auto, amount: 16}
+  2:
+    free:
+      - {type: coins, currency: auto, amount: 8}
+    premium:
+      - {type: coins, currency: auto, amount: 16}
+  3:
+    free:
+      - {type: coins, currency: auto, amount: 8}
+    premium:
+      - {type: coins, currency: auto, amount: 16}
+      - {type: sapphires, amount: 15}
+  4:
+    free:
+      - {type: coins, currency: auto, amount: 8}
+    premium:
+      - {type: coins, currency: auto, amount: 16}
+  5:
+    free:
+      - {type: coins, currency: auto, amount: 12}
+    premium:
+      - {type: coins, currency: auto, amount: 24}
+      - {type: case, case: donate, amount: 1}
+  6:
+    free:
+      - {type: coins, currency: auto, amount: 12}
+    premium:
+      - {type: coins, currency: auto, amount: 24}
+      - {type: sapphires, amount: 15}
+  7:
+    free:
+      - {type: coins, currency: auto, amount: 12}
+    premium:
+      - {type: coins, currency: auto, amount: 24}
+  8:
+    free:
+      - {type: coins, currency: auto, amount: 12}
+    premium:
+      - {type: coins, currency: auto, amount: 24}
+  9:
+    free:
+      - {type: coins, currency: auto, amount: 12}
+    premium:
+      - {type: coins, currency: auto, amount: 24}
+      - {type: sapphires, amount: 15}
+  10:
+    free:
+      - {type: coins, currency: auto, amount: 16}
+      - {type: sapphires, amount: 10}
+    premium:
+      - {type: coins, currency: auto, amount: 32}
+      - {type: case, case: donate, amount: 1}
+  11:
+    free:
+      - {type: coins, currency: auto, amount: 16}
+    premium:
+      - {type: coins, currency: auto, amount: 32}
+  12:
+    free:
+      - {type: coins, currency: auto, amount: 16}
+    premium:
+      - {type: coins, currency: auto, amount: 32}
+      - {type: sapphires, amount: 15}
+  13:
+    free:
+      - {type: coins, currency: auto, amount: 16}
+    premium:
+      - {type: coins, currency: auto, amount: 32}
+  14:
+    free:
+      - {type: coins, currency: auto, amount: 16}
+    premium:
+      - {type: coins, currency: auto, amount: 32}
+  15:
+    free:
+      - {type: coins, currency: auto, amount: 20}
+    premium:
+      - {type: coins, currency: auto, amount: 40}
+      - {type: case, case: donate, amount: 1}
+  16:
+    free:
+      - {type: coins, currency: auto, amount: 20}
+    premium:
+      - {type: coins, currency: auto, amount: 40}
+  17:
+    free:
+      - {type: coins, currency: auto, amount: 20}
+    premium:
+      - {type: coins, currency: auto, amount: 40}
+  18:
+    free:
+      - {type: coins, currency: auto, amount: 20}
+    premium:
+      - {type: coins, currency: auto, amount: 40}
+      - {type: sapphires, amount: 15}
+  19:
+    free:
+      - {type: coins, currency: auto, amount: 20}
+    premium:
+      - {type: coins, currency: auto, amount: 40}
+  20:
+    free:
+      - {type: coins, currency: auto, amount: 24}
+      - {type: sapphires, amount: 10}
+    premium:
+      - {type: coins, currency: auto, amount: 48}
+      - {type: case, case: donate, amount: 1}
+  21:
+    free:
+      - {type: coins, currency: auto, amount: 24}
+    premium:
+      - {type: coins, currency: auto, amount: 48}
+      - {type: sapphires, amount: 15}
+  22:
+    free:
+      - {type: coins, currency: auto, amount: 24}
+    premium:
+      - {type: coins, currency: auto, amount: 48}
+  23:
+    free:
+      - {type: coins, currency: auto, amount: 24}
+    premium:
+      - {type: coins, currency: auto, amount: 48}
+  24:
+    free:
+      - {type: coins, currency: auto, amount: 24}
+    premium:
+      - {type: coins, currency: auto, amount: 48}
+      - {type: sapphires, amount: 15}
+  25:
+    free:
+      - {type: coins, currency: auto, amount: 28}
+    premium:
+      - {type: coins, currency: auto, amount: 56}
+      - {type: case, case: donate, amount: 1}
+  26:
+    free:
+      - {type: coins, currency: auto, amount: 28}
+    premium:
+      - {type: coins, currency: auto, amount: 56}
+  27:
+    free:
+      - {type: coins, currency: auto, amount: 28}
+    premium:
+      - {type: coins, currency: auto, amount: 56}
+      - {type: sapphires, amount: 15}
+  28:
+    free:
+      - {type: coins, currency: auto, amount: 28}
+    premium:
+      - {type: coins, currency: auto, amount: 56}
+  29:
+    free:
+      - {type: coins, currency: auto, amount: 28}
+    premium:
+      - {type: coins, currency: auto, amount: 56}
+  30:
+    free:
+      - {type: coins, currency: auto, amount: 32}
+      - {type: sapphires, amount: 10}
+    premium:
+      - {type: coins, currency: auto, amount: 64}
+      - {type: case, case: donate, amount: 1}
+      - {type: sapphires, amount: 100}
+
+sounds:
+  open: "block.ender_chest.open 0.6 1.3"
+  claim: "entity.player.levelup 0.6 1.6"
+  level-up: "ui.toast.challenge_complete 0.8 1.2"
+  premium: "ui.toast.challenge_complete 1.0 0.8"
+  fail: "entity.villager.no 0.8 1.0"
+  click: "ui.button.click 0.6 1.0"
+
+messages:
+  xp-gained: "<#7CFC00>+<xp> опыта пропуска</#7CFC00> <dark_gray>|</dark_gray> <gray>Уровень <white><level></white> <dark_gray>(</dark_gray><white><have></white>/<white><need></white><dark_gray>)</dark_gray></gray>"
+  level-up: "<prefix><gray>Новый уровень боевого пропуска:</gray> <#7CFC00><bold><level></bold></#7CFC00><gray>! Забери награду: <click:run_command:'/bp'><#7CFC00><u>/bp</u></#7CFC00></click></gray>"
+  level-title: "<#7CFC00><bold>Уровень <level></bold></#7CFC00>"
+  level-subtitle: "<gray>Боевой пропуск</gray>"
+  premium-yes: "<gradient:#FFD447:#FF8C00>Премиум</gradient>"
+  premium-no: "<gray>Бесплатный</gray>"
+  info-name: "<season> <gray>Боевой пропуск</gray>"
+  info-lore: "<gray>Уровень: <white><level></white>/<white><max></white></gray>\n<bar> <gray><have>/<need></gray>\n<gray>Пропуск: <premium></gray>\n<gray>Сезон до: <white><ends></white></gray>\n\n<dark_gray>Опыт: ежедневные квесты /quest</dark_gray>\n<dark_gray>и копание в шахтах</dark_gray>"
+  row-free: "<#7CFC00><bold>Бесплатные награды</bold></#7CFC00>"
+  row-free-lore: "<gray>Доступны всем</gray>"
+  row-premium: "<gradient:#FFD447:#FF8C00><bold>Премиум награды</bold></gradient>"
+  row-premium-lore-on: "<#7CFC00>Премиум активен</#7CFC00>"
+  row-premium-lore-off: "<gray>Нужен премиум пропуск</gray>"
+  reward-name-free: "<#7CFC00>Уровень <level></#7CFC00> <dark_gray>|</dark_gray> <gray>Бесплатно</gray>"
+  reward-name-premium: "<gradient:#FFD447:#FF8C00>Уровень <level></gradient> <dark_gray>|</dark_gray> <gray>Премиум</gray>"
+  reward-line: " <dark_gray>▪</dark_gray> <reward>"
+  state-claimed: "<dark_gray>Получено</dark_gray>"
+  state-ready: "<#7CFC00>Нажми, чтобы забрать</#7CFC00>"
+  state-premium: "<#FF8C00>Нужен премиум пропуск</#FF8C00>"
+  state-locked: "<red>Нужен уровень <level></red>"
+  level-name: "<white>Уровень <level></white>"
+  level-reached: "<#7CFC00>Достигнут</#7CFC00>"
+  level-next: "<bar> <gray><have>/<need></gray>"
+  level-locked: "<gray>Осталось опыта: <white><xp></white></gray>"
+  prev: "<gray>Назад</gray>"
+  next: "<gray>Вперед</gray>"
+  page: "<dark_gray>Страница <page>/<pages></dark_gray>"
+  claim-all: "<#7CFC00><bold>Забрать все</bold></#7CFC00>"
+  claim-all-lore: "<gray>Доступно наград: <white><count></white></gray>"
+  quests: "<#FFD447><bold>Ежедневные квесты</bold></#FFD447>"
+  quests-lore: "<gray>Главный источник опыта пропуска</gray>"
+  buy: "<gradient:#FFD447:#FF8C00><bold>Купить премиум</bold></gradient>"
+  buy-lore: "<gray>Цена: <#4FA8FF><price> сапфиров ✦</#4FA8FF></gray>\n<gray>Открывает премиум награды</gray>\n<gray>всех уровней сезона</gray>"
+  buy-confirm: "<prefix><gray>Премиум пропуск за <#4FA8FF><price> сапфиров ✦</#4FA8FF>. Нажми еще раз, чтобы подтвердить</gray>"
+  no-sapphires: "<prefix><red>Не хватает сапфиров, нужно <price> ✦</red>"
+  bought: "<prefix><gradient:#FFD447:#FF8C00>Премиум боевой пропуск активирован!</gradient>"
+  bought-broadcast: "<prefix><#FFD447><player></#FFD447> <gray>купил</gray> <gradient:#FFD447:#FF8C00>премиум боевой пропуск</gradient><gray>!</gray>"
+  bought-title: "<gradient:#FFD447:#FF8C00><bold>Премиум</bold></gradient>"
+  bought-subtitle: "<gray>Боевой пропуск</gray>"
+  already-premium: "<prefix><gray>У тебя уже премиум пропуск</gray>"
+  buy-disabled: "<prefix><gray>Премиум пропуск можно получить за донат</gray>"
+  claimed: "<prefix><gray>Награда уровня <white><level></white> (<track><gray>) получена:</gray>"
+  track-free: "<#7CFC00>бесплатно</#7CFC00>"
+  track-premium: "<#FF8C00>премиум</#FF8C00>"
+  locked: "<prefix><red>Нужен уровень пропуска <level></red>"
+  need-premium: "<prefix><red>Эта награда только для премиум пропуска</red>"
+  nothing: "<prefix><gray>Нечего забирать</gray>"
+  admin-help: "<prefix><gray>/bp xp <ник> <кол-во></gray> <dark_gray>|</dark_gray> <gray>/bp premium <ник> [on|off]</gray> <dark_gray>|</dark_gray> <gray>/bp reset <ник></gray>"
+  admin-xp: "<prefix><gray>Игроку <white><player></white> выдано <white><xp></white> опыта, уровень <white><level></white></gray>"
+  admin-premium: "<prefix><gray>Пропуск игрока <white><player></white>: <state></gray>"
+  admin-reset: "<prefix><gray>Пропуск игрока <white><player></white> сброшен</gray>"

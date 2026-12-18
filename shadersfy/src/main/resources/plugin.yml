@@ -4,8 +4,8 @@ main: dev.tearsmilk.shadersfy.ShadersfyPlugin
 api-version: '26.3'
 author: tearsmilk
 authors: [tearsmilk]
-description: Ресурспак с GitHub, стиль HUD и эффекты текста для Blockyfy
-softdepend: [Blockyfy]
+description: Ресурспак с GitHub, стиль HUD и эффекты текста для Prisonyfy
+softdepend: [Prisonyfy]
 commands:
   shadersfy:
     description: Управление ресурспаком Shadersfy

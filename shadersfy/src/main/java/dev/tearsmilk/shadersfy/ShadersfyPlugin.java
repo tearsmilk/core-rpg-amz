@@ -77,7 +77,7 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 cs.setTabCompleter((sender, c, l, a) -> List.of());
             }
         }
-        hookBlockyfy();
+        hookPrisonyfy();
         startHost();
         schedule();
         update(null);
@@ -309,14 +309,14 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         }
     }
 
-    private void hookBlockyfy() {
-        Plugin bp = Bukkit.getPluginManager().getPlugin("Blockyfy");
+    private void hookPrisonyfy() {
+        Plugin bp = Bukkit.getPluginManager().getPlugin("Prisonyfy");
         if (bp == null || !bp.isEnabled()) {
-            getLogger().info("Blockyfy не найден, плейсхолдеры не добавлены");
+            getLogger().info("Prisonyfy не найден, плейсхолдеры не добавлены");
             return;
         }
         try {
-            var ph = ((dev.tearsmilk.blockyfy.BlockyfyPlugin) bp).placeholders();
+            var ph = ((dev.tearsmilk.prisonyfy.PrisonyfyPlugin) bp).placeholders();
             ph.register("tps", p -> tps());
             ph.register("time", p -> ZonedDateTime.now(zone).format(timeFormat));
             ph.register("date", p -> ZonedDateTime.now(zone).format(dateFormat));
@@ -349,9 +349,9 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 }
                 return groupPrefix == null ? "" : groupPrefix.apply(p);
             });
-            getLogger().info("Плейсхолдеры для Blockyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%, %title%, %title_or_prefix%, %chat_style%");
+            getLogger().info("Плейсхолдеры для Prisonyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%, %title%, %title_or_prefix%, %chat_style%");
         } catch (LinkageError | ClassCastException e) {
-            getLogger().warning("Не удалось подключиться к Blockyfy: " + e.getMessage());
+            getLogger().warning("Не удалось подключиться к Prisonyfy: " + e.getMessage());
         }
     }
 

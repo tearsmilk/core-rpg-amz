@@ -25,7 +25,7 @@ placeholders:
   date-format: "dd.MM.yyyy"
 
 messages:
-  prompt: "<gradient:#7CFC00:#2E8B57><bold>Blockyfy</bold></gradient> <gray>использует свой ресурспак: красивый таб, табло и интерфейс.</gray>"
+  prompt: "<gradient:#7CFC00:#2E8B57><bold>Prisonyfy</bold></gradient> <gray>использует свой ресурспак: красивый таб, табло и интерфейс.</gray>"
   declined: "<gray>Ресурспак отключен. Включить можно в списке серверов: <white>Ресурспаки сервера: Включены</white>.</gray>"
   failed: "<red>Не удалось скачать ресурспак, попробуй перезайти.</red>"
   kick: "<red>Для игры нужен ресурспак сервера.</red>"

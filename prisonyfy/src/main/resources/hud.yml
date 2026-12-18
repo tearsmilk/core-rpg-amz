@@ -1,0 +1,80 @@
+update-interval: 10
+
+animation:
+  phase-step: 0.08
+
+tab:
+  enabled: true
+  sort-by-weight: true
+  head: true
+  player-name: "%faction%%title_or_prefix%%nick_fx%%suffix%%level_tag%"
+  header:
+    - ""
+    - "<gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>✦ PRISONYFY ✦</bold></gradient>"
+    - ""
+    - "<#C9CDD3>Онлайн: <white>%online%</white><dark_gray>/</dark_gray><#C9CDD3>%max_online%</#C9CDD3>     Пинг: <white>%ping%</white> мс</#C9CDD3>"
+    - ""
+  footer:
+    - ""
+    - "<#C9CDD3>TPS: <white>%tps%</white>     Время: <white>%time%</white></#C9CDD3>"
+    - "<#C9CDD3>Группа:</#C9CDD3> %group_display%     <#C9CDD3>Сапфиры:</#C9CDD3> <#4FA8FF>%sapphires% ✦</#4FA8FF>"
+    - ""
+    - "<#8E949C>Меню: <#7CFC00>/menu</#7CFC00>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#8E949C>"
+    - ""
+
+nametag:
+  enabled: true
+  prefix: "%faction%%title_or_prefix%"
+  suffix: "%suffix%%level_tag%"
+
+sidebar:
+  enabled: true
+  title: " <gradient:#7CFC00:#2E8B57:#7CFC00:{phase}><bold>PRISONYFY</bold></gradient> "
+  lines:
+    - ""
+    - " <#7CFC00><bold>Профиль</bold></#7CFC00>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Ник:</#9AA3AF> <white>%player%</white>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Группа:</#9AA3AF> %group_display%"
+    - " "
+    - " <#7CFC00><bold>Шахтёр</bold></#7CFC00>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Уровень:</#9AA3AF> <#FFD36E>%level%</#FFD36E>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Вскопано:</#9AA3AF> <#FFD36E>%blocks%</#FFD36E>"
+    - "  "
+    - " <#7CFC00><bold>Баланс</bold></#7CFC00>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Сапфиры:</#9AA3AF> <#4FA8FF>%sapphires% ✦</#4FA8FF>  "
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Коины:</#9AA3AF> <#FFD447>%coins_sun%</#FFD447>"
+    - "   "
+    - " <#9AA3AF>Онлайн</#9AA3AF> <#7CFC00>%online%</#7CFC00> <#5E6670>|</#5E6670> <#9AA3AF>Пинг</#9AA3AF> <white>%ping%</white>"
+    - " <gradient:#7CFC00:#2E8B57>play.prisonyfy</gradient>"
+  mine-lines:
+    - "      "
+    - " <#7CFC00><bold>⛏ Шахта %mine%</bold></#7CFC00>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Сброс через:</#9AA3AF> <white>%mine_reset%</white>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Осталось:</#9AA3AF> <white>%mine_left%%</white>"
+    - "    "
+    - " <#7CFC00><bold>Прогресс</bold></#7CFC00>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Вскопано:</#9AA3AF> <#FFD36E>%blocks%</#FFD36E>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Уровень:</#9AA3AF> <#FFD36E>%level%</#FFD36E>"
+    - "  <#5E6670>▪</#5E6670> <#9AA3AF>Следующий:</#9AA3AF> <white>%level_next%</white>"
+    - "     "
+    - " <gradient:#7CFC00:#2E8B57>play.prisonyfy</gradient>"
+
+chat:
+  enabled: true
+  format-permission: prisonyfy.chat.format
+  format: "<hover:show_text:'<gray>Фракция: %faction_name%<newline><gray>Группа: %group_display%<newline><gray>Валюта: <#FFD447>%coins_sun%</#FFD447> <dark_gray>|</dark_gray> <#4FC3F7>%coins_heart%</#4FC3F7> <dark_gray>|</dark_gray> <#FF9F43>%coins_carrot%</#FF9F43> <dark_gray>|</dark_gray> <#F0ABFC>%coins_wool%</#F0ABFC><newline><gray>Коины: <#F4D58D>%coins_sand%</#F4D58D> <dark_gray>|</dark_gray> <#7DD3FC>%coins_ore%</#7DD3FC> <dark_gray>|</dark_gray> <#B388FF>%coins_hard%</#B388FF><newline><dark_gray>Нажми, чтобы написать в ЛС'><click:suggest_command:'/msg %player% '>%faction%%title_or_prefix%%nick_fx%%suffix%</click></hover> <dark_gray>»</dark_gray> %chat_style%<message>"
+
+join:
+  announce-permission: prisonyfy.join.announce
+  message: "<dark_gray>[<#7CFC00>+</#7CFC00>]</dark_gray> %faction%<white>%player%</white>"
+  first-message: "<dark_gray>[<#7CFC00>+</#7CFC00>]</dark_gray> <gradient:#7CFC00:#2E8B57>Новый игрок</gradient> <white>%player%</white> <gray>впервые на сервере!</gray>"
+  announce-message: "<gradient:#FFD700:#FF8C00>✦</gradient> %faction%<white>%player%</white> <gradient:#FFD700:#FF8C00>заходит на сервер!</gradient> <gradient:#FF8C00:#FFD700>✦</gradient>"
+  title: "<gradient:#7CFC00:#2E8B57><bold>PRISONYFY</bold></gradient>"
+  subtitle: "<gray>Добро пожаловать, <white>%player%</white>!</gray>"
+  sound: "entity.player.levelup 0.5 1.4"
+  welcome: "<prefix><gray>Открой меню сервера: <click:run_command:'/menu'><#7CFC00><u>/menu</u></#7CFC00></click></gray>"
+
+quit:
+  message: "<dark_gray>[<red>-</red>]</dark_gray> %faction%<white>%player%</white>"
+
+messages: {}

@@ -1,0 +1,158 @@
+default-group: default
+expiry-check-seconds: 10
+
+groups:
+  default:
+    display: "<#9fb59f>Игрок</#9fb59f>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#d8e0d8>"
+    weight: 0
+    inherits: []
+    permissions:
+      - prisonyfy.warp
+      - prisonyfy.spawn
+      - prisonyfy.menu
+      - prisonyfy.donate
+      - prisonyfy.kit.start
+  buka:
+    display: "<gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#e0e4ff>"
+    weight: 5
+    inherits: [default]
+    permissions:
+      - prisonyfy.ec
+      - prisonyfy.kit.buka
+      - prisonyfy.fix.cd.buka
+      - shadersfy.nick.tier.buka
+  vip:
+    display: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<white>"
+    weight: 10
+    inherits: [buka]
+    permissions:
+      - prisonyfy.warp.delay.bypass
+      - prisonyfy.kit.vip
+      - prisonyfy.fixall
+      - shadersfy.nick.tier.vip
+      - shadersfy.chat.tier.vip
+  horu:
+    display: "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#bff7ff>"
+    weight: 20
+    inherits: [vip]
+    permissions:
+      - prisonyfy.chat.format
+      - prisonyfy.kit.horu
+      - prisonyfy.bc
+      - shadersfy.title.horu
+      - shadersfy.nick.tier.horu
+  block:
+    display: "<gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#fff1b8>"
+    weight: 30
+    inherits: [horu]
+    permissions:
+      - prisonyfy.join.announce
+      - prisonyfy.kit.block
+      - shadersfy.text.use
+      - shadersfy.text.effect.*
+      - shadersfy.title.block
+      - shadersfy.nick.tier.block
+  helper:
+    display: "<gradient:#7FE3FF:#3BA7FF>ʜᴇʟᴘᴇʀ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#d6f3ff>"
+    weight: 40
+    inherits: [default]
+    permissions:
+      - prisonyfy.mod.warn
+      - prisonyfy.mod.mute
+      - prisonyfy.mod.reports
+      - prisonyfy.mod.notify
+      - prisonyfy.chat.bypass
+  moderator:
+    display: "<gradient:#B388FF:#7C4DFF>ᴍᴏᴅᴇʀ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#ece0ff>"
+    weight: 50
+    inherits: [helper]
+    permissions:
+      - prisonyfy.mod.unwarn
+      - prisonyfy.mod.mute.perm
+      - prisonyfy.mod.unmute
+      - prisonyfy.chat.unmute
+      - prisonyfy.mod.ban
+      - prisonyfy.mod.unban
+      - prisonyfy.mod.vanish
+      - prisonyfy.mod.vanish.see
+      - prisonyfy.mod.gamemode
+      - prisonyfy.mod.exempt
+  admin:
+    display: "<gradient:#FF3B3B:#B3001B>ᴀᴅᴍɪɴ</gradient>"
+    prefix: ""
+    suffix: ""
+    chat-color: "<#ffc9c9>"
+    weight: 100
+    inherits: [block]
+    permissions:
+      - "*"
+      - prisonyfy.admin
+
+sounds:
+  received: "entity.player.levelup 0.8 1.2"
+  expired: "block.note_block.bass 1 0.6"
+
+messages:
+  help: |-
+    <gradient:#7CFC00:#2E8B57>Группы</gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <#7CFC00>/<label> add <white><игрок> <группа></white> <gray>[время]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>добавить группу</gray>
+    <#7CFC00>/<label> set <white><игрок> <группа></white> <gray>[время]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>заменить все группы</gray>
+    <#7CFC00>/<label> take <white><игрок> <группа></white></#7CFC00> <dark_gray>-</dark_gray> <gray>забрать группу</gray>
+    <#7CFC00>/<label> info <white><игрок></white></#7CFC00> <dark_gray>-</dark_gray> <gray>группы игрока</gray>
+    <#7CFC00>/<label> list</#7CFC00> <dark_gray>-</dark_gray> <gray>все группы</gray>
+    <#7CFC00>/<label> reload</#7CFC00> <dark_gray>-</dark_gray> <gray>перечитать groups.yml</gray>
+    <gray>Время: <white>30m</white>, <white>12h</white>, <white>7d</white>, <white>1mo</white>, можно <white>1d12h</white>.</gray>
+  usage-add: "<prefix><gray>Использование: <#7CFC00>/group add <игрок> <группа> [время]</#7CFC00></gray>"
+  usage-set: "<prefix><gray>Использование: <#7CFC00>/group set <игрок> <группа> [время]</#7CFC00></gray>"
+  usage-take: "<prefix><gray>Использование: <#7CFC00>/group take <игрок> <группа></#7CFC00></gray>"
+  usage-info: "<prefix><gray>Использование: <#7CFC00>/group info <игрок></#7CFC00></gray>"
+  unknown-group: "<prefix><red>Группа <white><group></white> не найдена. Список: <white>/group list</white>.</red>"
+  invalid-time: "<prefix><red>Неверное время <white><time></white>. Пример: <white>30d</white>, <white>12h</white>, <white>1d12h</white>.</red>"
+  default-implicit: "<prefix><gray>Группа <group> <gray>есть у всех игроков по умолчанию.</gray>"
+  already-has: "<prefix><red>У <white><player></white> уже есть группа <group> <red>навсегда.</red>"
+  added: "<prefix><green>Игроку <white><player></white> выдана группа <group> <green>навсегда.</green>"
+  added-temp: "<prefix><green>Игроку <white><player></white> выдана группа <group> <green>на <white><time></white>.</green>"
+  extended: "<prefix><green>Группа <group> <green>игрока <white><player></white> продлена на <white><time></white>, осталось <white><left></white>.</green>"
+  set: "<prefix><green>Группы <white><player></white> заменены на <group><green>, навсегда.</green>"
+  set-temp: "<prefix><green>Группы <white><player></white> заменены на <group><green> на <white><time></white>.</green>"
+  taken: "<prefix><green>У <white><player></white> забрана группа <group><green>.</green>"
+  not-in-group: "<prefix><red>У <white><player></white> нет группы <group><red>.</red>"
+  cannot-take-default: "<prefix><red>Группу по умолчанию забрать нельзя.</red>"
+  notify-added: "<prefix><green>Тебе выдана группа <group><green> навсегда. Спасибо за поддержку!</green>"
+  notify-added-temp: "<prefix><green>Тебе выдана группа <group><green>, действует <white><time></white>. Спасибо за поддержку!</green>"
+  notify-set: "<prefix><green>Твоя группа теперь <group><green>.</green>"
+  notify-set-temp: "<prefix><green>Твоя группа теперь <group><green> на <white><time></white>.</green>"
+  notify-removed: "<prefix><gray>С тебя снята группа <group><gray>.</gray>"
+  expired: "<prefix><gray>Срок группы <group> <gray>истёк. Продлить: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00>.</gray>"
+  info-header: "<prefix><gray>Игрок <white><player></white> <dark_gray>(<status>)</dark_gray></gray>"
+  info-primary: " <gray>Основная группа: <group> <dark_gray>|</dark_gray> <gray>префикс:</gray> <gprefix><white>Ник</white>"
+  info-line: " <dark_gray>•</dark_gray> <group> <dark_gray>(<id>)</dark_gray> <gray>- <white><time></white></gray>"
+  info-line-unknown: " <dark_gray>•</dark_gray> <red><group></red> <dark_gray>(нет в groups.yml)</dark_gray> <gray>- <white><time></white></gray>"
+  list-header: "<prefix><gradient:#7CFC00:#2E8B57>Группы</gradient> <dark_gray>(<count>)</dark_gray>"
+  list-line: " <dark_gray>•</dark_gray> <group> <dark_gray>id:</dark_gray> <white><id></white> <dark_gray>вес:</dark_gray> <white><weight></white> <dark_gray>прав:</dark_gray> <white><perms></white> <dark_gray>наследует:</dark_gray> <white><inherits></white> <dark_gray>|</dark_gray> <gprefix><white>Ник</white>"
+  reloaded: "<prefix><green>groups.yml перечитан, групп: <white><count></white>.</green>"
+  error: "<prefix><red>Ошибка, подробности в консоли.</red>"
+  never: "навсегда"
+  online: "в сети"
+  offline: "не в сети"

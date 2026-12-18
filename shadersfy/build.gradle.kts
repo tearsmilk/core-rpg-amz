@@ -12,7 +12,7 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
-    compileOnly(files("../blockyfy/build/libs/Blockyfy-1.0.0.jar"))
+    compileOnly(files("../prisonyfy/build/libs/Prisonyfy-1.0.0.jar"))
     testImplementation("io.papermc.paper:paper-api:26.3.build.273-stable")
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")

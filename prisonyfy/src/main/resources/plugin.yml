@@ -1,0 +1,289 @@
+name: Prisonyfy
+version: 'error-502'
+main: dev.tearsmilk.prisonyfy.PrisonyfyPlugin
+api-version: '26.3'
+author: tearsmilk
+authors: [tearsmilk]
+description: Магазин за землю
+load: POSTWORLD
+commands:
+  prisonyfy:
+    description: Главная команда Prisonyfy
+    aliases: [bf]
+  register:
+    description: Регистрация
+    aliases: [reg]
+  login:
+    description: Вход в аккаунт
+    aliases: [l, log]
+  changepassword:
+    description: Смена пароля
+    aliases: [cp, changepass]
+  logout:
+    description: Выйти из аккаунта и сбросить сессию
+  auth:
+    description: Управление аккаунтами
+  premium:
+    description: Лицензионный вход без пароля
+  charka:
+    description: Чарка - зачарование и книги за коины
+    aliases: [enchant, ench]
+  kit:
+    description: Киты
+    aliases: [kits]
+  blocks:
+    description: Вскопанные блоки
+    aliases: [mined]
+  level:
+    description: Уровни шахтёра
+    aliases: [lvl, levels]
+  world:
+    description: Миры - создание, импорт, телепорт
+    aliases: [worlds, mw]
+  setwarp:
+    description: Поставить варп
+  delwarp:
+    description: Удалить варп
+  warp:
+    description: Телепорт на варп
+  warps:
+    description: Список варпов
+  setspawn:
+    description: Поставить спавн
+  spawn:
+    description: Телепорт на спавн
+  ec:
+    description: Личный эндер-сундук
+    aliases: [enderchest, echest]
+  group:
+    description: Группы и права игроков
+    aliases: [groups, grp]
+  menu:
+    description: Меню сервера
+  donate:
+    description: Меню доната
+  rg:
+    description: Регионы
+    aliases: [region, regions]
+  mine:
+    description: Автошахты
+    aliases: [mines]
+  coins:
+    description: Коины
+    aliases: [coin]
+  sapphires:
+    description: Сапфиры
+    aliases: [sapphire, sap]
+  unmute:
+    description: Снять мут
+  mute:
+    description: Выдать мут
+  ban:
+    description: Забанить игрока
+  unban:
+    description: Разбанить игрока
+    aliases: [pardon]
+  warn:
+    description: Выдать предупреждение
+  unwarn:
+    description: Снять предупреждение
+  vanish:
+    description: Ваниш
+    aliases: [v]
+  '0':
+    description: Режим выживания
+  '3':
+    description: Режим наблюдателя
+  report:
+    description: Отправить репорт на игрока
+  reports:
+    description: Меню репортов
+  fix:
+    description: Починить предмет в руке
+    aliases: [repair]
+  fixall:
+    description: Починить все предметы
+    aliases: [repairall]
+  bc:
+    description: Объявление в чат от твоего имени
+    aliases: [broadcast]
+  discord:
+    description: Ссылка на Discord
+    aliases: [ds, dis]
+  backpack:
+    description: Рюкзак для блоков
+    aliases: [bag]
+  battlepass:
+    description: Боевой пропуск
+    aliases: [bp, pass]
+  faction:
+    description: Фракции
+    aliases: [factions, f]
+  quest:
+    description: Ежедневные квесты
+    aliases: [quests, daily]
+  case:
+    description: Кейсы
+    aliases: [cases, keys]
+  trash:
+    description: Виртуальная мусорка
+    aliases: [disposal]
+  mobkill:
+    description: Убрать мобов, кроме жителей и прирученных
+    aliases: [killmobs]
+  holo:
+    description: Голограммы с текстом
+    aliases: [hologram, holograms, hd]
+  portal:
+    description: Порталы на варпы и спавн
+    aliases: [portals]
+  top:
+    description: Топ игроков
+    aliases: [tops, leaderboard, lb]
+  ah:
+    description: Аукцион за сапфиры
+    aliases: [auction, auc]
+  we:
+    description: Редактирование мира и схематики
+    aliases: [worldedit, bwe]
+  skin:
+    description: Скины
+    aliases: [skins]
+  trader:
+    description: Торговцы
+    aliases: [traders]
+permissions:
+  prisonyfy.admin:
+    default: op
+    children:
+      prisonyfy.world: true
+      prisonyfy.kit.admin: true
+      prisonyfy.auth.admin: true
+      prisonyfy.warp.manage: true
+      prisonyfy.spawn.manage: true
+      prisonyfy.ec.others: true
+      prisonyfy.group: true
+      prisonyfy.case.admin: true
+      prisonyfy.battlepass.admin: true
+      prisonyfy.quest.admin: true
+      prisonyfy.faction.admin: true
+      prisonyfy.rg: true
+      prisonyfy.rg.bypass: true
+      prisonyfy.mine: true
+      prisonyfy.coins: true
+      prisonyfy.sapphires.admin: true
+      prisonyfy.auction.admin: true
+      prisonyfy.top.admin: true
+      prisonyfy.portal.admin: true
+      prisonyfy.holo.admin: true
+      prisonyfy.mobkill: true
+      prisonyfy.bc: true
+      prisonyfy.bc.bypass: true
+      prisonyfy.chat.unmute: true
+      prisonyfy.mod.warn: true
+      prisonyfy.mod.unwarn: true
+      prisonyfy.mod.mute: true
+      prisonyfy.mod.mute.perm: true
+      prisonyfy.mod.unmute: true
+      prisonyfy.mod.ban: true
+      prisonyfy.mod.ban.perm: true
+      prisonyfy.mod.unban: true
+      prisonyfy.mod.vanish: true
+      prisonyfy.mod.vanish.see: true
+      prisonyfy.mod.vanish.others: true
+      prisonyfy.mod.gamemode: true
+      prisonyfy.mod.reports: true
+      prisonyfy.mod.exempt: true
+      prisonyfy.fix.bypass: true
+      prisonyfy.fixall: true
+      prisonyfy.chat.bypass: true
+      prisonyfy.trader: true
+      prisonyfy.skin.other: true
+      prisonyfy.we: true
+      prisonyfy.skin.bypass: true
+      prisonyfy.warp.delay.bypass: true
+      prisonyfy.chat.format: true
+  prisonyfy.warp:
+    default: true
+  prisonyfy.report:
+    default: true
+  prisonyfy.case:
+    default: true
+  prisonyfy.case.admin:
+    default: op
+  prisonyfy.battlepass.admin:
+    default: op
+  prisonyfy.battlepass.premium:
+    default: false
+  prisonyfy.quest.admin:
+    default: op
+  prisonyfy.faction.admin:
+    default: op
+  prisonyfy.faction.bypass:
+    default: false
+  prisonyfy.backpack:
+    default: true
+  prisonyfy.fix:
+    default: true
+  prisonyfy.fixall:
+    default: false
+  prisonyfy.fix.bypass:
+    default: false
+  prisonyfy.fix.cd.buka:
+    default: false
+  prisonyfy.mod.warn:
+    default: false
+  prisonyfy.mod.unwarn:
+    default: false
+  prisonyfy.mod.mute:
+    default: false
+  prisonyfy.mod.mute.perm:
+    default: false
+  prisonyfy.mod.unmute:
+    default: false
+  prisonyfy.mod.ban:
+    default: false
+  prisonyfy.mod.ban.perm:
+    default: false
+  prisonyfy.mod.unban:
+    default: false
+  prisonyfy.mod.vanish:
+    default: false
+  prisonyfy.mod.vanish.see:
+    default: false
+  prisonyfy.mod.vanish.others:
+    default: false
+  prisonyfy.mod.gamemode:
+    default: false
+  prisonyfy.mod.reports:
+    default: false
+  prisonyfy.mod.exempt:
+    default: false
+  prisonyfy.mod.notify:
+    default: false
+  prisonyfy.spawn:
+    default: true
+  prisonyfy.ec:
+    default: false
+  prisonyfy.charka:
+    default: true
+  prisonyfy.skin:
+    default: true
+  prisonyfy.we:
+    default: op
+  prisonyfy.we.unlimited:
+    default: false
+  prisonyfy.skin.url:
+    default: true
+  prisonyfy.level:
+    default: true
+  prisonyfy.menu:
+    default: true
+  prisonyfy.donate:
+    default: true
+  prisonyfy.warp.delay.bypass:
+    default: false
+  prisonyfy.chat.format:
+    default: false
+  prisonyfy.join.announce:
+    default: false
