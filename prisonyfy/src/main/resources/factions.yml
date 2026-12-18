@@ -59,8 +59,8 @@ factions:
       - "<gray>Ходят туда, где сбоит реальность,</gray>"
       - "<gray>и возвращаются с добычей.</gray>"
   cultists:
-    display: "<#B07CFF><bold>Культисты</bold></#B07CFF>"
-    prefix: "<#B07CFF>Культисты</#B07CFF> <dark_gray>|</dark_gray> "
+    display: "<#D2A6FF><bold>Культисты</bold></#D2A6FF>"
+    prefix: "<#D2A6FF>Культисты</#D2A6FF> <dark_gray>|</dark_gray> "
     order: 6
     icon: PURPLE_BANNER
     description:

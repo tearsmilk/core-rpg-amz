@@ -25,22 +25,22 @@ factions:
   styles:
     bandits:
       text: "Бандиты"
-      fx: "fire:red"
+      fx: "neon:red"
     mercenaries:
       text: "Наёмники"
-      fx: "metal:gray"
+      fx: "shimmer:gray"
     traders:
       text: "Торговцы"
       fx: "gold"
     engineers:
       text: "Инженеры"
-      fx: "toxic"
+      fx: "matrix"
     stalkers:
       text: "Сталкеры"
       fx: "glitch:aqua"
     cultists:
       text: "Культисты"
-      fx: "ghost:purple"
+      fx: "ghost:magenta"
 
 placeholders:
   time-zone: "Europe/Moscow"
