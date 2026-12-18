@@ -12,11 +12,9 @@ tab:
     - ""
     - "<gradient:#8FB8DE:#4E6A85:#8FB8DE:{phase}><bold>✦ PRISONYFY ✦</bold></gradient>"
     - ""
-    - "<#C9CDD3>Онлайн: <white>%online%</white><dark_gray>/</dark_gray><#C9CDD3>%max_online%</#C9CDD3>     Пинг: <white>%ping%</white> мс</#C9CDD3>"
-    - ""
   footer:
     - ""
-    - "<#C9CDD3>TPS: <white>%tps%</white>     Время: <white>%time%</white></#C9CDD3>"
+    - "<#C9CDD3>TPS: <white>%tps%</white>     Пинг: <white>%ping%</white> мс</#C9CDD3>"
     - ""
     - "<#8E949C>Меню: <#8FB8DE>/menu</#8FB8DE>   Донат: <gold>/donate</gold>   Discord: <#8EA2FF>/discord</#8EA2FF></#8E949C>"
     - ""
