@@ -39,9 +39,9 @@ void main() {
     if (reagentWater > 0.5 && color.a > 0.01 && color.a < 0.99) {
         vec4 raw = color / max(vertexColor, vec4(0.0001));
         float lum = dot(raw.rgb, vec3(0.299, 0.587, 0.114));
-        float shade = clamp(vertexColor.g / 0.847, 0.0, 1.5);
-        vec3 deep = vec3(0.471, 0.682, 0.0);
-        vec3 glow = vec3(0.776, 0.988, 0.306);
+        float shade = clamp(vertexColor.g, 0.0, 1.5);
+        vec3 deep = vec3(0.361, 0.761, 0.118);
+        vec3 glow = vec3(0.714, 1.0, 0.416);
         color.rgb = mix(deep, glow, smoothstep(0.45, 0.95, lum)) * shade;
         color.a = 1.0;
     }

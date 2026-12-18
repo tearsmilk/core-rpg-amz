@@ -1,3 +1,4 @@
+padding-cells: 1
 biome: "prisonyfy:reagent"
 reset-biome: "minecraft:plains"
 worlds: []

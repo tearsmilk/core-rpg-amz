@@ -272,6 +272,21 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
         dirty.computeIfAbsent(w.getUID(), k -> new LinkedHashSet<>()).add(chunkKey(x >> 4, z >> 4));
     }
 
+    private int pad() {
+        return Math.max(0, Math.min(3, file.yaml().getInt("padding-cells", 1)));
+    }
+
+    private void markArea(World w, int x, int y, int z, Biome b) {
+        int p = pad();
+        for (int dx = -p; dx <= p; dx++) {
+            for (int dy = -p; dy <= p; dy++) {
+                for (int dz = -p; dz <= p; dz++) {
+                    markCell(w, x + dx * 4, y + dy * 4, z + dz * 4, b);
+                }
+            }
+        }
+    }
+
     private static long chunkKey(int cx, int cz) {
         return ((long) cx & 0xFFFFFFFFL) | (((long) cz & 0xFFFFFFFFL) << 32);
     }
@@ -359,7 +374,7 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
         if (reagent == null) {
             send(p, "no-reagent");
         } else {
-            markCell(b.getWorld(), b.getX(), b.getY(), b.getZ(), reagent);
+            markArea(b.getWorld(), b.getX(), b.getY(), b.getZ(), reagent);
         }
         sound(p, "pour");
         if (p.getGameMode() == GameMode.CREATIVE) {
@@ -392,7 +407,7 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
             return;
         }
         Block to = e.getToBlock();
-        markCell(w, to.getX(), to.getY(), to.getZ(), reagent);
+        markArea(w, to.getX(), to.getY(), to.getZ(), reagent);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -409,7 +424,7 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
                 org.bukkit.block.BlockFace.EAST, org.bukkit.block.BlockFace.WEST, org.bukkit.block.BlockFace.UP, org.bukkit.block.BlockFace.DOWN}) {
             Block n = b.getRelative(f);
             if (n.getType() == Material.WATER && isReagent(w.getBiome(n.getX(), n.getY(), n.getZ()))) {
-                markCell(w, b.getX(), b.getY(), b.getZ(), reagent);
+                markArea(w, b.getX(), b.getY(), b.getZ(), reagent);
                 return;
             }
         }
@@ -478,12 +493,13 @@ public final class ReagentModule implements Module, TabExecutor, Listener {
             send(p, "too-big", "volume", String.valueOf(volume), "max", String.valueOf(max));
             return;
         }
-        int cx0 = Math.floorDiv(minX, 4) * 4;
-        int cy0 = Math.floorDiv(minY, 4) * 4;
-        int cz0 = Math.floorDiv(minZ, 4) * 4;
-        int cx1 = Math.floorDiv(maxX, 4) * 4;
-        int cy1 = Math.floorDiv(maxY, 4) * 4;
-        int cz1 = Math.floorDiv(maxZ, 4) * 4;
+        int pd = pad() * 4;
+        int cx0 = Math.floorDiv(minX, 4) * 4 - pd;
+        int cy0 = Math.max(Math.floorDiv(w.getMinHeight(), 4) * 4, Math.floorDiv(minY, 4) * 4 - pd);
+        int cz0 = Math.floorDiv(minZ, 4) * 4 - pd;
+        int cx1 = Math.floorDiv(maxX, 4) * 4 + pd;
+        int cy1 = Math.min(Math.floorDiv(w.getMaxHeight() - 1, 4) * 4, Math.floorDiv(maxY, 4) * 4 + pd);
+        int cz1 = Math.floorDiv(maxZ, 4) * 4 + pd;
         String name = biomeKey(biome);
         Job j = new Job(p.getUniqueId(), w, biome, name, cx0, cy0, cz0, cx1, cy1, cz1);
         jobs.add(j);
