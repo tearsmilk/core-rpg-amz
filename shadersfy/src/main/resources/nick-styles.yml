@@ -1,6 +1,7 @@
 sample: "<player>"
 
 tiers:
+  gift: "<gradient:#4F7A49:#2B4428>Особый</gradient>"
   case: "<gradient:#FFD700:#FF8C00>Донат кейс</gradient>"
   buka: "<gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
   vip: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
@@ -12,7 +13,7 @@ menu:
   rows: 6
   fill: GRAY_STAINED_GLASS_PANE
   locked-material: GRAY_DYE
-  info-slot: 4
+  info-slot: 0
   reset-slot: 45
   close-slot: 53
   info:
@@ -21,6 +22,7 @@ menu:
     lore:
       - "<gray>Стиль ника в чате, табе и над головой.</gray>"
       - ""
+      - "<gray>1 ряд:</gray> <gradient:#4F7A49:#2B4428>особые</gradient><gray>, выдает администрация</gray>"
       - "<gray>2 ряд: выпадают из</gray> <gradient:#FFD700:#FF8C00>Донат кейса</gradient>"
       - "<gray>3 ряд:</gray> <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient><gray>, 4 ряд:</gray> <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
       - "<gray>5 ряд:</gray> <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient><gray>, 6 ряд:</gray> <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient>"
@@ -32,6 +34,7 @@ menu:
   lore-click: "<yellow>Нажми, чтобы выбрать</yellow>"
   lore-locked: "<red>Нужен донат</red> <tier>"
   lore-case: "<red>Выпадает из</red> <tier>"
+  lore-gift: "<red>Выдается администрацией</red>"
   reset:
     name: "<red>Обычный ник</red>"
     lore:
@@ -39,6 +42,15 @@ menu:
   close: "<gray>Закрыть</gray>"
 
 styles:
+  swamp:
+    name: "Трясина"
+    fx: "swamp"
+    tier: gift
+    icon: MOSS_BLOCK
+    slot: 4
+    lore:
+      - "<gray>Темная трясина с переливом</gray>"
+      - "<gray>и мерцающим контуром</gray>"
   pride:
     name: "Прайд"
     fx: "pride"
@@ -236,6 +248,7 @@ messages:
   removed: "<gray>Оформление ника снято</gray>"
   locked: "<red>Это оформление доступно с доната</red> <tier>"
   locked-case: "<red>Это оформление выпадает только из Донат кейса</red>"
+  locked-gift: "<red>Это оформление выдает только администрация</red>"
   received: "<gray>Новое оформление ника:</gray> <style><gray>! Выбрать:</gray> <yellow><command></yellow>"
   given: "<gray>Выдано оформление</gray> <white><name></white> <gray>игроку</gray> <white><player></white>"
   taken: "<gray>Забрано оформление</gray> <white><name></white> <gray>у</gray> <white><player></white>"

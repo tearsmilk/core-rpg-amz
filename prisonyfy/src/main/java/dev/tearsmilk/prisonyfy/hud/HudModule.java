@@ -85,6 +85,7 @@ public final class HudModule implements Module, Listener {
 
     private final PrisonyfyPlugin plugin;
     private final Map<UUID, Board> boards = new HashMap<>();
+    private final HotbarHud hotbar = new HotbarHud();
     private final Map<UUID, ChatCache> chat = new ConcurrentHashMap<>();
     private ConfigFile file;
     private Texts texts;
@@ -138,6 +139,7 @@ public final class HudModule implements Module, Listener {
         HandlerList.unregisterAll(this);
         for (Player p : Bukkit.getOnlinePlayers()) {
             reset(p);
+            hotbar.hide(p);
         }
         boards.clear();
         chat.clear();
@@ -229,7 +231,9 @@ public final class HudModule implements Module, Listener {
             }
             if (y().getBoolean("tab.sort-by-weight", true)) {
                 GroupsModule g = plugin.module(GroupsModule.class);
-                int order = g == null ? 0 : g.weight(p);
+                dev.tearsmilk.prisonyfy.factions.FactionsModule fm = plugin.module(dev.tearsmilk.prisonyfy.factions.FactionsModule.class);
+                int rank = fm == null ? 9 : fm.rank(p);
+                int order = (10 - rank) * 100000 + Math.max(0, Math.min(99999, g == null ? 0 : g.weight(p)));
                 if (p.getPlayerListOrder() != order) {
                     p.setPlayerListOrder(order);
                 }
@@ -238,10 +242,29 @@ public final class HudModule implements Module, Listener {
         if (y().getBoolean("sidebar.enabled", true)) {
             updateSidebar(p, b);
         }
+        hotbar.update(p, y().getConfigurationSection("bossbar"), this::text);
     }
 
     private void updateSidebar(Player p, Board b) {
         Objective o = b.scoreboard.getObjective(OBJECTIVE);
+        List<String> raw = y().getStringList("sidebar.lines");
+        List<String> mineLines = y().getStringList("sidebar.mine-lines");
+        boolean inMine = false;
+        if (!mineLines.isEmpty()) {
+            dev.tearsmilk.prisonyfy.mines.MinesModule mm = plugin.module(dev.tearsmilk.prisonyfy.mines.MinesModule.class);
+            if (mm != null && mm.mineNear(p.getLocation()) != null) {
+                raw = mineLines;
+                inMine = true;
+            }
+        }
+        if (raw.isEmpty() || (!inMine && y().getBoolean("sidebar.only-mines", false))) {
+            if (o != null) {
+                o.unregister();
+            }
+            b.lines.clear();
+            b.title = null;
+            return;
+        }
         String title = text(p, y().getString("sidebar.title", "Prisonyfy"));
         if (o == null) {
             o = b.scoreboard.registerNewObjective(OBJECTIVE, Criteria.DUMMY, Fx.parse(title));
@@ -252,14 +275,6 @@ public final class HudModule implements Module, Listener {
         } else if (!title.equals(b.title)) {
             o.displayName(Fx.parse(title));
             b.title = title;
-        }
-        List<String> raw = y().getStringList("sidebar.lines");
-        List<String> mineLines = y().getStringList("sidebar.mine-lines");
-        if (!mineLines.isEmpty()) {
-            dev.tearsmilk.prisonyfy.mines.MinesModule mm = plugin.module(dev.tearsmilk.prisonyfy.mines.MinesModule.class);
-            if (mm != null && mm.mineNear(p.getLocation()) != null) {
-                raw = mineLines;
-            }
         }
         int n = Math.min(raw.size(), 15);
         boolean resize = n != b.lines.size();
@@ -333,6 +348,7 @@ public final class HudModule implements Module, Listener {
     public void onJoin(PlayerJoinEvent e) {
         Player p = e.getPlayer();
         setup(p);
+        hideXp(p);
         String key;
         if (!p.hasPlayedBefore()) {
             key = "join.first-message";
@@ -351,6 +367,36 @@ public final class HudModule implements Module, Listener {
         }
     }
 
+    private void hideXp(Player p) {
+        if (y().getBoolean("hide-xp", false)) {
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (p.isOnline()) {
+                    p.sendExperienceChange(0f, 0);
+                }
+            });
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onExp(org.bukkit.event.player.PlayerExpChangeEvent e) {
+        hideXp(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLevel(org.bukkit.event.player.PlayerLevelChangeEvent e) {
+        hideXp(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onRespawn(org.bukkit.event.player.PlayerRespawnEvent e) {
+        hideXp(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onWorld(org.bukkit.event.player.PlayerChangedWorldEvent e) {
+        hideXp(e.getPlayer());
+    }
+
     @EventHandler(priority = EventPriority.NORMAL)
     public void onQuit(PlayerQuitEvent e) {
         Player p = e.getPlayer();
@@ -358,6 +404,7 @@ public final class HudModule implements Module, Listener {
         e.quitMessage(msg.isEmpty() ? null : Fx.parse(text(p, msg)));
         boards.remove(p.getUniqueId());
         chat.remove(p.getUniqueId());
+        hotbar.forget(p.getUniqueId());
         Bukkit.getScheduler().runTask(plugin, this::updateTeams);
     }
 

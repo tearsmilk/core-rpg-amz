@@ -46,7 +46,7 @@ public final class TradeGui {
         return m;
     }
 
-    static int width(Component c, boolean bold) {
+    public static int width(Component c, boolean bold) {
         TextDecoration.State s = c.decoration(TextDecoration.BOLD);
         boolean b = s == TextDecoration.State.TRUE || (s == TextDecoration.State.NOT_SET && bold);
         int w = 0;

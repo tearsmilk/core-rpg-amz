@@ -704,6 +704,25 @@ void fx_sweep(vec3 c) {
     }
 }
 
+void fx_swamp() {
+    vec3 moss = vec3(0.169, 0.267, 0.157);
+    float row = (tsUv.y - tsUvMin.y) / max(tsUvMax.y - tsUvMin.y, 1e-6);
+    float flow = 0.5 + 0.5 * sin(tsPos.x * 0.16 - tsSec * 2.2 + row * 2.0);
+    vec3 c = mix(vec3(0.0), moss, flow);
+    c += moss * 0.6 * (1.0 - row) * (0.6 + 0.4 * ts_noise(tsPos * 0.4 + vec2(tsSec * 0.8, 0.0)));
+    ts_set(c);
+    if (tsIsShadow) {
+        tsFill.a = 0.0;
+        return;
+    }
+    float pulse = 0.75 + 0.25 * sin(tsSec * 3.0 + tsChar.x * 0.2);
+    fx_outline(vec3(0.33, 0.55, 0.30) * pulse, 1.0);
+    float f = mod(tsPos.x - tsSec * 55.0, 150.0) / 150.0;
+    if (f > 0.82 && ts_solid(tsUv)) {
+        tsFill.rgb = mix(tsFill.rgb, vec3(0.55, 0.85, 0.48), (f - 0.82) / 0.18 * 0.8);
+    }
+}
+
 void ts_apply(int id, vec3 p) {
     vec3 w = vec3(1.0);
     if (id == 0) { fx_shake(1.0); ts_set(p); }
@@ -762,6 +781,8 @@ void ts_apply(int id, vec3 p) {
     else if (id == 57) { fx_scramble(p); }
     else if (id == 58) { fx_extrude(p); }
     else if (id == 59) { fx_sweep(p); }
+    else if (id == 60) { fx_swamp(); }
+    else if (id == 61) { ts_set(p); ts_no_shadow(); }
     else { ts_set(p); }
 }
 

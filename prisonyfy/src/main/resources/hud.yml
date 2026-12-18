@@ -27,8 +27,23 @@ nametag:
   prefix: "%faction%%title_or_prefix%"
   suffix: "%suffix%%level_tag%"
 
+hide-xp: true
+
+bossbar:
+  enabled: true
+  font: "shadersfy:hud"
+  icon-color: "#D6F400"
+  icon-advance: 9
+  gap: 9
+  padding: 5
+  items:
+    - {icon: "\ue420", text: "%dollars%$", color: "#D6F410"}
+    - {icon: "\ue421", text: "%sapphires%", color: "#D6F41C"}
+    - {icon: "\ue422", text: "%level%", color: "#D6F40C"}
+
 sidebar:
   enabled: true
+  only-mines: true
   title: " <gradient:#8FB8DE:#4E6A85:#8FB8DE:{phase}><bold>PRISONYFY</bold></gradient> "
   lines:
     - ""

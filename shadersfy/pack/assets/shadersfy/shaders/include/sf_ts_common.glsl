@@ -2,7 +2,7 @@
 #define SF_TS_COMMON_GLSL
 #include <minecraft:globals.glsl>
 
-#define TS_EFFECTS 60
+#define TS_EFFECTS 62
 #define TS_RESERVED_FROM 52
 #define TS_RESERVED_TO 55
 #define TS_COLORS 16
@@ -22,7 +22,7 @@ const bool TS_OWN[TS_EFFECTS] = bool[](
     false, true, true, false, false, false, true, true,
     true, false, true, true, false, false, false, true,
     true, true, true, true, false, false, false, false,
-    false, false, false, false
+    false, false, false, false, true, false
 );
 
 const vec3 TS_WORLD[TS_EFFECTS] = vec3[](
@@ -33,7 +33,7 @@ const vec3 TS_WORLD[TS_EFFECTS] = vec3[](
     vec3(1.0), vec3(1.0, 0.78, 0.25), vec3(0.55, 0.35, 0.95), vec3(1.0), vec3(1.0), vec3(1.0), vec3(1.0, 0.6, 0.3), vec3(0.45, 1.0, 0.2),
     vec3(0.62, 0.02, 0.05), vec3(1.0), vec3(1.0, 0.45, 0.1), vec3(0.7, 0.6, 1.0), vec3(1.0), vec3(1.0), vec3(1.0), vec3(0.2, 0.9, 0.35),
     vec3(0.7, 0.9, 1.0), vec3(0.5, 0.9, 1.0), vec3(1.0, 0.6, 0.3), vec3(0.2, 0.6, 0.95), vec3(1.0), vec3(1.0), vec3(1.0), vec3(1.0),
-    vec3(1.0), vec3(1.0), vec3(1.0), vec3(1.0)
+    vec3(1.0), vec3(1.0), vec3(1.0), vec3(1.0), vec3(0.17, 0.27, 0.16), vec3(1.0)
 );
 
 bool ts_known(int id) {

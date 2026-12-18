@@ -61,13 +61,15 @@ public enum Effect {
     BOUNCE("bounce", "Падение с отскоком", "SLIME_BLOCK", false, true),
     SCRAMBLE("scramble", "Расшифровка", "OBSERVER", false, true),
     EXTRUDE("extrude", "Объём", "STONE_STAIRS", false, false),
-    SWEEP("sweep", "Подчёркивание", "SPECTRAL_ARROW", false, false);
+    SWEEP("sweep", "Подчёркивание", "SPECTRAL_ARROW", false, false),
+    SWAMP("swamp", "Трясина", "MOSS_BLOCK", true, false),
+    HUD("hud", "HUD", "PAPER", false, false);
 
     public static final int MAX_LETTER = 63;
     public static final int MAX_EFFECTS = 64;
     public static final int RESERVED_FROM = 52;
     public static final int RESERVED_TO = 55;
-    public static final int ID_LIMIT = 60;
+    public static final int ID_LIMIT = 62;
 
     private static final List<Effect> VISIBLE;
     private static final Effect[] BY_ID = new Effect[MAX_EFFECTS];
@@ -127,7 +129,7 @@ public enum Effect {
     }
 
     public boolean hidden() {
-        return this == TYPE_CURSOR;
+        return this == TYPE_CURSOR || this == HUD;
     }
 
     public String permission() {

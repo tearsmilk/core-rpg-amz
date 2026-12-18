@@ -182,7 +182,7 @@ public final class Styles implements Listener, TabExecutor {
     }
 
     public boolean allowed(Player p, Style s) {
-        return p.hasPermission(permission(s)) || (!s.tier().equals("case") && p.hasPermission("shadersfy." + kind + ".tier." + s.tier()));
+        return p.hasPermission(permission(s)) || (!s.tier().equals("case") && !s.tier().equals("gift") && p.hasPermission("shadersfy." + kind + ".tier." + s.tier()));
     }
 
     public String render(Style s, String text) {
@@ -313,7 +313,7 @@ public final class Styles implements Listener, TabExecutor {
             lore.addAll(s.lore());
             lore.add("");
             lore.add(raw("menu.lore-tier").replace("<tier>", tierName(s.tier())));
-            lore.add(raw(on ? "menu.lore-on" : ok ? "menu.lore-click" : s.tier().equals("case") ? "menu.lore-case" : "menu.lore-locked")
+            lore.add(raw(on ? "menu.lore-on" : ok ? "menu.lore-click" : s.tier().equals("gift") ? "menu.lore-gift" : s.tier().equals("case") ? "menu.lore-case" : "menu.lore-locked")
                     .replace("<tier>", tierName(s.tier())));
             h.inv.setItem(s.slot(), button(ok ? s.icon() : material("menu.locked-material", Material.GRAY_DYE), render(s, sample), lore, on));
         }
@@ -355,7 +355,7 @@ public final class Styles implements Listener, TabExecutor {
                 continue;
             }
             if (!allowed(p, s)) {
-                send(p, s.tier().equals("case") ? "locked-case" : "locked", "tier", tierName(s.tier()));
+                send(p, s.tier().equals("gift") ? "locked-gift" : s.tier().equals("case") ? "locked-case" : "locked", "tier", tierName(s.tier()));
                 sound(p, "fail");
                 return;
             }
@@ -401,6 +401,9 @@ public final class Styles implements Listener, TabExecutor {
                 if (sub.equals("give")) {
                     set.add(s.id());
                     saveOwned(t, set);
+                    if (args.length < 4 || !args[3].equalsIgnoreCase("-noset")) {
+                        t.getPersistentDataContainer().set(key, PersistentDataType.STRING, s.id());
+                    }
                     send(sender, "given", "player", t.getName(), "name", s.name());
                     send(t, "received", "style", render(s, sample(t)), "name", s.name(), "command", "/" + command);
                 } else {
