@@ -1,5 +1,5 @@
 menu:
-  title: "<gradient:#7CFC00:#2E8B57><bold>Киты</bold></gradient>"
+  title: "<gradient:#8FB8DE:#4E6A85><bold>Киты</bold></gradient>"
   rows: 3
   fill: BLACK_STAINED_GLASS_PANE
 
@@ -40,7 +40,7 @@ kits:
       - coin:2
 
   vip:
-    display: "<gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
+    display: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
     icon: EMERALD
     slot: 13
     permission: prisonyfy.kit.vip
@@ -105,7 +105,7 @@ sounds:
 messages:
   claimed: "<prefix><green>Кит <kit> <green>получен! Следующий через <white><time></white>.</green>"
   cooldown: "<prefix><red>Кит <kit> <red>будет доступен через <white><time></white>.</red>"
-  no-access: "<prefix><red>Кит <kit> <red>доступен с привилегией. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"
+  no-access: "<prefix><red>Кит <kit> <red>доступен с привилегией. Подробнее: <#8FB8DE><click:run_command:'/donate'><u>/donate</u></click></#8FB8DE></red>"
   unknown: "<prefix><red>Кит <white><kit></white> не найден.</red>"
   dropped: "<prefix><gray>Инвентарь полон, часть предметов выпала под ноги.</gray>"
   error: "<prefix><red>Ошибка выдачи кита, подробности в консоли.</red>"
@@ -115,6 +115,6 @@ messages:
   admin-help: "<prefix><gray>/kit give <ник> <кит>, /kit reset <ник> [кит]</gray>"
   lore-cooldown: "<gray>Перезарядка: <white><time></white>"
   lore-preview: "<yellow>ПКМ <gray>- посмотреть содержимое"
-  lore-ready: "<#7CFC00>▶ ЛКМ, чтобы забрать"
+  lore-ready: "<#8FB8DE>▶ ЛКМ, чтобы забрать"
   lore-wait: "<red>Доступен через <white><time></white>"
   lore-locked: "<red>✖ Нужна привилегия <dark_gray>(/donate)</dark_gray>"

@@ -16,7 +16,7 @@ captcha:
   enabled: true
   length: 4
   max-attempts: 3
-  colors: ["<#7CFC00>", "<#FFD36E>", "<#4FA8FF>", "<#FF7AB6>", "<white>"]
+  colors: ["<#8FB8DE>", "<#FFD36E>", "<#4FA8FF>", "<#FF7AB6>", "<white>"]
 
 lock:
   timeout-seconds: 90
@@ -41,13 +41,13 @@ messages:
   captcha-wrong: "<prefix><red>Неверно. Новые цифры: <reset><code> <red>Осталось попыток: <white><left></white></red>"
   captcha-ok: "<prefix><green>Проверка пройдена!</green>"
   kick-captcha: "<red>Проверка не пройдена.</red>"
-  remind-register: "<prefix><gray>Зарегистрируйтесь: <gradient:#7CFC00:#2E8B57>/reg пароль пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
-  remind-login: "<prefix><gray>Войдите: <gradient:#7CFC00:#2E8B57>/l пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
-  title-register: "<gradient:#7CFC00:#2E8B57><bold>Регистрация</bold></gradient>"
+  remind-register: "<prefix><gray>Зарегистрируйтесь: <gradient:#8FB8DE:#4E6A85>/reg пароль пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
+  remind-login: "<prefix><gray>Войдите: <gradient:#8FB8DE:#4E6A85>/l пароль</gradient> <dark_gray>(осталось <white><seconds></white> с)</dark_gray></gray>"
+  title-register: "<gradient:#8FB8DE:#4E6A85><bold>Регистрация</bold></gradient>"
   subtitle-register: "<gray>Введите <white>/reg пароль пароль</white></gray>"
-  title-login: "<gradient:#7CFC00:#2E8B57><bold>Авторизация</bold></gradient>"
+  title-login: "<gradient:#8FB8DE:#4E6A85><bold>Авторизация</bold></gradient>"
   subtitle-login: "<gray>Введите <white>/l пароль</white></gray>"
-  title-welcome: "<gradient:#7CFC00:#2E8B57><bold>Добро пожаловать</bold></gradient>"
+  title-welcome: "<gradient:#8FB8DE:#4E6A85><bold>Добро пожаловать</bold></gradient>"
   subtitle-welcome: "<gray>Приятной игры, <white><player></white>!</gray>"
   need-register: "<prefix><red>Сначала зарегистрируйтесь: <white>/reg пароль пароль</white></red>"
   need-login: "<prefix><red>Сначала войдите: <white>/l пароль</white></red>"
@@ -78,14 +78,14 @@ messages:
   kick-name-taken: "<red>Ник уже занят игроком <white><name></white>.</red>\n<gray>Заходите с точно таким же ником, с учетом регистра.</gray>"
   admin-help: "<prefix><gray>/auth info|unregister|resetsession|premium|unpremium <ник>, /auth setpassword <ник> <пароль></gray>"
   admin-premium: ", лицензия"
-  premium-warn: "<prefix><#FFD447>Лицензионный вход</#FFD447><gray>: после этого заходить под ником <white><player></white> можно будет только с лицензионного аккаунта Minecraft с таким же ником, без пароля. С пиратки зайти будет нельзя.</gray>\n<gray>Если точно хочешь, напиши <#7CFC00><click:run_command:'/premium confirm'><u>/premium confirm</u></click></#7CFC00> в течение минуты.</gray>"
+  premium-warn: "<prefix><#FFD447>Лицензионный вход</#FFD447><gray>: после этого заходить под ником <white><player></white> можно будет только с лицензионного аккаунта Minecraft с таким же ником, без пароля. С пиратки зайти будет нельзя.</gray>\n<gray>Если точно хочешь, напиши <#8FB8DE><click:run_command:'/premium confirm'><u>/premium confirm</u></click></#8FB8DE> в течение минуты.</gray>"
   premium-checking: "<prefix><gray>Проверяю ник в базе Mojang...</gray>"
   premium-not-licensed: "<prefix><red>Лицензионного аккаунта с ником <white><name></white> нет, лицензионный вход включить нельзя.</red>"
   premium-api-error: "<prefix><red>Сервис Mojang не отвечает, попробуй позже.</red>"
   premium-already: "<prefix><gray>У тебя уже включен лицензионный вход.</gray>"
   premium-login-first: "<prefix><red>Сначала зарегистрируйся и войди в аккаунт.</red>"
   premium-unsupported: "<prefix><red>Лицензионный вход на этом сервере недоступен.</red>"
-  premium-kick: "<gradient:#7CFC00:#2E8B57><bold>Лицензионный вход включен</bold></gradient>\n\n<gray>Перезайди на сервер с лицензионного аккаунта.\nПароль больше не нужен, вход будет автоматическим.</gray>"
+  premium-kick: "<gradient:#8FB8DE:#4E6A85><bold>Лицензионный вход включен</bold></gradient>\n\n<gray>Перезайди на сервер с лицензионного аккаунта.\nПароль больше не нужен, вход будет автоматическим.</gray>"
   premium-off-kick: "<gradient:#FF4E50:#F9D423><bold>Лицензионный вход выключен</bold></gradient>\n\n<gray>Перезайди на сервер и войди по паролю.</gray>"
   premium-move-failed: "<red>Не удалось перенести данные аккаунта, попробуй зайти еще раз через минуту.</red>"
   premium-login: "<prefix><green>Вход выполнен автоматически: лицензионный аккаунт.</green>"

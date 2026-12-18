@@ -34,41 +34,41 @@ sounds:
 
 messages:
   help: |-
-    <gradient:#7CFC00:#2E8B57><bold>Миры</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
-    <#7CFC00>/<label> create <white><имя></white> <gray>[void|normal|flat] [normal|nether|end]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>создать мир</gray>
-    <#7CFC00>/<label> import <white><папка></white> <gray>[void|normal|flat]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>импорт папки из корня сервера</gray>
-    <#7CFC00>/<label> load <white><имя></white></#7CFC00> <dark_gray>-</dark_gray> <gray>загрузить выгруженный мир</gray>
-    <#7CFC00>/<label> tp <white><мир></white> <gray>[игрок]</gray></#7CFC00> <dark_gray>-</dark_gray> <gray>телепорт в мир</gray>
-    <#7CFC00>/<label> list</#7CFC00> <dark_gray>-</dark_gray> <gray>список миров</gray>
-    <#7CFC00>/<label> unload <white><мир></white></#7CFC00> <dark_gray>-</dark_gray> <gray>выгрузить мир</gray>
-    <#7CFC00>/<label> setspawn</#7CFC00> <dark_gray>-</dark_gray> <gray>точка появления мира</gray>
-  usage-create: "<prefix><gray>Использование: <#7CFC00>/world create <имя> [void|normal|flat] [normal|nether|end]</#7CFC00></gray>"
-  usage-import: "<prefix><gray>Использование: <#7CFC00>/world import <папка> [void|normal|flat] [normal|nether|end]</#7CFC00></gray>"
-  usage-load: "<prefix><gray>Использование: <#7CFC00>/world load <имя></#7CFC00></gray>"
-  usage-tp: "<prefix><gray>Использование: <#7CFC00>/world tp <мир> [игрок]</#7CFC00></gray>"
-  usage-unload: "<prefix><gray>Использование: <#7CFC00>/world unload <мир></#7CFC00></gray>"
+    <gradient:#8FB8DE:#4E6A85><bold>Миры</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <#8FB8DE>/<label> create <white><имя></white> <gray>[void|normal|flat] [normal|nether|end]</gray></#8FB8DE> <dark_gray>-</dark_gray> <gray>создать мир</gray>
+    <#8FB8DE>/<label> import <white><папка></white> <gray>[void|normal|flat]</gray></#8FB8DE> <dark_gray>-</dark_gray> <gray>импорт папки из корня сервера</gray>
+    <#8FB8DE>/<label> load <white><имя></white></#8FB8DE> <dark_gray>-</dark_gray> <gray>загрузить выгруженный мир</gray>
+    <#8FB8DE>/<label> tp <white><мир></white> <gray>[игрок]</gray></#8FB8DE> <dark_gray>-</dark_gray> <gray>телепорт в мир</gray>
+    <#8FB8DE>/<label> list</#8FB8DE> <dark_gray>-</dark_gray> <gray>список миров</gray>
+    <#8FB8DE>/<label> unload <white><мир></white></#8FB8DE> <dark_gray>-</dark_gray> <gray>выгрузить мир</gray>
+    <#8FB8DE>/<label> setspawn</#8FB8DE> <dark_gray>-</dark_gray> <gray>точка появления мира</gray>
+  usage-create: "<prefix><gray>Использование: <#8FB8DE>/world create <имя> [void|normal|flat] [normal|nether|end]</#8FB8DE></gray>"
+  usage-import: "<prefix><gray>Использование: <#8FB8DE>/world import <папка> [void|normal|flat] [normal|nether|end]</#8FB8DE></gray>"
+  usage-load: "<prefix><gray>Использование: <#8FB8DE>/world load <имя></#8FB8DE></gray>"
+  usage-tp: "<prefix><gray>Использование: <#8FB8DE>/world tp <мир> [игрок]</#8FB8DE></gray>"
+  usage-unload: "<prefix><gray>Использование: <#8FB8DE>/world unload <мир></#8FB8DE></gray>"
   invalid-name: "<prefix><red>Недопустимое имя <white><name></white>: только латиница, цифры, _ и -.</red>"
   already-exists: "<prefix><red>Мир <white><name></white> уже существует.</red>"
   folder-exists: "<prefix><red>Папка <white><name></white> уже есть в корне сервера. Используй <white>/world import <name></white>.</red>"
-  creating: "<prefix><gray>Создаю мир <#7CFC00><name></#7CFC00> <dark_gray>(<type>)</dark_gray>...</gray>"
+  creating: "<prefix><gray>Создаю мир <#8FB8DE><name></#8FB8DE> <dark_gray>(<type>)</dark_gray>...</gray>"
   create-failed: "<prefix><red>Не удалось создать мир <white><name></white>, подробности в консоли.</red>"
-  created: "<prefix><green>Мир <white><name></white> создан <dark_gray>(<type>)</dark_gray>. <click:run_command:'/world tp <name>'><hover:show_text:'<gray>Телепорт'><#7CFC00><u>[Телепорт]</u></#7CFC00></hover></click></green>"
+  created: "<prefix><green>Мир <white><name></white> создан <dark_gray>(<type>)</dark_gray>. <click:run_command:'/world tp <name>'><hover:show_text:'<gray>Телепорт'><#8FB8DE><u>[Телепорт]</u></#8FB8DE></hover></click></green>"
   already-loaded: "<prefix><red>Мир <white><name></white> уже загружен.</red>"
   already-known: "<prefix><red>Мир <white><name></white> уже импортирован. Загрузить: <white>/world load <name></white>.</red>"
   folder-missing: "<prefix><red>Папка <white><name></white> не найдена в корне сервера.</red>"
   not-a-world: "<prefix><red>В папке <white><name></white> нет level.dat, это не мир.</red>"
-  importing: "<prefix><gray>Импортирую мир <#7CFC00><name></#7CFC00>...</gray>"
+  importing: "<prefix><gray>Импортирую мир <#8FB8DE><name></#8FB8DE>...</gray>"
   import-failed: "<prefix><red>Не удалось импортировать <white><name></white>, подробности в консоли.</red>"
   imported: "<prefix><green>Мир <white><name></white> импортирован <dark_gray>(<type>)</dark_gray> и будет загружаться при старте.</green>"
   unknown-world: "<prefix><red>Мир <white><name></white> не найден.</red>"
   loaded: "<prefix><green>Мир <white><name></white> загружен.</green>"
   not-loaded: "<prefix><red>Мир <white><name></white> не загружен.</red>"
-  teleported: "<prefix><gray>Ты в мире <#7CFC00><name></#7CFC00>.</gray>"
-  teleported-other: "<prefix><gray>Игрок <white><player></white> отправлен в мир <#7CFC00><name></#7CFC00>.</gray>"
-  list-header: "<prefix><gradient:#7CFC00:#2E8B57><bold>Миры сервера</bold></gradient>"
-  list-loaded: " <dark_gray>•</dark_gray> <click:run_command:'/world tp <name>'><hover:show_text:'<gray>Нажми для телепорта'><#7CFC00><name></#7CFC00></hover></click> <dark_gray>[<type>, <env>]</dark_gray> <gray>игроков: <white><players></white></gray>"
-  list-unloaded: " <dark_gray>•</dark_gray> <gray><name></gray> <dark_gray>[<type>]</dark_gray> <red>выгружен</red> <click:run_command:'/world load <name>'><#7CFC00><u>[загрузить]</u></#7CFC00></click>"
-  list-folder: " <dark_gray>•</dark_gray> <yellow><name></yellow> <dark_gray>папка</dark_gray> <click:suggest_command:'/world import <name>'><#7CFC00><u>[импорт]</u></#7CFC00></click>"
+  teleported: "<prefix><gray>Ты в мире <#8FB8DE><name></#8FB8DE>.</gray>"
+  teleported-other: "<prefix><gray>Игрок <white><player></white> отправлен в мир <#8FB8DE><name></#8FB8DE>.</gray>"
+  list-header: "<prefix><gradient:#8FB8DE:#4E6A85><bold>Миры сервера</bold></gradient>"
+  list-loaded: " <dark_gray>•</dark_gray> <click:run_command:'/world tp <name>'><hover:show_text:'<gray>Нажми для телепорта'><#8FB8DE><name></#8FB8DE></hover></click> <dark_gray>[<type>, <env>]</dark_gray> <gray>игроков: <white><players></white></gray>"
+  list-unloaded: " <dark_gray>•</dark_gray> <gray><name></gray> <dark_gray>[<type>]</dark_gray> <red>выгружен</red> <click:run_command:'/world load <name>'><#8FB8DE><u>[загрузить]</u></#8FB8DE></click>"
+  list-folder: " <dark_gray>•</dark_gray> <yellow><name></yellow> <dark_gray>папка</dark_gray> <click:suggest_command:'/world import <name>'><#8FB8DE><u>[импорт]</u></#8FB8DE></click>"
   type-server: "сервер"
   type-void: "пустой"
   type-normal: "обычный"

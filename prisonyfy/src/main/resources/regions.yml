@@ -1,6 +1,6 @@
 wand:
   material: WOODEN_AXE
-  name: <gradient:#7CFC00:#2E8B57><bold>Топор выделения</bold></gradient>
+  name: <gradient:#8FB8DE:#4E6A85><bold>Топор выделения</bold></gradient>
   lore:
   - <gray>ЛКМ по блоку - <white>точка 1</white></gray>
   - <gray>ПКМ по блоку - <white>точка 2</white></gray>
@@ -41,7 +41,7 @@ sounds:
 
 messages:
   help: |-
-    <gradient:#7CFC00:#2E8B57><bold>Регионы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <gradient:#8FB8DE:#4E6A85><bold>Регионы</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
     <white>/rg wand</white> <dark_gray>-</dark_gray> <gray>топор выделения</gray>
     <white>/rg pos1</white><gray>,</gray> <white>/rg pos2</white> <dark_gray>-</dark_gray> <gray>точка по ногам</gray>
     <white>/rg expand vert</white><gray>,</gray> <white>/rg expand <n> <up|down|north|south|east|west></white>
@@ -53,9 +53,9 @@ messages:
     <white>/rg bypass</white> <dark_gray>-</dark_gray> <gray>вкл/выкл обход защиты</gray>
   wand-given: <prefix><green>Топор выделения выдан. <gray>ЛКМ - точка 1, ПКМ - точка
     2.</gray></green>
-  pos1: '<prefix><gray>Точка <#7CFC00>1</#7CFC00>: <white><x> <y> <z></white> <dark_gray>(</dark_gray><gray>объём
+  pos1: '<prefix><gray>Точка <#8FB8DE>1</#8FB8DE>: <white><x> <y> <z></white> <dark_gray>(</dark_gray><gray>объём
     <white><volume></white></gray><dark_gray>)</dark_gray></gray>'
-  pos2: '<prefix><gray>Точка <#7CFC00>2</#7CFC00>: <white><x> <y> <z></white> <dark_gray>(</dark_gray><gray>объём
+  pos2: '<prefix><gray>Точка <#8FB8DE>2</#8FB8DE>: <white><x> <y> <z></white> <dark_gray>(</dark_gray><gray>объём
     <white><volume></white></gray><dark_gray>)</dark_gray></gray>'
   no-selection: '<prefix><red>Сначала выдели область топором: <white>/rg wand</white>.</red>'
   invalid-name: '<prefix><red>Имя <white><name></white> не подходит: латиница, цифры,
@@ -69,10 +69,10 @@ messages:
     <dark_gray>(</dark_gray><gray><volume> блоков</gray><dark_gray>)</dark_gray>.</green>'
   deleted: <prefix><green>Регион <white><name></white> удалён.</green>
   list-header: <prefix><gray>Регионы <dark_gray>(</dark_gray><white><count></white><dark_gray>)</dark_gray>:</gray>
-  list-entry: ' <dark_gray>•</dark_gray> <#7CFC00><name></#7CFC00> <gray>мир <white><world></white>,
+  list-entry: ' <dark_gray>•</dark_gray> <#8FB8DE><name></#8FB8DE> <gray>мир <white><world></white>,
     приоритет <white><priority></white>, <volume> блоков</gray>'
   list-empty: <prefix><gray>Регионов пока нет.</gray>
-  info-header: <gradient:#7CFC00:#2E8B57><bold>Регион <name></bold></gradient>
+  info-header: <gradient:#8FB8DE:#4E6A85><bold>Регион <name></bold></gradient>
   info-box: ' <gray>Мир: <white><world></white>, границы: <white><box></white>, объём:
     <white><volume></white></gray>'
   info-priority: ' <gray>Приоритет: <white><priority></white>, название: <white><display></white></gray>'

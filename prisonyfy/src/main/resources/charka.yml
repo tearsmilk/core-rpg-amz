@@ -11,12 +11,12 @@ netherite:
 
 drill:
   enabled: true
-  display: "<gradient:#FFB347:#FF6B35><bold>Бур</bold></gradient>"
+  display: "<gradient:#B8CCE0:#FF6B35><bold>Бур</bold></gradient>"
   icon: ENCHANTED_BOOK
   price: 5
   currency: sapphire
   for: "кирка, лопата, топор или мотыга"
-  lore: "<gradient:#FFB347:#FF6B35>⛏ Бур</gradient> <gray>(копает 3x3x1)</gray>"
+  lore: "<gradient:#B8CCE0:#FF6B35>⛏ Бур</gradient> <gray>(копает 3x3x1)</gray>"
   tools: [PICKAXE, SHOVEL, AXE, HOE, SHEARS]
   sneak-single: true
   description:
@@ -26,14 +26,14 @@ drill:
 
 autorepair:
   enabled: true
-  display: "<gradient:#7CFC00:#2E8B57><bold>Авто-починка</bold></gradient>"
+  display: "<gradient:#8FB8DE:#4E6A85><bold>Авто-починка</bold></gradient>"
   icon: ENCHANTED_BOOK
   price: 3
   currency: sapphire
   for: "инструмент, оружие или броня"
   charges: 10
   marker: "Авто-починка"
-  lore: "<gradient:#7CFC00:#2E8B57>⚒ Авто-починка</gradient> <gray>(<white><left>/<max></white>)</gray>"
+  lore: "<gradient:#8FB8DE:#4E6A85>⚒ Авто-починка</gradient> <gray>(<white><left>/<max></white>)</gray>"
   sound: "block.anvil.use 0.6 1.6"
   description:
     - "<gray>Когда прочность падает ниже половины,"
@@ -43,12 +43,12 @@ autorepair:
 
 poison:
   enabled: true
-  display: "<gradient:#7CFC00:#1B5E20><bold>Яд</bold></gradient>"
+  display: "<gradient:#8FB8DE:#1B5E20><bold>Яд</bold></gradient>"
   icon: ENCHANTED_BOOK
   price: 3
   currency: sapphire
   for: "меч"
-  lore: "<gradient:#7CFC00:#1B5E20>☠ Яд</gradient> <gray>(отравляет при ударе)</gray>"
+  lore: "<gradient:#8FB8DE:#1B5E20>☠ Яд</gradient> <gray>(отравляет при ударе)</gray>"
   seconds: 3
   level: 1
   players-only: true
@@ -83,17 +83,17 @@ messages:
   none: "нет"
   ench-current: "<gray>Сейчас: <white><level></white> <dark_gray>/ <max></dark_gray>"
   ench-next: "<gray>Уровень <white><level></white> за <white><price></white> <currency>"
-  drill-owned: "<#7CFC00>✔ Уже стоит на предмете</#7CFC00>"
+  drill-owned: "<#8FB8DE>✔ Уже стоит на предмете</#8FB8DE>"
   custom-need: "<red>✖ Возьми в руку: <white><tools></white></red>"
   drill-price: "<gray>Цена: <white><price></white> <currency>"
   autorepair-charges: "<gray>Осталось починок: <white><left>/<max></white>"
-  autorepair-full: "<#7CFC00>✔ Заряды полные</#7CFC00>"
-  autorepair-refill: "<#7CFC00>▶ Нажми, чтобы пополнить до полных"
-  autorepair-used: "<#7CFC00>⚒ Предмет починен</#7CFC00> <gray>осталось <white><left>/<max></white></gray>"
+  autorepair-full: "<#8FB8DE>✔ Заряды полные</#8FB8DE>"
+  autorepair-refill: "<#8FB8DE>▶ Нажми, чтобы пополнить до полных"
+  autorepair-used: "<#8FB8DE>⚒ Предмет починен</#8FB8DE> <gray>осталось <white><left>/<max></white></gray>"
   autorepair-empty: "<red>⚒ Предмет починен, заряды авто-починки закончились</red>"
-  ench-maxed: "<#7CFC00>✔ Максимальный уровень</#7CFC00>"
+  ench-maxed: "<#8FB8DE>✔ Максимальный уровень</#8FB8DE>"
   ench-conflict: "<red>✖ Несовместимо с чарами на предмете</red>"
-  ench-click: "<#7CFC00>▶ Нажми, чтобы зачаровать"
+  ench-click: "<#8FB8DE>▶ Нажми, чтобы зачаровать"
   netherite-name: "<gradient:#6B4E71:#3B2F3F><bold>Улучшить до незерита</bold></gradient>"
   netherite-lore: "<gray>Алмазный предмет в руке станет незеритовым, чары сохранятся."
   netherite-price: "<gray>Цена: <white><price></white> <currency>"
@@ -101,7 +101,7 @@ messages:
   books-title: "<gradient:#B19CD9:#6A0DAD><bold>Книги</bold></gradient>"
   books-lore: "<gray>Нажми на книгу, чтобы купить."
   book-price: "<gray>Цена: <white><price></white> <currency>"
-  book-click: "<#7CFC00>▶ Нажми, чтобы купить"
+  book-click: "<#8FB8DE>▶ Нажми, чтобы купить"
   not-enough: "<prefix><red>Нужно <white><price></white> <currency><red>, у тебя <white><have></white>.</red>"
   item-changed: "<prefix><red>Предмет в руке изменился, попробуй еще раз.</red>"
   enchanted: "<prefix><green>Наложено <enchant> <white><level></white> <green>за <white><price></white> <currency><green>.</green>"

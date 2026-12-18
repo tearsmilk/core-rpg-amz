@@ -8,7 +8,7 @@ show-selection: true
 
 wand:
   material: WOODEN_AXE
-  name: "<gradient:#FFB347:#FF6B35><bold>Топор выделения</bold></gradient>"
+  name: "<gradient:#B8CCE0:#FF6B35><bold>Топор выделения</bold></gradient>"
   lore:
     - "<gray>ЛКМ по блоку - <white>точка 1</white>"
     - "<gray>ПКМ по блоку - <white>точка 2</white>"
@@ -18,7 +18,7 @@ sounds:
 
 messages:
   help: |-
-    <gradient:#FFB347:#FF6B35><bold>WorldEdit</bold></gradient> <dark_gray>-</dark_gray> <gray>команды /we:</gray>
+    <gradient:#B8CCE0:#FF6B35><bold>WorldEdit</bold></gradient> <dark_gray>-</dark_gray> <gray>команды /we:</gray>
     <white>wand</white><gray>, </gray><white>pos1</white><gray>, </gray><white>pos2</white><gray>, </gray><white>hpos1</white><gray>, </gray><white>hpos2</white><gray>, </gray><white>sel</white><gray>, </gray><white>size</white> <dark_gray>-</dark_gray> <gray>выделение</gray>
     <white>set <блок></white><gray>, </gray><white>replace <что> <на что></white><gray>, </gray><white>walls</white><gray>, </gray><white>outline</white><gray>, </gray><white>count</white>
     <white>expand</white><gray>/</gray><white>contract</white><gray>/</gray><white>shift <n> [направление]</white><gray>, </gray><white>expand vert</white>
@@ -61,7 +61,7 @@ messages:
   schem-exists: "<prefix><red>Схематика <white><name></white> уже есть. Перезаписать: <white>/we schem save <имя> -f</white></red>"
   schem-saved: "<prefix><green>Схематика <white><name></white> сохранена.</green>"
   schem-loaded: "<prefix><green>Схематика <white><name></white> загружена в буфер (<white><count></white> блоков). Вставка: <white>/we paste</white></green>"
-  schem-unknown: "<prefix><#FFB347>Неизвестных блоков в схематике: <white><count></white>, они будут пропущены.</#FFB347>"
+  schem-unknown: "<prefix><#B8CCE0>Неизвестных блоков в схематике: <white><count></white>, они будут пропущены.</#B8CCE0>"
   schem-missing: "<prefix><red>Схематика <white><name></white> не найдена.</red>"
   schem-legacy: "<prefix><red>Схематика <white><name></white> старого формата (.schematic до 1.13), нужна .schem.</red>"
   schem-error: "<prefix><red>Ошибка со схематикой <white><name></white>.</red>"

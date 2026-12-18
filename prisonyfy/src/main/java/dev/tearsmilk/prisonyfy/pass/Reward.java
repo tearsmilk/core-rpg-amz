@@ -91,7 +91,8 @@ public record Reward(String type, String value, long amount, String time, String
         EconomyModule eco = plugin.module(EconomyModule.class);
         return switch (type) {
             case "sapphires" -> "<#4FA8FF>" + amount + " сапфиров ✦</#4FA8FF>";
-            case "coins" -> "<white>" + amount + "x</white> " + (eco == null ? value : eco.display(currency(plugin, auto, p)));
+            case "coins" -> eco == null ? amount + "$" : eco.format(amount * eco.rate(currency(plugin, auto, p)));
+            case "dollars" -> eco == null ? amount + "$" : eco.format(amount);
             case "case" -> "<#FFD447>" + amount + "x ключ</#FFD447> <gray>от кейса</gray> <white>" + value + "</white>";
             case "kit" -> "<gray>Кит</gray> <white>" + value + "</white>";
             case "group" -> "<gray>Группа</gray> <white>" + value + "</white>" + (time.isEmpty() ? "" : " <gray>на " + time + "</gray>");
@@ -107,11 +108,8 @@ public record Reward(String type, String value, long amount, String time, String
         }
         try {
             switch (type) {
-                case "coins" -> {
-                    EconomyModule eco = plugin.module(EconomyModule.class);
-                    if (eco != null) {
-                        return eco.coins(currency(plugin, auto, p), 1);
-                    }
+                case "coins", "dollars" -> {
+                    return new ItemStack(Material.PAPER);
                 }
                 case "item" -> {
                     TradersModule t = plugin.module(TradersModule.class);
@@ -156,7 +154,13 @@ public record Reward(String type, String value, long amount, String time, String
                 case "coins" -> {
                     EconomyModule eco = plugin.module(EconomyModule.class);
                     if (eco != null) {
-                        eco.give(p, currency(plugin, auto, p), (int) amount);
+                        eco.addMoney(p.getUniqueId(), amount * eco.rate(currency(plugin, auto, p)));
+                    }
+                }
+                case "dollars" -> {
+                    EconomyModule eco = plugin.module(EconomyModule.class);
+                    if (eco != null) {
+                        eco.addMoney(p.getUniqueId(), amount);
                     }
                 }
                 case "case" -> console("case give " + p.getName() + " " + value + " " + amount);

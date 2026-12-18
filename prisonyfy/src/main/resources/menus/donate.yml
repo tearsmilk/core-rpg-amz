@@ -25,14 +25,14 @@ items:
     lore:
       - "<dark_gray>Привилегия 1 уровня</dark_gray>"
       - ""
-      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <gray>в чате и табе"
-      - "<#7CFC00>✔</#7CFC00> <gray>Команда <white>/ec</white> <dark_gray>(эндер-сундук где угодно)</dark_gray>"
-      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <gray>в чате и табе"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Команда <white>/ec</white> <dark_gray>(эндер-сундук где угодно)</dark_gray>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>49 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - "<#A5B4FC>Или бесплатно навсегда за <white>20 уровень</white>!</#A5B4FC>"
       - ""
-      - "<#7CFC00>▶ Нажми, чтобы купить"
+      - "<#8FB8DE>▶ Нажми, чтобы купить"
     actions:
       - "[close]"
       - "[sound] entity.experience_orb.pickup 1 1.2"
@@ -41,22 +41,22 @@ items:
   vip:
     material: EMERALD
     slot: 12
-    name: "<gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
+    name: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
     lore:
       - "<dark_gray>Привилегия 2 уровня</dark_gray>"
       - ""
-      - "<#7CFC00>✔</#7CFC00> <gray>Всё из <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
-      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient> <gray>и белый цвет сообщений"
-      - "<#7CFC00>✔</#7CFC00> <gray>Мгновенный телепорт на варпы и спавн"
-      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient> <gray>и белый цвет сообщений"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Мгновенный телепорт на варпы и спавн"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>99 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - ""
-      - "<#7CFC00>▶ Нажми, чтобы купить"
+      - "<#8FB8DE>▶ Нажми, чтобы купить"
     actions:
       - "[close]"
       - "[sound] entity.experience_orb.pickup 1 1.2"
-      - "[message] <prefix><gray>Чтобы купить <gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+      - "[message] <prefix><gray>Чтобы купить <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
 
   horu:
     material: DIAMOND
@@ -65,14 +65,14 @@ items:
     lore:
       - "<dark_gray>Привилегия 3 уровня</dark_gray>"
       - ""
-      - "<#7CFC00>✔</#7CFC00> <gray>Всё из <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>"
-      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <gray>и голубой цвет сообщений"
-      - '<#7CFC00>✔</#7CFC00> <gray>Цветной текст в чате <dark_gray>(<white>\<red></white>, <white>\<gradient></white>...)</dark_gray>'
-      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <gray>и голубой цвет сообщений"
+      - '<#8FB8DE>✔</#8FB8DE> <gray>Цветной текст в чате <dark_gray>(<white>\<red></white>, <white>\<gradient></white>...)</dark_gray>'
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>199 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - ""
-      - "<#7CFC00>▶ Нажми, чтобы купить"
+      - "<#8FB8DE>▶ Нажми, чтобы купить"
     actions:
       - "[close]"
       - "[sound] entity.experience_orb.pickup 1 1.2"
@@ -86,15 +86,15 @@ items:
     lore:
       - "<dark_gray>Привилегия 4 уровня</dark_gray>"
       - ""
-      - "<#7CFC00>✔</#7CFC00> <gray>Всё из <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
-      - "<#7CFC00>✔</#7CFC00> <gray>Префикс <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <gray>и значок <#FFD700>✦</#FFD700>"
-      - "<#7CFC00>✔</#7CFC00> <gray>Особое сообщение о входе на сервер"
-      - "<#7CFC00>✔</#7CFC00> <gray>Золотой цвет сообщений и первое место в табе"
-      - "<#7CFC00>✔</#7CFC00> <gray>Кит <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <gray>и значок <#FFD700>✦</#FFD700>"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Особое сообщение о входе на сервер"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Золотой цвет сообщений и первое место в табе"
+      - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
       - ""
       - "<gray>Цена: <white>349 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
       - ""
-      - "<#7CFC00>▶ Нажми, чтобы купить"
+      - "<#8FB8DE>▶ Нажми, чтобы купить"
     actions:
       - "[close]"
       - "[sound] ui.toast.challenge_complete 0.6 1.2"

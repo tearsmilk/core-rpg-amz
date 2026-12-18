@@ -12,7 +12,7 @@ sounds:
 
 messages:
   fix-no-permission: "<prefix><red>Нет доступа к /fix.</red>"
-  fixall-no-permission: "<prefix><red>/fixall доступен от доната <gradient:#7CFC00:#32CD32><bold>ᴠɪᴘ</bold></gradient>.</red>"
+  fixall-no-permission: "<prefix><red>/fixall доступен от доната <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>.</red>"
   cooldown: "<prefix><red>Снова можно через <white><time></white>.</red>"
   empty-hand: "<prefix><red>Возьми предмет в руку.</red>"
   not-repairable: "<prefix><red>Этот предмет нельзя починить.</red>"

@@ -196,17 +196,11 @@ public final class TradersModule implements Module, TabExecutor, Listener {
 
     public ItemStack item(ItemSpec s) {
         if (s.coin()) {
-            EconomyModule eco = economy();
-            if (eco == null) {
-                throw new IllegalArgumentException("модуль коинов не запущен");
-            }
-            if (s.amount() > 64) {
-                throw new IllegalArgumentException("больше 64 коинов в одном слоте: используй второй вход");
-            }
-            if (eco.currency(s.currency()) == null) {
-                throw new IllegalArgumentException("неизвестная валюта " + s.currency());
-            }
-            return eco.coins(s.currency() == null ? eco.defaultCurrency() : s.currency(), s.amount());
+            ItemStack paper = new ItemStack(Material.PAPER);
+            ItemMeta pm = paper.getItemMeta();
+            pm.displayName(Texts.parse(money(dollars(s))).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+            paper.setItemMeta(pm);
+            return paper;
         }
         if (s.material().equalsIgnoreCase("sapphire") || s.material().equalsIgnoreCase("sapphires")) {
             EconomyModule eco = economy();
@@ -489,89 +483,54 @@ public final class TradersModule implements Module, TabExecutor, Listener {
 
     private boolean sellAll(Player player, TraderNpc n) {
         Profile p = profiles.get(n.profile);
-        EconomyModule eco = economy();
-        if (p == null || eco == null) {
+        if (p == null) {
             return false;
         }
+        boolean any = false;
+        for (int i : shopTrades(p)) {
+            if (isSell(p.trades().get(i)) && !p.trades().get(i).limited()) {
+                any = true;
+            }
+        }
+        if (!any) {
+            return false;
+        }
+        sellAll(player, p);
+        return true;
+    }
+
+    private void sellAll(Player player, Profile p) {
         List<Integer> order = new ArrayList<>();
-        for (int i = 0; i < p.recipes().size(); i++) {
-            MerchantRecipe r = p.recipes().get(i);
-            if (p.trades().get(i).limited() || !eco.isCoin(r.getResult())) {
-                continue;
-            }
-            boolean coinIn = false;
-            for (ItemStack in : r.getIngredients()) {
-                if (in != null && !in.getType().isAir() && (eco.isCoin(in) || (eco.sapphires() != null && eco.sapphires().isToken(in)))) {
-                    coinIn = true;
-                }
-            }
-            if (!coinIn) {
+        for (int i : shopTrades(p)) {
+            if (isSell(p.trades().get(i)) && !p.trades().get(i).limited()) {
                 order.add(i);
             }
         }
-        if (order.isEmpty()) {
-            return false;
-        }
-        order.sort((a, b) -> Integer.compare(total(p.recipes().get(b)), total(p.recipes().get(a))));
-        PlayerInventory inv = player.getInventory();
-        ItemStack[] storage = inv.getStorageContents();
-        dev.tearsmilk.prisonyfy.backpack.BackpackModule bp = backpack(player);
-        ItemStack[] bag = bp == null ? new ItemStack[0] : bp.storage(player);
-        ItemStack[] pool = new ItemStack[storage.length + bag.length];
-        for (int i = 0; i < storage.length; i++) {
-            pool[i] = storage[i] == null || storage[i].getType().isAir() ? null : storage[i].clone();
-        }
-        System.arraycopy(bag, 0, pool, storage.length, bag.length);
-        Map<String, Integer> got = new LinkedHashMap<>();
+        order.sort((a, b) -> {
+            int ta = itemIns(p.trades().get(a)).stream().mapToInt(ItemSpec::amount).sum();
+            int tb = itemIns(p.trades().get(b)).stream().mapToInt(ItemSpec::amount).sum();
+            return Integer.compare(tb, ta);
+        });
         int trades = 0;
+        long got = 0;
         for (int idx : order) {
-            MerchantRecipe r = p.recipes().get(idx);
-            List<ItemStack> need = new ArrayList<>();
-            for (ItemStack in : r.getIngredients()) {
-                if (in == null || in.getType().isAir()) {
-                    continue;
-                }
-                ItemStack found = null;
-                for (ItemStack x : need) {
-                    if (x.isSimilar(in)) {
-                        found = x;
-                    }
-                }
-                if (found != null) {
-                    found.setAmount(found.getAmount() + in.getAmount());
-                } else {
-                    need.add(in.clone());
-                }
-            }
-            while (true) {
-                ItemStack[] trial = new ItemStack[pool.length];
-                for (int i = 0; i < pool.length; i++) {
-                    trial[i] = pool[i] == null ? null : pool[i].clone();
-                }
-                if (!removeAll(trial, need) || !addTo(trial, storage.length, r.getResult())) {
-                    break;
-                }
-                pool = trial;
-                trades++;
-                got.merge(eco.currencyOf(r.getResult()), r.getResult().getAmount(), Integer::sum);
+            try {
+                int t = execute(player, p, idx, 100000);
+                trades += t;
+                got += payout(p.trades().get(idx)) * t;
+            } catch (RuntimeException ex) {
+                plugin.getLogger().warning("Торговец " + p.id() + ": " + ex.getMessage());
             }
         }
         if (trades == 0) {
             lang.fail(player, "sell-all-nothing");
             lang.sound(player, "fail");
-            return true;
+            return;
         }
-        inv.setStorageContents(Arrays.copyOf(pool, storage.length));
-        if (bp != null) {
-            bp.setStorage(player, Arrays.copyOfRange(pool, storage.length, pool.length));
-        }
-        List<String> parts = new ArrayList<>();
-        for (Map.Entry<String, Integer> en : got.entrySet()) {
-            parts.add("<white>" + en.getValue() + "</white> " + eco.display(en.getKey()));
-        }
-        lang.ok(player, "sell-all", "times", String.valueOf(trades), "balances", String.join("<gray>, </gray>", parts));
+        EconomyModule eco = economy();
+        lang.ok(player, "sell-all", "times", String.valueOf(trades), "balances", money(got),
+                "balance", money(eco == null ? 0 : eco.money(player.getUniqueId())));
         lang.sound(player, "success");
-        return true;
     }
 
     private static int total(MerchantRecipe r) {
@@ -586,29 +545,401 @@ public final class TradersModule implements Module, TabExecutor, Listener {
 
     private void open(Player player, TraderNpc n) {
         Profile p = profiles.get(n.profile);
-        if (p == null || p.recipes().isEmpty()) {
+        if (p == null || shopTrades(p).isEmpty()) {
             lang.fail(player, "no-trades");
             return;
         }
+        openShop(player, p, n.name != null ? n.name : p.title(), 0);
+        lang.sound(player, "open");
+    }
+
+    private static final class Shop implements org.bukkit.inventory.InventoryHolder {
+        String profile;
+        String title;
+        int page;
+        final Map<Integer, Integer> slots = new HashMap<>();
+        int prev = -1;
+        int next = -1;
+        int sellAll = -1;
+        org.bukkit.inventory.Inventory inv;
+
+        @Override
+        public org.bukkit.inventory.@NotNull Inventory getInventory() {
+            return inv;
+        }
+    }
+
+    private static final int[] SHOP_SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
+
+    public long dollars(ItemSpec s) {
         EconomyModule eco = economy();
-        if (eco != null) {
-            eco.normalize(player);
+        long rate = eco == null ? 1 : eco.rate(s.currency());
+        return (long) s.amount() * rate;
+    }
+
+    private String money(long v) {
+        EconomyModule eco = economy();
+        return eco == null ? v + "$" : eco.format(v);
+    }
+
+    private List<ItemSpec> ins(TradeSpec t) {
+        List<ItemSpec> l = new ArrayList<>();
+        l.add(t.in1());
+        if (t.in2() != null) {
+            l.add(t.in2());
+        }
+        return l;
+    }
+
+    private long cost(TradeSpec t) {
+        long c = 0;
+        for (ItemSpec s : ins(t)) {
+            if (s.coin()) {
+                c += dollars(s);
+            }
+        }
+        return c;
+    }
+
+    private List<ItemSpec> itemIns(TradeSpec t) {
+        List<ItemSpec> l = new ArrayList<>();
+        for (ItemSpec s : ins(t)) {
+            if (!s.coin()) {
+                l.add(s);
+            }
+        }
+        return l;
+    }
+
+    private long payout(TradeSpec t) {
+        return t.out().coin() ? dollars(t.out()) : 0;
+    }
+
+    private boolean isSell(TradeSpec t) {
+        return t.out().coin() && !itemIns(t).isEmpty() && cost(t) == 0;
+    }
+
+    private List<Integer> shopTrades(Profile p) {
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < p.trades().size(); i++) {
+            TradeSpec t = p.trades().get(i);
+            if (!(t.out().coin() && itemIns(t).isEmpty())) {
+                out.add(i);
+            }
+        }
+        return out;
+    }
+
+    private String nameOf(ItemSpec s) {
+        if (s.name() != null) {
+            return s.name();
+        }
+        if (s.material().equalsIgnoreCase("sapphire") || s.material().equalsIgnoreCase("sapphires")) {
+            EconomyModule eco = economy();
+            return eco == null || eco.sapphires() == null ? "Сапфир" : eco.sapphires().display();
+        }
+        Material m = Material.matchMaterial(s.material());
+        return m == null ? s.material() : "<lang:" + m.translationKey() + ">";
+    }
+
+    private int countIn(Player player, ItemStack like) {
+        int n = 0;
+        for (ItemStack i : player.getInventory().getStorageContents()) {
+            if (i != null && i.isSimilar(like)) {
+                n += i.getAmount();
+            }
+        }
+        dev.tearsmilk.prisonyfy.backpack.BackpackModule bp = backpack(player);
+        if (bp != null) {
+            for (ItemStack i : bp.storage(player)) {
+                if (i != null && i.isSimilar(like)) {
+                    n += i.getAmount();
+                }
+            }
+        }
+        return n;
+    }
+
+    private void openShop(Player player, Profile p, String title, int page) {
+        List<Integer> list = shopTrades(p);
+        int pages = Math.max(1, (list.size() + SHOP_SLOTS.length - 1) / SHOP_SLOTS.length);
+        page = Math.max(0, Math.min(pages - 1, page));
+        Shop h = new Shop();
+        h.profile = p.id();
+        h.title = title;
+        h.page = page;
+        org.bukkit.inventory.Inventory inv = Bukkit.createInventory(h, 54, Texts.parse(title));
+        h.inv = inv;
+        ItemStack fill = pane(file.yaml().getString("shop.fill", "BLACK_STAINED_GLASS_PANE"));
+        ItemStack border = pane(file.yaml().getString("shop.border", "LIGHT_BLUE_STAINED_GLASS_PANE"));
+        for (int i = 0; i < 54; i++) {
+            inv.setItem(i, i < 9 || i >= 45 || i % 9 == 0 || i % 9 == 8 ? border : fill);
         }
         String uid = player.getUniqueId().toString();
-        List<MerchantRecipe> list = new ArrayList<>();
-        for (int i = 0; i < p.recipes().size(); i++) {
-            MerchantRecipe r = new MerchantRecipe(p.recipes().get(i));
-            if (p.trades().get(i).limited()) {
-                r.setUses(Math.min(r.getMaxUses(), uses.getOrDefault(useKey(uid, p.id(), i), 0)));
+        EconomyModule eco = economy();
+        long bal = eco == null ? 0 : eco.money(player.getUniqueId());
+        boolean anySell = false;
+        for (int k = 0; k < SHOP_SLOTS.length; k++) {
+            int li = page * SHOP_SLOTS.length + k;
+            if (li >= list.size()) {
+                break;
             }
-            list.add(r);
+            int idx = list.get(li);
+            TradeSpec t = p.trades().get(idx);
+            ItemStack icon;
+            List<String> lore = new ArrayList<>();
+            try {
+                if (isSell(t)) {
+                    anySell = true;
+                    ItemSpec in = itemIns(t).get(0);
+                    icon = item(in);
+                    lore.add(lang.raw("shop-sell").replace("<items>", items(t)).replace("<price>", money(payout(t))));
+                    lore.add(lang.raw("shop-have").replace("<amount>", String.valueOf(countIn(player, icon))));
+                    lore.add("");
+                    lore.add(lang.raw("shop-sell-click"));
+                } else {
+                    icon = item(t.out());
+                    ItemMeta im = icon.getItemMeta();
+                    List<net.kyori.adventure.text.Component> old = im.lore();
+                    if (old != null) {
+                        for (net.kyori.adventure.text.Component c : old) {
+                            lore.add(net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().serialize(c));
+                        }
+                        lore.add("");
+                    }
+                    long c = cost(t);
+                    lore.add(lang.raw("shop-price").replace("<price>", c > 0 ? money(c) : lang.raw("shop-free")));
+                    if (!itemIns(t).isEmpty()) {
+                        lore.add(lang.raw("shop-need").replace("<items>", items(t)));
+                    }
+                    if (payout(t) > 0) {
+                        lore.add(lang.raw("shop-sell").replace("<items>", items(t)).replace("<price>", money(payout(t))));
+                    }
+                    if (t.limited()) {
+                        int left = Math.max(0, t.maxUses() - uses.getOrDefault(useKey(uid, p.id(), idx), 0));
+                        lore.add(lang.raw("shop-left").replace("<left>", String.valueOf(left)));
+                    }
+                    lore.add(lang.raw(bal >= c ? "shop-can" : "shop-cant").replace("<balance>", money(bal)));
+                    lore.add("");
+                    lore.add(lang.raw(icon.getMaxStackSize() > 1 ? "shop-buy-click" : "shop-buy-click-one"));
+                }
+            } catch (RuntimeException ex) {
+                continue;
+            }
+            ItemMeta meta = icon.getItemMeta();
+            List<net.kyori.adventure.text.Component> l = new ArrayList<>();
+            for (String line : lore) {
+                l.add(Texts.parse(line).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+            }
+            meta.lore(l);
+            icon.setItemMeta(meta);
+            inv.setItem(SHOP_SLOTS[k], icon);
+            h.slots.put(SHOP_SLOTS[k], idx);
         }
-        String title = n.name != null ? n.name : p.title();
-        Merchant m = Bukkit.createMerchant();
-        m.setRecipes(list);
-        sessions.put(player.getUniqueId(), new Session(p.id(), list));
-        MenuType.MERCHANT.builder().merchant(m).title(file.yaml().getBoolean("gui.enabled", true) ? TradeGui.title(Texts.parse(title)) : Texts.parse(title)).checkReachable(false).build(player).open();
-        lang.sound(player, "open");
+        inv.setItem(4, button(Material.PAPER, lang.raw("shop-balance").replace("<balance>", money(bal)), List.of(lang.raw("shop-balance-lore"))));
+        if (anySell) {
+            h.sellAll = 49;
+            inv.setItem(49, button(Material.HOPPER, lang.raw("shop-sell-all"), List.of(lang.raw("shop-sell-all-lore"))));
+        }
+        if (page > 0) {
+            h.prev = 45;
+            inv.setItem(45, button(Material.ARROW, lang.raw("shop-prev"), List.of()));
+        }
+        if (page < pages - 1) {
+            h.next = 53;
+            inv.setItem(53, button(Material.ARROW, lang.raw("shop-next"), List.of()));
+        }
+        player.openInventory(inv);
+    }
+
+    private String items(TradeSpec t) {
+        List<String> parts = new ArrayList<>();
+        for (ItemSpec s : itemIns(t)) {
+            parts.add("<white>" + s.amount() + "x</white> " + nameOf(s));
+        }
+        return String.join("<gray>, </gray>", parts);
+    }
+
+    private ItemStack pane(String mat) {
+        Material m = Material.matchMaterial(mat);
+        ItemStack i = new ItemStack(m == null || !m.isItem() ? Material.BLACK_STAINED_GLASS_PANE : m);
+        ItemMeta meta = i.getItemMeta();
+        meta.setHideTooltip(true);
+        i.setItemMeta(meta);
+        return i;
+    }
+
+    private ItemStack button(Material m, String name, List<String> lore) {
+        ItemStack i = new ItemStack(m);
+        ItemMeta meta = i.getItemMeta();
+        meta.displayName(Texts.parse(name).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+        List<net.kyori.adventure.text.Component> l = new ArrayList<>();
+        for (String s : lore) {
+            for (String part : s.split("\n")) {
+                l.add(Texts.parse(part).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+            }
+        }
+        meta.lore(l);
+        meta.addItemFlags(org.bukkit.inventory.ItemFlag.values());
+        i.setItemMeta(meta);
+        return i;
+    }
+
+    private int execute(Player player, Profile p, int idx, int max) {
+        TradeSpec t = p.trades().get(idx);
+        EconomyModule eco = economy();
+        if (eco == null) {
+            return 0;
+        }
+        List<ItemStack> need = new ArrayList<>();
+        for (ItemSpec s : itemIns(t)) {
+            ItemStack in = item(s);
+            ItemStack found = null;
+            for (ItemStack x : need) {
+                if (x.isSimilar(in)) {
+                    found = x;
+                }
+            }
+            if (found != null) {
+                found.setAmount(found.getAmount() + in.getAmount());
+            } else {
+                need.add(in);
+            }
+        }
+        long c = cost(t);
+        long pay = payout(t);
+        ItemStack result = t.out().coin() ? null : item(t.out());
+        boolean token = result != null && eco.sapphires() != null && eco.sapphires().isToken(result);
+        String uid = player.getUniqueId().toString();
+        String k = useKey(uid, p.id(), idx);
+        int left = t.limited() ? Math.max(0, t.maxUses() - uses.getOrDefault(k, 0)) : Integer.MAX_VALUE;
+        PlayerInventory inv = player.getInventory();
+        ItemStack[] storage = inv.getStorageContents();
+        dev.tearsmilk.prisonyfy.backpack.BackpackModule bp = backpack(player);
+        ItemStack[] bag = bp == null ? new ItemStack[0] : bp.storage(player);
+        ItemStack[] pool = new ItemStack[storage.length + bag.length];
+        for (int i = 0; i < storage.length; i++) {
+            pool[i] = storage[i] == null || storage[i].getType().isAir() ? null : storage[i].clone();
+        }
+        for (int i = 0; i < bag.length; i++) {
+            pool[storage.length + i] = bag[i] == null || bag[i].getType().isAir() ? null : bag[i].clone();
+        }
+        long bal = eco.money(player.getUniqueId());
+        int times = 0;
+        while (times < max && times < left) {
+            if (c > 0 && bal < c * (times + 1)) {
+                break;
+            }
+            ItemStack[] trial = new ItemStack[pool.length];
+            for (int i = 0; i < pool.length; i++) {
+                trial[i] = pool[i] == null ? null : pool[i].clone();
+            }
+            if (!removeAll(trial, need) || (result != null && !token && !addTo(trial, storage.length, result))) {
+                break;
+            }
+            pool = trial;
+            times++;
+        }
+        if (times == 0) {
+            return 0;
+        }
+        if (!need.isEmpty() || (result != null && !token)) {
+            inv.setStorageContents(Arrays.copyOf(pool, storage.length));
+            if (bp != null && !need.isEmpty()) {
+                bp.setStorage(player, Arrays.copyOfRange(pool, storage.length, pool.length));
+            }
+        }
+        eco.takeMoney(player.getUniqueId(), c * times);
+        eco.addMoney(player.getUniqueId(), pay * times);
+        if (token) {
+            eco.sapphires().add(player.getUniqueId(), (long) times * result.getAmount());
+        }
+        if (t.limited()) {
+            int n = uses.getOrDefault(k, 0) + times;
+            uses.put(k, n);
+            plugin.db().updateAsync("INSERT OR REPLACE INTO trader_uses (player, profile, idx, uses) VALUES (?, ?, ?, ?)", uid, p.id(), idx, n);
+        }
+        return times;
+    }
+
+    @EventHandler
+    void onShopClick(InventoryClickEvent e) {
+        if (!(e.getInventory().getHolder() instanceof Shop h)) {
+            return;
+        }
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player player) || e.getClickedInventory() != e.getInventory()) {
+            return;
+        }
+        Profile p = profiles.get(h.profile);
+        if (p == null) {
+            player.closeInventory();
+            return;
+        }
+        int slot = e.getSlot();
+        if (slot == h.prev) {
+            openShop(player, p, h.title, h.page - 1);
+            return;
+        }
+        if (slot == h.next) {
+            openShop(player, p, h.title, h.page + 1);
+            return;
+        }
+        if (slot == h.sellAll) {
+            sellAll(player, p);
+            openShop(player, p, h.title, h.page);
+            return;
+        }
+        Integer idx = h.slots.get(slot);
+        if (idx == null) {
+            return;
+        }
+        TradeSpec t = p.trades().get(idx);
+        boolean sell = isSell(t);
+        int max = 1;
+        if (e.isShiftClick()) {
+            if (sell) {
+                max = 100000;
+            } else {
+                ItemStack r = t.out().coin() ? null : item(t.out());
+                max = r == null || r.getMaxStackSize() <= 1 ? 1 : Math.max(1, 64 / Math.max(1, r.getAmount()));
+            }
+        }
+        int times;
+        try {
+            times = execute(player, p, idx, max);
+        } catch (RuntimeException ex) {
+            plugin.getLogger().warning("Торговец " + p.id() + ", сделка " + idx + ": " + ex.getMessage());
+            times = 0;
+        }
+        EconomyModule eco = economy();
+        if (times == 0) {
+            long c = cost(t);
+            if (c > 0 && eco != null && eco.money(player.getUniqueId()) < c) {
+                lang.fail(player, "shop-no-money", "price", money(c), "balance", money(eco.money(player.getUniqueId())));
+            } else if (!itemIns(t).isEmpty()) {
+                lang.fail(player, "shop-no-items", "items", items(t));
+            } else {
+                lang.fail(player, "shop-full");
+            }
+            lang.sound(player, "fail");
+            return;
+        }
+        long bal = eco == null ? 0 : eco.money(player.getUniqueId());
+        if (sell) {
+            lang.ok(player, "shop-sold", "times", String.valueOf(times), "amount", money(payout(t) * times), "balance", money(bal));
+        } else {
+            lang.ok(player, "shop-bought", "times", String.valueOf(times), "item", nameOf(t.out()), "price", money(cost(t) * times), "balance", money(bal));
+        }
+        lang.sound(player, "success");
+        openShop(player, p, h.title, h.page);
+    }
+
+    @EventHandler
+    void onShopDrag(org.bukkit.event.inventory.InventoryDragEvent e) {
+        if (e.getInventory().getHolder() instanceof Shop) {
+            e.setCancelled(true);
+        }
     }
 
     @EventHandler(ignoreCancelled = true)

@@ -163,6 +163,10 @@ public final class TopModule implements Module, TabExecutor, Listener {
         if (src.equalsIgnoreCase("kills")) {
             return kills;
         }
+        if (src.equalsIgnoreCase("dollars") || src.equalsIgnoreCase("money")) {
+            EconomyModule e = plugin.module(EconomyModule.class);
+            return e == null ? Map.of() : e.allMoney();
+        }
         if (src.equalsIgnoreCase("sapphires")) {
             EconomyModule e = plugin.module(EconomyModule.class);
             return e == null || e.sapphires() == null ? Map.of() : e.sapphires().all();

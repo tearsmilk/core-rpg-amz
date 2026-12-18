@@ -17,7 +17,7 @@ hologram:
     - "<#FFD447>✦</#FFD447> <case> <#FFD447>✦</#FFD447>"
     - "<gray><description></gray>"
     - ""
-    - "<#7CFC00><bold>ПКМ</bold></#7CFC00> <gray>открыть</gray>  <dark_gray>|</dark_gray>  <#7FE3FF><bold>ЛКМ</bold></#7FE3FF> <gray>награды</gray>"
+    - "<#8FB8DE><bold>ПКМ</bold></#8FB8DE> <gray>открыть</gray>  <dark_gray>|</dark_gray>  <#7FE3FF><bold>ЛКМ</bold></#7FE3FF> <gray>награды</gray>"
   lines-price:
     - "<gray>Без ключа: <#4FA8FF><price> ✦</#4FA8FF></gray>"
   icon:
@@ -82,7 +82,7 @@ cases:
         weight: 10
         rare: true
       kit-vip:
-        display: "<gradient:#7CFC00:#32CD32><bold>Кит ᴠɪᴘ</bold></gradient>"
+        display: "<gradient:#8FB8DE:#32CD32><bold>Кит ᴠɪᴘ</bold></gradient>"
         icon: EMERALD
         type: kit
         value: vip

@@ -51,6 +51,9 @@ public record ItemSpec(boolean coin, String material, int amount, String name, L
         }
         String currency = null;
         boolean coin = mat.equals("coin") || mat.equals("coins");
+        if (mat.equals("dollar") || mat.equals("dollars") || mat.equals("$") || mat.equals("money")) {
+            return new ItemSpec(true, "paper", amount, null, List.of(), Map.of(), null, false, false, "dollar", List.of(), null, null);
+        }
         if (!coin && mat.matches("coins?[.:].*")) {
             coin = true;
             currency = mat.replaceFirst("^coins?[.:]", "");

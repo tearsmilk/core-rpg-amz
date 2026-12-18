@@ -21,7 +21,7 @@ menu:
   rows: 4
   fill: BLACK_STAINED_GLASS_PANE
   bar-length: 20
-  bar-on: "<#7CFC00>|</#7CFC00>"
+  bar-on: "<#8FB8DE>|</#8FB8DE>"
   bar-off: "<#3A3F47>|</#3A3F47>"
 
 quests:
@@ -124,7 +124,7 @@ quests:
   trade:
     type: trade
     amount: 3
-    display: "<#7CFC00>Совершить <amount> сделки с торговцами</#7CFC00>"
+    display: "<#8FB8DE>Совершить <amount> сделки с торговцами</#8FB8DE>"
     icon: EMERALD
     weight: 8
     xp: 35
@@ -164,23 +164,23 @@ sounds:
   bonus: "entity.player.levelup 0.8 1.2"
 
 messages:
-  completed: "<prefix><gray>Квест выполнен:</gray> <quest> <dark_gray>|</dark_gray> <#7CFC00>+<xp> опыта пропуска</#7CFC00>"
-  bonus: "<prefix><gradient:#FFD447:#FF8C00>Все ежедневные квесты выполнены!</gradient> <gray>Бонус:</gray> <#7CFC00>+<xp> опыта пропуска</#7CFC00>"
+  completed: "<prefix><gray>Квест выполнен:</gray> <quest> <dark_gray>|</dark_gray> <#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  bonus: "<prefix><gradient:#FFD447:#FF8C00>Все ежедневные квесты выполнены!</gradient> <gray>Бонус:</gray> <#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
   reward-line: " <dark_gray>▪</dark_gray> <reward>"
-  title: "<#7CFC00><bold>Квест выполнен</bold></#7CFC00>"
+  title: "<#8FB8DE><bold>Квест выполнен</bold></#8FB8DE>"
   subtitle: "<quest>"
-  new-day: "<prefix><gray>Новые ежедневные квесты: <white><count></white> шт. Открой <click:run_command:'/quest'><#7CFC00><u>/quest</u></#7CFC00></click></gray>"
+  new-day: "<prefix><gray>Новые ежедневные квесты: <white><count></white> шт. Открой <click:run_command:'/quest'><#8FB8DE><u>/quest</u></#8FB8DE></click></gray>"
   menu-info: "<#FFD447><bold>Ежедневные квесты</bold></#FFD447>"
   menu-info-lore: "<gray>Выполнено: <white><done></white>/<white><total></white></gray>\n<gray>Новые квесты через: <white><time></white></gray>\n\n<dark_gray>Квесты дают опыт боевого пропуска</dark_gray>"
   menu-bonus: "<gradient:#FFD447:#FF8C00><bold>Бонус за все квесты</bold></gradient>"
-  menu-bonus-lore: "<gray>Выполни все квесты дня и получи:</gray>\n <dark_gray>▪</dark_gray> <#7CFC00>+<xp> опыта пропуска</#7CFC00>"
-  menu-bp: "<#7CFC00><bold>Боевой пропуск</bold></#7CFC00>"
+  menu-bonus-lore: "<gray>Выполни все квесты дня и получи:</gray>\n <dark_gray>▪</dark_gray> <#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  menu-bp: "<#8FB8DE><bold>Боевой пропуск</bold></#8FB8DE>"
   menu-bp-lore: "<gray>Нажми, чтобы открыть</gray>"
   lore-progress: "<gray>Прогресс: <white><progress></white>/<white><amount></white></gray>"
   lore-rewards: "<gray>Награда:</gray>"
-  xp-reward: "<#7CFC00>+<xp> опыта пропуска</#7CFC00>"
-  done-prefix: "<#7CFC00>✔</#7CFC00> "
-  state-done: "<#7CFC00>Выполнено</#7CFC00>"
+  xp-reward: "<#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  done-prefix: "<#8FB8DE>✔</#8FB8DE> "
+  state-done: "<#8FB8DE>Выполнено</#8FB8DE>"
   state-progress: "<#FFD447>В процессе</#FFD447>"
   state-bonus: "<gray>Выполни все квесты</gray>"
   admin-help: "<prefix><gray>/quest reset <ник></gray> <dark_gray>|</dark_gray> <gray>/quest progress <ник> <номер> <кол-во></gray>"

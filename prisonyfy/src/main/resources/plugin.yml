@@ -71,6 +71,11 @@ commands:
   coins:
     description: Коины
     aliases: [coin]
+  money:
+    description: Баланс в долларах
+    aliases: [balance, bal, dollars, eco]
+  pay:
+    description: Перевести доллары игроку
   sapphires:
     description: Сапфиры
     aliases: [sapphire, sap]

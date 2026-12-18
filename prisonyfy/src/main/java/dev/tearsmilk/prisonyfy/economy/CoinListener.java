@@ -1,5 +1,7 @@
 package dev.tearsmilk.prisonyfy.economy;
 
+import org.bukkit.Bukkit;
+
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -133,4 +135,15 @@ final class CoinListener implements Listener {
         }
     }
 
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    void onPickupCoin(org.bukkit.event.entity.EntityPickupItemEvent e) {
+        if (!(e.getEntity() instanceof Player p) || !eco.isCoin(e.getItem().getItemStack())) {
+            return;
+        }
+        e.setCancelled(true);
+        org.bukkit.inventory.Inventory tmp = Bukkit.createInventory(null, 9);
+        tmp.setItem(0, e.getItem().getItemStack());
+        e.getItem().remove();
+        eco.convertLegacy(tmp, p);
+    }
 }

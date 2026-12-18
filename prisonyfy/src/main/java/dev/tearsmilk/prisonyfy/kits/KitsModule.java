@@ -181,6 +181,18 @@ public final class KitsModule implements Module, TabExecutor, Listener {
             return false;
         }
         boolean dropped = false;
+        TradersModule tm = plugin.module(TradersModule.class);
+        dev.tearsmilk.prisonyfy.economy.EconomyModule eco = plugin.module(dev.tearsmilk.prisonyfy.economy.EconomyModule.class);
+        List<ItemStack> real = new ArrayList<>();
+        for (int k = 0; k < kit.items().size() && k < items.size(); k++) {
+            ItemSpec spec = kit.items().get(k);
+            if (spec.coin() && eco != null && tm != null) {
+                eco.addMoney(p.getUniqueId(), tm.dollars(spec));
+            } else {
+                real.add(items.get(k));
+            }
+        }
+        items = real;
         for (ItemStack i : items) {
             for (ItemStack rest : p.getInventory().addItem(i).values()) {
                 p.getWorld().dropItemNaturally(p.getLocation(), rest);

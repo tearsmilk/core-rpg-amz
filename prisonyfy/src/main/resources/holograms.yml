@@ -15,10 +15,10 @@ templates:
     - "<gradient:#C08A5A:#8B5A2B><bold>⛏ Земляная шахта ⛏</bold></gradient>"
     - "<gray>Доступ: <white>сразу</white>"
     - ""
-    - "<#7CFC00><bold>▼ Войти ▼</bold></#7CFC00>"
+    - "<#8FB8DE><bold>▼ Войти ▼</bold></#8FB8DE>"
   cases:
     - "<gradient:#FFD700:#FF8C00><bold>✦ КЕЙСЫ ✦</bold></gradient>"
-    - "<gray>Привилегии <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> и <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient>,</gray>"
+    - "<gray>Привилегии <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> и <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient>,</gray>"
     - "<gray>сапфиры <#4FA8FF>✦</#4FA8FF> и киты</gray>"
     - ""
     - "<gray>Ключи: <#FFD447>/case</#FFD447></gray>"

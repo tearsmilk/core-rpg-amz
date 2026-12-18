@@ -34,9 +34,9 @@ types:
   level:
     source: blocks
     header:
-      - "<gradient:#7CFC00:#2E8B57><bold>★ Топ по уровню ★</bold></gradient>"
+      - "<gradient:#8FB8DE:#4E6A85><bold>★ Топ по уровню ★</bold></gradient>"
       - ""
-    line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#7CFC00><level> ур.</#7CFC00> <dark_gray>(<value>)</dark_gray>"
+    line: "<color><pos>.<reset> <white><player></white> <dark_gray>-</dark_gray> <#8FB8DE><level> ур.</#8FB8DE> <dark_gray>(<value>)</dark_gray>"
     footer:
       - ""
       - "<dark_gray>Обновляется каждые 30 сек."

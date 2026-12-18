@@ -18,7 +18,7 @@ import java.util.Set;
 
 public final class Lang {
 
-    private static final Set<String> RICH = Set.of("mine", "display", "trader", "region", "currency", "balances", "item", "case", "reward", "fallback");
+    private static final Set<String> RICH = Set.of("mine", "display", "trader", "region", "currency", "balances", "item", "case", "reward", "fallback", "balance", "amount", "price", "items");
 
     private final PrisonyfyPlugin plugin;
     private final ConfigFile file;

@@ -11,5 +11,5 @@ sounds:
 
 messages:
   unknown-menu: "<prefix><red>Меню <white><menu></white> не найдено.</red>"
-  list: "<prefix><gray>Меню: <white><menus></white>. Открыть игроку: <#7CFC00>/menu <id> <игрок></#7CFC00></gray>"
-  url: "<prefix><gray>Ссылка: <click:open_url:'<url>'><hover:show_text:'<gray>Открыть в браузере'><#7CFC00><u><url></u></#7CFC00></hover></click></gray>"
+  list: "<prefix><gray>Меню: <white><menus></white>. Открыть игроку: <#8FB8DE>/menu <id> <игрок></#8FB8DE></gray>"
+  url: "<prefix><gray>Ссылка: <click:open_url:'<url>'><hover:show_text:'<gray>Открыть в браузере'><#8FB8DE><u><url></u></#8FB8DE></hover></click></gray>"

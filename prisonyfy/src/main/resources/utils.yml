@@ -67,11 +67,11 @@ autopost:
 
 messages:
   discord: "<prefix><gray>Наш Discord:</gray> <click:open_url:'<url>'><hover:show_text:'<gray>Открыть ссылку</gray>'><#7289DA><u><url></u></#7289DA></hover></click>"
-  clear-warn: "<prefix><#FFB347>Предметы на земле будут удалены через <white><time></white> сек.</#FFB347>"
+  clear-warn: "<prefix><#B8CCE0>Предметы на земле будут удалены через <white><time></white> сек.</#B8CCE0>"
   clear-done: "<prefix><gray>Очистка мира: удалено предметов на земле: <white><count></white>.</gray>"
   trash-done: "<prefix><gray>Удалено предметов: <white><count></white>.</gray>"
   bc-usage: "<prefix><red>Использование: <white>/bc <сообщение></white></red>"
-  bc-no-permission: "<prefix><red>Объявления доступны с привилегии <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><red>. Подробнее: <#7CFC00><click:run_command:'/donate'><u>/donate</u></click></#7CFC00></red>"
+  bc-no-permission: "<prefix><red>Объявления доступны с привилегии <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><red>. Подробнее: <#8FB8DE><click:run_command:'/donate'><u>/donate</u></click></#8FB8DE></red>"
   bc-cooldown: "<prefix><red>Следующее объявление через <white><time></white>.</red>"
   mobkill-usage: "<prefix><red>Использование: <white>/mobkill all</white> или <white>/mobkill <радиус></white></red>"
   mobkill-done: "<prefix><green>Убрано мобов: <white><count></white>. Жители и прирученные не тронуты.</green>"
