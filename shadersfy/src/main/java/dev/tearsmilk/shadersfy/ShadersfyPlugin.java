@@ -309,6 +309,30 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
         }
     }
 
+    private final java.util.Map<String, String> factionCache = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private String factionFx(dev.tearsmilk.prisonyfy.factions.FactionsModule fm, Player p) {
+        if (!getConfig().getBoolean("factions.enabled", true)) {
+            return null;
+        }
+        var f = fm.of(p.getUniqueId());
+        if (f == null) {
+            return null;
+        }
+        String base = "factions.styles." + f.id();
+        String text = getConfig().getString(base + ".text");
+        String fx = getConfig().getString(base + ".fx");
+        if (text == null || fx == null) {
+            return null;
+        }
+        String format = getConfig().getString("factions.format", "<faction> <dark_gray>|</dark_gray> ");
+        return factionCache.computeIfAbsent(f.id() + "\u0000" + text + "\u0000" + fx + "\u0000" + format, k -> {
+            var spec = dev.tearsmilk.shadersfy.text.FxSpec.parse(fx);
+            String rendered = spec == null ? MiniMessage.miniMessage().escapeTags(text) : dev.tearsmilk.shadersfy.text.FxText.miniMessage(text, spec);
+            return format.replace("<faction>", rendered);
+        });
+    }
+
     private void hookPrisonyfy() {
         Plugin bp = Bukkit.getPluginManager().getPlugin("Prisonyfy");
         if (bp == null || !bp.isEnabled()) {
@@ -349,6 +373,17 @@ public final class ShadersfyPlugin extends JavaPlugin implements Listener, TabEx
                 }
                 return groupPrefix == null ? "" : groupPrefix.apply(p);
             });
+            var factionPrefix = ph.all().get("faction");
+            var factionsModule = ((dev.tearsmilk.prisonyfy.PrisonyfyPlugin) bp).module(dev.tearsmilk.prisonyfy.factions.FactionsModule.class);
+            if (factionsModule != null) {
+                ph.register("faction", p -> {
+                    String fx = factionFx(factionsModule, p);
+                    if (fx != null) {
+                        return fx;
+                    }
+                    return factionPrefix == null ? "" : factionPrefix.apply(p);
+                });
+            }
             getLogger().info("Плейсхолдеры для Prisonyfy: %tps%, %time%, %date%, %mspt%, %nick_fx%, %title%, %title_or_prefix%, %chat_style%");
         } catch (LinkageError | ClassCastException e) {
             getLogger().warning("Не удалось подключиться к Prisonyfy: " + e.getMessage());

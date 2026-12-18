@@ -19,6 +19,20 @@ pack:
 coreshaders:
   enabled: false
 
+factions:
+  enabled: true
+  format: "<faction> <dark_gray>|</dark_gray> "
+  styles:
+    red:
+      text: "Красные"
+      fx: "fire:red"
+    black:
+      text: "Черные"
+      fx: "metal:gray"
+    yellow:
+      text: "Желтые"
+      fx: "gold"
+
 placeholders:
   time-zone: "Europe/Moscow"
   time-format: "HH:mm"
