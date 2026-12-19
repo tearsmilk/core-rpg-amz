@@ -3,16 +3,34 @@ namespace: taczyfy
 guns:
   glock_17:
     data: guns/glock_17.json
-    name: "<white>Glock 17"
-    model: "gunfy:glock_17"
+    name: "<white>Glock-18"
+    model: "csplus:glock18"
+    lore:
+      - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
-      shoot: {sound: "minecraft:entity.firework_rocket.blast", volume: 3.0, pitch: 1.7}
+      shoot: {sound: "csplus:glock18.shoot", volume: 3.0, pitch: 1.0}
+      reload_start: {sound: "csplus:glock18.clipout", volume: 0.8, pitch: 1.0}
+      reload_feed: {sound: "csplus:glock18.clipin", volume: 0.8, pitch: 1.0}
+      reload_end: {sound: "csplus:glock18.sliderelease", volume: 0.8, pitch: 1.0}
+      draw: {sound: "csplus:glock18.draw", volume: 0.7, pitch: 1.0}
+      dry: {sound: "csplus:misc.dry_fire", volume: 0.7, pitch: 1.0}
+      hit_entity: {sound: "csplus:misc.flesh_hit", volume: 0.6, pitch: 1.0}
+      headshot: {sound: "csplus:misc.head_hit", volume: 0.8, pitch: 1.0}
   usp:
     data: guns/usp.json
-    name: "<white>USP"
-    model: "gunfy:usp"
+    name: "<white>USP-S"
+    model: "csplus:usp"
+    lore:
+      - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
-      shoot: {sound: "minecraft:entity.firework_rocket.blast", volume: 3.0, pitch: 1.5}
+      shoot: {sound: "csplus:usp.shoot", volume: 1.5, pitch: 1.0}
+      reload_start: {sound: "csplus:usp.clipout", volume: 0.8, pitch: 1.0}
+      reload_feed: {sound: "csplus:usp.clipin", volume: 0.8, pitch: 1.0}
+      reload_end: {sound: "csplus:usp.sliderelease", volume: 0.8, pitch: 1.0}
+      draw: {sound: "csplus:usp.draw", volume: 0.7, pitch: 1.0}
+      dry: {sound: "csplus:misc.dry_fire", volume: 0.7, pitch: 1.0}
+      hit_entity: {sound: "csplus:misc.flesh_hit", volume: 0.6, pitch: 1.0}
+      headshot: {sound: "csplus:misc.head_hit", volume: 0.8, pitch: 1.0}
   deagle:
     data: guns/deagle.json
     name: "<white>Desert Eagle"
@@ -22,16 +40,34 @@ guns:
   ak47:
     data: guns/ak47.json
     name: "<white>AK-47"
-    model: "gunfy:ak47"
+    model: "csplus:ak47"
+    lore:
+      - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
-      shoot: {sound: "minecraft:entity.firework_rocket.blast", volume: 4.0, pitch: 1.2}
+      shoot: {sound: "csplus:ak47.shoot", volume: 4.0, pitch: 1.0}
+      reload_start: {sound: "csplus:ak47.clipout", volume: 0.8, pitch: 1.0}
+      reload_feed: {sound: "csplus:ak47.clipin", volume: 0.8, pitch: 1.0}
+      reload_end: {sound: "csplus:ak47.boltpull", volume: 0.8, pitch: 1.0}
+      draw: {sound: "csplus:ak47.draw", volume: 0.7, pitch: 1.0}
+      dry: {sound: "csplus:misc.dry_fire", volume: 0.7, pitch: 1.0}
+      hit_entity: {sound: "csplus:misc.flesh_hit", volume: 0.6, pitch: 1.0}
+      headshot: {sound: "csplus:misc.head_hit", volume: 0.8, pitch: 1.0}
   awp:
     data: guns/awp.json
     name: "<white>AWP"
-    model: "gunfy:awp"
+    model: "csplus:awp"
+    lore:
+      - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
-      shoot: {sound: "minecraft:entity.generic.explode", volume: 5.0, pitch: 1.5}
-      bolt: {sound: "minecraft:block.iron_trapdoor.open", volume: 0.7, pitch: 1.6}
+      shoot: {sound: "csplus:awp.shoot", volume: 5.0, pitch: 1.0}
+      reload_start: {sound: "csplus:awp.clipout", volume: 0.8, pitch: 1.0}
+      reload_feed: {sound: "csplus:awp.clipin", volume: 0.8, pitch: 1.0}
+      reload_end: {sound: "csplus:awp.cliphit", volume: 0.8, pitch: 1.0}
+      bolt: {sound: "csplus:awp.bolt", volume: 0.8, pitch: 1.0}
+      draw: {sound: "csplus:awp.draw", volume: 0.7, pitch: 1.0}
+      dry: {sound: "csplus:misc.dry_fire", volume: 0.7, pitch: 1.0}
+      hit_entity: {sound: "csplus:misc.flesh_hit", volume: 0.6, pitch: 1.0}
+      headshot: {sound: "csplus:misc.head_hit", volume: 0.8, pitch: 1.0}
 
 ammo:
   9mm:

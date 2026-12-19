@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "csplus:item/gun/awp"
+  },
+  "oversized_in_gui": true
+}

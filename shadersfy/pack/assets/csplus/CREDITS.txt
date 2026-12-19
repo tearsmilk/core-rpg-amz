@@ -1,0 +1,5 @@
+CS+ gunpack for TaCZ by lolokeia
+https://modrinth.com/mod/tacz-cs
+License: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+Changes: models converted from Bedrock geometry to Java item models (hands and helper bones removed, display transforms added), sounds converted to mono.
+Not an official VALVe or Counter-Strike product.
