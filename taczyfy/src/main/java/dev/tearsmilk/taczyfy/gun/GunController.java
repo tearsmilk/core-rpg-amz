@@ -123,6 +123,9 @@ public final class GunController implements Listener {
         sd.anim = null;
         sd.lastCmd = null;
         sd.pose = "hip";
+        if (!item.hasData(DataComponentTypes.USE_COOLDOWN)) {
+            item.setData(DataComponentTypes.USE_COOLDOWN, io.papermc.paper.datacomponent.item.UseCooldown.useCooldown(0.0001f).cooldownGroup(GunItems.cooldownGroup(gun)).build());
+        }
         if (!item.hasData(DataComponentTypes.ATTACK_ANIMATION)) {
             item.setData(DataComponentTypes.ATTACK_ANIMATION, SwingAnimation.swingAnimation().type(SwingAnimation.Animation.NONE).build());
         }
@@ -213,11 +216,22 @@ public final class GunController implements Listener {
                 }
             }
         }
-        int frame = current.frameAt(now - sd.animStart);
-        if (sd.animReverse) {
-            frame = current.frames() - 1 - frame;
+        String cmd;
+        if (current.client() && !sd.animReverse) {
+            cmd = sd.anim;
+            if (sd.cooldownFor != sd.animStart) {
+                sd.cooldownFor = sd.animStart;
+                int ticks = (int) Math.ceil(current.frames() * 20.0 / current.fps());
+                player.setCooldown(GunItems.cooldownGroup(gun), ticks);
+                sd.lastCmd = null;
+            }
+        } else {
+            int frame = current.frameAt(now - sd.animStart);
+            if (sd.animReverse) {
+                frame = current.frames() - 1 - frame;
+            }
+            cmd = sd.anim + ":" + frame;
         }
-        String cmd = sd.anim + ":" + frame;
         if (cmd.equals(sd.lastCmd)) {
             return;
         }
@@ -230,6 +244,10 @@ public final class GunController implements Listener {
     }
 
     private void unhold(Player player, ShooterData sd) {
+        if (sd.state != null && sd.cooldownFor >= 0) {
+            player.setCooldown(GunItems.cooldownGroup(sd.state.gun), 0);
+        }
+        sd.cooldownFor = -1;
         flush(player, sd);
         sd.state = null;
         sd.slot = -1;

@@ -298,6 +298,16 @@ def main(src, gun, out_dir, plan):
         cases.append({"when": "%s:%d" % (name, i), "model": {"type": "minecraft:model", "model": seen[h]}})
         m = meta.setdefault(name, {"frames": 0, "fps": fps, "length": length, "loop": loop})
         m["frames"] = max(m["frames"], i + 1)
+    client_anims = ("draw", "draw_empty", "reload_tactical", "reload_empty")
+    for name in client_anims:
+        frames_of = [c for c in cases if c["when"].startswith(name + ":") and c["when"][len(name) + 1:].isdigit()]
+        if not frames_of:
+            continue
+        frames_of.sort(key=lambda c: int(c["when"].split(":")[-1]))
+        n = len(frames_of)
+        entries = [{"threshold": round(1.0 - (i + 0.5) / n, 6), "model": frames_of[i]["model"]} for i in range(n)]
+        cases.append({"when": name, "model": {"type": "minecraft:range_dispatch", "property": "minecraft:cooldown", "entries": entries, "fallback": frames_of[-1]["model"]}})
+        meta[name]["client"] = True
     idle = next((c["model"] for c in cases if c["when"] == "static_idle:0"), cases[0]["model"])
     item = {
         "model": {

@@ -1,6 +1,6 @@
 package dev.tearsmilk.taczyfy.gun;
 
-public record GunAnimation(String name, int frames, double fps, double length, boolean loop) {
+public record GunAnimation(String name, int frames, double fps, double length, boolean loop, boolean client) {
 
     public long durationMs() {
         return (long) Math.ceil(frames * 1000.0 / fps);

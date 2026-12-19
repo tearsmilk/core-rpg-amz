@@ -140,7 +140,8 @@ public final class GunRegistry {
                     }
                     anims.put(a.getKey(), new GunAnimation(a.getKey(), frames, fps,
                             o.has("length") ? o.get("length").getAsDouble() : frames / fps,
-                            o.has("loop") && "loop".equals(o.get("loop").getAsString()) && !ACTIONS.contains(a.getKey())));
+                            o.has("loop") && "loop".equals(o.get("loop").getAsString()) && !ACTIONS.contains(a.getKey()),
+                            o.has("client") && o.get("client").getAsBoolean()));
                 }
                 out.put(model.getKey(), anims);
             }

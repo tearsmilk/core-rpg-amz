@@ -49,6 +49,7 @@ final class ShooterData {
     String pose = "hip";
     long animStart;
     String lastCmd;
+    long cooldownFor = -1;
     double speedApplied = Double.NaN;
     Vector lastPos;
     Vector moveDelta = new Vector();

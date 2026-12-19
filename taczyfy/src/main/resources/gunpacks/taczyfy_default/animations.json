@@ -16,7 +16,8 @@
    "frames": 21,
    "fps": 20,
    "length": 1.0,
-   "loop": "hold"
+   "loop": "hold",
+   "client": true
   },
   "shoot": {
    "frames": 8,
@@ -34,13 +35,15 @@
    "frames": 51,
    "fps": 20,
    "length": 2.5,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "reload_empty": {
    "frames": 51,
    "fps": 20,
    "length": 2.5,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "inspect": {
    "frames": 66,
@@ -96,13 +99,15 @@
    "frames": 23,
    "fps": 20,
    "length": 1.1,
-   "loop": "hold"
+   "loop": "hold",
+   "client": true
   },
   "draw_empty": {
    "frames": 23,
    "fps": 20,
    "length": 1.1,
-   "loop": "hold"
+   "loop": "hold",
+   "client": true
   },
   "shoot": {
    "frames": 8,
@@ -120,13 +125,15 @@
    "frames": 47,
    "fps": 20,
    "length": 2.2833,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "reload_empty": {
    "frames": 47,
    "fps": 20,
    "length": 2.2833,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "inspect": {
    "frames": 98,
@@ -182,13 +189,15 @@
    "frames": 22,
    "fps": 20,
    "length": 1.0333,
-   "loop": "hold"
+   "loop": "hold",
+   "client": true
   },
   "draw_empty": {
    "frames": 22,
    "fps": 20,
    "length": 1.0333,
-   "loop": "hold"
+   "loop": "hold",
+   "client": true
   },
   "shoot": {
    "frames": 6,
@@ -206,13 +215,15 @@
    "frames": 45,
    "fps": 20,
    "length": 2.2,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "reload_empty": {
    "frames": 45,
    "fps": 20,
    "length": 2.1833,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "inspect": {
    "frames": 98,
@@ -256,7 +267,8 @@
    "frames": 25,
    "fps": 20,
    "length": 1.1833,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "shoot": {
    "frames": 35,
@@ -274,13 +286,15 @@
    "frames": 77,
    "fps": 20,
    "length": 3.7667,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "reload_empty": {
    "frames": 77,
    "fps": 20,
    "length": 3.7667,
-   "loop": "once"
+   "loop": "once",
+   "client": true
   },
   "inspect": {
    "frames": 75,

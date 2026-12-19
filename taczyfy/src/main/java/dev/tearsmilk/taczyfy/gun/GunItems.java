@@ -65,6 +65,7 @@ public final class GunItems {
                 .sound(Key.key("minecraft:intentionally_empty"))
                 .hasConsumeParticles(false)
                 .build());
+        item.setData(DataComponentTypes.USE_COOLDOWN, io.papermc.paper.datacomponent.item.UseCooldown.useCooldown(0.0001f).cooldownGroup(cooldownGroup(gun)).build());
         item.setData(DataComponentTypes.ATTACK_ANIMATION, io.papermc.paper.datacomponent.item.SwingAnimation.swingAnimation()
                 .type(io.papermc.paper.datacomponent.item.SwingAnimation.Animation.NONE).build());
         item.setData(DataComponentTypes.USE_EFFECTS, UseEffects.useEffects()
@@ -117,6 +118,10 @@ public final class GunItems {
             return String.valueOf((int) v);
         }
         return String.format(Locale.ROOT, "%.1f", v);
+    }
+
+    public static Key cooldownGroup(GunDefinition gun) {
+        return Key.key("taczyfy", "gun_" + gun.id().replace(':', '_').toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_./-]", "_"));
     }
 
     public ItemStack createAmmo(AmmoDefinition ammo, int amount) {
