@@ -39,11 +39,14 @@ final class ShooterData {
     long nextRound;
     long boltUntil;
     long lastDry;
+    long lastLeft;
     long lastActivity;
     int tracerCounter;
     int hudTick;
     String lastHud;
     String anim;
+    boolean animReverse;
+    String pose = "hip";
     long animStart;
     String lastCmd;
     double speedApplied = Double.NaN;

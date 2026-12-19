@@ -25,7 +25,7 @@ public final class GunRegistry {
 
     private static final List<String> SOUND_KEYS = List.of("shoot", "dry", "reload_start", "reload_feed", "reload_end", "bolt", "draw", "mode", "hit_block", "hit_entity", "headshot");
 
-    private static final java.util.Set<String> ACTIONS = java.util.Set.of("draw", "draw_empty", "shoot", "reload_tactical", "reload_empty", "inspect", "inspect_empty", "put_away");
+    private static final java.util.Set<String> ACTIONS = java.util.Set.of("draw", "draw_empty", "shoot", "reload_tactical", "reload_empty", "inspect", "inspect_empty", "put_away", "aim:shoot", "aim_in", "run_in");
 
     private final TaCZyfyPlugin plugin;
     private final Map<String, GunDefinition> guns = new LinkedHashMap<>();

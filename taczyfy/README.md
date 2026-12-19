@@ -6,7 +6,7 @@ Paper 26.3 plugin, a port of the server side gun logic of [Timeless and Classics
 
 - Right mouse button: fire (hold for automatic fire)
 - Sneak: aim (lower spread and recoil, slower movement)
-- F: reload
+- Left mouse button or F: reload (inspect when the magazine is full)
 - Sneak + F: switch fire mode
 
 ## Gunpacks

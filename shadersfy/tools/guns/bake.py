@@ -96,7 +96,7 @@ def local(node, chans, t):
     return m
 
 
-def pose(model, bones, t, with_hands):
+def pose(model, bones, t, with_hands, extra=None):
     elements = {e["uuid"]: e for e in model["elements"]}
     placed = []
     points = {}
@@ -135,6 +135,9 @@ def pose(model, bones, t, with_hands):
         r = lin / norms
         c = (lo + hi) / 2
         c2 = (m @ np.append(c, 1.0))[:3]
+        if extra is not None:
+            c2 = extra[:3, :3] @ c2 + extra[:3, 3]
+            r = extra[:3, :3] @ r
         boxes.append(((lo - c) * norms, (hi - c) * norms, c2, r, e["faces"], hand))
     return boxes, points
 
@@ -189,12 +192,37 @@ def corners(boxes):
     return np.array(pts)
 
 
+def raise_matrix(pivot, f):
+    m = np.eye(4)
+    r = base.rot([38.0 * f, 0.0, -8.0 * f])
+    m[:3, :3] = r
+    m[:3, 3] = pivot - r @ pivot + np.array([0.0, 1.5 * f, 1.0 * f])
+    return m
+
+
+def aim_point(model, rest_boxes, points):
+    idle = points.get("idle_view")
+    iron = points.get("iron_view")
+    if iron is not None and idle is not None and np.linalg.norm(iron - idle) > 1.0:
+        return iron
+    muzzle = points.get("muzzle_pos")
+    if muzzle is None or idle is None:
+        return idle
+    pts = corners([b for b in rest_boxes if not b[5]])
+    sel = pts[np.abs(pts[:, 0] - muzzle[0]) < 1.2]
+    top = sel[:, 1].max() if len(sel) else muzzle[1] + 2.0
+    return np.array([muzzle[0], top + 0.6, idle[2]])
+
+
 def main(src, gun, out_dir, plan):
     model = json.load(open(src, encoding="utf-8"))
     res_w = float(model["resolution"]["width"])
     res_h = float(model["resolution"]["height"])
     anims = load_anims(model)
-    frames = []
+    still = anims.get("static_idle", (0, "loop", {}))[2]
+    rest_boxes, rest_points = pose(model, still, 0.0, True)
+    pivot = rest_points.get("thirdperson_hand", rest_points.get("idle_view"))
+    jobs = []
     for name, fps in plan:
         if name not in anims:
             continue
@@ -202,27 +230,42 @@ def main(src, gun, out_dir, plan):
         n = max(1, int(math.ceil(length * fps - 1e-6)) + (0 if loop == "loop" and length > 0 else 1))
         for i in range(n):
             t = min(length, i / fps)
-            boxes, points = pose(model, bones, t, True)
-            frames.append((name, i, boxes))
-    rest_boxes, rest_points = pose(model, anims.get("static_idle", (0, "loop", {}))[2], 0.0, True)
-    allc = np.vstack([corners(b) for _, _, b in frames] + [corners(rest_boxes)])
-    lo = np.percentile(allc, 0, axis=0)
-    hi = np.percentile(allc, 100, axis=0)
+            extra = raise_matrix(pivot, 1.0) if name == "run" else None
+            jobs.append((name, i, bones, t, extra, "hip", fps, length, loop))
+            if name in ("static_idle", "static_bolt_caught", "shoot"):
+                jobs.append(("aim:" + name, i, bones, t, None, "aim", fps, length, "once" if name == "shoot" else "loop"))
+    steps = 5
+    for k in range(steps):
+        jobs.append(("run_in", k, still, 0.0, raise_matrix(pivot, (k + 1) / steps), "hip", 20, steps / 20, "once"))
+    for k in range(4):
+        jobs.append(("aim_in", k, still, 0.0, None, ("lerp", (k + 1) / 4), 20, 4 / 20, "once"))
+    frames = []
+    for name, i, bones, t, extra, disp, fps, length, loop in jobs:
+        boxes, _ = pose(model, bones, t, True, extra)
+        frames.append((name, i, boxes, disp, fps, length, loop))
+    allc = np.vstack([corners(b) for _, _, b, *_ in frames] + [corners(rest_boxes)])
+    lo = allc.min(axis=0)
+    hi = allc.max(axis=0)
     center = (lo + hi) / 2
     extent = (hi - lo).max()
     scale = min(1.0, 46.0 / extent)
     if 1.0 / scale > 4.0:
         scale = 0.25
+    sd = float(round(1.0 / scale, 5))
     eye = rest_points.get("idle_view")
     if eye is None:
         eye = rest_points.get("camera")
-    eye_j = (eye - center) * scale + 8.0
-    sd = round(1.0 / scale, 5)
-    tr = base.place(eye_j, sd, [-0.56, 0.52, 0.72])
-    display = {
-        "firstperson_righthand": {"rotation": [0, 0, 0], "translation": tr, "scale": [float(sd), float(sd), float(sd)]},
-        "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [-tr[0], tr[1], tr[2]], "scale": [float(sd), float(sd), float(sd)]},
-    }
+    tr_hip = np.array(base.place((eye - center) * scale + 8.0, sd, [-0.56, 0.52, 0.72]))
+    aim = aim_point(model, rest_boxes, rest_points)
+    tr_aim = np.array(base.place((aim - center) * scale + 8.0, sd, [-0.56, 0.52, 0.72]))
+
+    def display(tr):
+        t = [round(float(v), 3) for v in tr]
+        return {
+            "firstperson_righthand": {"rotation": [0, 0, 0], "translation": t, "scale": [sd, sd, sd]},
+            "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [-t[0], t[1], t[2]], "scale": [sd, sd, sd]},
+        }
+
     tex = "csplus:item/gun/" + gun
     arm = "csplus:item/gun/arm"
     fdir = os.path.join(out_dir, "models/item/gun", gun + "_fp")
@@ -233,21 +276,27 @@ def main(src, gun, out_dir, plan):
     cases = []
     meta = {}
     total = 0
-    for name, i, boxes in frames:
+    for name, i, boxes, disp, fps, length, loop in frames:
+        if disp == "hip":
+            dd = display(tr_hip)
+        elif disp == "aim":
+            dd = display(tr_aim)
+        else:
+            dd = display(tr_hip + (tr_aim - tr_hip) * disp[1])
         els = to_elements(boxes, center, scale, res_w, res_h)
-        body = json.dumps(els, separators=(",", ":"))
+        body = json.dumps({"e": els, "d": dd}, separators=(",", ":"))
         h = hashlib.sha1(body.encode()).hexdigest()
         if h not in seen:
             fname = "f%d" % len(seen)
-            data = {"textures": {"0": tex, "1": arm, "particle": tex}, "texture_size": [res_w, res_h], "elements": els, "display": display}
+            data = {"textures": {"0": tex, "1": arm, "particle": tex}, "texture_size": [res_w, res_h], "elements": els, "display": dd}
             txt = json.dumps(data, separators=(",", ":"))
             total += len(txt)
             with open(os.path.join(fdir, fname + ".json"), "w") as fh:
                 fh.write(txt)
             seen[h] = "csplus:item/gun/" + gun + "_fp/" + fname
         cases.append({"when": "%s:%d" % (name, i), "model": {"type": "minecraft:model", "model": seen[h]}})
-        meta.setdefault(name, {"frames": 0, "fps": dict(plan)[name], "length": anims[name][0], "loop": anims[name][1]})
-        meta[name]["frames"] = i + 1
+        m = meta.setdefault(name, {"frames": 0, "fps": fps, "length": length, "loop": loop})
+        m["frames"] = max(m["frames"], i + 1)
     idle = next((c["model"] for c in cases if c["when"] == "static_idle:0"), cases[0]["model"])
     item = {
         "model": {
@@ -263,14 +312,14 @@ def main(src, gun, out_dir, plan):
     }
     with open(os.path.join(out_dir, "items", gun + ".json"), "w") as fh:
         json.dump(item, fh, separators=(",", ":"))
-    print(gun, "frames", len(frames), "unique", len(seen), "size MB", round(total / 1e6, 1), "scale", round(scale, 3), "fp", display["firstperson_righthand"])
+    print(gun, "frames", len(frames), "unique", len(seen), "size MB", round(total / 1e6, 1), "scale", round(scale, 3), "hip", tr_hip, "aim", tr_aim)
     return meta
 
 
 if __name__ == "__main__":
     src, gun, out_dir, meta_path = sys.argv[1:5]
     plan = [("static_idle", 20), ("static_bolt_caught", 20), ("draw", 10), ("draw_empty", 10), ("shoot", 20),
-            ("reload_tactical", 8), ("reload_empty", 8), ("inspect", 8), ("run", 10)]
+            ("reload_tactical", 15), ("reload_empty", 15), ("inspect", 8), ("run", 15)]
     meta = main(src, gun, out_dir, plan)
     allm = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
     allm["csplus:" + gun] = meta

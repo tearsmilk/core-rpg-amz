@@ -11,10 +11,11 @@ item:
     - "<gray>Патроны: <white><ammo></white></gray>"
     - ""
     - "<dark_gray>ПКМ: огонь, Shift: прицел</dark_gray>"
-    - "<dark_gray>F: перезарядка, Shift+F: режим огня</dark_gray>"
+    - "<dark_gray>ЛКМ или F: перезарядка, Shift+F: режим огня</dark_gray>"
 
 controls:
   aim: sneak
+  left-click-reload: true
   semi-buffer-ms: 250
   auto-reload-on-empty: true
   allow-sprint-fire: false
@@ -37,6 +38,9 @@ bullet:
 damage:
   multiplier: 1.0
   ignore-invulnerability: true
+
+animation:
+  aim-hold-ms: 350
 
 recoil:
   enabled: true

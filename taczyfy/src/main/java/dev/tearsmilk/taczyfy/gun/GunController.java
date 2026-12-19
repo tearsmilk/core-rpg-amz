@@ -9,6 +9,7 @@ import dev.tearsmilk.taczyfy.data.InaccuracyType;
 import dev.tearsmilk.taczyfy.data.ReloadData;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.CustomModelData;
+import io.papermc.paper.datacomponent.item.SwingAnimation;
 import io.papermc.paper.math.Angle;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.GameMode;
@@ -121,6 +122,10 @@ public final class GunController implements Listener {
         play(player, gun, "draw");
         sd.anim = null;
         sd.lastCmd = null;
+        sd.pose = "hip";
+        if (!item.hasData(DataComponentTypes.ATTACK_ANIMATION)) {
+            item.setData(DataComponentTypes.ATTACK_ANIMATION, SwingAnimation.swingAnimation().type(SwingAnimation.Animation.NONE).build());
+        }
         animate(sd, sd.state.total() == 0 && gun.animation("draw_empty") != null ? "draw_empty" : "draw", now);
     }
 
@@ -130,6 +135,31 @@ public final class GunController implements Listener {
         }
         sd.anim = name;
         sd.animStart = now;
+        sd.animReverse = false;
+    }
+
+    private boolean aimingPose(Player player, ShooterData sd, long now) {
+        return isUsing(player) || player.isSneaking() || now - sd.lastShot < plugin.getConfig().getLong("animation.aim-hold-ms", 350);
+    }
+
+    private String desiredPose(Player player, ShooterData sd, long now) {
+        if (player.isSprinting() && !sd.reloading()) {
+            return "run";
+        }
+        if (!sd.reloading() && aimingPose(player, sd, now)) {
+            return "aim";
+        }
+        return "hip";
+    }
+
+    private String idleFor(GunDefinition gun, ShooterData sd, String pose) {
+        boolean empty = sd.state.total() == 0;
+        return switch (pose) {
+            case "run" -> gun.animation("run") != null ? "run" : "static_idle";
+            case "aim" -> empty && gun.animation("aim:static_bolt_caught") != null ? "aim:static_bolt_caught"
+                    : gun.animation("aim:static_idle") != null ? "aim:static_idle" : "static_idle";
+            default -> empty && gun.animation("static_bolt_caught") != null ? "static_bolt_caught" : "static_idle";
+        };
     }
 
     private void tickAnimation(Player player, ShooterData sd, long now) {
@@ -138,25 +168,56 @@ public final class GunController implements Listener {
             return;
         }
         GunAnimation current = sd.anim == null ? null : gun.animation(sd.anim);
-        if (current == null || current.loop() || current.finished(now - sd.animStart)) {
-            String idle;
-            if (player.isSprinting() && !sd.reloading() && gun.animation("run") != null) {
-                idle = "run";
-            } else if (sd.state.total() == 0 && gun.animation("static_bolt_caught") != null) {
-                idle = "static_bolt_caught";
-            } else {
-                idle = "static_idle";
+        boolean busy = current != null && !current.loop() && !current.finished(now - sd.animStart);
+        boolean transition = "aim_in".equals(sd.anim) || "run_in".equals(sd.anim);
+        String want = desiredPose(player, sd, now);
+        if (busy && transition && !want.equals(sd.pose)) {
+            busy = false;
+        }
+        if (!busy) {
+            if (!want.equals(sd.pose)) {
+                String from = sd.pose;
+                sd.pose = want;
+                String t = null;
+                boolean reverse = false;
+                if (want.equals("aim") && from.equals("hip")) {
+                    t = "aim_in";
+                } else if (want.equals("hip") && from.equals("aim")) {
+                    t = "aim_in";
+                    reverse = true;
+                } else if (want.equals("run") && from.equals("hip")) {
+                    t = "run_in";
+                } else if (want.equals("hip") && from.equals("run")) {
+                    t = "run_in";
+                    reverse = true;
+                }
+                if (t != null && gun.animation(t) != null) {
+                    sd.anim = t;
+                    sd.animStart = now;
+                    sd.animReverse = reverse;
+                    current = gun.animation(t);
+                } else {
+                    current = null;
+                }
             }
-            if (!idle.equals(sd.anim)) {
-                sd.anim = idle;
-                sd.animStart = now;
-            }
-            current = gun.animation(sd.anim);
-            if (current == null) {
-                return;
+            if (current == null || current.loop() || current.finished(now - sd.animStart)) {
+                String idle = idleFor(gun, sd, sd.pose);
+                if (!idle.equals(sd.anim)) {
+                    sd.anim = idle;
+                    sd.animStart = now;
+                    sd.animReverse = false;
+                }
+                current = gun.animation(sd.anim);
+                if (current == null) {
+                    return;
+                }
             }
         }
-        String cmd = sd.anim + ":" + current.frameAt(now - sd.animStart);
+        int frame = current.frameAt(now - sd.animStart);
+        if (sd.animReverse) {
+            frame = current.frames() - 1 - frame;
+        }
+        String cmd = sd.anim + ":" + frame;
         if (cmd.equals(sd.lastCmd)) {
             return;
         }
@@ -371,7 +432,12 @@ public final class GunController implements Listener {
         sd.lastShot = now;
         sd.lastActivity = now;
         spawnBullets(player, sd, gun);
-        animate(sd, "shoot", now);
+        if (aimingPose(player, sd, now) && gun.animation("aim:shoot") != null) {
+            sd.pose = "aim";
+            animate(sd, "aim:shoot", now);
+        } else {
+            animate(sd, "shoot", now);
+        }
         Location eye = player.getEyeLocation();
         GunSound shoot = gun.sound("shoot");
         if (shoot != null) {
@@ -740,6 +806,65 @@ public final class GunController implements Listener {
             return;
         }
         data(player).pendingPress = true;
+    }
+
+    private boolean holdingGun(Player player) {
+        ShooterData sd = shooters.get(player.getUniqueId());
+        return sd != null && sd.state != null && plugin.registry().gun(plugin.items().gunId(player.getInventory().getItemInMainHand())) != null;
+    }
+
+    private void leftClick(Player player) {
+        if (!plugin.getConfig().getBoolean("controls.left-click-reload", true)) {
+            return;
+        }
+        ShooterData sd = data(player);
+        long now = System.currentTimeMillis();
+        if (now - sd.lastLeft < 150) {
+            return;
+        }
+        sd.lastLeft = now;
+        startReload(player, sd, now, true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onLeft(PlayerInteractEvent event) {
+        Action action = event.getAction();
+        if (action != Action.LEFT_CLICK_AIR && action != Action.LEFT_CLICK_BLOCK) {
+            return;
+        }
+        if (event.getHand() != null && event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        Player player = event.getPlayer();
+        if (!holdingGun(player)) {
+            return;
+        }
+        event.setCancelled(true);
+        leftClick(player);
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onAttack(io.papermc.paper.event.player.PrePlayerAttackEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!holdingGun(player)) {
+            return;
+        }
+        event.setCancelled(true);
+        leftClick(player);
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onBlockDamage(org.bukkit.event.block.BlockDamageEvent event) {
+        if (holdingGun(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onBlockBreak(org.bukkit.event.block.BlockBreakEvent event) {
+        if (holdingGun(event.getPlayer())) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

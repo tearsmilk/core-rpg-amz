@@ -65,6 +65,8 @@ public final class GunItems {
                 .sound(Key.key("minecraft:intentionally_empty"))
                 .hasConsumeParticles(false)
                 .build());
+        item.setData(DataComponentTypes.ATTACK_ANIMATION, io.papermc.paper.datacomponent.item.SwingAnimation.swingAnimation()
+                .type(io.papermc.paper.datacomponent.item.SwingAnimation.Animation.NONE).build());
         item.setData(DataComponentTypes.USE_EFFECTS, UseEffects.useEffects()
                 .canSprint(plugin.getConfig().getBoolean("item.can-sprint-while-firing", false))
                 .speedMultiplier((float) plugin.getConfig().getDouble("item.speed-while-firing", 1.0))
