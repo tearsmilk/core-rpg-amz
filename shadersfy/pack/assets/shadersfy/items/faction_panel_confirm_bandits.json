@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "shadersfy:item/faction/panel_confirm_bandits"
+  },
+  "oversized_in_gui": true
+}

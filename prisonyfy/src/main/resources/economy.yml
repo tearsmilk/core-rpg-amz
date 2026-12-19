@@ -1,0 +1,150 @@
+default: sun
+
+currencies:
+  sun:
+    material: SUNFLOWER
+    display: "<#B07A48>Горсть земли</#B07A48>"
+    name: "<gradient:#C08A5A:#6B4423><bold>Горсть земли</bold></gradient>"
+    item-model: "shadersfy:coin_dirt"
+    lore:
+      - "<gray>Валюта 1-й локации <white>(земля)</white>.</gray>"
+      - "<gray>Лопаты, еда, кольчуга, каменное оружие.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+  sand:
+    material: GOLD_NUGGET
+    display: "<#F4D58D>Песчинка</#F4D58D>"
+    name: "<gradient:#F4D58D:#D9A441><bold>Песчинка</bold></gradient>"
+    item-model: "shadersfy:coin_sand"
+    lore:
+      - "<gray>Валюта 2-й локации <white>(песок)</white>.</gray>"
+      - "<gray>Лопаты для песка, железо, лук, первые зелья.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+  heart:
+    material: HEART_OF_THE_SEA
+    display: "<#B0B7C3>Камешек</#B0B7C3>"
+    name: "<gradient:#C9CED6:#6B7280><bold>Камешек</bold></gradient>"
+    item-model: "shadersfy:coin_stone"
+    lore:
+      - "<gray>Валюта 3-й локации <white>(камень)</white>.</gray>"
+      - "<gray>Кирки для камня, железо с чарами.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+  carrot:
+    material: CARROT
+    display: "<#F2D43A>Сера</#F2D43A>"
+    name: "<gradient:#FFF07A:#C9A21C><bold>Сера</bold></gradient>"
+    item-model: "shadersfy:coin_sulfur"
+    lore:
+      - "<gray>Валюта 4-й локации <white>(сера)</white>.</gray>"
+      - "<gray>Кирки для серы, алмазная броня и оружие.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+  wool:
+    material: STRING
+    display: "<#E07A4A>Медный осколок</#E07A4A>"
+    name: "<gradient:#FFB98A:#A84E2A><bold>Медный осколок</bold></gradient>"
+    item-model: "shadersfy:coin_copper"
+    lore:
+      - "<gray>Валюта 5-й локации <white>(медь)</white>.</gray>"
+      - "<gray>Кирки для меди, алмаз с чарами, тотемы.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+  ore:
+    material: PRISMARINE_CRYSTALS
+    display: "<#7DD3FC>Руда</#7DD3FC>"
+    name: "<gradient:#7DD3FC:#2563EB><bold>Руда</bold></gradient>"
+    item-model: "shadersfy:coin_ore"
+    lore:
+      - "<gray>Валюта 6-й локации <white>(руда)</white>.</gray>"
+      - "<gray>Кирки для руды, броня стража, элитры, сапфиры.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+  hard:
+    material: NETHERITE_SCRAP
+    display: "<#B388FF>Осколок обсидиана</#B388FF>"
+    name: "<gradient:#B388FF:#3B2F3F><bold>Осколок обсидиана</bold></gradient>"
+    item-model: "shadersfy:coin_obsidian"
+    lore:
+      - "<gray>Валюта 7-й локации <white>(прочные блоки)</white>.</gray>"
+      - "<gray>Кирки для прочных блоков, незерит с чарами.</gray>"
+      - ""
+      - "<dark_gray>Выпадает при смерти!</dark_gray>"
+    glint: false
+
+legacy:
+  armor: [sun, heart]
+  weapon: [heart, carrot]
+  supply: [sun, carrot]
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"
+
+
+dollars:
+  display: "<#9CC3E6>Доллары $</#9CC3E6>"
+  symbol: "<#9CC3E6>$</#9CC3E6>"
+  format: "<#9CC3E6><amount>$</#9CC3E6>"
+  rates:
+    sun: 1
+    sand: 2
+    heart: 3
+    carrot: 4
+    wool: 5
+    ore: 6
+    hard: 7
+
+sapphires:
+  display: "<#4FA8FF>Сапфиры ✦</#4FA8FF>"
+  format: "<amount> ✦"
+  token:
+    material: LAPIS_LAZULI
+    name: "<#4FA8FF><bold>Сапфир ✦</bold></#4FA8FF>"
+    lore:
+      - "<gray>Виртуальная валюта."
+      - "<gray>Сразу зачисляется на баланс: <white>/sapphires</white>"
+
+messages:
+  converted: "<prefix><gray>Коины больше не нужны: <white><coins></white> шт. обменяны на</gray> <amount><gray>. Баланс:</gray> <balance>"
+  money: "<prefix><gray>Баланс:</gray> <balance>"
+  money-other: "<prefix><gray>Баланс <white><player></white>:</gray> <balance>"
+  money-usage: "<prefix><gray>Команды: <white>/money [ник]</white>, <white>/pay <ник> <сумма></white>, <white>/money give|take|set <ник> <сумма></white></gray>"
+  money-received: "<prefix><gray>Ты получил</gray> <amount><gray>. Баланс:</gray> <balance>"
+  money-admin: "<prefix><gray>Баланс <white><player></white>:</gray> <balance>"
+  money-not-enough: "<prefix><red>У <white><player></white> только</red> <balance>"
+  pay-usage: "<prefix><gray>Перевод: <white>/pay <ник> <сумма></white></gray>"
+  pay-self: "<prefix><red>Нельзя переводить самому себе</red>"
+  pay-not-enough: "<prefix><red>Не хватает денег, у тебя</red> <balance>"
+  pay-sent: "<prefix><gray>Ты перевел</gray> <amount> <gray>игроку <white><player></white>. Баланс:</gray> <balance>"
+  pay-received: "<prefix><white><player></white> <gray>перевел тебе</gray> <amount><gray>. Баланс:</gray> <balance>"
+  cannot-drop: "<red>Коины нельзя выбрасывать</red>"
+  legacy-converted: "<prefix><gray>Старые коины брони, оружия и расходников убраны. Вместо <white><old></white> шт. выдано по столько же коинов, из которых они были сделаны.</gray>"
+  balance: "<prefix><gray>Твои валюты:</gray><newline><balances>"
+  balance-line: " <dark_gray>•</dark_gray> <currency><gray>: <white><amount></white>"
+  balance-other: "<prefix><gray>Валюты <white><player></white>:</gray><newline><balances>"
+  usage: "<prefix><gray>Команды: <white>/coins</white>, <white>/coins give|take <игрок> <кол-во> [валюта]</white>, <white>/coins balance <игрок></white></gray>"
+  sapphires-balance: "<prefix><gray>Твои сапфиры: <#4FA8FF><amount></#4FA8FF></gray>"
+  sapphires-balance-other: "<prefix><gray>Сапфиры <white><player></white>: <#4FA8FF><amount></#4FA8FF></gray>"
+  sapphires-usage: "<prefix><gray>Команды: <white>/sapphires</white>, <white>/sapphires <ник></white>, <white>/sapphires give|take|set <ник> <кол-во></white></gray>"
+  sapphires-given: "<prefix><green>Выдано <#4FA8FF><amount></#4FA8FF> игроку <white><player></white>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-received: "<prefix><green>Ты получил <#4FA8FF><amount></#4FA8FF>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-taken: "<prefix><green>Забрано <#4FA8FF><amount></#4FA8FF> у <white><player></white>. Баланс: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-set: "<prefix><green>Сапфиры <white><player></white>: <#4FA8FF><balance></#4FA8FF></green>"
+  sapphires-not-enough: "<prefix><red>У <white><player></white> только <#4FA8FF><balance></#4FA8FF></red>"
+  sapphires-credited: "<#4FA8FF>+<amount></#4FA8FF> <gray>на баланс, всего <#4FA8FF><balance></#4FA8FF></gray>"
+  bad-amount: "<prefix><red>Неверное количество: <white><value></white>.</red>"
+  given: "<prefix><green>Выдано <white><amount></white> <currency> <green>игроку <white><player></white>.</green>"
+  received: "<prefix><green>Ты получил <white><amount></white> <currency><green>.</green>"
+  taken: "<prefix><green>Забрано <white><amount></white> <currency> <green>у <white><player></white>.</green>"
+  lost: "<prefix><gray>У тебя забрали <white><amount></white> <currency><gray>.</gray>"
+  not-enough: "<prefix><red>У <white><player></white> только <white><amount></white> <currency><red>.</red>"
+  cannot-place: "<prefix><red>Валюту нельзя ставить или сажать.</red>"
+  bad-currency: "<prefix><red>Неизвестная валюта <white><value></white>. Есть: <white><list></white>.</red>"

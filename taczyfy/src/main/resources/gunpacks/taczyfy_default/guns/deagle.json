@@ -1,0 +1,44 @@
+{
+  "ammo": "taczyfy:50ae",
+  "ammo_amount": 7,
+  "bolt": "closed_bolt",
+  "rpm": 180,
+  "bullet": {
+    "life": 0.8,
+    "damage": 11,
+    "extra_damage": {
+      "armor_ignore": 0.35,
+      "head_shot_multiplier": 2.0,
+      "damage_adjust": [
+        {"distance": 30, "damage": 11},
+        {"distance": 60, "damage": 9},
+        {"distance": "infinite", "damage": 7}
+      ]
+    },
+    "speed": 210,
+    "gravity": 0.06,
+    "knockback": 0.2,
+    "friction": 0.02,
+    "pierce": 1
+  },
+  "reload": {
+    "type": "magazine",
+    "feed": {"empty": 1.8, "tactical": 1.5},
+    "cooldown": {"empty": 2.3, "tactical": 1.9}
+  },
+  "draw_time": 0.45,
+  "fire_mode": ["semi"],
+  "recoil": {
+    "pitch": [
+      {"time": 0, "value": [3.2, 3.8]},
+      {"time": 0.15, "value": [1.2, 1.5]},
+      {"time": 0.45, "value": [0, 0]}
+    ],
+    "yaw": [
+      {"time": 0, "value": [-0.8, 0.8]},
+      {"time": 0.35, "value": [0, 0]}
+    ]
+  },
+  "inaccuracy": {"stand": 3.0, "move": 4.5, "sneak": 2.0, "lie": 1.2, "aim": 0.25},
+  "movement_speed": {"base": -0.03, "aim": -0.12, "reload": -0.05}
+}

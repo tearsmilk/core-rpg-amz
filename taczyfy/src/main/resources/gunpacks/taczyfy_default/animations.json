@@ -1,0 +1,324 @@
+{
+ "csplus:ak47": {
+  "static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "aim:static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "draw": {
+   "frames": 21,
+   "fps": 20,
+   "length": 1.0,
+   "loop": "hold",
+   "client": true
+  },
+  "shoot": {
+   "frames": 8,
+   "fps": 20,
+   "length": 0.3667,
+   "loop": "loop"
+  },
+  "aim:shoot": {
+   "frames": 8,
+   "fps": 20,
+   "length": 0.3667,
+   "loop": "once"
+  },
+  "reload_tactical": {
+   "frames": 51,
+   "fps": 20,
+   "length": 2.5,
+   "loop": "once",
+   "client": true
+  },
+  "reload_empty": {
+   "frames": 51,
+   "fps": 20,
+   "length": 2.5,
+   "loop": "once",
+   "client": true
+  },
+  "inspect": {
+   "frames": 66,
+   "fps": 15,
+   "length": 4.3,
+   "loop": "once"
+  },
+  "run": {
+   "frames": 12,
+   "fps": 20,
+   "length": 0.6,
+   "loop": "loop"
+  },
+  "run_in": {
+   "frames": 5,
+   "fps": 20,
+   "length": 0.25,
+   "loop": "once"
+  },
+  "aim_in": {
+   "frames": 4,
+   "fps": 20,
+   "length": 0.2,
+   "loop": "once"
+  }
+ },
+ "csplus:glock18": {
+  "static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "aim:static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "static_bolt_caught": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "aim:static_bolt_caught": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "draw": {
+   "frames": 23,
+   "fps": 20,
+   "length": 1.1,
+   "loop": "hold",
+   "client": true
+  },
+  "draw_empty": {
+   "frames": 23,
+   "fps": 20,
+   "length": 1.1,
+   "loop": "hold",
+   "client": true
+  },
+  "shoot": {
+   "frames": 8,
+   "fps": 20,
+   "length": 0.3833,
+   "loop": "loop"
+  },
+  "aim:shoot": {
+   "frames": 8,
+   "fps": 20,
+   "length": 0.3833,
+   "loop": "once"
+  },
+  "reload_tactical": {
+   "frames": 47,
+   "fps": 20,
+   "length": 2.2833,
+   "loop": "once",
+   "client": true
+  },
+  "reload_empty": {
+   "frames": 47,
+   "fps": 20,
+   "length": 2.2833,
+   "loop": "once",
+   "client": true
+  },
+  "inspect": {
+   "frames": 98,
+   "fps": 15,
+   "length": 6.4167,
+   "loop": "once"
+  },
+  "run": {
+   "frames": 16,
+   "fps": 20,
+   "length": 0.8,
+   "loop": "loop"
+  },
+  "run_in": {
+   "frames": 5,
+   "fps": 20,
+   "length": 0.25,
+   "loop": "once"
+  },
+  "aim_in": {
+   "frames": 4,
+   "fps": 20,
+   "length": 0.2,
+   "loop": "once"
+  }
+ },
+ "csplus:usp": {
+  "static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "aim:static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "static_bolt_caught": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "aim:static_bolt_caught": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "draw": {
+   "frames": 22,
+   "fps": 20,
+   "length": 1.0333,
+   "loop": "hold",
+   "client": true
+  },
+  "draw_empty": {
+   "frames": 22,
+   "fps": 20,
+   "length": 1.0333,
+   "loop": "hold",
+   "client": true
+  },
+  "shoot": {
+   "frames": 6,
+   "fps": 20,
+   "length": 0.2833,
+   "loop": "loop"
+  },
+  "aim:shoot": {
+   "frames": 6,
+   "fps": 20,
+   "length": 0.2833,
+   "loop": "once"
+  },
+  "reload_tactical": {
+   "frames": 45,
+   "fps": 20,
+   "length": 2.2,
+   "loop": "once",
+   "client": true
+  },
+  "reload_empty": {
+   "frames": 45,
+   "fps": 20,
+   "length": 2.1833,
+   "loop": "once",
+   "client": true
+  },
+  "inspect": {
+   "frames": 98,
+   "fps": 15,
+   "length": 6.4167,
+   "loop": "once"
+  },
+  "run": {
+   "frames": 16,
+   "fps": 20,
+   "length": 0.8,
+   "loop": "loop"
+  },
+  "run_in": {
+   "frames": 5,
+   "fps": 20,
+   "length": 0.25,
+   "loop": "once"
+  },
+  "aim_in": {
+   "frames": 4,
+   "fps": 20,
+   "length": 0.2,
+   "loop": "once"
+  }
+ },
+ "csplus:awp": {
+  "static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "aim:static_idle": {
+   "frames": 1,
+   "fps": 20,
+   "length": 0.0,
+   "loop": "loop"
+  },
+  "draw": {
+   "frames": 25,
+   "fps": 20,
+   "length": 1.1833,
+   "loop": "once",
+   "client": true
+  },
+  "shoot": {
+   "frames": 35,
+   "fps": 20,
+   "length": 1.6667,
+   "loop": "once"
+  },
+  "aim:shoot": {
+   "frames": 35,
+   "fps": 20,
+   "length": 1.6667,
+   "loop": "once"
+  },
+  "reload_tactical": {
+   "frames": 77,
+   "fps": 20,
+   "length": 3.7667,
+   "loop": "once",
+   "client": true
+  },
+  "reload_empty": {
+   "frames": 77,
+   "fps": 20,
+   "length": 3.7667,
+   "loop": "once",
+   "client": true
+  },
+  "inspect": {
+   "frames": 75,
+   "fps": 15,
+   "length": 4.9167,
+   "loop": "once"
+  },
+  "run": {
+   "frames": 16,
+   "fps": 20,
+   "length": 0.8,
+   "loop": "loop"
+  },
+  "run_in": {
+   "frames": 5,
+   "fps": 20,
+   "length": 0.25,
+   "loop": "once"
+  },
+  "aim_in": {
+   "frames": 4,
+   "fps": 20,
+   "length": 0.2,
+   "loop": "once"
+  }
+ }
+}

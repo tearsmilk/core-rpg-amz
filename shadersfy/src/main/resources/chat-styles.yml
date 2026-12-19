@@ -1,0 +1,112 @@
+sample: "Привет всем!"
+
+tiers:
+  vip: "<gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient> <gray>и выше</gray>"
+
+menu:
+  title: "<dark_gray>Цвет чата</dark_gray>"
+  rows: 4
+  fill: GRAY_STAINED_GLASS_PANE
+  locked-material: GRAY_DYE
+  info-slot: 4
+  reset-slot: 30
+  close-slot: 32
+  info:
+    material: WRITABLE_BOOK
+    name: "<white><bold>Цвет чата</bold></white>"
+    lore:
+      - "<gray>Стиль, которым пишутся</gray>"
+      - "<gray>твои сообщения в чате.</gray>"
+      - ""
+      - "<gray>Доступно с доната</gray> <gradient:#7CFC00:#32CD32>ᴠɪᴘ</gradient> <gray>и выше</gray>"
+      - ""
+      - "<gray>Сейчас:</gray> <current>"
+  lore-name: "<gray>Стиль:</gray> <white><name></white>"
+  lore-tier: "<gray>Доступ:</gray> <tier>"
+  lore-on: "<green>✔ Выбран</green>"
+  lore-click: "<yellow>Нажми, чтобы выбрать</yellow>"
+  lore-locked: "<red>Нужен донат</red> <tier>"
+  lore-case: "<red>Недоступно</red>"
+  reset:
+    name: "<red>Обычный цвет</red>"
+    lore:
+      - "<gray>Цвет чата группы</gray>"
+  close: "<gray>Закрыть</gray>"
+
+styles:
+  mint:
+    name: "Мятный"
+    style: "<#9CF5C8><text>"
+    tier: vip
+    icon: LIME_DYE
+    slot: 19
+    lore:
+      - "<gray>Спокойный мятный</gray>"
+  sky:
+    name: "Небесный"
+    style: "<#8FD3FF><text>"
+    tier: vip
+    icon: LIGHT_BLUE_DYE
+    slot: 20
+    lore:
+      - "<gray>Светло-голубой</gray>"
+  lavender:
+    name: "Лавандовый"
+    style: "<#C9B6FF><text>"
+    tier: vip
+    icon: PURPLE_DYE
+    slot: 21
+    lore:
+      - "<gray>Мягкий лиловый</gray>"
+  peach:
+    name: "Персиковый"
+    style: "<#FFC2A1><text>"
+    tier: vip
+    icon: PINK_DYE
+    slot: 22
+    lore:
+      - "<gray>Тёплый персиковый</gray>"
+  sunset:
+    name: "Закат"
+    style: "<gradient:#FFB88C:#FF6A88:#FF99AC><text></gradient>"
+    tier: vip
+    icon: ORANGE_DYE
+    slot: 23
+    lore:
+      - "<gray>Переход в розовый закат</gray>"
+  ocean:
+    name: "Океан"
+    style: "<gradient:#4FACFE:#00F2FE><text></gradient>"
+    tier: vip
+    icon: CYAN_DYE
+    slot: 24
+    lore:
+      - "<gray>Переход от синего к бирюзе</gray>"
+  aurora:
+    name: "Аврора"
+    style: "<gradient:#43E97B:#38F9D7:#9B8CFF><text></gradient>"
+    tier: vip
+    icon: PRISMARINE_CRYSTALS
+    slot: 25
+    lore:
+      - "<gray>Северное сияние</gray>"
+
+sounds:
+  open: "block.chest.open"
+  set: "entity.experience_orb.pickup"
+  off: "block.lever.click"
+  fail: "entity.villager.no"
+
+messages:
+  none: "<white>цвет группы</white>"
+  set: "<gray>Цвет чата:</gray> <style>"
+  removed: "<gray>Цвет чата сброшен</gray>"
+  locked: "<red>Цвет чата доступен с доната</red> <tier>"
+  locked-case: "<red>Недоступно</red>"
+  received: "<gray>Новый цвет чата:</gray> <style>"
+  given: "<gray>Выдан цвет</gray> <white><name></white> <gray>игроку</gray> <white><player></white>"
+  taken: "<gray>Забран цвет</gray> <white><name></white> <gray>у</gray> <white><player></white>"
+  no-player: "<red>Игрок <player> не в сети</red>"
+  unknown: "<red>Нет цвета <style></red>"
+  players-only: "<red>Только для игрока</red>"
+  reloaded: "<gray>Цвета чата перезагружены</gray>"

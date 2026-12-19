@@ -1,0 +1,188 @@
+daily:
+  count: 4
+  time-zone: "Europe/Moscow"
+  notify-on-join: true
+  bonus:
+    xp: 100
+    rewards:
+      - {type: coins, currency: auto, amount: 32}
+      - {type: sapphires, amount: 5}
+
+auto-currency:
+  0: sun
+  3: sand
+  7: heart
+  10: carrot
+  17: ore
+  20: hard
+
+menu:
+  title: "<dark_gray>Ежедневные квесты</dark_gray>"
+  rows: 4
+  fill: BLACK_STAINED_GLASS_PANE
+  bar-length: 20
+  bar-on: "<#8FB8DE>|</#8FB8DE>"
+  bar-off: "<#3A3F47>|</#3A3F47>"
+
+quests:
+  mine-300:
+    type: mine
+    amount: 300
+    display: "<#FFD36E>Вскопать <amount> блоков в шахтах</#FFD36E>"
+    icon: IRON_PICKAXE
+    weight: 20
+    xp: 40
+    rewards:
+      - {type: coins, currency: auto, amount: 16}
+  mine-800:
+    type: mine
+    amount: 800
+    display: "<#FFD36E>Вскопать <amount> блоков в шахтах</#FFD36E>"
+    icon: DIAMOND_PICKAXE
+    weight: 10
+    xp: 80
+    rewards:
+      - {type: coins, currency: auto, amount: 32}
+  mine-dirt:
+    type: mine-in
+    target: dirt
+    amount: 400
+    display: "<#C08A5A>Вскопать <amount> блоков в Земляной шахте</#C08A5A>"
+    icon: DIRT
+    max-level: 6
+    weight: 12
+    xp: 40
+    rewards:
+      - {type: coins, currency: sun, amount: 24}
+  mine-sand:
+    type: mine-in
+    target: sand
+    amount: 400
+    display: "<#F4D58D>Вскопать <amount> блоков в Песчаной шахте</#F4D58D>"
+    icon: SAND
+    min-level: 3
+    max-level: 12
+    weight: 12
+    xp: 45
+    rewards:
+      - {type: coins, currency: sand, amount: 24}
+  mine-stone:
+    type: mine-in
+    target: stone
+    amount: 400
+    display: "<#A8B0B8>Вскопать <amount> блоков в Каменной шахте</#A8B0B8>"
+    icon: COBBLESTONE
+    min-level: 7
+    max-level: 18
+    weight: 12
+    xp: 50
+    rewards:
+      - {type: coins, currency: heart, amount: 24}
+  mine-sulfur:
+    type: mine-in
+    target: sulfur
+    amount: 400
+    display: "<#E8D44D>Вскопать <amount> блоков в Серной шахте</#E8D44D>"
+    icon: GLOWSTONE_DUST
+    min-level: 10
+    weight: 12
+    xp: 55
+    rewards:
+      - {type: coins, currency: carrot, amount: 24}
+  mine-ore:
+    type: mine-in
+    target: ore
+    amount: 400
+    display: "<#7DD3FC>Вскопать <amount> блоков в Рудной шахте</#7DD3FC>"
+    icon: IRON_ORE
+    min-level: 17
+    weight: 12
+    xp: 60
+    rewards:
+      - {type: coins, currency: ore, amount: 24}
+  mine-hard:
+    type: mine-in
+    target: hard
+    amount: 250
+    display: "<#B388FF>Вскопать <amount> прочных блоков</#B388FF>"
+    icon: OBSIDIAN
+    min-level: 20
+    weight: 12
+    xp: 70
+    rewards:
+      - {type: coins, currency: hard, amount: 16}
+  kill-mobs:
+    type: kill
+    target: [zombie, skeleton, spider, creeper, husk, drowned, stray, cave_spider, slime, enderman, witch]
+    amount: 15
+    display: "<#FF6B6B>Убить <amount> враждебных мобов</#FF6B6B>"
+    icon: IRON_SWORD
+    weight: 8
+    xp: 40
+    rewards:
+      - {type: coins, currency: auto, amount: 12}
+  trade:
+    type: trade
+    amount: 3
+    display: "<#8FB8DE>Совершить <amount> сделки с торговцами</#8FB8DE>"
+    icon: EMERALD
+    weight: 8
+    xp: 35
+    rewards:
+      - {type: coins, currency: auto, amount: 8}
+  fish:
+    type: fish
+    amount: 5
+    display: "<#4FC3F7>Поймать <amount> рыб</#4FC3F7>"
+    icon: FISHING_ROD
+    weight: 5
+    xp: 35
+    rewards:
+      - {type: coins, currency: auto, amount: 8}
+  playtime-30:
+    type: playtime
+    amount: 30
+    display: "<#C9CDD3>Провести на сервере <amount> минут</#C9CDD3>"
+    icon: CLOCK
+    weight: 10
+    xp: 30
+    rewards:
+      - {type: coins, currency: auto, amount: 8}
+  playtime-60:
+    type: playtime
+    amount: 60
+    display: "<#C9CDD3>Провести на сервере <amount> минут</#C9CDD3>"
+    icon: CLOCK
+    weight: 5
+    xp: 60
+    rewards:
+      - {type: coins, currency: auto, amount: 16}
+
+sounds:
+  open: "block.chest.open 0.6 1.2"
+  complete: "ui.toast.challenge_complete 0.7 1.0"
+  bonus: "entity.player.levelup 0.8 1.2"
+
+messages:
+  completed: "<prefix><gray>Квест выполнен:</gray> <quest> <dark_gray>|</dark_gray> <#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  bonus: "<prefix><gradient:#FFD447:#FF8C00>Все ежедневные квесты выполнены!</gradient> <gray>Бонус:</gray> <#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  reward-line: " <dark_gray>▪</dark_gray> <reward>"
+  title: "<#8FB8DE><bold>Квест выполнен</bold></#8FB8DE>"
+  subtitle: "<quest>"
+  new-day: "<prefix><gray>Новые ежедневные квесты: <white><count></white> шт. Открой <click:run_command:'/quest'><#8FB8DE><u>/quest</u></#8FB8DE></click></gray>"
+  menu-info: "<#FFD447><bold>Ежедневные квесты</bold></#FFD447>"
+  menu-info-lore: "<gray>Выполнено: <white><done></white>/<white><total></white></gray>\n<gray>Новые квесты через: <white><time></white></gray>\n\n<dark_gray>Квесты дают опыт боевого пропуска</dark_gray>"
+  menu-bonus: "<gradient:#FFD447:#FF8C00><bold>Бонус за все квесты</bold></gradient>"
+  menu-bonus-lore: "<gray>Выполни все квесты дня и получи:</gray>\n <dark_gray>▪</dark_gray> <#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  menu-bp: "<#8FB8DE><bold>Боевой пропуск</bold></#8FB8DE>"
+  menu-bp-lore: "<gray>Нажми, чтобы открыть</gray>"
+  lore-progress: "<gray>Прогресс: <white><progress></white>/<white><amount></white></gray>"
+  lore-rewards: "<gray>Награда:</gray>"
+  xp-reward: "<#8FB8DE>+<xp> опыта пропуска</#8FB8DE>"
+  done-prefix: "<#8FB8DE>✔</#8FB8DE> "
+  state-done: "<#8FB8DE>Выполнено</#8FB8DE>"
+  state-progress: "<#FFD447>В процессе</#FFD447>"
+  state-bonus: "<gray>Выполни все квесты</gray>"
+  admin-help: "<prefix><gray>/quest reset <ник></gray> <dark_gray>|</dark_gray> <gray>/quest progress <ник> <номер> <кол-во></gray>"
+  reset: "<prefix><gray>Квесты игрока <white><player></white> обновлены</gray>"
+  progressed: "<prefix><gray>Прогресс игрока <white><player></white> изменен</gray>"

@@ -1,0 +1,170 @@
+{
+  "ak47.shoot": {
+    "sounds": [
+      {
+        "name": "csplus:ak47/ak47_shoot1"
+      }
+    ]
+  },
+  "ak47.clipout": {
+    "sounds": [
+      {
+        "name": "csplus:ak47/ak47_clipout"
+      }
+    ]
+  },
+  "ak47.clipin": {
+    "sounds": [
+      {
+        "name": "csplus:ak47/ak47_addammo"
+      }
+    ]
+  },
+  "ak47.boltpull": {
+    "sounds": [
+      {
+        "name": "csplus:ak47/ak47_boltpull"
+      }
+    ]
+  },
+  "ak47.draw": {
+    "sounds": [
+      {
+        "name": "csplus:ak47/ak47_draw"
+      }
+    ]
+  },
+  "awp.shoot": {
+    "sounds": [
+      {
+        "name": "csplus:awp/awp_01"
+      }
+    ]
+  },
+  "awp.clipout": {
+    "sounds": [
+      {
+        "name": "csplus:awp/awp_clipout"
+      }
+    ]
+  },
+  "awp.clipin": {
+    "sounds": [
+      {
+        "name": "csplus:awp/awp_clipin"
+      }
+    ]
+  },
+  "awp.cliphit": {
+    "sounds": [
+      {
+        "name": "csplus:awp/awp_cliphit"
+      }
+    ]
+  },
+  "awp.bolt": {
+    "sounds": [
+      {
+        "name": "csplus:awp/awp_boltback"
+      }
+    ]
+  },
+  "awp.draw": {
+    "sounds": [
+      {
+        "name": "csplus:awp/awp_draw"
+      }
+    ]
+  },
+  "glock18.shoot": {
+    "sounds": [
+      {
+        "name": "csplus:glock18/glock_shoot"
+      }
+    ]
+  },
+  "glock18.clipout": {
+    "sounds": [
+      {
+        "name": "csplus:glock18/glock_clipout"
+      }
+    ]
+  },
+  "glock18.clipin": {
+    "sounds": [
+      {
+        "name": "csplus:glock18/glock_clipin"
+      }
+    ]
+  },
+  "glock18.sliderelease": {
+    "sounds": [
+      {
+        "name": "csplus:glock18/glock_sliderelease"
+      }
+    ]
+  },
+  "glock18.draw": {
+    "sounds": [
+      {
+        "name": "csplus:glock18/glock_draw"
+      }
+    ]
+  },
+  "usp.shoot": {
+    "sounds": [
+      {
+        "name": "csplus:usp/usp_shoot"
+      }
+    ]
+  },
+  "usp.clipout": {
+    "sounds": [
+      {
+        "name": "csplus:usp/usp_clipout"
+      }
+    ]
+  },
+  "usp.clipin": {
+    "sounds": [
+      {
+        "name": "csplus:usp/usp_clipin"
+      }
+    ]
+  },
+  "usp.sliderelease": {
+    "sounds": [
+      {
+        "name": "csplus:usp/usp_sliderelease"
+      }
+    ]
+  },
+  "usp.draw": {
+    "sounds": [
+      {
+        "name": "csplus:usp/usp_draw"
+      }
+    ]
+  },
+  "misc.dry_fire": {
+    "sounds": [
+      {
+        "name": "csplus:misc/dry_fire"
+      }
+    ]
+  },
+  "misc.head_hit": {
+    "sounds": [
+      {
+        "name": "csplus:misc/head_hit"
+      }
+    ]
+  },
+  "misc.flesh_hit": {
+    "sounds": [
+      {
+        "name": "csplus:misc/flesh_hit"
+      }
+    ]
+  }
+}

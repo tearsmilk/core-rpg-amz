@@ -1,0 +1,24 @@
+modules:
+  voice:
+    enabled: false
+    group-type: normal
+    hidden: true
+    allow-leave: false
+    poll-seconds: 3
+    group-name: "<faction>"
+    messages:
+      joined: "<prefix><gray>Ты подключен к голосовому каналу фракции</gray> <faction><gray>.</gray>"
+      left: "<prefix><gray>Ты больше не в фракционном голосовом канале.</gray>"
+      denied: "<prefix><red>Это голосовой канал чужой фракции.</red>"
+      locked: "<prefix><red>Нельзя покинуть голосовой канал своей фракции.</red>"
+
+messages:
+  prefix: "<gradient:#8FB8DE:#4E6A85><bold>Modyfy</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<prefix><red>Недостаточно прав.</red>"
+  usage: "<prefix><gray>/modyfy status</gray> <dark_gray>|</dark_gray> <gray>/modyfy reload</gray>"
+  reloaded: "<prefix><gray>Конфиг перезагружен</gray>"
+  status-header: "<prefix><gray>Модули:</gray>"
+  status-line: " <dark_gray>▪</dark_gray> <white><module></white> <dark_gray>|</dark_gray> <state>"
+  state-on: "<#8FB8DE>включен</#8FB8DE>"
+  state-off: "<gray>выключен</gray>"
+  state-missing: "<red>нет зависимости</red>"

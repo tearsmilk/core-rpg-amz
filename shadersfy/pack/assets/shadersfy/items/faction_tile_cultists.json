@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "shadersfy:item/faction/tile_cultists"
+  },
+  "oversized_in_gui": true
+}

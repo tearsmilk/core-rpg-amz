@@ -1,0 +1,61 @@
+padding-cells: 1
+biome: "prisonyfy:reagent"
+reset-biome: "minecraft:plains"
+worlds: []
+
+selection:
+  max-volume: 2000000
+  cells-per-tick: 4096
+
+refresh:
+  interval-ticks: 1
+  max-chunks-per-tick: 64
+
+spread:
+  enabled: true
+
+axe:
+  item-model: "shadersfy:biome_axe"
+  name: "<gradient:#7CF5C8:#3FA7FF><bold>Топорик биомизации</bold></gradient>"
+  lore:
+    - "<gray>ЛКМ по блоку - первая точка"
+    - "<gray>ПКМ по блоку - вторая точка"
+    - "<gray>Затем <white>/biomize set</white> или <white>/biomize reset</white>"
+
+bucket:
+  item-model: "shadersfy:reagent_bucket"
+  name: "<gradient:#B6FF5C:#2FE3A8><bold>Ведро реактивов</bold></gradient>"
+  lore:
+    - "<gray>Разлей, и реактивы пойдут"
+    - "<gray>по воде, меняя всё вокруг."
+  infinite-in-creative: true
+
+sounds:
+  select: "ui.button.click 0.6 1.6"
+  pour: "block.brewing_stand.brew 1 0.8"
+  done: "entity.experience_orb.pickup 0.7 1.2"
+
+messages:
+  help: "<prefix><gray>Биомизация: <white>/biomize axe</white>, <white>/biomize set [биом]</white>, <white>/biomize reset</white>, <white>/biomize bucket [игрок] [кол-во]</white></gray>"
+  axe-given: "<prefix><green>Выдан <white>Топорик биомизации</white>.</green>"
+  pos1: "<gray>Точка 1: <white><x> <y> <z></white></gray>"
+  pos2: "<gray>Точка 2: <white><x> <y> <z></white></gray>"
+  no-selection: "<prefix><red>Сначала выдели область топориком биомизации.</red>"
+  other-world: "<prefix><red>Обе точки должны быть в одном мире.</red>"
+  too-big: "<prefix><red>Область слишком большая: <white><volume></white> блоков, максимум <white><max></white>.</red>"
+  unknown-biome: "<prefix><red>Биом <white><biome></white> не найден. Он появится после рестарта сервера с датапаком.</red>"
+  no-reagent: "<prefix><red>Биом реактивов недоступен, проверь датапак и рестартни сервер.</red>"
+  world-denied: "<prefix><red>Реактивы здесь не работают.</red>"
+  started: "<prefix><gray>Заполняю биомом <white><biome></white>: <white><cells></white> ячеек...</gray>"
+  finished: "<prefix><green>Готово: биом <white><biome></white>, ячеек <white><cells></white>.</green>"
+  bucket-given: "<prefix><green>Выдано вёдер реактивов: <white><amount></white> игроку <white><player></white>.</green>"
+  bucket-received: "<prefix><green>Ты получил вёдра реактивов: <white><amount></white>.</green>"
+  bad-amount: "<prefix><red>Неверное количество: <white><amount></white>.</red>"
+
+bubbles:
+  enabled: true
+  radius-blocks: 3
+  scan-ticks: 10
+  fade-per-tick: 0.05
+  marker-model: "shadersfy:reagent_marker"
+  marker-size: 48.0

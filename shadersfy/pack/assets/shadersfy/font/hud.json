@@ -1,0 +1,146 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue400"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue401"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue410"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue411"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue412"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue413"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue414"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue415"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue416"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/mid128.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue417"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/money.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue420"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/sapphire.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue421"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "shadersfy:font/hud/level.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue422"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\uf810": -1,
+        "\uf830": 1,
+        "\uf811": -2,
+        "\uf831": 2,
+        "\uf812": -4,
+        "\uf832": 4,
+        "\uf813": -8,
+        "\uf833": 8,
+        "\uf814": -16,
+        "\uf834": 16,
+        "\uf815": -32,
+        "\uf835": 32,
+        "\uf816": -64,
+        "\uf836": 64,
+        "\uf817": -128,
+        "\uf837": 128,
+        "\uf818": -256,
+        "\uf838": 256,
+        "\uf819": -512,
+        "\uf839": 512
+      }
+    }
+  ]
+}

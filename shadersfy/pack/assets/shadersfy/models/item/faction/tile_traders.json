@@ -1,0 +1,60 @@
+{
+  "textures": {
+    "t": "shadersfy:item/faction/tile_traders",
+    "particle": "shadersfy:item/faction/tile_traders"
+  },
+  "gui_light": "front",
+  "elements": [
+    {
+      "from": [
+        -14.0,
+        3.0,
+        8
+      ],
+      "to": [
+        30.0,
+        13.0,
+        8.01
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        31,
+        -1,
+        0
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ]
+    }
+  }
+}

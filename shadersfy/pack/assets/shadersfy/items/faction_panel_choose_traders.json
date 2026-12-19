@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "shadersfy:item/faction/panel_choose_traders"
+  },
+  "oversized_in_gui": true
+}
