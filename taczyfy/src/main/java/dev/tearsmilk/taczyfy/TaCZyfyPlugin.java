@@ -41,6 +41,7 @@ public final class TaCZyfyPlugin extends JavaPlugin implements TabExecutor {
     private BulletManager bullets;
     private GunController controller;
     private BukkitTask task;
+    private Object pose;
 
     @Override
     public void onEnable() {
@@ -62,6 +63,15 @@ public final class TaCZyfyPlugin extends JavaPlugin implements TabExecutor {
             cmd.setExecutor(this);
             cmd.setTabCompleter(this);
         }
+        if (getServer().getPluginManager().getPlugin("ProtocolLib") != null) {
+            try {
+                dev.tearsmilk.taczyfy.gun.ThirdPersonPose p = new dev.tearsmilk.taczyfy.gun.ThirdPersonPose(this);
+                p.enable();
+                pose = p;
+            } catch (Throwable t) {
+                getLogger().warning("Поза от третьего лица не включена: " + t.getMessage());
+            }
+        }
         long[] counter = {0};
         task = Bukkit.getScheduler().runTaskTimer(this, () -> {
             controller.tick();
@@ -77,6 +87,9 @@ public final class TaCZyfyPlugin extends JavaPlugin implements TabExecutor {
     public void onDisable() {
         if (task != null) {
             task.cancel();
+        }
+        if (pose instanceof dev.tearsmilk.taczyfy.gun.ThirdPersonPose p) {
+            p.disable();
         }
         if (controller != null) {
             controller.flushAll();

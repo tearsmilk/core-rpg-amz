@@ -194,9 +194,9 @@ def corners(boxes):
 
 def raise_matrix(pivot, f):
     m = np.eye(4)
-    r = base.rot([38.0 * f, 0.0, -8.0 * f])
+    r = base.rot([48.0 * f, 14.0 * f, -14.0 * f])
     m[:3, :3] = r
-    m[:3, 3] = pivot - r @ pivot + np.array([0.0, 1.5 * f, 1.0 * f])
+    m[:3, 3] = pivot - r @ pivot + np.array([-2.5 * f, 0.5 * f, 6.0 * f])
     return m
 
 
@@ -204,14 +204,14 @@ def aim_point(model, rest_boxes, points):
     idle = points.get("idle_view")
     iron = points.get("iron_view")
     if iron is not None and idle is not None and np.linalg.norm(iron - idle) > 1.0:
-        return iron
+        return iron - np.array([0.0, 0.0, 3.0])
     muzzle = points.get("muzzle_pos")
     if muzzle is None or idle is None:
         return idle
     pts = corners([b for b in rest_boxes if not b[5]])
     sel = pts[np.abs(pts[:, 0] - muzzle[0]) < 1.2]
     top = sel[:, 1].max() if len(sel) else muzzle[1] + 2.0
-    return np.array([muzzle[0], top + 0.6, idle[2]])
+    return np.array([muzzle[0], top + 0.6, idle[2] - 7.0])
 
 
 def main(src, gun, out_dir, plan):
@@ -233,15 +233,16 @@ def main(src, gun, out_dir, plan):
             extra = raise_matrix(pivot, 1.0) if name == "run" else None
             jobs.append((name, i, bones, t, extra, "hip", fps, length, loop))
             if name in ("static_idle", "static_bolt_caught", "shoot"):
-                jobs.append(("aim:" + name, i, bones, t, None, "aim", fps, length, "once" if name == "shoot" else "loop"))
+                jobs.append(("aim:" + name, i, bones, t, "nohands", "aim", fps, length, "once" if name == "shoot" else "loop"))
     steps = 5
     for k in range(steps):
         jobs.append(("run_in", k, still, 0.0, raise_matrix(pivot, (k + 1) / steps), "hip", 20, steps / 20, "once"))
     for k in range(4):
-        jobs.append(("aim_in", k, still, 0.0, None, ("lerp", (k + 1) / 4), 20, 4 / 20, "once"))
+        jobs.append(("aim_in", k, still, 0.0, "nohands" if k >= 2 else None, ("lerp", (k + 1) / 4), 20, 4 / 20, "once"))
     frames = []
     for name, i, bones, t, extra, disp, fps, length, loop in jobs:
-        boxes, _ = pose(model, bones, t, True, extra)
+        hands = not (isinstance(extra, str) and extra == "nohands")
+        boxes, _ = pose(model, bones, t, hands, None if isinstance(extra, str) else extra)
         frames.append((name, i, boxes, disp, fps, length, loop))
     allc = np.vstack([corners(b) for _, _, b, *_ in frames] + [corners(rest_boxes)])
     lo = allc.min(axis=0)
@@ -318,8 +319,8 @@ def main(src, gun, out_dir, plan):
 
 if __name__ == "__main__":
     src, gun, out_dir, meta_path = sys.argv[1:5]
-    plan = [("static_idle", 20), ("static_bolt_caught", 20), ("draw", 10), ("draw_empty", 10), ("shoot", 20),
-            ("reload_tactical", 15), ("reload_empty", 15), ("inspect", 8), ("run", 15)]
+    plan = [("static_idle", 20), ("static_bolt_caught", 20), ("draw", 20), ("draw_empty", 20), ("shoot", 20),
+            ("reload_tactical", 20), ("reload_empty", 20), ("inspect", 15), ("run", 20)]
     meta = main(src, gun, out_dir, plan)
     allm = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
     allm["csplus:" + gun] = meta

@@ -39,7 +39,7 @@ authors:
   - Zheng Syameimaru
   - byxiaobai
   - neirenoir
-softdepend: [Prisonyfy, Shadersfy]
+softdepend: [Prisonyfy, Shadersfy, ProtocolLib]
 commands:
   taczyfy:
     description: Главная команда TaCZyfy

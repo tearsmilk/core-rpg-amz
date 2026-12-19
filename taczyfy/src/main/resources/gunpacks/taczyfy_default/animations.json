@@ -13,8 +13,8 @@
    "loop": "loop"
   },
   "draw": {
-   "frames": 11,
-   "fps": 10,
+   "frames": 21,
+   "fps": 20,
    "length": 1.0,
    "loop": "hold"
   },
@@ -31,26 +31,26 @@
    "loop": "once"
   },
   "reload_tactical": {
-   "frames": 39,
-   "fps": 15,
+   "frames": 51,
+   "fps": 20,
    "length": 2.5,
    "loop": "once"
   },
   "reload_empty": {
-   "frames": 39,
-   "fps": 15,
+   "frames": 51,
+   "fps": 20,
    "length": 2.5,
    "loop": "once"
   },
   "inspect": {
-   "frames": 36,
-   "fps": 8,
+   "frames": 66,
+   "fps": 15,
    "length": 4.3,
    "loop": "once"
   },
   "run": {
-   "frames": 9,
-   "fps": 15,
+   "frames": 12,
+   "fps": 20,
    "length": 0.6,
    "loop": "loop"
   },
@@ -93,14 +93,14 @@
    "loop": "loop"
   },
   "draw": {
-   "frames": 12,
-   "fps": 10,
+   "frames": 23,
+   "fps": 20,
    "length": 1.1,
    "loop": "hold"
   },
   "draw_empty": {
-   "frames": 12,
-   "fps": 10,
+   "frames": 23,
+   "fps": 20,
    "length": 1.1,
    "loop": "hold"
   },
@@ -117,26 +117,26 @@
    "loop": "once"
   },
   "reload_tactical": {
-   "frames": 36,
-   "fps": 15,
+   "frames": 47,
+   "fps": 20,
    "length": 2.2833,
    "loop": "once"
   },
   "reload_empty": {
-   "frames": 36,
-   "fps": 15,
+   "frames": 47,
+   "fps": 20,
    "length": 2.2833,
    "loop": "once"
   },
   "inspect": {
-   "frames": 53,
-   "fps": 8,
+   "frames": 98,
+   "fps": 15,
    "length": 6.4167,
    "loop": "once"
   },
   "run": {
-   "frames": 12,
-   "fps": 15,
+   "frames": 16,
+   "fps": 20,
    "length": 0.8,
    "loop": "loop"
   },
@@ -179,14 +179,14 @@
    "loop": "loop"
   },
   "draw": {
-   "frames": 12,
-   "fps": 10,
+   "frames": 22,
+   "fps": 20,
    "length": 1.0333,
    "loop": "hold"
   },
   "draw_empty": {
-   "frames": 12,
-   "fps": 10,
+   "frames": 22,
+   "fps": 20,
    "length": 1.0333,
    "loop": "hold"
   },
@@ -203,26 +203,26 @@
    "loop": "once"
   },
   "reload_tactical": {
-   "frames": 34,
-   "fps": 15,
+   "frames": 45,
+   "fps": 20,
    "length": 2.2,
    "loop": "once"
   },
   "reload_empty": {
-   "frames": 34,
-   "fps": 15,
+   "frames": 45,
+   "fps": 20,
    "length": 2.1833,
    "loop": "once"
   },
   "inspect": {
-   "frames": 53,
-   "fps": 8,
+   "frames": 98,
+   "fps": 15,
    "length": 6.4167,
    "loop": "once"
   },
   "run": {
-   "frames": 12,
-   "fps": 15,
+   "frames": 16,
+   "fps": 20,
    "length": 0.8,
    "loop": "loop"
   },
@@ -253,8 +253,8 @@
    "loop": "loop"
   },
   "draw": {
-   "frames": 13,
-   "fps": 10,
+   "frames": 25,
+   "fps": 20,
    "length": 1.1833,
    "loop": "once"
   },
@@ -271,26 +271,26 @@
    "loop": "once"
   },
   "reload_tactical": {
-   "frames": 58,
-   "fps": 15,
+   "frames": 77,
+   "fps": 20,
    "length": 3.7667,
    "loop": "once"
   },
   "reload_empty": {
-   "frames": 58,
-   "fps": 15,
+   "frames": 77,
+   "fps": 20,
    "length": 3.7667,
    "loop": "once"
   },
   "inspect": {
-   "frames": 41,
-   "fps": 8,
+   "frames": 75,
+   "fps": 15,
    "length": 4.9167,
    "loop": "once"
   },
   "run": {
-   "frames": 12,
-   "fps": 15,
+   "frames": 16,
+   "fps": 20,
    "length": 0.8,
    "loop": "loop"
   },
