@@ -105,9 +105,23 @@ final class FactionArmor implements Listener {
         return v == null ? null : v.replace("<id>", f.id());
     }
 
+    private String asset(FactionsModule.Faction f, String s) {
+        String v = cfg.getString("factions." + f.id() + ".assets." + s);
+        if (v == null) {
+            v = cfg.getString("factions." + f.id() + ".asset");
+        }
+        if (v == null) {
+            v = cfg.getString("default.assets." + s);
+        }
+        if (v == null) {
+            v = cfg.getString("default.asset", "minecraft:leather");
+        }
+        return v == null ? "" : v.replace("<id>", f.id());
+    }
+
     private String stamp(FactionsModule.Faction f, EquipmentSlot slot) {
         String s = slotKey(slot);
-        String raw = String.join("|", f.id(), s, String.valueOf(option(f, "asset", "")), String.valueOf(option(f, "models." + s, "")),
+        String raw = String.join("|", f.id(), s, asset(f, s), String.valueOf(option(f, "equip-sound", "")), String.valueOf(option(f, "models." + s, "")),
                 String.valueOf(option(f, "color", "")), String.valueOf(option(f, "name", "")), String.valueOf(cfg.getStringList("default.lore")),
                 f.display());
         return f.id() + ":" + Integer.toHexString(raw.hashCode());
@@ -141,7 +155,7 @@ final class FactionArmor implements Listener {
                 .equipOnInteract(false)
                 .dispensable(false)
                 .equipSound(Key.key(option(f, "equip-sound", "minecraft:item.armor.equip_leather")));
-        String asset = option(f, "asset", "minecraft:leather");
+        String asset = asset(f, s);
         if (asset != null && !asset.isBlank()) {
             eq.assetId(Key.key(asset));
         }

@@ -133,7 +133,18 @@ armor:
     traders:
       color: "#FFD447"
     engineers:
-      color: "#7CE84A"
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "foundry:chestplate"
+        legs: "foundry:leggings"
+        feet: "foundry:boots"
+      models:
+        head: "foundry:goggles"
+        chest: "foundry:chestplate"
+        legs: "foundry:leggings"
+        feet: "foundry:boots"
     stalkers:
       color: "#3FE0D0"
     cultists:
