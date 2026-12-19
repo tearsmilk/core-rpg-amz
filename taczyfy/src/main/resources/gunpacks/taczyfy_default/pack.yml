@@ -1,0 +1,52 @@
+namespace: taczyfy
+
+guns:
+  glock_17:
+    data: guns/glock_17.json
+    name: "<white>Glock 17"
+    model: "gunfy:glock_17"
+    sounds:
+      shoot: {sound: "minecraft:entity.firework_rocket.blast", volume: 3.0, pitch: 1.7}
+  usp:
+    data: guns/usp.json
+    name: "<white>USP"
+    model: "gunfy:usp"
+    sounds:
+      shoot: {sound: "minecraft:entity.firework_rocket.blast", volume: 3.0, pitch: 1.5}
+  deagle:
+    data: guns/deagle.json
+    name: "<white>Desert Eagle"
+    model: "gunfy:deagle"
+    sounds:
+      shoot: {sound: "minecraft:entity.generic.explode", volume: 2.5, pitch: 1.9}
+  ak47:
+    data: guns/ak47.json
+    name: "<white>AK-47"
+    model: "gunfy:ak47"
+    sounds:
+      shoot: {sound: "minecraft:entity.firework_rocket.blast", volume: 4.0, pitch: 1.2}
+  awp:
+    data: guns/awp.json
+    name: "<white>AWP"
+    model: "gunfy:awp"
+    sounds:
+      shoot: {sound: "minecraft:entity.generic.explode", volume: 5.0, pitch: 1.5}
+      bolt: {sound: "minecraft:block.iron_trapdoor.open", volume: 0.7, pitch: 1.6}
+
+ammo:
+  9mm:
+    name: "<white>Патроны 9x19 мм"
+    model: "minecraft:iron_nugget"
+  45acp:
+    name: "<white>Патроны .45 ACP"
+    model: "minecraft:gold_nugget"
+  50ae:
+    name: "<white>Патроны .50 AE"
+    model: "minecraft:copper_nugget"
+  762x39:
+    name: "<white>Патроны 7.62x39 мм"
+    model: "minecraft:prismarine_shard"
+  338lapua:
+    name: "<white>Патроны .338 Lapua Magnum"
+    model: "minecraft:amethyst_shard"
+    stack: 32
