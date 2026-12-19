@@ -135,7 +135,7 @@ armor:
         legs: "bandits:leggings"
         feet: "bandits:boots"
       models:
-        head: "bandits:goggles"
+        head: "bandits:helmet"
         chest: "bandits:chestplate"
         legs: "bandits:leggings"
         feet: "bandits:boots"
