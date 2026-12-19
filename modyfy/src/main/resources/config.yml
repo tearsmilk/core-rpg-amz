@@ -1,7 +1,16 @@
 modules:
   voice:
     enabled: false
-    mode: faction-groups
+    group-type: normal
+    hidden: true
+    allow-leave: false
+    poll-seconds: 3
+    group-name: "<faction>"
+    messages:
+      joined: "<prefix><gray>Ты подключен к голосовому каналу фракции</gray> <faction><gray>.</gray>"
+      left: "<prefix><gray>Ты больше не в фракционном голосовом канале.</gray>"
+      denied: "<prefix><red>Это голосовой канал чужой фракции.</red>"
+      locked: "<prefix><red>Нельзя покинуть голосовой канал своей фракции.</red>"
 
 messages:
   prefix: "<gradient:#8FB8DE:#4E6A85><bold>Modyfy</bold></gradient> <dark_gray>»</dark_gray> "

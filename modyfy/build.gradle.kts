@@ -6,12 +6,19 @@ group = "dev.tearsmilk"
 version = "1.0.0"
 
 repositories {
+    mavenLocal {
+        content { includeGroup("de.maxhenkel.voicechat") }
+    }
     maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://maven.maxhenkel.de/repository/public") {
+        content { includeGroup("de.maxhenkel.voicechat") }
+    }
     mavenCentral()
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
+    compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.0")
 }
 
 java {
