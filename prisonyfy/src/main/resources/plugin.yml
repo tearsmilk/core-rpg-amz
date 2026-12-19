@@ -140,6 +140,8 @@ commands:
   mobkill:
     description: Убрать мобов, кроме жителей и прирученных
     aliases: [killmobs]
+  npc:
+    description: NPC с моделями из Blockbench и анимациями
   holo:
     description: Голограммы с текстом
     aliases: [hologram, holograms, hd]
@@ -189,6 +191,7 @@ permissions:
       prisonyfy.top.admin: true
       prisonyfy.portal.admin: true
       prisonyfy.holo.admin: true
+      prisonyfy.npc.admin: true
       prisonyfy.mobkill: true
       prisonyfy.bc: true
       prisonyfy.bc.bypass: true

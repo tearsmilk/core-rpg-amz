@@ -80,6 +80,7 @@ public final class PrisonyfyPlugin extends JavaPlugin implements TabExecutor {
         add(new TopModule(this));
         add(new dev.tearsmilk.prisonyfy.portals.PortalsModule(this));
         add(new dev.tearsmilk.prisonyfy.holo.HologramsModule(this));
+        add(new dev.tearsmilk.prisonyfy.npc.NpcModule(this));
         add(new dev.tearsmilk.prisonyfy.util.UtilModule(this));
         add(new dev.tearsmilk.prisonyfy.motd.MotdModule(this));
         add(new dev.tearsmilk.prisonyfy.skins.SkinsModule(this));
