@@ -127,7 +127,18 @@ armor:
       - "<dark_gray>Форма фракции. Снять нельзя.</dark_gray>"
   factions:
     bandits:
-      color: "#E5484D"
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "bandits:chestplate"
+        legs: "bandits:leggings"
+        feet: "bandits:boots"
+      models:
+        head: "bandits:goggles"
+        chest: "bandits:chestplate"
+        legs: "bandits:leggings"
+        feet: "bandits:boots"
     mercenaries:
       color: "#9AA3AF"
     traders:
