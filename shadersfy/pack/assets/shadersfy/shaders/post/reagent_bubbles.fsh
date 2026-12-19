@@ -24,7 +24,7 @@ vec4 rb_layer(vec2 px, float cell, float t, float cycles, float seed) {
     id.y = mod(id.y, cycles);
     vec2 f = fract(q);
     float r = rb_hash(id + seed);
-    if (r > 0.42) {
+    if (r > 0.22) {
         return vec4(0.0);
     }
     float r2 = rb_hash(id + seed + 17.3);

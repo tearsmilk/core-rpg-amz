@@ -45,7 +45,7 @@ final class ReagentBubbles {
             return;
         }
         int scanEvery = Math.max(1, cfg.getInt("scan-ticks", 10));
-        int radius = Math.max(0, Math.min(4, cfg.getInt("radius-cells", 2)));
+        int radius = Math.max(1, Math.min(8, cfg.getInt("radius-blocks", 3)));
         float fade = (float) Math.max(0.01, cfg.getDouble("fade-per-tick", 0.05));
         java.util.Set<UUID> seen = new java.util.HashSet<>();
         for (Player p : players) {
@@ -92,28 +92,29 @@ final class ReagentBubbles {
         int bx = l.getBlockX();
         int by = l.getBlockY();
         int bz = l.getBlockZ();
-        int hits = 0;
-        int total = 0;
+        double best = Double.MAX_VALUE;
         for (int dx = -radius; dx <= radius; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
+            for (int dy = -radius; dy <= radius; dy++) {
                 for (int dz = -radius; dz <= radius; dz++) {
-                    int x = bx + dx * 4;
-                    int y = Math.max(w.getMinHeight(), Math.min(w.getMaxHeight() - 1, by + dy * 4));
-                    int z = bz + dz * 4;
-                    if (!w.isChunkLoaded(x >> 4, z >> 4)) {
+                    int x = bx + dx;
+                    int y = by + dy;
+                    int z = bz + dz;
+                    if (y < w.getMinHeight() || y >= w.getMaxHeight() || !w.isChunkLoaded(x >> 4, z >> 4)) {
                         continue;
                     }
-                    total++;
-                    if (reagent.test(w.getBiome(x, y, z))) {
-                        hits++;
+                    double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                    if (d >= best || w.getBlockAt(x, y, z).getType() != Material.WATER || !reagent.test(w.getBiome(x, y, z))) {
+                        continue;
                     }
+                    best = d;
                 }
             }
         }
-        if (hits == 0 || total == 0) {
+        if (best == Double.MAX_VALUE) {
             return 0f;
         }
-        return Math.min(1f, 0.35f + hits / (float) Math.max(1, total / 3));
+        float k = (float) (1.0 - Math.max(0.0, best - 1.0) / Math.max(1.0, radius));
+        return Math.max(0.25f, Math.min(1f, k));
     }
 
     private ItemDisplay spawn(Player p, ConfigurationSection cfg) {

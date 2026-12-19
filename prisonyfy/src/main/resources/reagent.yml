@@ -54,7 +54,7 @@ messages:
 
 bubbles:
   enabled: true
-  radius-cells: 2
+  radius-blocks: 3
   scan-ticks: 10
   fade-per-tick: 0.05
   marker-model: "shadersfy:reagent_marker"
