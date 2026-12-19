@@ -140,3 +140,252 @@ items:
       - "<gray>Коин: 7-я локация (прочные блоки)</gray>"
       - "<dark_gray>Клик: 1 шт, шифт-клик: 64 шт</dark_gray>"
     command: "coins give {player} {amount} hard"
+  foundry_goggles:
+    material: PAPER
+    model: "foundry:goggles"
+    name: "<#7CE84A>Очки литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  foundry_helmet:
+    material: PAPER
+    model: "foundry:helmet"
+    name: "<#7CE84A>Шлем литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  foundry_chestplate:
+    material: PAPER
+    model: "foundry:chestplate"
+    name: "<#7CE84A>Нагрудник литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+    equip:
+      slot: chest
+      asset: "foundry:chestplate"
+  foundry_leggings:
+    material: PAPER
+    model: "foundry:leggings"
+    name: "<#7CE84A>Поножи литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+    equip:
+      slot: legs
+      asset: "foundry:leggings"
+  foundry_boots:
+    material: PAPER
+    model: "foundry:boots"
+    name: "<#7CE84A>Ботинки литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+    equip:
+      slot: feet
+      asset: "foundry:boots"
+  foundry_chest_cape:
+    material: PAPER
+    model: "foundry:chestplate"
+    name: "<#7CE84A>Нагрудник литейщика с эмблемой</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+    equip:
+      slot: chest
+      asset: "foundry:chest_cape"
+  foundry_chest_pack:
+    material: PAPER
+    model: "foundry:chestplate"
+    name: "<#7CE84A>Нагрудник литейщика с рюкзаком</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+    equip:
+      slot: chest
+      asset: "foundry:chest_pack"
+  foundry_wrench:
+    material: PAPER
+    model: "foundry:wrench"
+    name: "<#7CE84A>Гаечный ключ</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+  foundry_cape:
+    material: PAPER
+    model: "foundry:cape"
+    name: "<#7CE84A>Плащ литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+  foundry_pack:
+    material: PAPER
+    model: "foundry:pack"
+    name: "<#7CE84A>Рюкзак литейщика</#7CE84A>"
+    lore:
+      - "<gray>Снаряжение фракции: Инженеры</gray>"
+  bandits_goggles:
+    material: PAPER
+    model: "bandits:goggles"
+    name: "<#E5484D>Капюшон бандита с очками</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  bandits_helmet:
+    material: PAPER
+    model: "bandits:helmet"
+    name: "<#E5484D>Капюшон бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  bandits_chestplate:
+    material: PAPER
+    model: "bandits:chestplate"
+    name: "<#E5484D>Нагрудник бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+    equip:
+      slot: chest
+      asset: "bandits:chestplate"
+  bandits_leggings:
+    material: PAPER
+    model: "bandits:leggings"
+    name: "<#E5484D>Поножи бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+    equip:
+      slot: legs
+      asset: "bandits:leggings"
+  bandits_boots:
+    material: PAPER
+    model: "bandits:boots"
+    name: "<#E5484D>Ботинки бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+    equip:
+      slot: feet
+      asset: "bandits:boots"
+  bandits_chest_cape:
+    material: PAPER
+    model: "bandits:chestplate"
+    name: "<#E5484D>Нагрудник бандита с эмблемой</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+    equip:
+      slot: chest
+      asset: "bandits:chest_cape"
+  bandits_chest_pack:
+    material: PAPER
+    model: "bandits:chestplate"
+    name: "<#E5484D>Нагрудник бандита с рюкзаком</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+    equip:
+      slot: chest
+      asset: "bandits:chest_pack"
+  bandits_dagger:
+    material: PAPER
+    model: "bandits:dagger"
+    name: "<#E5484D>Кинжал бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+  bandits_cape:
+    material: PAPER
+    model: "bandits:cape"
+    name: "<#E5484D>Плащ бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+  bandits_pack:
+    material: PAPER
+    model: "bandits:pack"
+    name: "<#E5484D>Рюкзак бандита</#E5484D>"
+    lore:
+      - "<gray>Снаряжение фракции: Бандиты</gray>"
+  stalkers_respirator:
+    material: PAPER
+    model: "stalkers:respirator"
+    name: "<#3FE0D0>Противогаз сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  stalkers_helmet:
+    material: PAPER
+    model: "stalkers:helmet"
+    name: "<#3FE0D0>Капюшон сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  stalkers_chestplate:
+    material: PAPER
+    model: "stalkers:chestplate"
+    name: "<#3FE0D0>Нагрудник сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+    equip:
+      slot: chest
+      asset: "stalkers:chestplate"
+  stalkers_leggings:
+    material: PAPER
+    model: "stalkers:leggings"
+    name: "<#3FE0D0>Поножи сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+    equip:
+      slot: legs
+      asset: "stalkers:leggings"
+  stalkers_boots:
+    material: PAPER
+    model: "stalkers:boots"
+    name: "<#3FE0D0>Ботинки сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+    equip:
+      slot: feet
+      asset: "stalkers:boots"
+  stalkers_chest_cape:
+    material: PAPER
+    model: "stalkers:chestplate"
+    name: "<#3FE0D0>Нагрудник сталкера с эмблемой</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+    equip:
+      slot: chest
+      asset: "stalkers:chest_cape"
+  stalkers_chest_pack:
+    material: PAPER
+    model: "stalkers:chestplate"
+    name: "<#3FE0D0>Нагрудник сталкера с рюкзаком</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+    equip:
+      slot: chest
+      asset: "stalkers:chest_pack"
+  stalkers_detector:
+    material: PAPER
+    model: "stalkers:detector"
+    name: "<#3FE0D0>Детектор сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+  stalkers_cape:
+    material: PAPER
+    model: "stalkers:cape"
+    name: "<#3FE0D0>Плащ сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"
+  stalkers_pack:
+    material: PAPER
+    model: "stalkers:pack"
+    name: "<#3FE0D0>Рюкзак сталкера</#3FE0D0>"
+    lore:
+      - "<gray>Снаряжение фракции: Сталкеры</gray>"

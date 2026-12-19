@@ -157,6 +157,17 @@ armor:
         legs: "foundry:leggings"
         feet: "foundry:boots"
     stalkers:
-      color: "#3FE0D0"
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "stalkers:chestplate"
+        legs: "stalkers:leggings"
+        feet: "stalkers:boots"
+      models:
+        head: "stalkers:respirator"
+        chest: "stalkers:chestplate"
+        legs: "stalkers:leggings"
+        feet: "stalkers:boots"
     cultists:
       color: "#D2A6FF"

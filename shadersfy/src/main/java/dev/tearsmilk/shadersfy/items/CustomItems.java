@@ -132,6 +132,25 @@ public final class CustomItems implements Listener {
         }
         meta.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, id.toLowerCase(Locale.ROOT));
         it.setItemMeta(meta);
+        ConfigurationSection eq = c.getConfigurationSection("equip");
+        if (eq != null) {
+            org.bukkit.inventory.EquipmentSlot slot;
+            try {
+                slot = org.bukkit.inventory.EquipmentSlot.valueOf(eq.getString("slot", "HEAD").toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException ex) {
+                plugin.getLogger().warning("items.yml: неверный слот у " + id);
+                return it;
+            }
+            io.papermc.paper.datacomponent.item.Equippable.Builder b = io.papermc.paper.datacomponent.item.Equippable.equippable(slot)
+                    .equipSound(net.kyori.adventure.key.Key.key(eq.getString("sound", "minecraft:item.armor.equip_diamond")))
+                    .damageOnHurt(false);
+            String asset = eq.getString("asset");
+            if (asset != null && !asset.isBlank()) {
+                b.assetId(net.kyori.adventure.key.Key.key(asset));
+            }
+            it.setData(io.papermc.paper.datacomponent.DataComponentTypes.EQUIPPABLE, b.build());
+            it.setData(io.papermc.paper.datacomponent.DataComponentTypes.MAX_STACK_SIZE, 1);
+        }
         return it;
     }
 
