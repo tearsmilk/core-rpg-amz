@@ -3,36 +3,6 @@ menu:
   given: "<gray>Выдано: <white><item></white></gray>"
 
 items:
-  gun_glock_17:
-    material: IRON_HORSE_ARMOR
-    model: "gunfy:glock_17"
-    name: "<#C9CDD3>Glock 17</#C9CDD3>"
-    lore:
-      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
-  gun_usp:
-    material: IRON_HORSE_ARMOR
-    model: "gunfy:usp"
-    name: "<#C9CDD3>USP</#C9CDD3>"
-    lore:
-      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
-  gun_deagle:
-    material: IRON_HORSE_ARMOR
-    model: "gunfy:deagle"
-    name: "<#C9CDD3>Desert Eagle</#C9CDD3>"
-    lore:
-      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
-  gun_ak47:
-    material: IRON_HORSE_ARMOR
-    model: "gunfy:ak47"
-    name: "<#C9CDD3>AK-47</#C9CDD3>"
-    lore:
-      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
-  gun_awp:
-    material: IRON_HORSE_ARMOR
-    model: "gunfy:awp"
-    name: "<#C9CDD3>AWP</#C9CDD3>"
-    lore:
-      - "<gray>Модель оружия Gunfy, пока без стрельбы</gray>"
   faction_bandits:
     material: PAPER
     model: "shadersfy:faction_bandits"
@@ -389,3 +359,104 @@ items:
     name: "<#3FE0D0>Рюкзак сталкера</#3FE0D0>"
     lore:
       - "<gray>Снаряжение фракции: Сталкеры</gray>"
+  mercenaries_nvg:
+    material: PAPER
+    model: "mercenaries:nvg"
+    name: "<#9AA3AF>Шлем наёмника с ПНВ</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  mercenaries_helmet:
+    material: PAPER
+    model: "mercenaries:helmet"
+    name: "<#9AA3AF>Шлем наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  mercenaries_chestplate:
+    material: PAPER
+    model: "mercenaries:chestplate"
+    name: "<#9AA3AF>Нагрудник наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+    equip:
+      slot: chest
+      asset: "mercenaries:chestplate"
+  mercenaries_leggings:
+    material: PAPER
+    model: "mercenaries:leggings"
+    name: "<#9AA3AF>Поножи наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+    equip:
+      slot: legs
+      asset: "mercenaries:leggings"
+  mercenaries_boots:
+    material: PAPER
+    model: "mercenaries:boots"
+    name: "<#9AA3AF>Ботинки наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+    equip:
+      slot: feet
+      asset: "mercenaries:boots"
+  mercenaries_chest_cape:
+    material: PAPER
+    model: "mercenaries:chestplate"
+    name: "<#9AA3AF>Нагрудник наёмника с эмблемой</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+    equip:
+      slot: chest
+      asset: "mercenaries:chest_cape"
+  mercenaries_chest_pack:
+    material: PAPER
+    model: "mercenaries:chestplate"
+    name: "<#9AA3AF>Нагрудник наёмника с рюкзаком</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+    equip:
+      slot: chest
+      asset: "mercenaries:chest_pack"
+  mercenaries_radio:
+    material: PAPER
+    model: "mercenaries:radio"
+    name: "<#9AA3AF>Рация наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+  mercenaries_medkit:
+    material: PAPER
+    model: "mercenaries:medkit"
+    name: "<#9AA3AF>Полевая аптечка</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+  mercenaries_tags:
+    material: PAPER
+    model: "mercenaries:tags"
+    name: "<#9AA3AF>Жетоны наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+  mercenaries_case:
+    material: PAPER
+    model: "mercenaries:case"
+    name: "<#9AA3AF>Кейс с контрактами</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+  mercenaries_cape:
+    material: PAPER
+    model: "mercenaries:cape"
+    name: "<#9AA3AF>Плащ наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"
+  mercenaries_pack:
+    material: PAPER
+    model: "mercenaries:pack"
+    name: "<#9AA3AF>Рюкзак наёмника</#9AA3AF>"
+    lore:
+      - "<gray>Снаряжение фракции: Наёмники</gray>"

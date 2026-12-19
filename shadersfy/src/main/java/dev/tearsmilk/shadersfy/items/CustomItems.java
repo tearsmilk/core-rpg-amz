@@ -172,17 +172,47 @@ public final class CustomItems implements Listener {
     }
 
     public void open(Player p) {
-        int rows = Math.max(1, Math.min(6, (items.size() + 8) / 9));
+        open(p, 0);
+    }
+
+    private ItemStack arrow(String name) {
+        ItemStack it = new ItemStack(Material.ARROW);
+        ItemMeta meta = it.getItemMeta();
+        meta.itemName(mm(name));
+        it.setItemMeta(meta);
+        return it;
+    }
+
+    public void open(Player p, int page) {
+        List<Map.Entry<String, ItemStack>> all = new ArrayList<>(items.entrySet());
+        int per = all.size() <= 54 ? 54 : 45;
+        int pages = Math.max(1, (all.size() + per - 1) / per);
+        page = Math.max(0, Math.min(pages - 1, page));
+        int count = Math.min(per, all.size() - page * per);
+        int rows = pages > 1 ? 6 : Math.max(1, Math.min(6, (count + 8) / 9));
         Holder h = new Holder();
-        Inventory inv = Bukkit.createInventory(h, rows * 9, mm(config.getString("menu.title", "Кастомные предметы")));
+        h.page = page;
+        String title = config.getString("menu.title", "Кастомные предметы");
+        if (pages > 1) {
+            title = title + config.getString("menu.page", " <dark_gray>(<page>/<pages>)</dark_gray>")
+                    .replace("<page>", String.valueOf(page + 1)).replace("<pages>", String.valueOf(pages));
+        }
+        Inventory inv = Bukkit.createInventory(h, rows * 9, mm(title));
         h.inv = inv;
-        int slot = 0;
-        for (Map.Entry<String, ItemStack> e : items.entrySet()) {
-            if (slot >= inv.getSize()) {
-                break;
+        for (int i = 0; i < count; i++) {
+            Map.Entry<String, ItemStack> e = all.get(page * per + i);
+            h.ids.put(i, e.getKey());
+            inv.setItem(i, e.getValue().clone());
+        }
+        if (pages > 1) {
+            if (page > 0) {
+                inv.setItem(45, arrow(config.getString("menu.prev", "<gray>Назад</gray>")));
+                h.prev = 45;
             }
-            h.ids.put(slot, e.getKey());
-            inv.setItem(slot++, e.getValue().clone());
+            if (page < pages - 1) {
+                inv.setItem(53, arrow(config.getString("menu.next", "<gray>Далее</gray>")));
+                h.next = 53;
+            }
         }
         p.openInventory(inv);
     }
@@ -194,6 +224,14 @@ public final class CustomItems implements Listener {
         }
         e.setCancelled(true);
         if (e.getClickedInventory() != e.getView().getTopInventory() || !(e.getWhoClicked() instanceof Player p)) {
+            return;
+        }
+        if (e.getSlot() == h.prev) {
+            open(p, h.page - 1);
+            return;
+        }
+        if (e.getSlot() == h.next) {
+            open(p, h.page + 1);
             return;
         }
         String id = h.ids.get(e.getSlot());
@@ -228,6 +266,9 @@ public final class CustomItems implements Listener {
 
     private static final class Holder implements InventoryHolder {
         private Inventory inv;
+        private int page;
+        private int prev = -1;
+        private int next = -1;
         private final Map<Integer, String> ids = new LinkedHashMap<>();
 
         @Override

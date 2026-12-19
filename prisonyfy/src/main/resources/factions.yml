@@ -140,7 +140,18 @@ armor:
         legs: "bandits:leggings"
         feet: "bandits:boots"
     mercenaries:
-      color: "#9AA3AF"
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "mercenaries:chestplate"
+        legs: "mercenaries:leggings"
+        feet: "mercenaries:boots"
+      models:
+        head: "mercenaries:nvg"
+        chest: "mercenaries:chestplate"
+        legs: "mercenaries:leggings"
+        feet: "mercenaries:boots"
     traders:
       color: "#FFD447"
     engineers:
