@@ -5,6 +5,7 @@ guns:
     data: guns/glock_17.json
     name: "<white>Glock-18"
     model: "csplus:glock18"
+    animation: "csplus:glock18"
     lore:
       - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
@@ -20,6 +21,7 @@ guns:
     data: guns/usp.json
     name: "<white>USP-S"
     model: "csplus:usp"
+    animation: "csplus:usp"
     lore:
       - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
@@ -41,6 +43,7 @@ guns:
     data: guns/ak47.json
     name: "<white>AK-47"
     model: "csplus:ak47"
+    animation: "csplus:ak47"
     lore:
       - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:
@@ -56,6 +59,7 @@ guns:
     data: guns/awp.json
     name: "<white>AWP"
     model: "csplus:awp"
+    animation: "csplus:awp"
     lore:
       - "<dark_gray>Модель: CS+ by lolokeia (CC BY-NC 4.0)</dark_gray>"
     sounds:

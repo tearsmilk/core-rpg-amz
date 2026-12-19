@@ -28,6 +28,7 @@ public final class TaCZyfyPlugin extends JavaPlugin implements TabExecutor {
 
     private static final List<String> DEFAULT_PACK = List.of(
             "gunpacks/taczyfy_default/pack.yml",
+            "gunpacks/taczyfy_default/animations.json",
             "gunpacks/taczyfy_default/guns/glock_17.json",
             "gunpacks/taczyfy_default/guns/usp.json",
             "gunpacks/taczyfy_default/guns/deagle.json",

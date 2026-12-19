@@ -43,6 +43,9 @@ final class ShooterData {
     int tracerCounter;
     int hudTick;
     String lastHud;
+    String anim;
+    long animStart;
+    String lastCmd;
     double speedApplied = Double.NaN;
     Vector lastPos;
     Vector moveDelta = new Vector();

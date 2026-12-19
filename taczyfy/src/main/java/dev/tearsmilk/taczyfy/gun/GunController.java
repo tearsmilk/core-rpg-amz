@@ -7,6 +7,8 @@ import dev.tearsmilk.taczyfy.data.FireMode;
 import dev.tearsmilk.taczyfy.data.GunData;
 import dev.tearsmilk.taczyfy.data.InaccuracyType;
 import dev.tearsmilk.taczyfy.data.ReloadData;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.math.Angle;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.GameMode;
@@ -83,6 +85,7 @@ public final class GunController implements Listener {
                 hold(player, sd, main, gun, now);
             }
             tickGun(player, sd, now);
+            tickAnimation(player, sd, now);
             applyRecoil(player, sd, now);
             applySpeed(player, sd);
             hud(player, sd);
@@ -116,12 +119,61 @@ public final class GunController implements Listener {
             sd.boltUntil = sd.drawUntil + (long) (gun.data().boltActionTime * 1000f);
         }
         play(player, gun, "draw");
+        sd.anim = null;
+        sd.lastCmd = null;
+        animate(sd, sd.state.total() == 0 && gun.animation("draw_empty") != null ? "draw_empty" : "draw", now);
+    }
+
+    private void animate(ShooterData sd, String name, long now) {
+        if (sd.state == null || sd.state.gun.animation(name) == null) {
+            return;
+        }
+        sd.anim = name;
+        sd.animStart = now;
+    }
+
+    private void tickAnimation(Player player, ShooterData sd, long now) {
+        GunDefinition gun = sd.state.gun;
+        if (gun.animations() == null || gun.animations().isEmpty()) {
+            return;
+        }
+        GunAnimation current = sd.anim == null ? null : gun.animation(sd.anim);
+        if (current == null || current.loop() || current.finished(now - sd.animStart)) {
+            String idle;
+            if (player.isSprinting() && !sd.reloading() && gun.animation("run") != null) {
+                idle = "run";
+            } else if (sd.state.total() == 0 && gun.animation("static_bolt_caught") != null) {
+                idle = "static_bolt_caught";
+            } else {
+                idle = "static_idle";
+            }
+            if (!idle.equals(sd.anim)) {
+                sd.anim = idle;
+                sd.animStart = now;
+            }
+            current = gun.animation(sd.anim);
+            if (current == null) {
+                return;
+            }
+        }
+        String cmd = sd.anim + ":" + current.frameAt(now - sd.animStart);
+        if (cmd.equals(sd.lastCmd)) {
+            return;
+        }
+        ItemStack main = player.getInventory().getItemInMainHand();
+        if (!sd.state.uid.equals(plugin.items().uid(main))) {
+            return;
+        }
+        main.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString(cmd).build());
+        sd.lastCmd = cmd;
     }
 
     private void unhold(Player player, ShooterData sd) {
         flush(player, sd);
         sd.state = null;
         sd.slot = -1;
+        sd.anim = null;
+        sd.lastCmd = null;
         sd.reload = ShooterData.Reload.NONE;
         sd.burstLeft = 0;
         sd.boltUntil = 0;
@@ -319,6 +371,7 @@ public final class GunController implements Listener {
         sd.lastShot = now;
         sd.lastActivity = now;
         spawnBullets(player, sd, gun);
+        animate(sd, "shoot", now);
         Location eye = player.getEyeLocation();
         GunSound shoot = gun.sound("shoot");
         if (shoot != null) {
@@ -446,7 +499,14 @@ public final class GunController implements Listener {
         GunData data = state.gun.data();
         if (state.magazine >= data.ammoAmount) {
             if (manual) {
-                message(player, "magazine-full");
+                if (state.gun.animation("inspect") != null) {
+                    String a = state.total() == 0 && state.gun.animation("inspect_empty") != null ? "inspect_empty" : "inspect";
+                    if (!a.equals(sd.anim) || state.gun.animation(a).finished(now - sd.animStart)) {
+                        animate(sd, a, now);
+                    }
+                } else {
+                    message(player, "magazine-full");
+                }
             }
             return;
         }
@@ -466,6 +526,7 @@ public final class GunController implements Listener {
         }
         sd.reload = ShooterData.Reload.FEEDING;
         sd.reloadStart = now;
+        animate(sd, empty && state.gun.animation("reload_empty") != null ? "reload_empty" : "reload_tactical", now);
         sd.semiBuffered = 0;
         sd.lastActivity = now;
         play(player, state.gun, "reload_start");

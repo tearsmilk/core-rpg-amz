@@ -25,6 +25,8 @@ public final class GunRegistry {
 
     private static final List<String> SOUND_KEYS = List.of("shoot", "dry", "reload_start", "reload_feed", "reload_end", "bolt", "draw", "mode", "hit_block", "hit_entity", "headshot");
 
+    private static final java.util.Set<String> ACTIONS = java.util.Set.of("draw", "draw_empty", "shoot", "reload_tactical", "reload_empty", "inspect", "inspect_empty", "put_away");
+
     private final TaCZyfyPlugin plugin;
     private final Map<String, GunDefinition> guns = new LinkedHashMap<>();
     private final Map<String, AmmoDefinition> ammo = new LinkedHashMap<>();
@@ -63,6 +65,7 @@ public final class GunRegistry {
         YamlConfiguration yml = meta.isFile() ? YamlConfiguration.loadConfiguration(meta) : new YamlConfiguration();
         String namespace = yml.getString("namespace", pack.getName().toLowerCase(Locale.ROOT));
         Map<String, File> discovered = discoverTaczData(pack.toPath());
+        Map<String, Map<String, GunAnimation>> animations = readAnimations(new File(pack, "animations.json"));
         ConfigurationSection gunSection = yml.getConfigurationSection("guns");
         if (gunSection != null) {
             for (String key : gunSection.getKeys(false)) {
@@ -88,7 +91,8 @@ public final class GunRegistry {
                         s.getStringList("lore"),
                         data,
                         sounds(s.getConfigurationSection("sounds")),
-                        pack.getName()));
+                        pack.getName(),
+                        animations.get(s.getString("animation", ""))));
             }
         }
         for (Map.Entry<String, File> e : discovered.entrySet()) {
@@ -98,7 +102,7 @@ public final class GunRegistry {
             }
             guns.put(e.getKey(), new GunDefinition(e.getKey(), "<white>" + e.getKey(),
                     plugin.getConfig().getString("defaults.gun-model", "minecraft:iron_horse_armor"),
-                    List.of(), data, sounds(null), pack.getName()));
+                    List.of(), data, sounds(null), pack.getName(), null));
         }
         ConfigurationSection ammoSection = yml.getConfigurationSection("ammo");
         if (ammoSection != null) {
@@ -116,6 +120,34 @@ public final class GunRegistry {
                         pack.getName()));
             }
         }
+    }
+
+    private Map<String, Map<String, GunAnimation>> readAnimations(File file) {
+        Map<String, Map<String, GunAnimation>> out = new HashMap<>();
+        if (!file.isFile()) {
+            return out;
+        }
+        try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
+            com.google.gson.JsonObject root = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+            for (Map.Entry<String, com.google.gson.JsonElement> model : root.entrySet()) {
+                Map<String, GunAnimation> anims = new HashMap<>();
+                for (Map.Entry<String, com.google.gson.JsonElement> a : model.getValue().getAsJsonObject().entrySet()) {
+                    com.google.gson.JsonObject o = a.getValue().getAsJsonObject();
+                    int frames = o.get("frames").getAsInt();
+                    double fps = o.get("fps").getAsDouble();
+                    if (frames <= 0 || fps <= 0) {
+                        continue;
+                    }
+                    anims.put(a.getKey(), new GunAnimation(a.getKey(), frames, fps,
+                            o.has("length") ? o.get("length").getAsDouble() : frames / fps,
+                            o.has("loop") && "loop".equals(o.get("loop").getAsString()) && !ACTIONS.contains(a.getKey())));
+                }
+                out.put(model.getKey(), anims);
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("Не удалось прочитать " + file.getPath() + ": " + e.getMessage());
+        }
+        return out;
     }
 
     private Map<String, File> discoverTaczData(Path pack) throws IOException {

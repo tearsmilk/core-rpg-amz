@@ -12,8 +12,13 @@ public record GunDefinition(
         List<String> lore,
         GunData data,
         Map<String, GunSound> sounds,
-        String pack
+        String pack,
+        Map<String, GunAnimation> animations
 ) {
+
+    public GunAnimation animation(String key) {
+        return animations == null ? null : animations.get(key);
+    }
 
     public GunSound sound(String key) {
         return sounds.get(key);
