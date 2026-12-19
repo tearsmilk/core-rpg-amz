@@ -153,7 +153,18 @@ armor:
         legs: "mercenaries:leggings"
         feet: "mercenaries:boots"
     traders:
-      color: "#FFD447"
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "traders:chestplate"
+        legs: "traders:leggings"
+        feet: "traders:boots"
+      models:
+        head: "traders:goggles"
+        chest: "traders:chestplate"
+        legs: "traders:leggings"
+        feet: "traders:boots"
     engineers:
       color: ""
       equip-sound: "minecraft:item.armor.equip_diamond"

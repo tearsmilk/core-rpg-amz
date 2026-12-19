@@ -460,3 +460,104 @@ items:
     name: "<#9AA3AF>Рюкзак наёмника</#9AA3AF>"
     lore:
       - "<gray>Снаряжение фракции: Наёмники</gray>"
+  traders_goggles:
+    material: PAPER
+    model: "traders:goggles"
+    name: "<#FFD447>Тюрбан торговца с очками</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  traders_helmet:
+    material: PAPER
+    model: "traders:helmet"
+    name: "<#FFD447>Тюрбан торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  traders_chestplate:
+    material: PAPER
+    model: "traders:chestplate"
+    name: "<#FFD447>Куртка торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+    equip:
+      slot: chest
+      asset: "traders:chestplate"
+  traders_leggings:
+    material: PAPER
+    model: "traders:leggings"
+    name: "<#FFD447>Поножи торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+    equip:
+      slot: legs
+      asset: "traders:leggings"
+  traders_boots:
+    material: PAPER
+    model: "traders:boots"
+    name: "<#FFD447>Ботинки торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+    equip:
+      slot: feet
+      asset: "traders:boots"
+  traders_chest_cape:
+    material: PAPER
+    model: "traders:chestplate"
+    name: "<#FFD447>Куртка торговца с эмблемой</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+    equip:
+      slot: chest
+      asset: "traders:chest_cape"
+  traders_chest_pack:
+    material: PAPER
+    model: "traders:chestplate"
+    name: "<#FFD447>Куртка торговца с рюкзаком</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+    equip:
+      slot: chest
+      asset: "traders:chest_pack"
+  traders_lantern:
+    material: PAPER
+    model: "traders:lantern"
+    name: "<#FFD447>Фонарь торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+  traders_scales:
+    material: PAPER
+    model: "traders:scales"
+    name: "<#FFD447>Торговые весы</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+  traders_purse:
+    material: PAPER
+    model: "traders:purse"
+    name: "<#FFD447>Кошель торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+  traders_ledger:
+    material: PAPER
+    model: "traders:ledger"
+    name: "<#FFD447>Торговая книга</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+  traders_cape:
+    material: PAPER
+    model: "traders:cape"
+    name: "<#FFD447>Плащ торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
+  traders_pack:
+    material: PAPER
+    model: "traders:pack"
+    name: "<#FFD447>Рюкзак торговца</#FFD447>"
+    lore:
+      - "<gray>Снаряжение фракции: Торговцы</gray>"
