@@ -105,3 +105,36 @@ messages:
   admin-help: "<prefix><gray>/faction set <ник> <фракция|none></gray>"
   admin-set: "<prefix><gray>Игрок <white><player></white> теперь в</gray> <faction>"
   admin-cleared: "<prefix><gray>Фракция игрока <white><player></white> сброшена</gray>"
+
+armor:
+  enabled: true
+  check-ticks: 20
+  slots:
+    head: "Шлем"
+    chest: "Куртка"
+    legs: "Штаны"
+    feet: "Ботинки"
+  default:
+    asset: "minecraft:leather"
+    name: "<faction> <gray><slot></gray>"
+    equip-sound: "minecraft:item.armor.equip_leather"
+    models:
+      head: "minecraft:leather_helmet"
+      chest: "minecraft:leather_chestplate"
+      legs: "minecraft:leather_leggings"
+      feet: "minecraft:leather_boots"
+    lore:
+      - "<dark_gray>Форма фракции. Снять нельзя.</dark_gray>"
+  factions:
+    bandits:
+      color: "#E5484D"
+    mercenaries:
+      color: "#9AA3AF"
+    traders:
+      color: "#FFD447"
+    engineers:
+      color: "#7CE84A"
+    stalkers:
+      color: "#3FE0D0"
+    cultists:
+      color: "#D2A6FF"

@@ -50,6 +50,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     private final Set<UUID> switching = ConcurrentHashMap.newKeySet();
     private ConfigFile file;
     private Texts texts;
+    private FactionArmor armor;
 
     public FactionsModule(PrisonyfyPlugin plugin) {
         this.plugin = plugin;
@@ -85,17 +86,25 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.bind("faction", this);
         checkTask = Bukkit.getScheduler().runTaskTimer(plugin, this::checkUnlocks, 100L, 100L);
+        armor = new FactionArmor(plugin, this);
+        armor.enable(file.yaml().getConfigurationSection("armor"));
     }
 
     @Override
     public void reload() {
         file.load();
         load();
+        if (armor != null) {
+            armor.reload(file.yaml().getConfigurationSection("armor"));
+        }
     }
 
     @Override
     public void disable() {
         HandlerList.unregisterAll(this);
+        if (armor != null) {
+            armor.disable();
+        }
         if (checkTask != null) {
             checkTask.cancel();
         }
@@ -402,6 +411,9 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         Fx.title(p, Fx.fill(raw("title"), "faction", f.display()), raw("subtitle"), 5, 60, 15);
         Fx.sound(p, file.yaml().getString("sounds.chosen"));
+        if (armor != null) {
+            armor.applyLater(p);
+        }
     }
 
     private int minerLevel(Player p) {
