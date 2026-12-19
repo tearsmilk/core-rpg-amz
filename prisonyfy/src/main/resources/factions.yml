@@ -192,4 +192,15 @@ armor:
         legs: "stalkers:leggings"
         feet: "stalkers:boots"
     cultists:
-      color: "#D2A6FF"
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "cultists:chestplate"
+        legs: "cultists:leggings"
+        feet: "cultists:boots"
+      models:
+        head: "cultists:mask"
+        chest: "cultists:chestplate"
+        legs: "cultists:leggings"
+        feet: "cultists:boots"

@@ -561,3 +561,104 @@ items:
     name: "<#FFD447>Рюкзак торговца</#FFD447>"
     lore:
       - "<gray>Снаряжение фракции: Торговцы</gray>"
+  cultists_mask:
+    material: PAPER
+    model: "cultists:mask"
+    name: "<#D2A6FF>Маска культиста с капюшоном</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  cultists_helmet:
+    material: PAPER
+    model: "cultists:helmet"
+    name: "<#D2A6FF>Капюшон культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+      - "<dark_gray>Надевается на голову</dark_gray>"
+    equip:
+      slot: head
+      asset: ""
+  cultists_chestplate:
+    material: PAPER
+    model: "cultists:chestplate"
+    name: "<#D2A6FF>Мантия культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+    equip:
+      slot: chest
+      asset: "cultists:chestplate"
+  cultists_leggings:
+    material: PAPER
+    model: "cultists:leggings"
+    name: "<#D2A6FF>Поножи культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+    equip:
+      slot: legs
+      asset: "cultists:leggings"
+  cultists_boots:
+    material: PAPER
+    model: "cultists:boots"
+    name: "<#D2A6FF>Ботинки культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+    equip:
+      slot: feet
+      asset: "cultists:boots"
+  cultists_chest_cape:
+    material: PAPER
+    model: "cultists:chestplate"
+    name: "<#D2A6FF>Мантия культиста с эмблемой</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+    equip:
+      slot: chest
+      asset: "cultists:chest_cape"
+  cultists_chest_pack:
+    material: PAPER
+    model: "cultists:chestplate"
+    name: "<#D2A6FF>Мантия культиста с реликварием</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+    equip:
+      slot: chest
+      asset: "cultists:chest_pack"
+  cultists_staff:
+    material: PAPER
+    model: "cultists:staff"
+    name: "<#D2A6FF>Посох культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+  cultists_chalice:
+    material: PAPER
+    model: "cultists:chalice"
+    name: "<#D2A6FF>Ритуальная чаша</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+  cultists_candles:
+    material: PAPER
+    model: "cultists:candles"
+    name: "<#D2A6FF>Алтарные свечи</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+  cultists_grimoire:
+    material: PAPER
+    model: "cultists:grimoire"
+    name: "<#D2A6FF>Гримуар</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+  cultists_cape:
+    material: PAPER
+    model: "cultists:cape"
+    name: "<#D2A6FF>Плащ культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
+  cultists_pack:
+    material: PAPER
+    model: "cultists:pack"
+    name: "<#D2A6FF>Реликварий культиста</#D2A6FF>"
+    lore:
+      - "<gray>Снаряжение фракции: Культисты</gray>"
