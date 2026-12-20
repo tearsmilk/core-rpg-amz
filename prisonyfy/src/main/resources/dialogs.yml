@@ -288,10 +288,10 @@ dialogs:
   donate:
     title: " "
     canvas:
-      font: "shadersfy:dwc"
+      font: "shadersfy:dwb"
       first: "F000"
       cols: 18
-      rows: 11
+      lines: 27
       regions:
         - cells: [0, 0, 1, 1]
           tooltip: ["<gray>Назад в меню</gray>"]
@@ -365,51 +365,54 @@ dialogs:
             - "[sound] ui.toast.challenge_complete 0.6 1.2"
             - "[message] <prefix><gray>Чтобы купить <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
       texts:
-        - row: 0
+        - line: 1
           x: 368
           align: right
           text: "<gray>Группа:</gray> %group_display%"
-        - row: 5
+        - line: 13
           x: 143
           align: center
           text: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient>"
-        - row: 6
+        - line: 15
           x: 143
           align: center
           text: "<white><bold>49 ₽</bold></white>"
-        - row: 5
+        - line: 13
           x: 209
           align: center
           text: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
-        - row: 6
+        - line: 15
           x: 209
           align: center
           text: "<white><bold>99 ₽</bold></white>"
-        - row: 5
+        - line: 13
           x: 275
           align: center
           text: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient>"
-        - row: 6
+        - line: 15
           x: 275
           align: center
           text: "<white><bold>199 ₽</bold></white>"
-        - row: 5
+        - line: 13
           x: 341
           align: center
           text: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient>"
-        - row: 6
+        - line: 15
           x: 341
           align: center
           text: "<white><bold>349 ₽</bold></white>"
-        - row: 8
+        - line: 20
           x: 100
-          text: "<gray>Привилегии выдаёт администратор после оплаты, на <white>30 дней</white> или навсегда.</gray>"
-        - row: 9
+          text: "<gray>Привилегии выдаёт администратор после оплаты.</gray>"
+        - line: 21
+          x: 100
+          text: "<gray>Срок: <white>30 дней</white> или <white>навсегда</white>.</gray>"
+        - line: 23
           x: 100
           text: "<gray>Твоя группа: %group_display% <dark_gray>|</dark_gray> осталось <white>%group_expire%</white></gray>"
-        - row: 10
+        - line: 25
           x: 100
-          text: "<dark_gray>Наведи на карточку, чтобы увидеть бонусы. Нажми, чтобы купить.</dark_gray>"
+          text: "<dark_gray>Наведи на карточку: бонусы. Нажми: купить.</dark_gray>"
 
   donate_simple:
     title: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient> <dark_gray>|</dark_gray> <gray>привилегии</gray>"

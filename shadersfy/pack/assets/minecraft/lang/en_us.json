@@ -1,3 +1,5 @@
 {
-  "merchant.trades": ""
+ "merchant.trades": "",
+ "menu.custom_screen_info.tooltip": " ",
+ "menu.custom_screen_info.button_narration": " "
 }

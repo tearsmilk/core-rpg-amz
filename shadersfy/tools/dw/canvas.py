@@ -169,51 +169,56 @@ def build_page(spec, vanilla, font):
         img.alpha_composite(cimg, (x0 + 3, y0 + 2))
         ic = icon(vanilla, card["icon"], card.get("icon_size", 32))
         with_shadow(img, ic, x0 + 3 + (w - ic.width) // 2, y0 + 2 + card.get("icon_y", 10))
-        if card.get("pill_row") is not None:
+        if card.get("pill_line") is not None or card.get("pill_row") is not None:
             pw, ph = w - 10, 16
-            px0, py0 = x0 + 3 + 5, card["pill_row"] * CELL + 3
+            px0 = x0 + 3 + 5
+            py0 = card["pill_line"] * 9 - 4 if card.get("pill_line") is not None else card["pill_row"] * CELL + 3
             pill = gradient_card(pw, ph, card.get("pill_top", "#86E35F"), card.get("pill_bottom", "#2F9E2C"), radius=5, rays=False)
             img.alpha_composite(pill, (px0, py0))
     return img
 
 
+TW, TH = 22, 9
+
+
 def main(vanilla, pack, out_cfg):
     font = McFont(vanilla)
     spec = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages.json"), encoding="utf-8"))
-    tex_dir = os.path.join(pack, "assets/shadersfy/textures/font/dwc")
+    tex_dir = os.path.join(pack, "assets/shadersfy/textures/font/dwb")
     os.makedirs(tex_dir, exist_ok=True)
     providers = []
     code = 0xF000
     pages = {}
     for pid, page in spec["pages"].items():
-        img = build_page(page, vanilla, font)
-        for y in range(img.height):
-            for x in range(img.width):
-                r, g, b, a = img.getpixel((x, y))
-                if a < 255:
-                    img.putpixel((x, y), (r, g, b, 255))
+        art = build_page(page, vanilla, font)
+        cols = art.width // TW
+        lines = (art.height + TH - 1) // TH
+        img = Image.new("RGBA", (cols * TW, lines * TH), (0, 0, 0, 0))
+        img.alpha_composite(art, (0, 0))
+        for L in range(lines):
+            for c in range(cols):
+                x = c * TW + TW - 1
+                col = [img.getpixel((x, L * TH + y))[3] for y in range(TH)]
+                if max(col) == 0:
+                    img.putpixel((x, L * TH), (0, 0, 0, 1))
         img.save(os.path.join(tex_dir, pid + ".png"))
         rows = []
-        for r in range(page["rows"]):
+        for L in range(lines):
             row = ""
-            for c in range(page["cols"]):
+            for c in range(cols):
                 row += chr(code)
                 code += 1
             rows.append(row)
-        providers.append({"type": "bitmap", "file": "shadersfy:font/dwc/%s.png" % pid, "ascent": 14, "height": CELL, "chars": rows})
-        pages[pid] = {"cols": page["cols"], "rows": page["rows"], "first": "%04X" % ord(rows[0][0])}
+        providers.append({"type": "bitmap", "file": "shadersfy:font/dwb/%s.png" % pid, "ascent": 7, "height": TH, "chars": rows})
+        pages[pid] = {"cols": cols, "lines": lines, "first": "%04X" % ord(rows[0][0])}
+    providers.append({"type": "space", "advances": {"\uf8ff": -1}})
     os.makedirs(os.path.join(pack, "assets/shadersfy/font"), exist_ok=True)
-    with open(os.path.join(pack, "assets/shadersfy/font/dwc.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(pack, "assets/shadersfy/font/dwb.json"), "w", encoding="utf-8") as fh:
         json.dump({"providers": providers}, fh, ensure_ascii=True)
-    d = json.load(open(os.path.join(vanilla, "assets/minecraft/font/include/default.json")))
-    for asc in range(0, 9):
-        prov = [{"type": "space", "advances": {" ": 4}}]
-        for p in d["providers"]:
-            q = dict(p)
-            q["ascent"] = p.get("ascent", 7) - 7 + asc
-            prov.append(q)
-        with open(os.path.join(pack, "assets/shadersfy/font/dwt_%d.json" % asc), "w", encoding="utf-8") as fh:
-            json.dump({"providers": prov}, fh, ensure_ascii=True)
+    sprites = os.path.join(pack, "assets/minecraft/textures/gui/sprites/dialog")
+    os.makedirs(sprites, exist_ok=True)
+    for n in ("warning_button", "warning_button_disabled", "warning_button_highlighted"):
+        Image.new("RGBA", (20, 20), (0, 0, 0, 0)).save(os.path.join(sprites, n + ".png"))
     json.dump(pages, open(out_cfg, "w"), indent=1)
     print(pages)
 

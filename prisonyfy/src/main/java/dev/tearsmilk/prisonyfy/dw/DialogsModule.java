@@ -31,7 +31,7 @@ import java.util.Locale;
 import java.util.Map;
 
 @SuppressWarnings("UnstableApiUsage")
-public final class DialogsModule implements Module, TabExecutor {
+public final class DialogsModule implements Module, TabExecutor, org.bukkit.event.Listener {
 
     private final PrisonyfyPlugin plugin;
     private ConfigFile file;
@@ -54,6 +54,7 @@ public final class DialogsModule implements Module, TabExecutor {
         widths = new TextWidth(plugin.getResource("font-widths.json"));
         setupWidths();
         plugin.bind("dw", this);
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
         ConfigurationSection d = file.yaml().getConfigurationSection("dialogs");
         plugin.getLogger().info("Диалоговых окон: " + (d == null ? 0 : d.getKeys(false).size()));
     }
@@ -210,104 +211,141 @@ public final class DialogsModule implements Module, TabExecutor {
         return true;
     }
 
-    private Component placed(Player p, String raw, int offset, String align, int dy) {
-        Component text = text(p, raw);
-        int a = Math.max(0, Math.min(8, 7 - dy));
-        net.kyori.adventure.key.Key font = net.kyori.adventure.key.Key.key(file.yaml().getString("settings.text-font", "shadersfy:dwt_") + a);
-        Component styled = Component.text().font(font).append(text).build();
-        int w = widths.width(styled);
-        int start = switch (align == null ? "left" : align) {
-            case "center" -> offset - w / 2;
-            case "right" -> offset - w;
-            default -> offset;
-        };
-        net.kyori.adventure.key.Key sp = fontKey();
-        return Component.text().append(Component.text(spaces(start)).font(sp)).append(styled)
-                .append(Component.text(spaces(-start - w)).font(sp)).build();
+    private record Pending(java.util.UUID player, List<String> actions, long until) {
+    }
+
+    private final Map<String, Pending> pending = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final net.kyori.adventure.key.Key CLICK_KEY = net.kyori.adventure.key.Key.key("prisonyfy", "dw");
+
+    private net.kyori.adventure.text.event.ClickEvent click(Player p, List<String> actions) {
+        long now = System.currentTimeMillis();
+        pending.values().removeIf(x -> x.until() < now);
+        String token = java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+        pending.put(token, new Pending(p.getUniqueId(), List.copyOf(actions), now + 30 * 60 * 1000L));
+        return net.kyori.adventure.text.event.ClickEvent.custom(CLICK_KEY,
+                net.kyori.adventure.nbt.api.BinaryTagHolder.binaryTagHolder("\"" + token + "\""));
+    }
+
+    @org.bukkit.event.EventHandler
+    public void onCustomClick(io.papermc.paper.event.player.PlayerCustomClickEvent e) {
+        if (!CLICK_KEY.equals(e.getIdentifier()) || !(e.getCommonConnection() instanceof io.papermc.paper.connection.PlayerGameConnection gc)) {
+            return;
+        }
+        Player p = gc.getPlayer();
+        net.kyori.adventure.nbt.api.BinaryTagHolder tag = e.getTag();
+        if (tag == null) {
+            return;
+        }
+        String token = tag.string().replace("\"", "").trim();
+        Pending pe = pending.get(token);
+        if (pe == null || !pe.player().equals(p.getUniqueId())) {
+            return;
+        }
+        Bukkit.getScheduler().runTask(plugin, () -> run(p, pe.actions()));
+    }
+
+    private static int[] rect(Map<?, ?> reg) {
+        List<String> r = list(reg, "rect");
+        if (r.size() >= 4) {
+            return new int[]{Integer.parseInt(r.get(0).trim()), Integer.parseInt(r.get(1).trim()), Integer.parseInt(r.get(2).trim()), Integer.parseInt(r.get(3).trim())};
+        }
+        List<String> c = list(reg, "cells");
+        if (c.size() >= 4) {
+            return new int[]{Integer.parseInt(c.get(0).trim()) * 22, Integer.parseInt(c.get(1).trim()) * 22,
+                    Integer.parseInt(c.get(2).trim()) * 22, Integer.parseInt(c.get(3).trim()) * 22};
+        }
+        return null;
     }
 
     private void openCanvas(Player p, ConfigurationSection d) {
         ConfigurationSection cs = d.getConfigurationSection("canvas");
         int cols = cs.getInt("cols", 18);
-        int rows = cs.getInt("rows", 11);
-        int cell = 22;
+        int lines = cs.getInt("lines", 27);
+        int tw = 22;
+        int th = 9;
         int first = Integer.parseInt(cs.getString("first", "F000"), 16);
         net.kyori.adventure.key.Key tiles = net.kyori.adventure.key.Key.key(cs.getString("font", "shadersfy:dwc"));
         net.kyori.adventure.key.Key sp = fontKey();
         List<Map<?, ?>> regions = cs.getMapList("regions");
-        Map<Integer, List<Component>> rowTexts = new java.util.HashMap<>();
-        int penX = (cols - 1) * cell + 11;
-        for (Map<?, ?> t : cs.getMapList("texts")) {
-            int row = num(t, "row", 0);
-            int x = num(t, "x", 0);
-            rowTexts.computeIfAbsent(row, k -> new ArrayList<>()).add(placed(p, str(t, "text"), x - penX, str(t, "align"), num(t, "dy", 0)));
+        List<int[]> boxes = new ArrayList<>();
+        List<net.kyori.adventure.text.format.Style> styles = new ArrayList<>();
+        for (Map<?, ?> reg : regions) {
+            int[] box = rect(reg);
+            if (box == null) {
+                continue;
+            }
+            net.kyori.adventure.text.format.Style.Builder st = net.kyori.adventure.text.format.Style.style();
+            List<String> tip = list(reg, "tooltip");
+            if (!tip.isEmpty()) {
+                st.hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(lines(p, tip)));
+            }
+            List<String> actions = list(reg, "actions");
+            if (!actions.isEmpty()) {
+                st.clickEvent(click(p, actions));
+            }
+            boxes.add(box);
+            styles.add(st.build());
         }
-        List<ActionButton> buttons = new ArrayList<>();
-        Map<Map<?, ?>, DialogAction> actionCache = new java.util.IdentityHashMap<>();
-        Map<Map<?, ?>, Component> tipCache = new java.util.IdentityHashMap<>();
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                int cp = first + r * cols + c;
-                net.kyori.adventure.text.TextComponent.Builder label = Component.text()
-                        .append(Component.text(spaces(-11)).font(sp))
-                        .append(Component.text(new String(Character.toChars(cp))).font(tiles)
-                                .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
-                                .shadowColor(net.kyori.adventure.text.format.ShadowColor.none()))
-                        .append(Component.text(spaces(-12)).font(sp));
-                if (c == cols - 1 && rowTexts.containsKey(r)) {
-                    for (Component t : rowTexts.get(r)) {
-                        label.append(t);
-                    }
+        java.util.function.BiFunction<Integer, Integer, Integer> regionAt = (x, y) -> {
+            for (int i = 0; i < boxes.size(); i++) {
+                int[] b = boxes.get(i);
+                if (x >= b[0] && x < b[0] + b[2] && y >= b[1] && y < b[1] + b[3]) {
+                    return i;
                 }
-                ActionButton.Builder b = ActionButton.builder(label.build()).width(20);
-                Map<?, ?> region = null;
-                for (Map<?, ?> reg : regions) {
-                    List<String> box = list(reg, "cells");
-                    if (box.size() < 4) {
-                        continue;
-                    }
-                    int rc = Integer.parseInt(box.get(0).trim());
-                    int rr = Integer.parseInt(box.get(1).trim());
-                    int rw = Integer.parseInt(box.get(2).trim());
-                    int rh = Integer.parseInt(box.get(3).trim());
-                    if (c >= rc && c < rc + rw && r >= rr && r < rr + rh) {
-                        region = reg;
-                        break;
-                    }
+            }
+            return -1;
+        };
+        Map<Integer, List<Map<?, ?>>> lineTexts = new java.util.HashMap<>();
+        for (Map<?, ?> t : cs.getMapList("texts")) {
+            lineTexts.computeIfAbsent(num(t, "line", 0), k -> new ArrayList<>()).add(t);
+        }
+        String neg = "\uf8ff";
+        net.kyori.adventure.text.TextComponent.Builder body = Component.text();
+        int width = cols * tw;
+        for (int line = 0; line < lines; line++) {
+            if (line > 0) {
+                body.append(Component.newline());
+            }
+            int c = 0;
+            while (c < cols) {
+                int reg = regionAt.apply(c * tw + tw / 2, line * th + th / 2);
+                StringBuilder run = new StringBuilder();
+                int c2 = c;
+                while (c2 < cols && regionAt.apply(c2 * tw + tw / 2, line * th + th / 2) == reg) {
+                    run.appendCodePoint(first + line * cols + c2).append(neg);
+                    c2++;
                 }
-                if (region != null) {
-                    Map<?, ?> reg = region;
-                    Component tip = tipCache.computeIfAbsent(reg, k -> {
-                        List<String> tl = list(k, "tooltip");
-                        return tl.isEmpty() ? null : lines(p, tl);
-                    });
-                    if (tip != null) {
-                        b.tooltip(tip);
-                    }
-                    DialogAction act = actionCache.computeIfAbsent(reg, k -> {
-                        List<String> actions = List.copyOf(list(k, "actions"));
-                        if (actions.isEmpty()) {
-                            return null;
-                        }
-                        return DialogAction.customClick((view, audience) -> {
-                            if (audience instanceof Player who) {
-                                Bukkit.getScheduler().runTask(plugin, () -> run(who, actions));
-                            }
-                        }, ClickCallback.Options.builder().uses(ClickCallback.UNLIMITED_USES).lifetime(Duration.ofMinutes(30)).build());
-                    });
-                    if (act != null) {
-                        b.action(act);
-                    }
+                Component seg = Component.text(run.toString()).font(tiles)
+                        .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
+                        .shadowColor(net.kyori.adventure.text.format.ShadowColor.none());
+                if (reg >= 0) {
+                    seg = seg.style(styles.get(reg).merge(seg.style(), net.kyori.adventure.text.format.Style.Merge.Strategy.ALWAYS));
                 }
-                buttons.add(b.build());
+                body.append(seg);
+                c = c2;
+            }
+            for (Map<?, ?> t : lineTexts.getOrDefault(line, List.of())) {
+                Component txt = text(p, str(t, "text"));
+                int w = widths.width(txt);
+                int x = num(t, "x", 0);
+                String align = str(t, "align");
+                int start = "center".equals(align) ? x - w / 2 : "right".equals(align) ? x - w : x;
+                int reg = regionAt.apply(start + w / 2, line * th + th / 2);
+                if (reg >= 0) {
+                    txt = Component.text().style(styles.get(reg)).append(txt).build();
+                }
+                body.append(Component.text(spaces(start - width)).font(sp));
+                body.append(txt);
+                body.append(Component.text(spaces(width - start - w)).font(sp));
             }
         }
         DialogBase base = DialogBase.builder(text(p, d.getString("title", " ")))
                 .canCloseWithEscape(true)
                 .pause(false)
                 .afterAction(DialogBase.DialogAfterAction.NONE)
+                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, width + 4))))
                 .build();
-        Dialog dialog = Dialog.create(f -> f.empty().base(base).type(DialogType.multiAction(buttons, null, cols)));
+        Dialog dialog = Dialog.create(f -> f.empty().base(base).type(DialogType.serverLinks(null, 1, 1)));
         p.showDialog(dialog);
         Fx.sound(p, d.getString("sound", file.yaml().getString("sounds.open")));
     }
