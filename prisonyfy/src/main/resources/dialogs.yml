@@ -291,7 +291,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F000"
       cols: 18
-      lines: 27
+      lines: 25
       regions:
         - cells: [0, 0, 1, 1]
           tooltip: ["<gray>Назад в меню</gray>"]
@@ -407,10 +407,10 @@ dialogs:
         - line: 21
           x: 100
           text: "<gray>Срок: <white>30 дней</white> или <white>навсегда</white>.</gray>"
-        - line: 23
+        - line: 22
           x: 100
           text: "<gray>Твоя группа: %group_display% <dark_gray>|</dark_gray> осталось <white>%group_expire%</white></gray>"
-        - line: 25
+        - line: 23
           x: 100
           text: "<dark_gray>Наведи на карточку: бонусы. Нажми: купить.</dark_gray>"
 

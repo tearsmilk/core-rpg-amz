@@ -343,7 +343,7 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
                 .canCloseWithEscape(true)
                 .pause(false)
                 .afterAction(DialogBase.DialogAfterAction.NONE)
-                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, width + 4))))
+                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, width + 16))))
                 .build();
         Dialog dialog = Dialog.create(f -> f.empty().base(base).type(DialogType.serverLinks(null, 1, 1)));
         p.showDialog(dialog);
