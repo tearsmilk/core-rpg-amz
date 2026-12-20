@@ -129,6 +129,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0000"
       side: "F018C"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -256,6 +257,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F01B8"
       side: "F0344"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -433,6 +435,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0370"
       side: "F04FC"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -574,6 +577,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0528"
       side: "F06B4"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -676,6 +680,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F06E0"
       side: "F086C"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -766,6 +771,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0898"
       side: "F0A24"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -908,6 +914,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0A50"
       side: "F0BDC"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -977,6 +984,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0C08"
       side: "F0D94"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -1046,6 +1054,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0DC0"
       side: "F0F4C"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -1115,6 +1124,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F0F78"
       side: "F1104"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -1184,6 +1194,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F1130"
       side: "F12BC"
+      margin: 10
       cols: 18
       lines: 22
       regions:
@@ -1256,6 +1267,7 @@ dialogs:
       font: "shadersfy:dwb"
       first: "F12E8"
       side: "F1474"
+      margin: 10
       cols: 18
       lines: 22
       regions:

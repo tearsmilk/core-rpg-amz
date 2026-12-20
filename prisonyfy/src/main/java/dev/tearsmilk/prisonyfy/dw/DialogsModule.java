@@ -336,6 +336,7 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
                 int x = num(t, "x", 0);
                 String align = str(t, "align");
                 int start = "center".equals(align) ? x - w / 2 : "right".equals(align) ? x - w : x;
+                start = Math.max(0, Math.min(start, width - w));
                 int reg = regionAt.apply(start + w / 2, line * th + th / 2);
                 if (reg >= 0) {
                     txt = Component.text().style(styles.get(reg)).append(txt).build();
@@ -354,7 +355,7 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
                 .canCloseWithEscape(true)
                 .pause(false)
                 .afterAction(DialogBase.DialogAfterAction.NONE)
-                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, width + 16))))
+                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, side >= 0 ? width + 2 * cs.getInt("margin", 10) : width + 16))))
                 .build();
         Dialog dialog = Dialog.create(f -> f.empty().base(base).type(DialogType.serverLinks(null, 1, 1)));
         p.showDialog(dialog);

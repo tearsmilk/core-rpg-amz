@@ -12,7 +12,7 @@ import canvas
 CELL = 22
 TW, TH = 22, 9
 COLS, ROWS = 18, 9
-MX, MY = 8, 4
+MX, MY = 10, 4
 LINES = (ROWS * CELL + TH - 1) // TH
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
@@ -295,7 +295,7 @@ def main(vanilla, pack):
                               "chars": ["".join(chr(side + 2 * L + k) for k in range(2)) for L in range(a, b)]})
         if os.environ.get("DW_PREVIEW"):
             full.save(os.path.join(os.environ["DW_PREVIEW"], "dwb_%s.png" % page.pid))
-        yml += "  %s:\n    title: \" \"\n    canvas:\n      font: \"shadersfy:dwb\"\n      first: \"%X\"\n      side: \"%X\"\n      cols: %d\n      lines: %d\n" % (page.pid, first, side, cols, lines)
+        yml += "  %s:\n    title: \" \"\n    canvas:\n      font: \"shadersfy:dwb\"\n      first: \"%X\"\n      side: \"%X\"\n      margin: %d\n      cols: %d\n      lines: %d\n" % (page.pid, first, side, MX, cols, lines)
         yml += "      regions:\n"
         for r in page.regions:
             yml += "        - cells: [%s]\n" % ", ".join(str(v) for v in r["cells"])
