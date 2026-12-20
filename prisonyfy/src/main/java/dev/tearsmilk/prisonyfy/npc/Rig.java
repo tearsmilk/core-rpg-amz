@@ -109,6 +109,20 @@ final class Rig {
         return new Vector3f(a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat());
     }
 
+    Rig(String id, float[] bounds, List<Bone> bones, Map<String, Animation> animations) {
+        this.id = id;
+        this.bounds = bounds;
+        this.bones.addAll(bones);
+        this.animations.putAll(animations);
+    }
+
+    private static float nonZero(float v) {
+        if (Math.abs(v) < 1.0e-3f) {
+            return v < 0 ? -1.0e-3f : 1.0e-3f;
+        }
+        return v;
+    }
+
     Rig(Reader reader) {
         JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
         id = root.get("id").getAsString();
@@ -188,9 +202,9 @@ final class Rig {
                 Channel s = ch.get("scale");
                 if (s != null) {
                     float[] v = s.at(t);
-                    sx = v[0];
-                    sy = v[1];
-                    sz = v[2];
+                    sx = nonZero(v[0]);
+                    sy = nonZero(v[1]);
+                    sz = nonZero(v[2]);
                 }
             }
             Matrix4f local = new Matrix4f()

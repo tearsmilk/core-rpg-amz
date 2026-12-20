@@ -145,19 +145,39 @@ public final class NpcModule implements Module, TabExecutor, Listener {
         return dir;
     }
 
+    private java.nio.file.Path packAssets() {
+        return plugin.getDataFolder().toPath().resolve(file.yaml().getString("settings.pack-assets", "../Shadersfy/pack/assets/npc")).normalize();
+    }
+
     private void loadRigs() {
         rigs.clear();
-        File[] files = modelsDir().listFiles((d, n) -> n.endsWith(".json"));
+        File[] files = modelsDir().listFiles((d, n) -> n.endsWith(".json") || n.endsWith(".bbmodel"));
         if (files == null) {
             return;
         }
+        Arrays.sort(files, (a, b) -> Boolean.compare(a.getName().endsWith(".bbmodel"), b.getName().endsWith(".bbmodel")));
+        int built = 0;
         for (File f : files) {
-            try (Reader r = Files.newBufferedReader(f.toPath(), StandardCharsets.UTF_8)) {
-                Rig rig = new Rig(r);
+            String name = f.getName();
+            try {
+                Rig rig;
+                if (name.endsWith(".bbmodel")) {
+                    String id = BbModel.safe(name.substring(0, name.length() - ".bbmodel".length()));
+                    rig = BbModel.load(f.toPath(), id, packAssets());
+                    built++;
+                } else {
+                    try (Reader r = Files.newBufferedReader(f.toPath(), StandardCharsets.UTF_8)) {
+                        rig = new Rig(r);
+                    }
+                }
                 rigs.put(rig.id.toLowerCase(Locale.ROOT), rig);
             } catch (Exception e) {
-                plugin.getLogger().warning("NPC: модель " + f.getName() + " не загружена: " + e.getMessage());
+                plugin.getLogger().warning("NPC: модель " + name + " не загружена: " + e.getMessage());
             }
+        }
+        String cmd = file.yaml().getString("settings.pack-update-command", "shadersfy update");
+        if (built > 0 && cmd != null && !cmd.isBlank()) {
+            Bukkit.getScheduler().runTask(plugin, () -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd));
         }
     }
 

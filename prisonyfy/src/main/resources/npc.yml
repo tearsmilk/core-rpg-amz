@@ -1,5 +1,7 @@
 settings:
   models-folder: "npc-models"
+  pack-assets: "../Shadersfy/pack/assets/npc"
+  pack-update-command: "shadersfy update"
   view-distance: 64
   view-range: 1.0
   update-ticks: 2
