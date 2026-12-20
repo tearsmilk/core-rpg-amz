@@ -264,6 +264,7 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
         int tw = 22;
         int th = 9;
         int first = Integer.parseInt(cs.getString("first", "F000"), 16);
+        int side = cs.contains("side") ? Integer.parseInt(cs.getString("side"), 16) : -1;
         net.kyori.adventure.key.Key tiles = net.kyori.adventure.key.Key.key(cs.getString("font", "shadersfy:dwc"));
         net.kyori.adventure.key.Key sp = fontKey();
         List<Map<?, ?>> regions = cs.getMapList("regions");
@@ -306,6 +307,11 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
             if (line > 0) {
                 body.append(Component.newline());
             }
+            if (side >= 0) {
+                body.append(Component.text(new StringBuilder("\uf8fe").appendCodePoint(side + 2 * line).append(neg).toString()).font(tiles)
+                        .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
+                        .shadowColor(net.kyori.adventure.text.format.ShadowColor.none()));
+            }
             int c = 0;
             while (c < cols) {
                 int reg = regionAt.apply(c * tw + tw / 2, line * th + th / 2);
@@ -337,6 +343,11 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
                 body.append(Component.text(spaces(start - width)).font(sp));
                 body.append(txt);
                 body.append(Component.text(spaces(width - start - w)).font(sp));
+            }
+            if (side >= 0) {
+                body.append(Component.text(new StringBuilder().appendCodePoint(side + 2 * line + 1).append(neg).append("\uf8fe").toString()).font(tiles)
+                        .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
+                        .shadowColor(net.kyori.adventure.text.format.ShadowColor.none()));
             }
         }
         DialogBase base = DialogBase.builder(text(p, d.getString("title", " ")))

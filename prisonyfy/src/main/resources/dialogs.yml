@@ -128,8 +128,9 @@ dialogs:
     canvas:
       font: "shadersfy:dwb"
       first: "F0000"
+      side: "F018C"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -253,9 +254,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F01C2"
+      first: "F01B8"
+      side: "F0344"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -429,9 +431,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0384"
+      first: "F0370"
+      side: "F04FC"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -458,7 +461,7 @@ dialogs:
         - cells: [0, 7, 4, 1]
           actions:
             - "[dialog] factions"
-        - cells: [5, 2, 3, 5]
+        - cells: [5, 1, 3, 5]
           tooltip:
             - "<dark_gray>Привилегия 1 уровня</dark_gray>"
             - ""
@@ -472,7 +475,7 @@ dialogs:
             - "[close]"
             - "[sound] entity.experience_orb.pickup 1 1.2"
             - "[message] <prefix><gray>Чтобы купить <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
-        - cells: [8, 2, 3, 5]
+        - cells: [8, 1, 3, 5]
           tooltip:
             - "<dark_gray>Привилегия 2 уровня</dark_gray>"
             - ""
@@ -486,7 +489,7 @@ dialogs:
             - "[close]"
             - "[sound] entity.experience_orb.pickup 1 1.2"
             - "[message] <prefix><gray>Чтобы купить <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
-        - cells: [11, 2, 3, 5]
+        - cells: [11, 1, 3, 5]
           tooltip:
             - "<dark_gray>Привилегия 3 уровня</dark_gray>"
             - ""
@@ -500,7 +503,7 @@ dialogs:
             - "[close]"
             - "[sound] entity.experience_orb.pickup 1 1.2"
             - "[message] <prefix><gray>Чтобы купить <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
-        - cells: [14, 2, 3, 5]
+        - cells: [14, 1, 3, 5]
           tooltip:
             - "<dark_gray>Привилегия 4 уровня</dark_gray>"
             - ""
@@ -520,48 +523,48 @@ dialogs:
           x: 370
           align: right
           text: "<gray>Группа:</gray> %group_display%"
-        - line: 13
+        - line: 11
           x: 143
           align: center
           text: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient>"
-        - line: 15
+        - line: 13
           x: 143
           align: center
           text: "<white><bold>49 ₽</bold></white>"
-        - line: 13
+        - line: 11
           x: 209
           align: center
           text: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
-        - line: 15
+        - line: 13
           x: 209
           align: center
           text: "<white><bold>99 ₽</bold></white>"
-        - line: 13
+        - line: 11
           x: 275
           align: center
           text: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient>"
-        - line: 15
+        - line: 13
           x: 275
           align: center
           text: "<white><bold>199 ₽</bold></white>"
-        - line: 13
+        - line: 11
           x: 341
           align: center
           text: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient>"
-        - line: 15
+        - line: 13
           x: 341
           align: center
           text: "<white><bold>349 ₽</bold></white>"
-        - line: 20
+        - line: 16
           x: 100
           text: "<gray>Привилегии выдаёт администратор после оплаты.</gray>"
-        - line: 21
+        - line: 17
           x: 100
           text: "<gray>Срок: <white>30 дней</white> или <white>навсегда</white>.</gray>"
-        - line: 22
+        - line: 18
           x: 100
           text: "<gray>Твоя группа: %group_display% <dark_gray>|</dark_gray> осталось <white>%group_expire%</white></gray>"
-        - line: 23
+        - line: 19
           x: 100
           text: "<dark_gray>Наведи на карточку: бонусы. Нажми: купить.</dark_gray>"
 
@@ -569,9 +572,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0546"
+      first: "F0528"
+      side: "F06B4"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -670,9 +674,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0708"
+      first: "F06E0"
+      side: "F086C"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -759,9 +764,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F08CA"
+      first: "F0898"
+      side: "F0A24"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -900,9 +906,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0A8C"
+      first: "F0A50"
+      side: "F0BDC"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -968,9 +975,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0C4E"
+      first: "F0C08"
+      side: "F0D94"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -1036,9 +1044,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0E10"
+      first: "F0DC0"
+      side: "F0F4C"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -1104,9 +1113,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F0FD2"
+      first: "F0F78"
+      side: "F1104"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -1172,9 +1182,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F1194"
+      first: "F1130"
+      side: "F12BC"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
@@ -1243,9 +1254,10 @@ dialogs:
     title: " "
     canvas:
       font: "shadersfy:dwb"
-      first: "F1356"
+      first: "F12E8"
+      side: "F1474"
       cols: 18
-      lines: 25
+      lines: 22
       regions:
         - cells: [0, 0, 1, 1]
           tooltip:
