@@ -1,0 +1,354 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/diamond_pickaxe.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue800"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/nether_star.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue801"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/ender_eye.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue802"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/experience_bottle.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue803"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/name_tag.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue804"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/dirt.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue805"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/sand.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue806"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/stone.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue807"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/sulfur.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue808"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/copper_block.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue809"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/diamond_ore.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue80a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/crying_obsidian.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue80b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/ender_pearl.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue80c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/netherite_sword.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue80d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/bundle.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue80e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:block/enchanting_table_top.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue80f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/amethyst_shard.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue810"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/writable_book.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue811"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/lapis_lazuli.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue812"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/emerald.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue813"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/diamond.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue814"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/totem_of_undying.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue815"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/compass_00.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue816"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/gold_ingot.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue817"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/paper.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue818"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/barrier.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue819"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/arrow.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue81a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/clock_00.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue81b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/chest_minecart.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue81c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "minecraft:item/book.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue81d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_mines.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue880"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_donate.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue881"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_services.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue882"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_progress.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue883"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_buka.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue884"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_vip.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue885"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_horu.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue886"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/tile_block.png",
+   "ascent": 7,
+   "height": 56,
+   "chars": [
+    "\ue887"
+   ]
+  },
+  {
+   "type": "space",
+   "advances": {
+    "\ue8f1": 1,
+    "\ue8f2": 2,
+    "\ue8f3": -1
+   }
+  }
+ ]
+}

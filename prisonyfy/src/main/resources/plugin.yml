@@ -142,6 +142,8 @@ commands:
     aliases: [killmobs]
   npc:
     description: NPC с моделями из Blockbench и анимациями
+  dw:
+    description: Диалоговые окна (меню, донат)
   holo:
     description: Голограммы с текстом
     aliases: [hologram, holograms, hd]
@@ -192,6 +194,7 @@ permissions:
       prisonyfy.portal.admin: true
       prisonyfy.holo.admin: true
       prisonyfy.npc.admin: true
+      prisonyfy.dw.admin: true
       prisonyfy.mobkill: true
       prisonyfy.bc: true
       prisonyfy.bc.bypass: true
