@@ -36,6 +36,7 @@ public final class DialogsModule implements Module, TabExecutor {
     private final PrisonyfyPlugin plugin;
     private ConfigFile file;
     private Lang lang;
+    private TextWidth widths;
 
     public DialogsModule(PrisonyfyPlugin plugin) {
         this.plugin = plugin;
@@ -50,6 +51,8 @@ public final class DialogsModule implements Module, TabExecutor {
     public void enable() {
         file = new ConfigFile(plugin, "dialogs.yml");
         lang = new Lang(plugin, file);
+        widths = new TextWidth(plugin.getResource("font-widths.json"));
+        setupWidths();
         plugin.bind("dw", this);
         ConfigurationSection d = file.yaml().getConfigurationSection("dialogs");
         plugin.getLogger().info("Диалоговых окон: " + (d == null ? 0 : d.getKeys(false).size()));
@@ -58,6 +61,69 @@ public final class DialogsModule implements Module, TabExecutor {
     @Override
     public void reload() {
         file.load();
+        setupWidths();
+    }
+
+    private net.kyori.adventure.key.Key fontKey() {
+        return net.kyori.adventure.key.Key.key(file.yaml().getString("settings.font", "shadersfy:dw"));
+    }
+
+    private void setupWidths() {
+        Map<Integer, Integer> adv = new java.util.HashMap<>();
+        ConfigurationSection g = file.yaml().getConfigurationSection("glyphs");
+        if (g != null) {
+            for (String k : g.getKeys(false)) {
+                String ch = g.getString(k, "");
+                if (ch.isEmpty()) {
+                    continue;
+                }
+                int cp = ch.codePointAt(0);
+                if (k.startsWith("sp+") || k.startsWith("sp-")) {
+                    adv.put(cp, Integer.parseInt(k.substring(2)));
+                } else if (k.equals("gap")) {
+                    adv.put(cp, 1);
+                } else if (k.startsWith("skin_")) {
+                    String[] parts = k.split("_");
+                    adv.put(cp, Integer.parseInt(parts[parts.length - 1]) - 1);
+                } else if (k.startsWith("tile_")) {
+                    adv.put(cp, 91);
+                } else {
+                    adv.put(cp, 10);
+                }
+            }
+        }
+        widths.custom(fontKey(), adv);
+    }
+
+    private String spaces(int n) {
+        StringBuilder sb = new StringBuilder();
+        String sign = n < 0 ? "-" : "+";
+        int v = Math.abs(n);
+        for (int bit = 512; bit >= 1; bit >>= 1) {
+            while (v >= bit) {
+                String ch = file.yaml().getString("glyphs.sp" + sign + bit, "");
+                sb.append(ch);
+                v -= bit;
+            }
+        }
+        return sb.toString();
+    }
+
+    private Component skinned(Component label, String skin, int width) {
+        String ch = file.yaml().getString("glyphs.skin_" + skin + "_" + width);
+        if (ch == null || ch.isEmpty()) {
+            return label;
+        }
+        int t = widths.width(label);
+        int drawn = width - 2;
+        int adv = width - 1;
+        int a = Math.round(t / 2f - drawn / 2f);
+        int b = -a - adv;
+        net.kyori.adventure.key.Key font = fontKey();
+        Component glyph = Component.text(ch).font(font).color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
+                .shadowColor(net.kyori.adventure.text.format.ShadowColor.none());
+        return Component.text().append(Component.text(spaces(a)).font(font)).append(glyph)
+                .append(Component.text(spaces(b)).font(font)).append(label).build();
     }
 
     private String glyphs(String text) {
@@ -217,8 +283,13 @@ public final class DialogsModule implements Module, TabExecutor {
             return null;
         }
         List<String> actions = list(m, "actions");
-        ActionButton.Builder b = ActionButton.builder(text(p, str(m, "label")))
-                .width(Math.max(1, Math.min(1024, num(m, "width", width))));
+        int w = Math.max(1, Math.min(1024, num(m, "width", width)));
+        Component label = text(p, str(m, "label"));
+        String skin = str(m, "skin");
+        if (skin != null && !skin.isEmpty()) {
+            label = skinned(label, skin, w);
+        }
+        ActionButton.Builder b = ActionButton.builder(label).width(w);
         List<String> tip = list(m, "tooltip");
         if (!tip.isEmpty()) {
             b.tooltip(lines(p, tip));

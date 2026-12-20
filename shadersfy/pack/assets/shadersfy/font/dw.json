@@ -343,11 +343,434 @@
    ]
   },
   {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_green_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue900"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_green_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue901"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_green_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue902"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_green_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue903"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_green_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue904"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_blue_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue905"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_blue_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue906"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_blue_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue907"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_blue_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue908"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_blue_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue909"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_orange_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue90a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_orange_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue90b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_orange_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue90c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_orange_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue90d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_orange_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue90e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_purple_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue90f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_purple_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue910"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_purple_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue911"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_purple_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue912"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_purple_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue913"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gold_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue914"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gold_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue915"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gold_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue916"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gold_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue917"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gold_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue918"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_red_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue919"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_red_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue91a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_red_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue91b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_red_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue91c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_red_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue91d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_cyan_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue91e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_cyan_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue91f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_cyan_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue920"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_cyan_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue921"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_cyan_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue922"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gray_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue923"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gray_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue924"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gray_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue925"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gray_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue926"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_gray_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue927"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_dark_60.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue928"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_dark_90.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue929"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_dark_120.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue92a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_dark_184.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue92b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "shadersfy:font/dw/skin_dark_278.png",
+   "ascent": 13,
+   "height": 20,
+   "chars": [
+    "\ue92c"
+   ]
+  },
+  {
    "type": "space",
    "advances": {
     "\ue8f1": 1,
-    "\ue8f2": 2,
-    "\ue8f3": -1
+    "\ue8a0": 1,
+    "\ue8a1": -1,
+    "\ue8a2": 2,
+    "\ue8a3": -2,
+    "\ue8a4": 4,
+    "\ue8a5": -4,
+    "\ue8a6": 8,
+    "\ue8a7": -8,
+    "\ue8a8": 16,
+    "\ue8a9": -16,
+    "\ue8aa": 32,
+    "\ue8ab": -32,
+    "\ue8ac": 64,
+    "\ue8ad": -64,
+    "\ue8ae": 128,
+    "\ue8af": -128,
+    "\ue8b0": 256,
+    "\ue8b1": -256,
+    "\ue8b2": 512,
+    "\ue8b3": -512
    }
   }
  ]

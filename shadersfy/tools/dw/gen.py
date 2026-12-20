@@ -28,6 +28,19 @@ TILES = {
 
 W, H = 90, 56
 
+SKINS = {
+    "green": ("#7BE35A", "#2E9E2A"),
+    "blue": ("#6FB8FF", "#2D62D6"),
+    "orange": ("#FFC15E", "#E86A00"),
+    "purple": ("#C98BFF", "#6A2FD8"),
+    "gold": ("#FFE27A", "#D98A00"),
+    "red": ("#FF7A7A", "#C8262E"),
+    "cyan": ("#8FF0FF", "#1A8FC4"),
+    "gray": ("#9AA3AF", "#4B5563"),
+    "dark": ("#3A3F4B", "#1E2128"),
+}
+SKIN_WIDTHS = [60, 90, 120, 184, 278]
+
 
 def hexc(h):
     h = h.lstrip("#")
@@ -76,6 +89,29 @@ def tile(tex, top, bottom, out):
     img.save(out)
 
 
+def skin(top, bottom, width, out):
+    top, bottom = hexc(top), hexc(bottom)
+    w, h = width - 2, 20
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(h):
+        t = y / (h - 1)
+        c = mix(top, bottom, t)
+        for x in range(w):
+            px[x, y] = c + (255,)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=4, fill=255)
+    img.putalpha(mask)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=4, outline=mix(bottom, (0, 0, 0), 0.45) + (255,), width=1)
+    d.line([3, 1, w - 4, 1], fill=mix(top, (255, 255, 255), 0.55) + (200,))
+    d.line([3, h - 3, w - 4, h - 3], fill=mix(bottom, (0, 0, 0), 0.25) + (200,))
+    gloss = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(gloss).rounded_rectangle([2, 2, w - 3, h // 2 - 1], radius=3, fill=(255, 255, 255, 34))
+    img.alpha_composite(gloss)
+    img.save(out)
+
+
 def main(vanilla, pack):
     font_dir = os.path.join(pack, "assets/shadersfy/textures/font/dw")
     os.makedirs(font_dir, exist_ok=True)
@@ -94,7 +130,25 @@ def main(vanilla, pack):
         tile(os.path.join(vanilla, "assets/minecraft/textures", tex + ".png"), top, bottom, os.path.join(font_dir, "tile_%s.png" % name))
         providers.append({"type": "bitmap", "file": "shadersfy:font/dw/tile_%s.png" % name, "ascent": 7, "height": H, "chars": [ch]})
         glyphs["tile_" + name] = ch
-    providers.append({"type": "space", "advances": {"\ue8f1": 1, "\ue8f2": 2, "\ue8f3": -1}})
+    code = 0xE900
+    for name, (top, bottom) in SKINS.items():
+        for width in SKIN_WIDTHS:
+            ch = chr(code)
+            code += 1
+            skin(top, bottom, width, os.path.join(font_dir, "skin_%s_%d.png" % (name, width)))
+            providers.append({"type": "bitmap", "file": "shadersfy:font/dw/skin_%s_%d.png" % (name, width), "ascent": 13, "height": 20, "chars": [ch]})
+            glyphs["skin_%s_%d" % (name, width)] = ch
+    adv = {"\ue8f1": 1}
+    code = 0xE8A0
+    for k in range(10):
+        v = 1 << k
+        adv[chr(code)] = v
+        glyphs["sp+%d" % v] = chr(code)
+        code += 1
+        adv[chr(code)] = -v
+        glyphs["sp-%d" % v] = chr(code)
+        code += 1
+    providers.append({"type": "space", "advances": adv})
     glyphs["gap"] = "\ue8f1"
     os.makedirs(os.path.join(pack, "assets/shadersfy/font"), exist_ok=True)
     with open(os.path.join(pack, "assets/shadersfy/font/dw.json"), "w", encoding="utf-8") as fh:

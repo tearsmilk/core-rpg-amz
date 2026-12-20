@@ -43,6 +43,71 @@ glyphs:
   tile_vip: "\uE885"
   tile_horu: "\uE886"
   tile_block: "\uE887"
+  skin_green_60: "\uE900"
+  skin_green_90: "\uE901"
+  skin_green_120: "\uE902"
+  skin_green_184: "\uE903"
+  skin_green_278: "\uE904"
+  skin_blue_60: "\uE905"
+  skin_blue_90: "\uE906"
+  skin_blue_120: "\uE907"
+  skin_blue_184: "\uE908"
+  skin_blue_278: "\uE909"
+  skin_orange_60: "\uE90A"
+  skin_orange_90: "\uE90B"
+  skin_orange_120: "\uE90C"
+  skin_orange_184: "\uE90D"
+  skin_orange_278: "\uE90E"
+  skin_purple_60: "\uE90F"
+  skin_purple_90: "\uE910"
+  skin_purple_120: "\uE911"
+  skin_purple_184: "\uE912"
+  skin_purple_278: "\uE913"
+  skin_gold_60: "\uE914"
+  skin_gold_90: "\uE915"
+  skin_gold_120: "\uE916"
+  skin_gold_184: "\uE917"
+  skin_gold_278: "\uE918"
+  skin_red_60: "\uE919"
+  skin_red_90: "\uE91A"
+  skin_red_120: "\uE91B"
+  skin_red_184: "\uE91C"
+  skin_red_278: "\uE91D"
+  skin_cyan_60: "\uE91E"
+  skin_cyan_90: "\uE91F"
+  skin_cyan_120: "\uE920"
+  skin_cyan_184: "\uE921"
+  skin_cyan_278: "\uE922"
+  skin_gray_60: "\uE923"
+  skin_gray_90: "\uE924"
+  skin_gray_120: "\uE925"
+  skin_gray_184: "\uE926"
+  skin_gray_278: "\uE927"
+  skin_dark_60: "\uE928"
+  skin_dark_90: "\uE929"
+  skin_dark_120: "\uE92A"
+  skin_dark_184: "\uE92B"
+  skin_dark_278: "\uE92C"
+  sp+1: "\uE8A0"
+  sp-1: "\uE8A1"
+  sp+2: "\uE8A2"
+  sp-2: "\uE8A3"
+  sp+4: "\uE8A4"
+  sp-4: "\uE8A5"
+  sp+8: "\uE8A6"
+  sp-8: "\uE8A7"
+  sp+16: "\uE8A8"
+  sp-16: "\uE8A9"
+  sp+32: "\uE8AA"
+  sp-32: "\uE8AB"
+  sp+64: "\uE8AC"
+  sp-64: "\uE8AD"
+  sp+128: "\uE8AE"
+  sp-128: "\uE8AF"
+  sp+256: "\uE8B0"
+  sp-256: "\uE8B1"
+  sp+512: "\uE8B2"
+  sp-512: "\uE8B3"
   gap: "\uE8F1"
 
 sounds:
@@ -66,32 +131,38 @@ dialogs:
       - tiles: [tile_mines, tile_donate, tile_services, tile_progress]
     buttons:
       - label: "<#7CC4FF><bold>Шахты</bold></#7CC4FF>"
+        skin: blue
         tooltip:
           - "<gray>7 локаций, спавн и арена</gray>"
         actions:
           - "[dialog] mines"
       - label: "<#FFC15E><bold>Донат</bold></#FFC15E>"
+        skin: orange
         tooltip:
           - "<gray>Привилегии сервера</gray>"
         actions:
           - "[dialog] donate"
       - label: "<#D07CFF><bold>Сервисы</bold></#D07CFF>"
+        skin: purple
         tooltip:
           - "<gray>Эндер-сундук, киты, чарка, аукцион</gray>"
         actions:
           - "[dialog] services"
       - label: "<#6FF0B0><bold>Прогресс</bold></#6FF0B0>"
+        skin: green
         tooltip:
           - "<gray>Уровни, боевой пропуск, квесты</gray>"
         actions:
           - "[dialog] progress"
       - label: "{icon_pearl} <white>Спавн</white>"
+        skin: dark
         tooltip:
           - "<gray>Вернуться на спавн сервера."
         actions:
           - "[close]"
           - "[player] spawn"
       - label: "{icon_sword} <white>Арена</white>"
+        skin: dark
         tooltip:
           - "<gray>Сражайся с другими игроками."
           - "<red>При смерти выпадает всё!</red>"
@@ -100,6 +171,7 @@ dialogs:
           - "[close]"
           - "[player] warp arena"
       - label: "{icon_shard} <white>Аукцион</white>"
+        skin: dark
         tooltip:
           - "<gray>Покупай и продавай предметы"
           - "<gray>за <#4FA8FF>сапфиры ✦</#4FA8FF>. Баланс: <#4FA8FF>%sapphires%</#4FA8FF>"
@@ -107,13 +179,15 @@ dialogs:
         actions:
           - "[player] ah"
       - label: "{icon_eye} <white>Эндер-сундук</white>"
+        skin: dark
         tooltip:
           - "<gray>Твоё личное хранилище."
           - "<gray>Команда: <white>/ec</white>"
         actions:
           - "[player] ec"
     exit:
-      label: "<gray>Закрыть</gray>"
+      skin: red
+      label: "<white>Закрыть</white>"
       width: 120
 
   mines:
@@ -124,6 +198,7 @@ dialogs:
           - "<gray>Твой уровень: <#FFD36E>%level%</#FFD36E>, вскопано <#FFD36E>%blocks%</#FFD36E></gray>"
     buttons:
       - label: "{icon_dirt} <white>Земля</white>"
+        skin: dark
         tooltip:
           - "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
           - "<gray>Первая шахта: копай <white>землю</white>"
@@ -133,6 +208,7 @@ dialogs:
           - "[close]"
           - "[player] warp dirt"
       - label: "{icon_sand} <white>Песок</white>"
+        skin: dark
         tooltip:
           - "<gradient:#F4D58D:#D97706><bold>Локация 2 - Песок</bold></gradient>"
           - "<gray>Песчаная шахта: <white>песок и красный песок</white>."
@@ -142,6 +218,7 @@ dialogs:
           - "[close]"
           - "[player] warp sand"
       - label: "{icon_stone} <white>Камень</white>"
+        skin: dark
         tooltip:
           - "<gradient:#D3D3D3:#808080><bold>Локация 3 - Камень</bold></gradient>"
           - "<gray>Каменная шахта: <white>камень</white> дороже,"
@@ -151,6 +228,7 @@ dialogs:
           - "[close]"
           - "[player] warp stone"
       - label: "{icon_sulfur} <white>Сера</white>"
+        skin: dark
         tooltip:
           - "<gradient:#E8D44D:#C2410C><bold>Локация 4 - Сера</bold></gradient>"
           - "<gray>Серная шахта: <white>сера и киноварь</white>,"
@@ -161,6 +239,7 @@ dialogs:
           - "[close]"
           - "[player] warp sulfur"
       - label: "{icon_copper} <white>Медь</white>"
+        skin: dark
         tooltip:
           - "<gradient:#E77C56:#4FA88A><bold>Локация 5 - Медь</bold></gradient>"
           - "<gray>Медная шахта: <white>медь</white> обычная,"
@@ -171,6 +250,7 @@ dialogs:
           - "[close]"
           - "[player] warp copper"
       - label: "{icon_ore} <white>Руды</white>"
+        skin: dark
         tooltip:
           - "<gradient:#7DD3FC:#2563EB><bold>Локация 6 - Руды</bold></gradient>"
           - "<gray>Рудная шахта: <white>уголь, железо, золото, алмазы</white>."
@@ -180,6 +260,7 @@ dialogs:
           - "[close]"
           - "[player] warp ore"
       - label: "{icon_hard} <white>Прочные</white>"
+        skin: dark
         tooltip:
           - "<gradient:#B388FF:#3B2F3F><bold>Локация 7 - Прочные блоки</bold></gradient>"
           - "<gray>Обсидиан, плачущий обсидиан,"
@@ -190,6 +271,7 @@ dialogs:
           - "[close]"
           - "[player] warp hard"
       - label: "{icon_pearl} <white>Спавн</white>"
+        skin: dark
         tooltip:
           - "<gradient:#8FB8DE:#4E6A85><bold>Спавн</bold></gradient>"
           - "<gray>Вернуться на спавн сервера."
@@ -197,7 +279,8 @@ dialogs:
           - "[close]"
           - "[player] spawn"
     exit:
-      label: "<gray>Назад</gray>"
+      skin: gray
+      label: "<white>Назад</white>"
       width: 120
       actions: ["[dialog] menu"]
 
@@ -209,6 +292,7 @@ dialogs:
       - tiles: [tile_buka, tile_vip, tile_horu, tile_block]
     buttons:
       - label: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <dark_gray>|</dark_gray> <white>49 ₽</white>"
+        skin: blue
         tooltip:
           - "<dark_gray>Привилегия 1 уровня</dark_gray>"
           - ""
@@ -223,6 +307,7 @@ dialogs:
           - "[sound] entity.experience_orb.pickup 1 1.2"
           - "[message] <prefix><gray>Чтобы купить <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
       - label: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient> <dark_gray>|</dark_gray> <white>99 ₽</white>"
+        skin: green
         tooltip:
           - "<dark_gray>Привилегия 2 уровня</dark_gray>"
           - ""
@@ -237,6 +322,7 @@ dialogs:
           - "[sound] entity.experience_orb.pickup 1 1.2"
           - "[message] <prefix><gray>Чтобы купить <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
       - label: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <dark_gray>|</dark_gray> <white>199 ₽</white>"
+        skin: cyan
         tooltip:
           - "<dark_gray>Привилегия 3 уровня</dark_gray>"
           - ""
@@ -251,6 +337,7 @@ dialogs:
           - "[sound] entity.experience_orb.pickup 1 1.2"
           - "[message] <prefix><gray>Чтобы купить <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
       - label: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <dark_gray>|</dark_gray> <white>349 ₽</white>"
+        skin: gold
         tooltip:
           - "<dark_gray>Привилегия 4 уровня</dark_gray>"
           - ""
@@ -266,7 +353,8 @@ dialogs:
           - "[sound] ui.toast.challenge_complete 0.6 1.2"
           - "[message] <prefix><gray>Чтобы купить <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
     exit:
-      label: "<gray>Назад</gray>"
+      skin: gray
+      label: "<white>Назад</white>"
       width: 120
       actions: ["[dialog] menu"]
 
@@ -274,6 +362,7 @@ dialogs:
     title: "<#D07CFF><bold>Сервисы</bold></#D07CFF>"
     buttons:
       - label: "{icon_eye} <white>Эндер-сундук</white>"
+        skin: dark
         tooltip:
           - "<gradient:#B19CD9:#6A0DAD><bold>Эндер-сундук</bold></gradient>"
           - "<gray>Твоё личное хранилище."
@@ -281,6 +370,7 @@ dialogs:
         actions:
           - "[player] ec"
       - label: "{icon_bundle} <white>Киты</white>"
+        skin: dark
         tooltip:
           - "<gradient:#8FB8DE:#4E6A85><bold>Киты</bold></gradient>"
           - "<gray>Бесплатные наборы снаряжения."
@@ -288,6 +378,7 @@ dialogs:
         actions:
           - "[player] kit"
       - label: "{icon_charka} <white>Чарка</white>"
+        skin: dark
         tooltip:
           - "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient>"
           - "<gray>Бур 3x3 на любой инструмент"
@@ -296,6 +387,7 @@ dialogs:
         actions:
           - "[player] charka"
       - label: "{icon_shard} <white>Аукцион</white>"
+        skin: dark
         tooltip:
           - "<gradient:#4FA8FF:#7B61FF><bold>Аукцион ✦</bold></gradient>"
           - "<gray>Покупай и продавай предметы"
@@ -304,7 +396,8 @@ dialogs:
         actions:
           - "[player] ah"
     exit:
-      label: "<gray>Назад</gray>"
+      skin: gray
+      label: "<white>Назад</white>"
       width: 120
       actions: ["[dialog] menu"]
 
@@ -315,6 +408,7 @@ dialogs:
           - "<gray>Уровень шахтёра: <#FFD36E>%level%</#FFD36E> <dark_gray>|</dark_gray> вскопано <#FFD36E>%blocks%</#FFD36E></gray>"
     buttons:
       - label: "{icon_xp} <white>Уровни</white>"
+        skin: dark
         tooltip:
           - "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
           - "<gray>Твой уровень: <#FFD36E>%level%</#FFD36E>"
@@ -323,6 +417,7 @@ dialogs:
         actions:
           - "[player] level"
       - label: "{icon_star} <white>Пропуск</white>"
+        skin: dark
         tooltip:
           - "<gradient:#8FB8DE:#4E6A85><bold>Боевой пропуск</bold></gradient>"
           - "<gray>Сезонные награды за опыт пропуска."
@@ -332,6 +427,7 @@ dialogs:
         actions:
           - "[player] battlepass"
       - label: "{icon_book} <white>Квесты</white>"
+        skin: dark
         tooltip:
           - "<gradient:#FFD447:#FF8C00><bold>Ежедневные квесты</bold></gradient>"
           - "<gray>Новые задания каждый день."
@@ -341,6 +437,7 @@ dialogs:
         actions:
           - "[player] quest"
     exit:
-      label: "<gray>Назад</gray>"
+      skin: gray
+      label: "<white>Назад</white>"
       width: 120
       actions: ["[dialog] menu"]
