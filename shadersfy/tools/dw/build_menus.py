@@ -12,7 +12,6 @@ import canvas
 CELL = 22
 TW, TH = 22, 9
 COLS, ROWS = 18, 9
-MX, MY = 10, 4
 LINES = (ROWS * CELL + TH - 1) // TH
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
@@ -237,32 +236,6 @@ def build(font):
     return pages
 
 
-def frame(art):
-    W, H = art.width, art.height
-    full = Image.new("RGBA", (W + 2 * MX, H + 2 * MY), (20, 23, 30, 255))
-    d = canvas.ImageDraw.Draw(full)
-    d.rectangle([0, 0, full.width - 1, full.height - 1], outline=(62, 68, 84, 255))
-    full.alpha_composite(art, (MX, MY))
-    return full
-
-
-def keep_width(img, w, h):
-    for gy in range(img.height // h):
-        for gx in range(img.width // w):
-            x = gx * w + w - 1
-            if max(img.getpixel((x, gy * h + y))[3] for y in range(h)) == 0:
-                img.putpixel((x, gy * h), (0, 0, 0, 1))
-
-
-def sheet(full, boxes, w, h):
-    img = Image.new("RGBA", (w * len(boxes[0]), h * len(boxes)), (0, 0, 0, 0))
-    for r, row in enumerate(boxes):
-        for c, (x, y) in enumerate(row):
-            img.alpha_composite(full.crop((x, y, x + w, y + h)), (c * w, r * h))
-    keep_width(img, w, h)
-    return img
-
-
 def main(vanilla, pack):
     font = canvas.McFont(vanilla)
     pages = build(font)
@@ -277,25 +250,21 @@ def main(vanilla, pack):
         art = canvas.build_page(page.spec, vanilla, font)
         cols = art.width // TW
         lines = (art.height + TH - 1) // TH
-        body = Image.new("RGBA", (cols * TW, lines * TH), (0, 0, 0, 0))
-        body.alpha_composite(art, (0, 0))
-        full = frame(body)
+        img = Image.new("RGBA", (cols * TW, lines * TH), (0, 0, 0, 0))
+        img.alpha_composite(art, (0, 0))
+        for L in range(lines):
+            for c in range(cols):
+                x = c * TW + TW - 1
+                if max(img.getpixel((x, L * TH + y))[3] for y in range(TH)) == 0:
+                    img.putpixel((x, L * TH), (0, 0, 0, 1))
+        img.save(os.path.join(tex_dir, page.pid + ".png"))
         first = code
-        side = first + lines * cols
-        code = side + 2 * lines
-        groups = [(0, 1, TH + MY, 0), (1, lines - 1, TH, MY + TH), (lines - 1, lines, TH + MY, MY + (lines - 1) * TH)]
-        for name, (a, b, h, y0) in zip(("top", "mid", "bot"), groups):
-            tb = [[(MX + c * TW, y0 + (L - a) * TH) for c in range(cols)] for L in range(a, b)]
-            sheet(full, tb, TW, h).save(os.path.join(tex_dir, "%s_%s.png" % (page.pid, name)))
-            providers.append({"type": "bitmap", "file": "shadersfy:font/dwb/%s_%s.png" % (page.pid, name), "ascent": 7 + MY if name == "top" else 7, "height": h,
-                              "chars": ["".join(chr(first + L * cols + c) for c in range(cols)) for L in range(a, b)]})
-            sb = [[(0, y0 + (L - a) * TH), (MX + cols * TW, y0 + (L - a) * TH)] for L in range(a, b)]
-            sheet(full, sb, MX, h).save(os.path.join(tex_dir, "%s_side_%s.png" % (page.pid, name)))
-            providers.append({"type": "bitmap", "file": "shadersfy:font/dwb/%s_side_%s.png" % (page.pid, name), "ascent": 7 + MY if name == "top" else 7, "height": h,
-                              "chars": ["".join(chr(side + 2 * L + k) for k in range(2)) for L in range(a, b)]})
-        if os.environ.get("DW_PREVIEW"):
-            full.save(os.path.join(os.environ["DW_PREVIEW"], "dwb_%s.png" % page.pid))
-        yml += "  %s:\n    title: \" \"\n    canvas:\n      font: \"shadersfy:dwb\"\n      first: \"%X\"\n      side: \"%X\"\n      margin: %d\n      cols: %d\n      lines: %d\n" % (page.pid, first, side, MX, cols, lines)
+        rows = []
+        for L in range(lines):
+            rows.append("".join(chr(code + L * cols + c) for c in range(cols)))
+        code += lines * cols
+        providers.append({"type": "bitmap", "file": "shadersfy:font/dwb/%s.png" % page.pid, "ascent": 7, "height": TH, "chars": rows})
+        yml += "  %s:\n    title: \" \"\n    canvas:\n      font: \"shadersfy:dwb\"\n      first: \"%X\"\n      cols: %d\n      lines: %d\n" % (page.pid, first, cols, lines)
         yml += "      regions:\n"
         for r in page.regions:
             yml += "        - cells: [%s]\n" % ", ".join(str(v) for v in r["cells"])
@@ -309,7 +278,7 @@ def main(vanilla, pack):
                 yml += "          align: %s\n" % t["align"]
             yml += "          text: %s\n" % q(t["text"])
         yml += "\n"
-    providers.append({"type": "space", "advances": {"\uf8ff": -1, "\uf8fe": -MX}})
+    providers.append({"type": "space", "advances": {"\uf8ff": -1}})
     with open(os.path.join(pack, "assets/shadersfy/font/dwb.json"), "w", encoding="utf-8") as fh:
         json.dump({"providers": providers}, fh, ensure_ascii=True)
     path = os.path.join(PRISON, "dialogs.yml")

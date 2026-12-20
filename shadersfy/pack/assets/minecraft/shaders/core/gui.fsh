@@ -15,6 +15,7 @@ layout(location = 3) in vec4 sfP1;
 layout(location = 4) in vec4 sfP2;
 layout(location = 5) in vec4 sfP3;
 layout(location = 6) in vec2 sfPos;
+layout(location = 7) flat in float sfScreenW;
 
 layout(location = 0) out vec4 fragColor;
 
@@ -27,6 +28,7 @@ const vec3 SF_TOP = vec3(0.235, 0.243, 0.259);
 const vec3 SF_BOTTOM = vec3(0.165, 0.173, 0.188);
 const vec3 SF_EDGE = vec3(0.560, 0.580, 0.610);
 const float SF_ALPHA = 0.82;
+const float SF_DW_WIDTH = 412.0;
 
 float sf_round_box(vec2 p, vec2 lo, vec2 hi, vec4 r) {
     vec2 c = (lo + hi) * 0.5;
@@ -79,7 +81,16 @@ void main() {
     sf_take(sfP1, lo, hi, found);
     sf_take(sfP2, lo, hi, found);
     sf_take(sfP3, lo, hi, found);
-    if (sfKind != 0 && found >= 2 && hi.x - lo.x > 0.5 && hi.y - lo.y > 0.5) {
+    if (sfKind == 5 && found >= 2) {
+        vec2 size = hi - lo;
+        float center = sfScreenW * 0.5;
+        bool wide = size.y < 1.01 && abs(size.x - SF_DW_WIDTH) < 0.5 && abs((lo.x + hi.x) * 0.5 - center) < 1.6;
+        bool tall = size.x < 1.01 && size.y > 8.0 && abs(abs((lo.x + hi.x) * 0.5 - center) - (SF_DW_WIDTH - 1.0) * 0.5) < 1.6;
+        if (wide || tall) {
+            discard;
+        }
+    }
+    if (sfKind != 0 && sfKind != 5 && found >= 2 && hi.x - lo.x > 0.5 && hi.y - lo.y > 0.5) {
         if (sfKind == 1) {
             int slot = int(round(lo.y)) % 9;
             bool first = slot == 0;

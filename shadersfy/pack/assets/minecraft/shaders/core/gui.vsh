@@ -21,6 +21,7 @@ layout(location = 3) out vec4 sfP1;
 layout(location = 4) out vec4 sfP2;
 layout(location = 5) out vec4 sfP3;
 layout(location = 6) out vec2 sfPos;
+layout(location = 7) flat out float sfScreenW;
 
 const float SF_TAB_PAD_X = 3.0;
 const float SF_TAB_PAD_Y = 2.0;
@@ -38,6 +39,9 @@ int sf_kind(vec4 color, vec3 pos, float screenW) {
     }
     if (k == ivec4(255, 255, 255, 32)) {
         return 2;
+    }
+    if (k == ivec4(255, 255, 255, 255)) {
+        return 5;
     }
     return 0;
 }
@@ -67,6 +71,7 @@ void main() {
         }
     }
     sfPos = pos.xy;
+    sfScreenW = screenW;
     gl_Position = ProjMat * ModelViewMat * vec4(pos, 1.0);
     vertexColor = Color;
 }

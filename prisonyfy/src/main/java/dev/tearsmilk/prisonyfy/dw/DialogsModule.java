@@ -264,7 +264,6 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
         int tw = 22;
         int th = 9;
         int first = Integer.parseInt(cs.getString("first", "F000"), 16);
-        int side = cs.contains("side") ? Integer.parseInt(cs.getString("side"), 16) : -1;
         net.kyori.adventure.key.Key tiles = net.kyori.adventure.key.Key.key(cs.getString("font", "shadersfy:dwc"));
         net.kyori.adventure.key.Key sp = fontKey();
         List<Map<?, ?>> regions = cs.getMapList("regions");
@@ -307,18 +306,14 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
             if (line > 0) {
                 body.append(Component.newline());
             }
-            if (side >= 0) {
-                body.append(Component.text(new StringBuilder("\uf8fe").appendCodePoint(side + 2 * line).append(neg).toString()).font(tiles)
-                        .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
-                        .shadowColor(net.kyori.adventure.text.format.ShadowColor.none()));
-            }
+            body.append(Component.text(spaces(1)).font(sp));
             int c = 0;
             while (c < cols) {
                 int reg = regionAt.apply(c * tw + tw / 2, line * th + th / 2);
                 StringBuilder run = new StringBuilder();
                 int c2 = c;
                 while (c2 < cols && regionAt.apply(c2 * tw + tw / 2, line * th + th / 2) == reg) {
-                    run.appendCodePoint(first + line * cols + c2).append(neg);
+                    run.append(neg).appendCodePoint(first + line * cols + c2);
                     c2++;
                 }
                 Component seg = Component.text(run.toString()).font(tiles)
@@ -341,21 +336,16 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
                 if (reg >= 0) {
                     txt = Component.text().style(styles.get(reg)).append(txt).build();
                 }
-                body.append(Component.text(spaces(start - width)).font(sp));
+                body.append(Component.text(spaces(start - width - 1)).font(sp));
                 body.append(txt);
-                body.append(Component.text(spaces(width - start - w)).font(sp));
-            }
-            if (side >= 0) {
-                body.append(Component.text(new StringBuilder().appendCodePoint(side + 2 * line + 1).append(neg).append("\uf8fe").toString()).font(tiles)
-                        .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
-                        .shadowColor(net.kyori.adventure.text.format.ShadowColor.none()));
+                body.append(Component.text(spaces(width + 1 - start - w)).font(sp));
             }
         }
         DialogBase base = DialogBase.builder(text(p, d.getString("title", " ")))
                 .canCloseWithEscape(true)
                 .pause(false)
                 .afterAction(DialogBase.DialogAfterAction.NONE)
-                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, side >= 0 ? width + 2 * cs.getInt("margin", 10) : width + 16))))
+                .body(List.of(DialogBody.plainMessage(body.build(), Math.min(1024, width + 16))))
                 .build();
         Dialog dialog = Dialog.create(f -> f.empty().base(base).type(DialogType.serverLinks(null, 1, 1)));
         p.showDialog(dialog);
