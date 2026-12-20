@@ -175,6 +175,10 @@ public final class DialogsModule implements Module, TabExecutor {
         if (d == null) {
             return false;
         }
+        if (d.isConfigurationSection("canvas")) {
+            openCanvas(p, d);
+            return true;
+        }
         int width = d.getInt("button-width", file.yaml().getInt("settings.button-width", 90));
         int columns = d.getInt("columns", file.yaml().getInt("settings.columns", 4));
         List<DialogBody> body = new ArrayList<>();
@@ -204,6 +208,108 @@ public final class DialogsModule implements Module, TabExecutor {
         p.showDialog(dialog);
         Fx.sound(p, d.getString("sound", file.yaml().getString("sounds.open")));
         return true;
+    }
+
+    private Component placed(Player p, String raw, int offset, String align, int dy) {
+        Component text = text(p, raw);
+        int a = Math.max(0, Math.min(8, 7 - dy));
+        net.kyori.adventure.key.Key font = net.kyori.adventure.key.Key.key(file.yaml().getString("settings.text-font", "shadersfy:dwt_") + a);
+        Component styled = Component.text().font(font).append(text).build();
+        int w = widths.width(styled);
+        int start = switch (align == null ? "left" : align) {
+            case "center" -> offset - w / 2;
+            case "right" -> offset - w;
+            default -> offset;
+        };
+        net.kyori.adventure.key.Key sp = fontKey();
+        return Component.text().append(Component.text(spaces(start)).font(sp)).append(styled)
+                .append(Component.text(spaces(-start - w)).font(sp)).build();
+    }
+
+    private void openCanvas(Player p, ConfigurationSection d) {
+        ConfigurationSection cs = d.getConfigurationSection("canvas");
+        int cols = cs.getInt("cols", 18);
+        int rows = cs.getInt("rows", 11);
+        int cell = 22;
+        int first = Integer.parseInt(cs.getString("first", "F000"), 16);
+        net.kyori.adventure.key.Key tiles = net.kyori.adventure.key.Key.key(cs.getString("font", "shadersfy:dwc"));
+        net.kyori.adventure.key.Key sp = fontKey();
+        List<Map<?, ?>> regions = cs.getMapList("regions");
+        Map<Integer, List<Component>> rowTexts = new java.util.HashMap<>();
+        int penX = (cols - 1) * cell + 11;
+        for (Map<?, ?> t : cs.getMapList("texts")) {
+            int row = num(t, "row", 0);
+            int x = num(t, "x", 0);
+            rowTexts.computeIfAbsent(row, k -> new ArrayList<>()).add(placed(p, str(t, "text"), x - penX, str(t, "align"), num(t, "dy", 0)));
+        }
+        List<ActionButton> buttons = new ArrayList<>();
+        Map<Map<?, ?>, DialogAction> actionCache = new java.util.IdentityHashMap<>();
+        Map<Map<?, ?>, Component> tipCache = new java.util.IdentityHashMap<>();
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                int cp = first + r * cols + c;
+                net.kyori.adventure.text.TextComponent.Builder label = Component.text()
+                        .append(Component.text(spaces(-11)).font(sp))
+                        .append(Component.text(new String(Character.toChars(cp))).font(tiles)
+                                .color(net.kyori.adventure.text.format.NamedTextColor.WHITE)
+                                .shadowColor(net.kyori.adventure.text.format.ShadowColor.none()))
+                        .append(Component.text(spaces(-12)).font(sp));
+                if (c == cols - 1 && rowTexts.containsKey(r)) {
+                    for (Component t : rowTexts.get(r)) {
+                        label.append(t);
+                    }
+                }
+                ActionButton.Builder b = ActionButton.builder(label.build()).width(20);
+                Map<?, ?> region = null;
+                for (Map<?, ?> reg : regions) {
+                    List<String> box = list(reg, "cells");
+                    if (box.size() < 4) {
+                        continue;
+                    }
+                    int rc = Integer.parseInt(box.get(0).trim());
+                    int rr = Integer.parseInt(box.get(1).trim());
+                    int rw = Integer.parseInt(box.get(2).trim());
+                    int rh = Integer.parseInt(box.get(3).trim());
+                    if (c >= rc && c < rc + rw && r >= rr && r < rr + rh) {
+                        region = reg;
+                        break;
+                    }
+                }
+                if (region != null) {
+                    Map<?, ?> reg = region;
+                    Component tip = tipCache.computeIfAbsent(reg, k -> {
+                        List<String> tl = list(k, "tooltip");
+                        return tl.isEmpty() ? null : lines(p, tl);
+                    });
+                    if (tip != null) {
+                        b.tooltip(tip);
+                    }
+                    DialogAction act = actionCache.computeIfAbsent(reg, k -> {
+                        List<String> actions = List.copyOf(list(k, "actions"));
+                        if (actions.isEmpty()) {
+                            return null;
+                        }
+                        return DialogAction.customClick((view, audience) -> {
+                            if (audience instanceof Player who) {
+                                Bukkit.getScheduler().runTask(plugin, () -> run(who, actions));
+                            }
+                        }, ClickCallback.Options.builder().uses(ClickCallback.UNLIMITED_USES).lifetime(Duration.ofMinutes(30)).build());
+                    });
+                    if (act != null) {
+                        b.action(act);
+                    }
+                }
+                buttons.add(b.build());
+            }
+        }
+        DialogBase base = DialogBase.builder(text(p, d.getString("title", " ")))
+                .canCloseWithEscape(true)
+                .pause(false)
+                .afterAction(DialogBase.DialogAfterAction.NONE)
+                .build();
+        Dialog dialog = Dialog.create(f -> f.empty().base(base).type(DialogType.multiAction(buttons, null, cols)));
+        p.showDialog(dialog);
+        Fx.sound(p, d.getString("sound", file.yaml().getString("sounds.open")));
     }
 
     private static String str(Map<?, ?> m, String key) {

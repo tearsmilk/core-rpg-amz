@@ -1,8 +1,9 @@
 settings:
   font: "shadersfy:dw"
+  text-font: "shadersfy:dwt_"
   button-width: 90
   columns: 4
-  public: [menu, mines, donate, services, progress]
+  public: [menu, mines, donate, donate_simple, services, progress]
 
 glyphs:
   icon_pickaxe: "\uE800"
@@ -285,6 +286,132 @@ dialogs:
       actions: ["[dialog] menu"]
 
   donate:
+    title: " "
+    canvas:
+      font: "shadersfy:dwc"
+      first: "F000"
+      cols: 18
+      rows: 11
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip: ["<gray>Назад в меню</gray>"]
+          actions: ["[dialog] menu"]
+        - cells: [17, 0, 1, 1]
+          tooltip: ["<gray>Закрыть</gray>"]
+          actions: ["[close]"]
+        - cells: [0, 2, 4, 1]
+          actions: ["[dialog] menu"]
+        - cells: [0, 3, 4, 1]
+          actions: ["[dialog] mines"]
+        - cells: [0, 5, 4, 1]
+          actions: ["[dialog] services"]
+        - cells: [0, 6, 4, 1]
+          actions: ["[dialog] progress"]
+        - cells: [5, 2, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 1 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <gray>в чате и табе"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Команда <white>/ec</white> <dark_gray>(эндер-сундук где угодно)</dark_gray>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>49 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+            - "<#A5B4FC>Или бесплатно навсегда за <white>20 уровень</white>!</#A5B4FC>"
+          actions:
+            - "[close]"
+            - "[sound] entity.experience_orb.pickup 1 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+        - cells: [8, 2, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 2 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient> <gray>и белый цвет сообщений"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Мгновенный телепорт на варпы и спавн"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>99 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+          actions:
+            - "[close]"
+            - "[sound] entity.experience_orb.pickup 1 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+        - cells: [11, 2, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 3 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <gray>и голубой цвет сообщений"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Цветной текст в чате <dark_gray>(<white>\\<red></white>, <white>\\<gradient></white>...)</dark_gray>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>199 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+          actions:
+            - "[close]"
+            - "[sound] entity.experience_orb.pickup 1 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+        - cells: [14, 2, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 4 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <gray>и значок <#FFD700>✦</#FFD700>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Особое сообщение о входе на сервер"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Золотой цвет сообщений и первое место в табе"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>349 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+          actions:
+            - "[close]"
+            - "[sound] ui.toast.challenge_complete 0.6 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+      texts:
+        - row: 0
+          x: 368
+          align: right
+          text: "<gray>Группа:</gray> %group_display%"
+        - row: 5
+          x: 143
+          align: center
+          text: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient>"
+        - row: 6
+          x: 143
+          align: center
+          text: "<white><bold>49 ₽</bold></white>"
+        - row: 5
+          x: 209
+          align: center
+          text: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
+        - row: 6
+          x: 209
+          align: center
+          text: "<white><bold>99 ₽</bold></white>"
+        - row: 5
+          x: 275
+          align: center
+          text: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient>"
+        - row: 6
+          x: 275
+          align: center
+          text: "<white><bold>199 ₽</bold></white>"
+        - row: 5
+          x: 341
+          align: center
+          text: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient>"
+        - row: 6
+          x: 341
+          align: center
+          text: "<white><bold>349 ₽</bold></white>"
+        - row: 8
+          x: 100
+          text: "<gray>Привилегии выдаёт администратор после оплаты, на <white>30 дней</white> или навсегда.</gray>"
+        - row: 9
+          x: 100
+          text: "<gray>Твоя группа: %group_display% <dark_gray>|</dark_gray> осталось <white>%group_expire%</white></gray>"
+        - row: 10
+          x: 100
+          text: "<dark_gray>Наведи на карточку, чтобы увидеть бонусы. Нажми, чтобы купить.</dark_gray>"
+
+  donate_simple:
     title: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient> <dark_gray>|</dark_gray> <gray>привилегии</gray>"
     body:
       - text:

@@ -1,0 +1,31 @@
+{
+ "pages": {
+  "donate": {
+   "cols": 18, "rows": 11,
+   "header": {"title": "Донат", "x": 30, "y": 4},
+   "icons": [
+    {"cell": [0, 0], "glyph": "<", "color": "#C9D1E0"},
+    {"cell": [17, 0], "glyph": "x", "color": "#FF8A8A"}
+   ],
+   "sidebar": {
+    "cells": [0, 1, 4, 10],
+    "items": [
+     {"cell": [0, 2], "icon": "item/compass_00", "label": "Главная"},
+     {"cell": [0, 3], "icon": "item/diamond_pickaxe", "label": "Шахты"},
+     {"cell": [0, 4], "icon": "item/nether_star", "label": "Донат", "selected": true, "color": "#FFD66B"},
+     {"cell": [0, 5], "icon": "item/ender_eye", "label": "Сервисы"},
+     {"cell": [0, 6], "icon": "item/experience_bottle", "label": "Прогресс"}
+    ]
+   },
+   "panels": [
+    {"cells": [4, 8, 14, 3]}
+   ],
+   "cards": [
+    {"cells": [5, 2, 3, 5], "top": "#B9C3FF", "bottom": "#5B5FE8", "icon": "item/lapis_lazuli", "icon_size": 40, "icon_y": 6, "pill_row": 6},
+    {"cells": [8, 2, 3, 5], "top": "#9CF0B6", "bottom": "#20984F", "icon": "item/emerald", "icon_size": 40, "icon_y": 6, "pill_row": 6},
+    {"cells": [11, 2, 3, 5], "top": "#8FF0FF", "bottom": "#1688C4", "icon": "item/diamond", "icon_size": 40, "icon_y": 6, "pill_row": 6},
+    {"cells": [14, 2, 3, 5], "top": "#FFE17A", "bottom": "#DB7E00", "icon": "item/totem_of_undying", "icon_size": 40, "icon_y": 6, "pill_row": 6}
+   ]
+  }
+ }
+}
