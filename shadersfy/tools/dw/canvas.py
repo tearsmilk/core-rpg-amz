@@ -175,6 +175,11 @@ def build_page(spec, vanilla, font):
             py0 = card["pill_line"] * 9 - 4 if card.get("pill_line") is not None else card["pill_row"] * CELL + 3
             pill = gradient_card(pw, ph, card.get("pill_top", "#86E35F"), card.get("pill_bottom", "#2F9E2C"), radius=5, rays=False)
             img.alpha_composite(pill, (px0, py0))
+    for pl in spec.get("pills", []):
+        x0, y0, x1, y1 = cells(*pl["cells"])
+        pw, ph = x1 - x0 - 9, 16
+        pill = gradient_card(pw, ph, pl.get("top", "#86E35F"), pl.get("bottom", "#2F9E2C"), radius=5, rays=False)
+        img.alpha_composite(pill, (x0 + 5, pl["line"] * 9 - 4))
     return img
 
 

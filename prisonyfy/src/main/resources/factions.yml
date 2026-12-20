@@ -7,6 +7,9 @@ no-faction:
   display: "<gray>Без фракции</gray>"
 
 menu:
+  style: dialog
+  dialog: factions
+  reopen-seconds: 30
   title: ""
   trade-gui: false
   overlay: "\ue303"

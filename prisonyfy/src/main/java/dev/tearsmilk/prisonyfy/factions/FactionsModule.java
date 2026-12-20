@@ -341,7 +341,25 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
     }
 
+    private final Map<UUID, Long> dialogShown = new ConcurrentHashMap<>();
+
     private void openChoose(Player p) {
+        if ("dialog".equalsIgnoreCase(file.yaml().getString("menu.style", "merchant"))) {
+            long now = System.currentTimeMillis();
+            Long last = dialogShown.get(p.getUniqueId());
+            if (last != null && now - last < file.yaml().getLong("menu.reopen-seconds", 30) * 1000L) {
+                return;
+            }
+            dialogShown.put(p.getUniqueId(), now);
+            dev.tearsmilk.prisonyfy.dw.DialogsModule dw = plugin.module(dev.tearsmilk.prisonyfy.dw.DialogsModule.class);
+            if (dw != null && dw.open(p, file.yaml().getString("menu.dialog", "factions"))) {
+                return;
+            }
+        }
+        openChooseMerchant(p);
+    }
+
+    private void openChooseMerchant(Player p) {
         stash(p);
         List<String> ids = new ArrayList<>();
         List<org.bukkit.inventory.MerchantRecipe> recipes = new ArrayList<>();
@@ -462,6 +480,7 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         switching.remove(e.getPlayer().getUniqueId());
+        dialogShown.remove(e.getPlayer().getUniqueId());
         sessions.remove(e.getPlayer().getUniqueId());
         unstash(e.getPlayer());
     }
@@ -574,6 +593,25 @@ public final class FactionsModule implements Module, TabExecutor, Listener {
         }
         if (!(sender instanceof Player p)) {
             plugin.texts().send(sender, "only-players");
+            return true;
+        }
+        if (args.length >= 2 && args[0].equalsIgnoreCase("join")) {
+            Faction cur = of(p.getUniqueId());
+            if (cur != null) {
+                send(p, "already", "faction", cur.display());
+                return true;
+            }
+            if (!unlocked(p) && !p.hasPermission("prisonyfy.faction.admin")) {
+                send(p, "locked", "level", String.valueOf(minLevel()), "current", String.valueOf(minerLevel(p)));
+                return true;
+            }
+            Faction target = factions.get(args[1].toLowerCase(Locale.ROOT));
+            if (target == null) {
+                send(p, "unknown", "faction", args[1]);
+                return true;
+            }
+            choose(p, target);
+            dialogShown.remove(p.getUniqueId());
             return true;
         }
         Faction f = of(p.getUniqueId());
