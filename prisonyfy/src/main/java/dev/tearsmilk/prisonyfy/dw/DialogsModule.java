@@ -36,9 +36,11 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
     private final PrisonyfyPlugin plugin;
     private ConfigFile file;
     private Lang lang;
+    private final org.bukkit.NamespacedKey offsetKey;
     private TextWidth widths;
 
     public DialogsModule(PrisonyfyPlugin plugin) {
+        this.offsetKey = new org.bukkit.NamespacedKey(plugin, "dw_offset");
         this.plugin = plugin;
     }
 
@@ -302,6 +304,9 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
         String neg = "\uf8ff";
         net.kyori.adventure.text.TextComponent.Builder body = Component.text();
         int width = cols * tw;
+        for (int i = offset(p); i > 0; i--) {
+            body.append(Component.newline());
+        }
         for (int line = 0; line < lines; line++) {
             if (line > 0) {
                 body.append(Component.newline());
@@ -523,16 +528,43 @@ public final class DialogsModule implements Module, TabExecutor, org.bukkit.even
                     lang.send(sender, "unknown", "dialog", id);
                 }
             }
+            case "offset" -> {
+                if (!(sender instanceof Player p)) {
+                    lang.send(sender, "no-player");
+                    return true;
+                }
+                int max = file.yaml().getInt("settings.max-offset", 30);
+                if (args.length < 2) {
+                    lang.send(p, "offset-info", "offset", String.valueOf(offset(p)), "max", String.valueOf(max));
+                    return true;
+                }
+                int value;
+                try {
+                    value = Integer.parseInt(args[1]);
+                } catch (NumberFormatException e) {
+                    lang.send(p, "offset-info", "offset", String.valueOf(offset(p)), "max", String.valueOf(max));
+                    return true;
+                }
+                value = Math.max(0, Math.min(max, value));
+                p.getPersistentDataContainer().set(offsetKey, org.bukkit.persistence.PersistentDataType.INTEGER, value);
+                lang.ok(p, "offset-set", "offset", String.valueOf(value));
+                open(p, file.yaml().getString("settings.offset-preview", "menu"));
+            }
             default -> lang.send(sender, "usage");
         }
         return true;
+    }
+
+    private int offset(Player p) {
+        Integer v = p.getPersistentDataContainer().get(offsetKey, org.bukkit.persistence.PersistentDataType.INTEGER);
+        return v == null ? file.yaml().getInt("settings.default-offset", 0) : v;
     }
 
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, String @NotNull [] args) {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
-            out.addAll(List.of("open", "list", "reload"));
+            out.addAll(List.of("open", "list", "offset", "reload"));
         } else if (args.length == 2 && args[0].equalsIgnoreCase("open")) {
             ConfigurationSection d = file.yaml().getConfigurationSection("dialogs");
             if (d != null) {

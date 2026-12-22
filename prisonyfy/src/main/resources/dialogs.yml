@@ -3,6 +3,9 @@ settings:
   text-font: "shadersfy:dwt_"
   button-width: 90
   columns: 4
+  default-offset: 0
+  max-offset: 30
+  offset-preview: menu
   public: [menu, mines, donate, services, progress, factions, faction_bandits, faction_mercenaries, faction_traders, faction_engineers, faction_stalkers, faction_cultists]
 
 glyphs:
@@ -115,7 +118,9 @@ sounds:
   open: "ui.button.click 0.4 1.4"
 
 messages:
-  usage: "<prefix><gray>/dw open <окно> [игрок], /dw list, /dw reload</gray>"
+  usage: "<prefix><gray>/dw open <окно> [игрок], /dw offset <строки>, /dw list, /dw reload</gray>"
+  offset-info: "<prefix><gray>Сдвиг меню вниз: <white><offset></white> строк (0..<max>). Изменить: <white>/dw offset <число></white></gray>"
+  offset-set: "<prefix><green>Меню сдвинуто вниз на <white><offset></white> строк</green>"
   list: "<prefix><gray>Окна: <white><dialogs></white></gray>"
   unknown: "<prefix><red>Окно <white><dialog></white> не найдено</red>"
   no-player: "<prefix><red>Игрок не найден</red>"
