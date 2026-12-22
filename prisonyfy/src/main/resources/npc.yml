@@ -1,0 +1,30 @@
+settings:
+  models-folder: "npc-models"
+  pack-assets: "../Shadersfy/pack/assets/npc"
+  pack-update-command: "shadersfy update"
+  view-distance: 64
+  view-range: 1.0
+  update-ticks: 2
+  yaw-offset: 180
+  max-hitbox: 4.0
+
+messages:
+  help: "<prefix><gray>/npc create <id> <модель>, remove, list, models, anim <id> <анимация|stop> [once|loop], idle <id> <анимация|none>, clickanim <id> <анимация|none>, movehere, rotate <id> <yaw>, scale <id> <x>, cmd <id> add <команда>|clear, tp, reload</gray>"
+  reloaded: "<prefix><green>NPC перезагружены: моделей <models>, NPC <count></green>"
+  models-header: "<prefix><gray>Модели NPC:</gray>"
+  models-line: "<gray> - <white><model></white>: <dark_gray><anims></dark_gray></gray>"
+  list-header: "<prefix><gray>NPC:</gray>"
+  list-line: "<gray> - <white><id></white> <dark_gray>(<model>)</dark_gray> <world> <x> <y> <z></gray>"
+  exists: "<prefix><red>NPC <id> уже есть</red>"
+  no-model: "<prefix><red>Нет модели <model>. Список: /npc models</red>"
+  unknown: "<prefix><red>Нет NPC <id></red>"
+  created: "<prefix><green>NPC <id> создан с моделью <model></green>"
+  removed: "<prefix><green>NPC <id> удален</green>"
+  no-anim: "<prefix><red>Нет анимации <anim></red>"
+  anim-played: "<prefix><green><id>: анимация <anim></green>"
+  anim-stopped: "<prefix><green><id>: анимация остановлена</green>"
+  set: "<prefix><green>NPC <id> обновлен</green>"
+
+sounds:
+  success: "minecraft:entity.experience_orb.pickup"
+  fail: "minecraft:block.note_block.bass"

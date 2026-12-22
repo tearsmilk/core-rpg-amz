@@ -1,0 +1,51 @@
+teleport:
+  delay: 3
+  cancel-on-move: true
+  cancel-on-damage: true
+
+per-warp-permission: false
+
+spawn:
+  on-first-join: true
+  on-every-join: false
+  on-respawn: true
+  respect-bed: true
+  set-world-spawn: true
+
+titles:
+  countdown:
+    title: "<gradient:#8FB8DE:#4E6A85><bold><seconds></bold></gradient>"
+    subtitle: "<gray>Телепорт: <white><name></white>, не двигайся</gray>"
+  arrived:
+    title: "<gradient:#8FB8DE:#4E6A85><bold><name></bold></gradient>"
+    subtitle: "<gray>Добро пожаловать!</gray>"
+
+sounds:
+  tick: "block.note_block.hat 0.7 1.4"
+  teleport: "entity.enderman.teleport 0.8 1.1"
+  success: "entity.player.levelup 0.6 1.6"
+  fail: "entity.villager.no 0.8 1"
+
+messages:
+  usage-setwarp: "<prefix><gray>Использование: <#8FB8DE>/setwarp <имя></#8FB8DE></gray>"
+  usage-setwarp-console: "<prefix><gray>Из консоли: <#8FB8DE>/setwarp <имя> <мир> <x> <y> <z> [yaw] [pitch]</#8FB8DE></gray>"
+  usage-setspawn-console: "<prefix><gray>Из консоли: <#8FB8DE>/setspawn <мир> <x> <y> <z> [yaw] [pitch]</#8FB8DE></gray>"
+  usage-delwarp: "<prefix><gray>Использование: <#8FB8DE>/delwarp <имя></#8FB8DE></gray>"
+  invalid-name: "<prefix><red>Недопустимое имя <white><name></white>: только латиница, цифры, _ и -.</red>"
+  warp-set: "<prefix><green>Варп <white><name></white> создан <dark_gray>(<world> <coords>)</dark_gray>.</green>"
+  warp-updated: "<prefix><green>Варп <white><name></white> перенесён <dark_gray>(<world> <coords>)</dark_gray>.</green>"
+  warp-deleted: "<prefix><green>Варп <white><name></white> удалён.</green>"
+  unknown-warp: "<prefix><red>Варп <white><name></white> не найден. Список: <white>/warps</white>.</red>"
+  world-not-loaded: "<prefix><red>Мир <white><world></white> варпа <white><name></white> не загружен.</red>"
+  list-empty: "<prefix><gray>Варпов пока нет.</gray>"
+  list-header: "<prefix><gradient:#8FB8DE:#4E6A85><bold>Варпы</bold></gradient> <dark_gray>(<count>)</dark_gray> <gray>- нажми на название:</gray>"
+  list-entry: "<click:run_command:'/warp <name>'><hover:show_text:'<gray>Мир: <white><world></white><newline><gray>Координаты: <white><coords></white><newline><#8FB8DE>Нажми для телепорта'><#8FB8DE><name></#8FB8DE></hover></click>"
+  list-separator: "<dark_gray>, </dark_gray>"
+  teleport-start: "<prefix><gray>Телепорт на <white><name></white> через <#8FB8DE><seconds></#8FB8DE> сек. Не двигайся!</gray>"
+  teleport-cancelled: "<prefix><red>Телепорт отменён: ты сдвинулся или получил урон.</red>"
+  teleported: "<prefix><gray>Ты на <#8FB8DE><name></#8FB8DE>.</gray>"
+  sent-other: "<prefix><gray>Игрок <white><player></white> отправлен на <#8FB8DE><name></#8FB8DE>.</gray>"
+  spawn-set: "<prefix><green>Спавн сервера установлен <dark_gray>(<world> <coords>)</dark_gray>.</green>"
+  no-spawn: "<prefix><red>Спавн ещё не установлен. Админ: <white>/setspawn</white>.</red>"
+  spawn-name: "спавн"
+  error: "<prefix><red>Ошибка, подробности в консоли.</red>"

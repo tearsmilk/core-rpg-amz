@@ -1,0 +1,44 @@
+enabled: true
+
+own-name-skin: true
+default-skin: ""
+override-existing: false
+cache: 6h
+cooldown: 30s
+console-name: "Сервер"
+
+api:
+  profile: "https://api.mojang.com/users/profiles/minecraft/"
+  session: "https://sessionserver.mojang.com/session/minecraft/profile/"
+
+mineskin:
+  key: ""
+  api: "https://api.mineskin.org"
+
+sounds:
+  changed: "entity.illusioner.mirror_move"
+  fail: "entity.villager.no"
+
+messages:
+  help: |-
+    <gradient:#B388FF:#4FC3F7><bold>Скины</bold></gradient> <dark_gray>-</dark_gray> <gray>команды:</gray>
+    <white>/skin <ник></white> <dark_gray>-</dark_gray> <gray>скин любого лицензионного игрока</gray>
+    <white>/skin url <ссылка> [slim]</white> <dark_gray>-</dark_gray> <gray>скин по ссылке на картинку</gray>
+    <white>/skin clear</white> <dark_gray>-</dark_gray> <gray>вернуть скин своего ника</gray>
+    <white>/skin update</white> <dark_gray>-</dark_gray> <gray>обновить скин, если он поменялся</gray>
+  loading: "<prefix><gray>Загружаю скин...</gray>"
+  changed: "<prefix><green>Скин игрока <white><player></white> обновлён.</green>"
+  changed-by: "<prefix><green>Твой скин поменял <white><player></white>.</green>"
+  cleared: "<prefix><green>Скин игрока <white><player></white> сброшен.</green>"
+  not-premium: "<prefix><red>Лицензионный игрок с таким ником не найден.</red>"
+  rate-limited: "<prefix><red>Сервис скинов просит подождать, попробуй через минуту.</red>"
+  api-error: "<prefix><red>Сервис скинов сейчас недоступен, попробуй позже.</red>"
+  url-disabled: "<prefix><red>Скины по ссылке сейчас выключены.</red>"
+  url-failed: "<prefix><red>Не удалось сделать скин из этой картинки. Нужна PNG 64x64 по прямой ссылке.</red>"
+  usage-set: "<prefix><red>Использование: <white>/skin set <ник> [игрок]</white></red>"
+  usage-url: "<prefix><red>Использование: <white>/skin url <ссылка> [slim]</white></red>"
+  bad-name: "<prefix><red>Ник <white><name></white> не подходит: 3-16 символов, латиница, цифры и _.</red>"
+  cooldown: "<prefix><red>Менять скин можно через <white><time></white>.</red>"
+  player-offline: "<prefix><red>Игрок <white><player></white> не в сети.</red>"
+  nothing: "<prefix><red>Нечего обновлять.</red>"
+  disabled: "<prefix><red>Скины выключены.</red>"

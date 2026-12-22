@@ -1,0 +1,277 @@
+title: "<white>\uE201\uE200</white>"
+rows: 5
+update: 2
+
+items:
+  profile:
+    material: PLAYER_HEAD
+    head: viewer
+    slot: 4
+    name: "<gradient:#8FB8DE:#4E6A85><bold>%player%</bold></gradient>"
+    lore:
+      - "<dark_gray>Профиль игрока</dark_gray>"
+      - ""
+      - "<gray>Группа: %group_display%"
+      - "<gray>Срок: <white>%group_expire%</white>"
+      - "<gray>Деньги: %money%"
+      - "<gray>Вскопано: <#FFD36E>%blocks%</#FFD36E> <dark_gray>|</dark_gray> <gray>Уровень: <#FFD36E>%level%</#FFD36E>"
+      - "<gray>Регион: <white>%region%</white>"
+      - "<gray>Пинг: <white>%ping%</white> мс"
+      - ""
+      - "<dark_gray>Онлайн: %online%</dark_gray>"
+
+  dirt:
+    material: DIRT
+    slot: 19
+    name: "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
+    lore:
+      - "<gray>Первая шахта: копай <white>землю</white>"
+      - "<gray>и продавай Фёдору за <#B8CCE0>доллары</#B8CCE0>."
+      - "<gray>Доступ: <white>сразу</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp dirt"
+
+  stone:
+    material: STONE
+    slot: 21
+    name: "<gradient:#D3D3D3:#808080><bold>Локация 3 - Камень</bold></gradient>"
+    lore:
+      - "<gray>Каменная шахта: <white>камень</white> дороже,"
+      - "<gray>Глеб платит <#B8CCE0>долларами</#B8CCE0>."
+      - "<gray>Доступ: с <#FFD36E>7 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp stone"
+
+  sulfur:
+    material: SULFUR
+    slot: 22
+    name: "<gradient:#E8D44D:#C2410C><bold>Локация 4 - Сера</bold></gradient>"
+    lore:
+      - "<gray>Серная шахта: <white>сера и киноварь</white>,"
+      - "<gray>кирпичи и полированные блоки."
+      - "<gray>Ермолай платит <#B8CCE0>долларами</#B8CCE0>."
+      - "<gray>Доступ: с <#FFD36E>10 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp sulfur"
+
+  copper:
+    material: COPPER_BLOCK
+    slot: 23
+    name: "<gradient:#E77C56:#4FA88A><bold>Локация 5 - Медь</bold></gradient>"
+    lore:
+      - "<gray>Медная шахта: <white>медь</white> обычная,"
+      - "<gray>потемневшая, состаренная и окисленная."
+      - "<gray>Мила платит <#B8CCE0>долларами</#B8CCE0>."
+      - "<gray>Доступ: с <#FFD36E>13 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp copper"
+
+  sand:
+    material: SAND
+    slot: 20
+    name: "<gradient:#F4D58D:#D97706><bold>Локация 2 - Песок</bold></gradient>"
+    lore:
+      - "<gray>Песчаная шахта: <white>песок и красный песок</white>."
+      - "<gray>Савелий платит <#B8CCE0>долларами</#B8CCE0>."
+      - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp sand"
+
+  ore:
+    material: DIAMOND_ORE
+    slot: 24
+    name: "<gradient:#7DD3FC:#2563EB><bold>Локация 6 - Руды</bold></gradient>"
+    lore:
+      - "<gray>Рудная шахта: <white>уголь, железо, золото, алмазы</white>."
+      - "<gray>Митрофан платит <#B8CCE0>долларами</#B8CCE0>."
+      - "<gray>Доступ: с <#FFD36E>17 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp ore"
+
+  hard:
+    material: CRYING_OBSIDIAN
+    slot: 25
+    name: "<gradient:#B388FF:#3B2F3F><bold>Локация 7 - Прочные блоки</bold></gradient>"
+    lore:
+      - "<gray>Обсидиан, плачущий обсидиан,"
+      - "<gray>укреплённый сланец и <white>незерит</white>."
+      - "<gray>Тихон платит <#B8CCE0>долларами</#B8CCE0>."
+      - "<gray>Доступ: с <#FFD36E>20 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp hard"
+
+  spawn:
+    material: RED_BED
+    slot: 29
+    name: "<gradient:#8FB8DE:#4E6A85><bold>Спавн</bold></gradient>"
+    lore:
+      - "<gray>Вернуться на спавн сервера."
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] spawn"
+
+  arena:
+    material: NETHERITE_SWORD
+    slot: 31
+    glow: true
+    name: "<gradient:#FF4E50:#F9D423><bold>PvP Арена</bold></gradient>"
+    lore:
+      - "<gray>Сражайся с другими игроками."
+      - "<red>При смерти выпадает всё!</red>"
+      - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы перейти"
+    actions:
+      - "[close]"
+      - "[player] warp arena"
+
+  enderchest:
+    material: ENDER_CHEST
+    slot: 33
+    name: "<gradient:#B19CD9:#6A0DAD><bold>Эндер-сундук</bold></gradient>"
+    lore:
+      - "<gray>Твоё личное хранилище."
+      - "<gray>Команда: <white>/ec</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] ec"
+
+  kits:
+    material: CHEST
+    slot: 38
+    name: "<gradient:#8FB8DE:#4E6A85><bold>Киты</bold></gradient>"
+    lore:
+      - "<gray>Бесплатные наборы снаряжения."
+      - "<gray>Команда: <white>/kit</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] kit"
+
+  charka:
+    material: ENCHANTING_TABLE
+    slot: 42
+    name: "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient>"
+    lore:
+      - "<gray>Бур 3x3 на любой инструмент"
+      - "<gray>и улучшение до незерита."
+      - "<gray>Команда: <white>/charka</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] charka"
+
+  coins:
+    material: PAPER
+    slot: 13
+    name: "<gradient:#B8CCE0:#6F8FAF><bold>Доллары $</bold></gradient>"
+    lore:
+      - "<gray>Единая валюта сервера, хранится на балансе."
+      - "<gray>Блоки продаются торговцам за доллары."
+      - "<gray>Старые коины обменены по курсу:"
+      - "<#B07A48>Земля</#B07A48> <gray>1$, <#F4D58D>Песок</#F4D58D> <gray>2$, <#B0B7C3>Камень</#B0B7C3> <gray>3$,"
+      - "<#F2D43A>Сера</#F2D43A> <gray>4$, <#E07A4A>Медь</#E07A4A> <gray>5$, <#7DD3FC>Руды</#7DD3FC> <gray>6$,"
+      - "<#B388FF>Прочные блоки</#B388FF> <gray>7$."
+      - ""
+      - "<gray>Перевод: <white>/pay <ник> <сумма></white>"
+      - "<gray>Баланс: %money%"
+
+  donate:
+    material: NETHER_STAR
+    slot: 40
+    glow: true
+    name: "<gradient:#FFD700:#FF8C00><bold>Донат</bold></gradient>"
+    lore:
+      - "<gray>Привилегии <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient><gray>, <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient><gray>,"
+      - "<gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>и <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient><gray>."
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы посмотреть"
+    actions:
+      - "[open] donate"
+
+  auction:
+    material: AMETHYST_SHARD
+    slot: 15
+    glow: true
+    name: "<gradient:#4FA8FF:#7B61FF><bold>Аукцион ✦</bold></gradient>"
+    lore:
+      - "<gray>Покупай и продавай предметы"
+      - "<gray>за <#4FA8FF>сапфиры ✦</#4FA8FF>. Баланс: <#4FA8FF>%sapphires%</#4FA8FF>"
+      - "<gray>Выставить: <white>/ah sell <цена></white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] ah"
+
+  levels:
+    material: EXPERIENCE_BOTTLE
+    slot: 36
+    name: "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
+    lore:
+      - "<gray>Твой уровень: <#FFD36E>%level%</#FFD36E>"
+      - "<gray>Вскопано: <white>%blocks%</white>"
+      - "<gray>Команда: <white>/level</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] level"
+
+  battlepass:
+    material: NETHER_STAR
+    slot: 27
+    glow: true
+    name: "<gradient:#8FB8DE:#4E6A85><bold>Боевой пропуск</bold></gradient>"
+    lore:
+      - "<gray>Сезонные награды за опыт пропуска."
+      - "<gray>Уровень: <#8FB8DE>%bp_level%</#8FB8DE> <dark_gray>(</dark_gray><white>%bp_xp%</white><dark_gray>/</dark_gray><white>%bp_need%</white><dark_gray>)</dark_gray>"
+      - "<gray>Пропуск: %bp_premium%"
+      - "<gray>Команда: <white>/bp</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] battlepass"
+
+  quests:
+    material: WRITABLE_BOOK
+    slot: 35
+    name: "<gradient:#FFD447:#FF8C00><bold>Ежедневные квесты</bold></gradient>"
+    lore:
+      - "<gray>Новые задания каждый день."
+      - "<gray>Выполнено: <white>%quests_done%</white><dark_gray>/</dark_gray><white>%quests_total%</white>"
+      - "<gray>Дают опыт боевого пропуска."
+      - "<gray>Команда: <white>/quest</white>"
+      - ""
+      - "<#8FB8DE>▶ Нажми, чтобы открыть"
+    actions:
+      - "[player] quest"
+
+  close:
+    material: BARRIER
+    slot: 44
+    name: "<red><bold>Закрыть</bold></red>"
+    actions:
+      - "[close]"

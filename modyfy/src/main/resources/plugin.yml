@@ -1,0 +1,15 @@
+name: Modyfy
+version: '${version}'
+main: dev.tearsmilk.modyfy.ModyfyPlugin
+api-version: '26.3'
+author: tearsmilk
+authors: [tearsmilk]
+description: error-403
+softdepend: [voicechat, Prisonyfy]
+commands:
+  modyfy:
+    description: Главная команда Modyfy
+    aliases: [mf]
+permissions:
+  modyfy.admin:
+    default: op

@@ -1,0 +1,123 @@
+item:
+  base: "minecraft:paper"
+  can-sprint-while-firing: false
+  speed-while-firing: 1.0
+  save-idle-ms: 1500
+  gun-lore:
+    - ""
+    - "<gray>Магазин: <white><capacity></white></gray>"
+    - "<gray>Темп: <white><rpm></white> выстр/мин</gray>"
+    - "<gray>Урон: <white><damage></white></gray>"
+    - "<gray>Патроны: <white><ammo></white></gray>"
+    - ""
+    - "<dark_gray>ПКМ: огонь, Shift: прицел</dark_gray>"
+    - "<dark_gray>ЛКМ или F: перезарядка, Shift+F: режим огня</dark_gray>"
+
+controls:
+  aim: sneak
+  left-click-reload: true
+  semi-buffer-ms: 250
+  auto-reload-on-empty: true
+  allow-sprint-fire: false
+  movement-modifiers: true
+
+bullet:
+  global-speed-multiplier: 2.0
+  hitbox-margin: 0.1
+  headshot-half-height: 0.25
+  ignore-team-friendly-fire: true
+  ignite-blocks: false
+  explosions-break-blocks: false
+  tracer:
+    always: true
+    color: "#FFE9A0"
+    size: 0.45
+    spacing: 0.8
+    skip-near: 1.5
+
+damage:
+  multiplier: 1.0
+  ignore-invulnerability: true
+
+animation:
+  aim-hold-ms: 350
+
+third-person:
+  rifle-pose: true
+
+recoil:
+  enabled: true
+  multiplier: 1.0
+  aim-multiplier: 0.75
+
+effects:
+  muzzle-smoke: true
+
+hud:
+  enabled: true
+  format: "<white><ammo></white><gray>/<capacity></gray>  <dark_gray>|</dark_gray>  <gray>Запас: <white><reserve></white></gray>  <dark_gray>|</dark_gray>  <yellow><mode></yellow>"
+  reloading: "<yellow>Перезарядка</yellow> <bar>"
+  modes:
+    AUTO: "АВТО"
+    SEMI: "ОДИНОЧНЫЙ"
+    BURST: "ОЧЕРЕДЬ"
+
+defaults:
+  gun-model: "minecraft:iron_horse_armor"
+  ammo-model: "minecraft:iron_nugget"
+  sounds:
+    shoot:
+      sound: "minecraft:entity.firework_rocket.blast"
+      volume: 3.0
+      pitch: 1.4
+    dry:
+      sound: "minecraft:block.dispenser.fail"
+      volume: 0.6
+      pitch: 1.8
+    reload_start:
+      sound: "minecraft:item.crossbow.loading_start"
+      volume: 0.7
+      pitch: 1.2
+    reload_feed:
+      sound: "minecraft:item.crossbow.loading_middle"
+      volume: 0.8
+      pitch: 1.1
+    reload_end:
+      sound: "minecraft:item.crossbow.loading_end"
+      volume: 0.8
+      pitch: 1.3
+    bolt:
+      sound: "minecraft:block.piston.contract"
+      volume: 0.5
+      pitch: 1.8
+    draw:
+      sound: "minecraft:item.armor.equip_iron"
+      volume: 0.6
+      pitch: 1.3
+    mode:
+      sound: "minecraft:ui.button.click"
+      volume: 0.5
+      pitch: 1.6
+    hit_entity:
+      sound: "minecraft:entity.arrow.hit_player"
+      volume: 0.4
+      pitch: 1.4
+    headshot:
+      sound: "minecraft:entity.arrow.hit_player"
+      volume: 0.7
+      pitch: 2.0
+
+messages:
+  prefix: "<dark_gray>[<gold>TaCZyfy</gold>]</dark_gray> "
+  no-permission: "<prefix><red>Нет прав</red>"
+  usage: "<prefix><gray>/taczyfy give <игрок> <оружие|патроны> [кол-во], /taczyfy list, /taczyfy reload</gray>"
+  reloaded: "<prefix><green>Перезагружено: оружия <guns>, патронов <ammo></green>"
+  list-header: "<prefix><gray>Оружие и патроны:</gray>"
+  list-gun: "<gray> - <white><id></white> <name> <dark_gray>(<ammo>)</dark_gray></gray>"
+  list-ammo: "<gray> - <white><id></white> <name></gray>"
+  player-not-found: "<prefix><red>Игрок <player> не найден</red>"
+  unknown-id: "<prefix><red>Нет оружия или патронов <id></red>"
+  given: "<prefix><green>Выдано <player>: <id> x<amount></green>"
+  no-ammo: "<red>Нет патронов</red>"
+  magazine-full: "<gray>Магазин полон</gray>"
+  mode: "<gray>Режим огня: <yellow><mode></yellow></gray>"

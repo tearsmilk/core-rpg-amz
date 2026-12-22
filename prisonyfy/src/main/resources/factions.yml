@@ -1,0 +1,209 @@
+required: true
+min-level: 5
+open-delay-ticks: 40
+
+no-faction:
+  prefix: ""
+  display: "<gray>Без фракции</gray>"
+
+menu:
+  style: dialog
+  dialog: factions
+  reopen-seconds: 30
+  title: ""
+  trade-gui: false
+  overlay: "\ue303"
+  overlay-width: 124
+
+models:
+  flag: "shadersfy:hidden"
+  cost: "shadersfy:faction_tile_<id>"
+  choose: "shadersfy:faction_panel_choose_<id>"
+  confirm: "shadersfy:faction_panel_confirm_<id>"
+
+factions:
+  bandits:
+    display: "<#E5484D><bold>Бандиты</bold></#E5484D>"
+    prefix: "<#E5484D>Бандиты</#E5484D> <dark_gray>|</dark_gray> "
+    order: 1
+    icon: RED_BANNER
+    description:
+      - "<gray>Держат зону силой и страхом.</gray>"
+      - "<gray>Не прощают долгов и обид.</gray>"
+  mercenaries:
+    display: "<#9AA3AF><bold>Наёмники</bold></#9AA3AF>"
+    prefix: "<#9AA3AF>Наёмники</#9AA3AF> <dark_gray>|</dark_gray> "
+    order: 2
+    icon: BLACK_BANNER
+    description:
+      - "<gray>Работают на того, кто платит.</gray>"
+      - "<gray>Решают тихо и без свидетелей.</gray>"
+  traders:
+    display: "<#FFD447><bold>Торговцы</bold></#FFD447>"
+    prefix: "<#FFD447>Торговцы</#FFD447> <dark_gray>|</dark_gray> "
+    order: 3
+    icon: YELLOW_BANNER
+    description:
+      - "<gray>Достанут что угодно</gray>"
+      - "<gray>и всегда останутся в плюсе.</gray>"
+  engineers:
+    display: "<#7CE84A><bold>Инженеры</bold></#7CE84A>"
+    prefix: "<#7CE84A>Инженеры</#7CE84A> <dark_gray>|</dark_gray> "
+    order: 4
+    icon: LIME_BANNER
+    description:
+      - "<gray>Собирают механизмы из хлама</gray>"
+      - "<gray>и не боятся токсичных отходов.</gray>"
+  stalkers:
+    display: "<#3FE0D0><bold>Сталкеры</bold></#3FE0D0>"
+    prefix: "<#3FE0D0>Сталкеры</#3FE0D0> <dark_gray>|</dark_gray> "
+    order: 5
+    icon: CYAN_BANNER
+    description:
+      - "<gray>Ходят туда, где сбоит реальность,</gray>"
+      - "<gray>и возвращаются с добычей.</gray>"
+  cultists:
+    display: "<#D2A6FF><bold>Культисты</bold></#D2A6FF>"
+    prefix: "<#D2A6FF>Культисты</#D2A6FF> <dark_gray>|</dark_gray> "
+    order: 6
+    icon: PURPLE_BANNER
+    description:
+      - "<gray>Служат тому, что шепчет из тьмы.</gray>"
+      - "<gray>Их почти не видно, но они рядом.</gray>"
+
+sounds:
+  open: "block.iron_door.open 0.6 0.9"
+  select: "ui.button.click 0.6 1.2"
+  chosen: "ui.toast.challenge_complete 0.9 0.9"
+
+messages:
+  unlocked: "<prefix><#8FB8DE>Ты достиг <level> уровня шахтёра и можешь вступить во фракцию!</#8FB8DE>"
+  locked: "<prefix><gray>Фракцию можно выбрать с <white><level></white> уровня шахтёра, у тебя <white><current></white>.</gray>"
+  need: "<prefix><gray>Выбери свою фракцию. <red>Сменить ее потом будет нельзя!</red></gray>"
+  chosen: "<prefix><gray>Теперь ты в фракции</gray> <faction><gray>. Это навсегда.</gray>"
+  broadcast: "<prefix><white><player></white> <gray>вступил во фракцию</gray> <faction>"
+  title: "<faction>"
+  subtitle: "<gray>Твоя фракция навсегда</gray>"
+  already: "<prefix><gray>Ты уже в фракции</gray> <faction><gray>, сменить нельзя</gray>"
+  lore-members: "<gray>Участников: <white><count></white>, онлайн: <white><online></white></gray>"
+  lore-select: "<#8FB8DE>Выбери, чтобы посмотреть</#8FB8DE>"
+  button-choose: "<#7CE84A><bold>Выбрать</bold></#7CE84A> <dark_gray>|</dark_gray> <faction>"
+  button-confirm: "<red><bold>Подтвердить</bold></red> <dark_gray>|</dark_gray> <faction>"
+  lore-choose: "<#8FB8DE>Нажми, чтобы вступить</#8FB8DE>"
+  lore-confirm: "<red><bold>Нажми еще раз: вступить навсегда</bold></red>"
+  cost-name: "<faction>"
+  cost-lore: "<gray>Выбери фракцию справа</gray>"
+  confirm: "<prefix><gray>Нажми на</gray> <faction> <gray>еще раз, чтобы вступить. <red>Сменить фракцию потом будет нельзя!</red></gray>"
+  resetall-confirm: "<prefix><red>Сбросит фракции у всех игроков. Подтверди: <white>/faction resetall confirm</white></red>"
+  resetall-done: "<prefix><gray>Фракции сброшены у <white><count></white> игроков</gray>"
+  info-name: "<#6F8FAF><bold>Выбор фракции</bold></#6F8FAF>"
+  info-lore: "<gray>Фракция станет твоим префиксом</gray>\n<gray>в чате, табе и над головой.</gray>\n\n<red>Выбор делается один раз и навсегда.</red>"
+  confirm-yes: "<#8FB8DE><bold>Вступить</bold></#8FB8DE> <dark_gray>|</dark_gray> <faction>"
+  confirm-yes-lore: "<red>Сменить фракцию потом будет нельзя!</red>"
+  confirm-no: "<red><bold>Назад</bold></red>"
+  confirm-no-lore: "<gray>Вернуться к выбору</gray>"
+  info: "<prefix><gray>Твоя фракция:</gray> <faction>\n<list>"
+  info-line: " <dark_gray>▪</dark_gray> <faction> <gray>участников: <white><count></white>, онлайн: <white><online></white></gray>"
+  unknown: "<prefix><red>Нет фракции <faction></red>"
+  admin-help: "<prefix><gray>/faction set <ник> <фракция|none></gray>"
+  admin-set: "<prefix><gray>Игрок <white><player></white> теперь в</gray> <faction>"
+  admin-cleared: "<prefix><gray>Фракция игрока <white><player></white> сброшена</gray>"
+
+armor:
+  enabled: true
+  check-ticks: 20
+  slots:
+    head: "Шлем"
+    chest: "Куртка"
+    legs: "Штаны"
+    feet: "Ботинки"
+  default:
+    asset: "minecraft:leather"
+    name: "<faction> <gray><slot></gray>"
+    equip-sound: "minecraft:item.armor.equip_leather"
+    models:
+      head: "minecraft:leather_helmet"
+      chest: "minecraft:leather_chestplate"
+      legs: "minecraft:leather_leggings"
+      feet: "minecraft:leather_boots"
+    lore:
+      - "<dark_gray>Форма фракции. Снять нельзя.</dark_gray>"
+  factions:
+    bandits:
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "bandits:chestplate"
+        legs: "bandits:leggings"
+        feet: "bandits:boots"
+      models:
+        head: "bandits:helmet"
+        chest: "bandits:chestplate"
+        legs: "bandits:leggings"
+        feet: "bandits:boots"
+    mercenaries:
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "mercenaries:chestplate"
+        legs: "mercenaries:leggings"
+        feet: "mercenaries:boots"
+      models:
+        head: "mercenaries:nvg"
+        chest: "mercenaries:chestplate"
+        legs: "mercenaries:leggings"
+        feet: "mercenaries:boots"
+    traders:
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "traders:chestplate"
+        legs: "traders:leggings"
+        feet: "traders:boots"
+      models:
+        head: "traders:goggles"
+        chest: "traders:chestplate"
+        legs: "traders:leggings"
+        feet: "traders:boots"
+    engineers:
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "foundry:chestplate"
+        legs: "foundry:leggings"
+        feet: "foundry:boots"
+      models:
+        head: "foundry:goggles"
+        chest: "foundry:chestplate"
+        legs: "foundry:leggings"
+        feet: "foundry:boots"
+    stalkers:
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "stalkers:chestplate"
+        legs: "stalkers:leggings"
+        feet: "stalkers:boots"
+      models:
+        head: "stalkers:respirator"
+        chest: "stalkers:chestplate"
+        legs: "stalkers:leggings"
+        feet: "stalkers:boots"
+    cultists:
+      color: ""
+      equip-sound: "minecraft:item.armor.equip_diamond"
+      assets:
+        head: ""
+        chest: "cultists:chestplate"
+        legs: "cultists:leggings"
+        feet: "cultists:boots"
+      models:
+        head: "cultists:mask"
+        chest: "cultists:chestplate"
+        legs: "cultists:leggings"
+        feet: "cultists:boots"

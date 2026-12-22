@@ -1,0 +1,49 @@
+name: TaCZyfy
+version: '${version}'
+main: dev.tearsmilk.taczyfy.TaCZyfyPlugin
+api-version: '26.3'
+description: Порт серверной логики Timeless and Classics Zero (TaCZ) на Paper. Код под GNU GPL 3.0.
+website: https://github.com/MCModderAnchor/TACZ
+authors:
+  - tearsmilk
+  - 286799714
+  - TartaricAcid
+  - F1zeiL
+  - xjqsh
+  - ClumsyAlien
+  - NekoCrane
+  - Receke
+  - Pos_2333
+  - DM-UNlucky
+  - TCinder
+  - Sunbrella114514
+  - ChloePrime
+  - ImaSPACEBAR
+  - Light_Quanta
+  - Hidocmatn
+  - Corrinedev
+  - 3TUSK
+  - Argon4W
+  - Exopandora
+  - ZX夏夜之风
+  - AmethyXian
+  - BuluBulugege
+  - GoodCarnival386
+  - mchhui
+  - XM666-Dev
+  - MRUIAW
+  - MUKSC
+  - SKY-TouchFish
+  - ShenxPresent
+  - Suiranoil
+  - Zheng Syameimaru
+  - byxiaobai
+  - neirenoir
+softdepend: [Prisonyfy, Shadersfy, ProtocolLib]
+commands:
+  taczyfy:
+    description: Главная команда TaCZyfy
+    aliases: [tz]
+permissions:
+  taczyfy.admin:
+    default: op

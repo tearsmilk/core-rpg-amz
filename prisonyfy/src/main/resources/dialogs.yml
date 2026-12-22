@@ -1,0 +1,1314 @@
+settings:
+  font: "shadersfy:dw"
+  text-font: "shadersfy:dwt_"
+  button-width: 90
+  columns: 4
+  default-offset: 0
+  max-offset: 30
+  offset-preview: menu
+  public: [menu, mines, donate, services, progress, factions, faction_bandits, faction_mercenaries, faction_traders, faction_engineers, faction_stalkers, faction_cultists]
+
+glyphs:
+  icon_pickaxe: "\uE800"
+  icon_star: "\uE801"
+  icon_eye: "\uE802"
+  icon_xp: "\uE803"
+  icon_tag: "\uE804"
+  icon_dirt: "\uE805"
+  icon_sand: "\uE806"
+  icon_stone: "\uE807"
+  icon_sulfur: "\uE808"
+  icon_copper: "\uE809"
+  icon_ore: "\uE80A"
+  icon_hard: "\uE80B"
+  icon_pearl: "\uE80C"
+  icon_sword: "\uE80D"
+  icon_bundle: "\uE80E"
+  icon_charka: "\uE80F"
+  icon_shard: "\uE810"
+  icon_book: "\uE811"
+  icon_lapis: "\uE812"
+  icon_emerald: "\uE813"
+  icon_diamond: "\uE814"
+  icon_totem: "\uE815"
+  icon_compass: "\uE816"
+  icon_gold: "\uE817"
+  icon_paper: "\uE818"
+  icon_barrier: "\uE819"
+  icon_arrow: "\uE81A"
+  icon_clock: "\uE81B"
+  icon_chest: "\uE81C"
+  icon_tome: "\uE81D"
+  tile_mines: "\uE880"
+  tile_donate: "\uE881"
+  tile_services: "\uE882"
+  tile_progress: "\uE883"
+  tile_buka: "\uE884"
+  tile_vip: "\uE885"
+  tile_horu: "\uE886"
+  tile_block: "\uE887"
+  skin_green_60: "\uE900"
+  skin_green_90: "\uE901"
+  skin_green_120: "\uE902"
+  skin_green_184: "\uE903"
+  skin_green_278: "\uE904"
+  skin_blue_60: "\uE905"
+  skin_blue_90: "\uE906"
+  skin_blue_120: "\uE907"
+  skin_blue_184: "\uE908"
+  skin_blue_278: "\uE909"
+  skin_orange_60: "\uE90A"
+  skin_orange_90: "\uE90B"
+  skin_orange_120: "\uE90C"
+  skin_orange_184: "\uE90D"
+  skin_orange_278: "\uE90E"
+  skin_purple_60: "\uE90F"
+  skin_purple_90: "\uE910"
+  skin_purple_120: "\uE911"
+  skin_purple_184: "\uE912"
+  skin_purple_278: "\uE913"
+  skin_gold_60: "\uE914"
+  skin_gold_90: "\uE915"
+  skin_gold_120: "\uE916"
+  skin_gold_184: "\uE917"
+  skin_gold_278: "\uE918"
+  skin_red_60: "\uE919"
+  skin_red_90: "\uE91A"
+  skin_red_120: "\uE91B"
+  skin_red_184: "\uE91C"
+  skin_red_278: "\uE91D"
+  skin_cyan_60: "\uE91E"
+  skin_cyan_90: "\uE91F"
+  skin_cyan_120: "\uE920"
+  skin_cyan_184: "\uE921"
+  skin_cyan_278: "\uE922"
+  skin_gray_60: "\uE923"
+  skin_gray_90: "\uE924"
+  skin_gray_120: "\uE925"
+  skin_gray_184: "\uE926"
+  skin_gray_278: "\uE927"
+  skin_dark_60: "\uE928"
+  skin_dark_90: "\uE929"
+  skin_dark_120: "\uE92A"
+  skin_dark_184: "\uE92B"
+  skin_dark_278: "\uE92C"
+  sp+1: "\uE8A0"
+  sp-1: "\uE8A1"
+  sp+2: "\uE8A2"
+  sp-2: "\uE8A3"
+  sp+4: "\uE8A4"
+  sp-4: "\uE8A5"
+  sp+8: "\uE8A6"
+  sp-8: "\uE8A7"
+  sp+16: "\uE8A8"
+  sp-16: "\uE8A9"
+  sp+32: "\uE8AA"
+  sp-32: "\uE8AB"
+  sp+64: "\uE8AC"
+  sp-64: "\uE8AD"
+  sp+128: "\uE8AE"
+  sp-128: "\uE8AF"
+  sp+256: "\uE8B0"
+  sp-256: "\uE8B1"
+  sp+512: "\uE8B2"
+  sp-512: "\uE8B3"
+  gap: "\uE8F1"
+
+sounds:
+  open: "ui.button.click 0.4 1.4"
+
+messages:
+  usage: "<prefix><gray>/dw open <окно> [игрок], /dw offset <строки>, /dw list, /dw reload</gray>"
+  offset-info: "<prefix><gray>Сдвиг меню вниз: <white><offset></white> строк (0..<max>). Изменить: <white>/dw offset <число></white></gray>"
+  offset-set: "<prefix><green>Меню сдвинуто вниз на <white><offset></white> строк</green>"
+  list: "<prefix><gray>Окна: <white><dialogs></white></gray>"
+  unknown: "<prefix><red>Окно <white><dialog></white> не найдено</red>"
+  no-player: "<prefix><red>Игрок не найден</red>"
+  reloaded: "<prefix><green>Окна перезагружены</green>"
+  url: "<prefix><gray>Ссылка: <click:open_url:'<url>'><#8FB8DE><u><url></u></#8FB8DE></click></gray>"
+
+dialogs:
+  menu:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0000"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[close]"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [0, 7, 4, 1]
+          actions:
+            - "[dialog] factions"
+        - cells: [5, 3, 3, 4]
+          tooltip:
+            - "<gray>7 локаций и спавн</gray>"
+          actions:
+            - "[dialog] mines"
+        - cells: [8, 3, 3, 4]
+          tooltip:
+            - "<gray>Привилегии сервера</gray>"
+          actions:
+            - "[dialog] donate"
+        - cells: [11, 3, 3, 4]
+          tooltip:
+            - "<gray>Сундук, киты, чарка, аукцион</gray>"
+          actions:
+            - "[dialog] services"
+        - cells: [14, 3, 3, 4]
+          tooltip:
+            - "<gray>Уровни, пропуск, квесты</gray>"
+          actions:
+            - "[dialog] progress"
+        - cells: [5, 8, 3, 1]
+          tooltip:
+            - "<gradient:#8FB8DE:#4E6A85><bold>Спавн</bold></gradient>"
+            - "<gray>Вернуться на спавн сервера."
+          actions:
+            - "[close]"
+            - "[player] spawn"
+        - cells: [8, 8, 3, 1]
+          tooltip:
+            - "<gradient:#FF4E50:#F9D423><bold>PvP Арена</bold></gradient>"
+            - "<gray>Сражайся с другими игроками."
+            - "<red>При смерти выпадает всё!</red>"
+            - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp arena"
+        - cells: [11, 8, 3, 1]
+          tooltip:
+            - "<gradient:#4FA8FF:#7B61FF><bold>Аукцион ✦</bold></gradient>"
+            - "<gray>Покупай и продавай предметы"
+            - "<gray>за <#4FA8FF>сапфиры ✦</#4FA8FF>. Баланс: <#4FA8FF>%sapphires%</#4FA8FF>"
+            - "<gray>Выставить: <white>/ah sell <цена></white>"
+          actions:
+            - "[player] ah"
+        - cells: [14, 8, 3, 1]
+          tooltip:
+            - "<gray>Фракции сервера</gray>"
+          actions:
+            - "[dialog] factions"
+      texts:
+        - line: 1
+          x: 370
+          align: right
+          text: "<gray>Онлайн:</gray> <white>%online%</white>"
+        - line: 3
+          x: 100
+          text: "<white>%player%</white> <dark_gray>|</dark_gray> %group_display% <dark_gray>|</dark_gray> <gray>осталось <white>%group_expire%</white></gray>"
+        - line: 5
+          x: 100
+          text: "<gray>Деньги:</gray> %money% <dark_gray>|</dark_gray> <gray>Уровень:</gray> <#FFD36E>%level%</#FFD36E> <dark_gray>|</dark_gray> <gray>Вскопано:</gray> <#FFD36E>%blocks%</#FFD36E>"
+        - line: 15
+          x: 143
+          align: center
+          text: "<white><bold>Шахты</bold></white>"
+        - line: 15
+          x: 209
+          align: center
+          text: "<white><bold>Донат</bold></white>"
+        - line: 15
+          x: 275
+          align: center
+          text: "<white><bold>Сервисы</bold></white>"
+        - line: 15
+          x: 341
+          align: center
+          text: "<white><bold>Прогресс</bold></white>"
+        - line: 20
+          x: 143
+          align: center
+          text: "<white>Спавн</white>"
+        - line: 20
+          x: 209
+          align: center
+          text: "<white>Арена</white>"
+        - line: 20
+          x: 275
+          align: center
+          text: "<white>Аукцион</white>"
+        - line: 20
+          x: 341
+          align: center
+          text: "<white>Фракции</white>"
+
+  mines:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F018C"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] menu"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [0, 7, 4, 1]
+          actions:
+            - "[dialog] factions"
+        - cells: [5, 1, 3, 4]
+          tooltip:
+            - "<gradient:#C68B59:#8B5A2B><bold>Локация 1 - Земля</bold></gradient>"
+            - "<gray>Первая шахта: копай <white>землю</white>"
+            - "<gray>и продавай Фёдору за <#B8CCE0>доллары</#B8CCE0>."
+            - "<gray>Доступ: <white>сразу</white>"
+          actions:
+            - "[close]"
+            - "[player] warp dirt"
+        - cells: [8, 1, 3, 4]
+          tooltip:
+            - "<gradient:#F4D58D:#D97706><bold>Локация 2 - Песок</bold></gradient>"
+            - "<gray>Песчаная шахта: <white>песок и красный песок</white>."
+            - "<gray>Савелий платит <#B8CCE0>долларами</#B8CCE0>."
+            - "<gray>Доступ: с <#FFD36E>3 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp sand"
+        - cells: [11, 1, 3, 4]
+          tooltip:
+            - "<gradient:#D3D3D3:#808080><bold>Локация 3 - Камень</bold></gradient>"
+            - "<gray>Каменная шахта: <white>камень</white> дороже,"
+            - "<gray>Глеб платит <#B8CCE0>долларами</#B8CCE0>."
+            - "<gray>Доступ: с <#FFD36E>7 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp stone"
+        - cells: [14, 1, 3, 4]
+          tooltip:
+            - "<gradient:#E8D44D:#C2410C><bold>Локация 4 - Сера</bold></gradient>"
+            - "<gray>Серная шахта: <white>сера и киноварь</white>,"
+            - "<gray>кирпичи и полированные блоки."
+            - "<gray>Ермолай платит <#B8CCE0>долларами</#B8CCE0>."
+            - "<gray>Доступ: с <#FFD36E>10 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp sulfur"
+        - cells: [5, 5, 3, 4]
+          tooltip:
+            - "<gradient:#E77C56:#4FA88A><bold>Локация 5 - Медь</bold></gradient>"
+            - "<gray>Медная шахта: <white>медь</white> обычная,"
+            - "<gray>потемневшая, состаренная и окисленная."
+            - "<gray>Мила платит <#B8CCE0>долларами</#B8CCE0>."
+            - "<gray>Доступ: с <#FFD36E>13 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp copper"
+        - cells: [8, 5, 3, 4]
+          tooltip:
+            - "<gradient:#7DD3FC:#2563EB><bold>Локация 6 - Руды</bold></gradient>"
+            - "<gray>Рудная шахта: <white>уголь, железо, золото, алмазы</white>."
+            - "<gray>Митрофан платит <#B8CCE0>долларами</#B8CCE0>."
+            - "<gray>Доступ: с <#FFD36E>17 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp ore"
+        - cells: [11, 5, 3, 4]
+          tooltip:
+            - "<gradient:#B388FF:#3B2F3F><bold>Локация 7 - Прочные блоки</bold></gradient>"
+            - "<gray>Обсидиан, плачущий обсидиан,"
+            - "<gray>укреплённый сланец и <white>незерит</white>."
+            - "<gray>Тихон платит <#B8CCE0>долларами</#B8CCE0>."
+            - "<gray>Доступ: с <#FFD36E>20 уровня</#FFD36E>"
+          actions:
+            - "[close]"
+            - "[player] warp hard"
+        - cells: [14, 5, 3, 4]
+          tooltip:
+            - "<gradient:#8FB8DE:#4E6A85><bold>Спавн</bold></gradient>"
+            - "<gray>Вернуться на спавн сервера."
+          actions:
+            - "[close]"
+            - "[player] spawn"
+      texts:
+        - line: 1
+          x: 370
+          align: right
+          text: "<gray>Уровень:</gray> <#FFD36E>%level%</#FFD36E>"
+        - line: 9
+          x: 143
+          align: center
+          text: "<white><bold>Земля</bold></white>"
+        - line: 10
+          x: 143
+          align: center
+          text: "<white>сразу</white>"
+        - line: 9
+          x: 209
+          align: center
+          text: "<white><bold>Песок</bold></white>"
+        - line: 10
+          x: 209
+          align: center
+          text: "<white>с 3 ур.</white>"
+        - line: 9
+          x: 275
+          align: center
+          text: "<white><bold>Камень</bold></white>"
+        - line: 10
+          x: 275
+          align: center
+          text: "<white>с 7 ур.</white>"
+        - line: 9
+          x: 341
+          align: center
+          text: "<white><bold>Сера</bold></white>"
+        - line: 10
+          x: 341
+          align: center
+          text: "<white>с 10 ур.</white>"
+        - line: 19
+          x: 143
+          align: center
+          text: "<white><bold>Медь</bold></white>"
+        - line: 20
+          x: 143
+          align: center
+          text: "<white>с 13 ур.</white>"
+        - line: 19
+          x: 209
+          align: center
+          text: "<white><bold>Руды</bold></white>"
+        - line: 20
+          x: 209
+          align: center
+          text: "<white>с 17 ур.</white>"
+        - line: 19
+          x: 275
+          align: center
+          text: "<white><bold>Прочные</bold></white>"
+        - line: 20
+          x: 275
+          align: center
+          text: "<white>с 20 ур.</white>"
+        - line: 19
+          x: 341
+          align: center
+          text: "<white><bold>Спавн</bold></white>"
+        - line: 20
+          x: 341
+          align: center
+          text: "<white>вход</white>"
+
+  donate:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0318"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] menu"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [0, 7, 4, 1]
+          actions:
+            - "[dialog] factions"
+        - cells: [5, 1, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 1 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient> <gray>в чате и табе"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Команда <white>/ec</white> <dark_gray>(эндер-сундук где угодно)</dark_gray>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>49 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+            - "<#A5B4FC>Или бесплатно навсегда за <white>20 уровень</white>!</#A5B4FC>"
+          actions:
+            - "[close]"
+            - "[sound] entity.experience_orb.pickup 1 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+        - cells: [8, 1, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 2 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#A5B4FC:#6366F1>ʙᴜᴋᴀ</gradient>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient> <gray>и белый цвет сообщений"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Мгновенный телепорт на варпы и спавн"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient> <gray>раз в сутки <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>99 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+          actions:
+            - "[close]"
+            - "[sound] entity.experience_orb.pickup 1 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+        - cells: [11, 1, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 3 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#8FB8DE:#32CD32>ᴠɪᴘ</gradient>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient> <gray>и голубой цвет сообщений"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Цветной текст в чате <dark_gray>(<white>\\<red></white>, <white>\\<gradient></white>...)</dark_gray>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>199 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+          actions:
+            - "[close]"
+            - "[sound] entity.experience_orb.pickup 1 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+        - cells: [14, 1, 3, 5]
+          tooltip:
+            - "<dark_gray>Привилегия 4 уровня</dark_gray>"
+            - ""
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Всё из <gradient:#00E5A0:#00BFFF>ʜᴏʀᴜ</gradient>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Префикс <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient> <gray>и значок <#FFD700>✦</#FFD700>"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Особое сообщение о входе на сервер"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Золотой цвет сообщений и первое место в табе"
+            - "<#8FB8DE>✔</#8FB8DE> <gray>Кит <gradient:#FFD700:#FF8C00>ʙʟᴏᴄᴋ</gradient> <gray>раз в 48 часов <dark_gray>(/kit)</dark_gray>"
+            - ""
+            - "<gray>Цена: <white>349 ₽</white> <dark_gray>/ 30 дней</dark_gray>"
+          actions:
+            - "[close]"
+            - "[sound] ui.toast.challenge_complete 0.6 1.2"
+            - "[message] <prefix><gray>Чтобы купить <gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient><gray>, напиши администратору сервера. После оплаты ранг выдадут сразу.</gray>"
+      texts:
+        - line: 1
+          x: 370
+          align: right
+          text: "<gray>Группа:</gray> %group_display%"
+        - line: 11
+          x: 143
+          align: center
+          text: "<gradient:#A5B4FC:#6366F1><bold>ʙᴜᴋᴀ</bold></gradient>"
+        - line: 13
+          x: 143
+          align: center
+          text: "<white><bold>49 ₽</bold></white>"
+        - line: 11
+          x: 209
+          align: center
+          text: "<gradient:#8FB8DE:#32CD32><bold>ᴠɪᴘ</bold></gradient>"
+        - line: 13
+          x: 209
+          align: center
+          text: "<white><bold>99 ₽</bold></white>"
+        - line: 11
+          x: 275
+          align: center
+          text: "<gradient:#00E5A0:#00BFFF><bold>ʜᴏʀᴜ</bold></gradient>"
+        - line: 13
+          x: 275
+          align: center
+          text: "<white><bold>199 ₽</bold></white>"
+        - line: 11
+          x: 341
+          align: center
+          text: "<gradient:#FFD700:#FF8C00><bold>ʙʟᴏᴄᴋ</bold></gradient>"
+        - line: 13
+          x: 341
+          align: center
+          text: "<white><bold>349 ₽</bold></white>"
+        - line: 16
+          x: 100
+          text: "<gray>Привилегии выдаёт администратор после оплаты.</gray>"
+        - line: 17
+          x: 100
+          text: "<gray>Срок: <white>30 дней</white> или <white>навсегда</white>.</gray>"
+        - line: 18
+          x: 100
+          text: "<gray>Твоя группа: %group_display% <dark_gray>|</dark_gray> осталось <white>%group_expire%</white></gray>"
+        - line: 19
+          x: 100
+          text: "<dark_gray>Наведи на карточку: бонусы. Нажми: купить.</dark_gray>"
+
+  services:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F04A4"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] menu"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [0, 7, 4, 1]
+          actions:
+            - "[dialog] factions"
+        - cells: [5, 2, 3, 5]
+          tooltip:
+            - "<gradient:#B19CD9:#6A0DAD><bold>Эндер-сундук</bold></gradient>"
+            - "<gray>Твоё личное хранилище."
+            - "<gray>Команда: <white>/ec</white>"
+          actions:
+            - "[player] ec"
+        - cells: [8, 2, 3, 5]
+          tooltip:
+            - "<gradient:#8FB8DE:#4E6A85><bold>Киты</bold></gradient>"
+            - "<gray>Бесплатные наборы снаряжения."
+            - "<gray>Команда: <white>/kit</white>"
+          actions:
+            - "[player] kit"
+        - cells: [11, 2, 3, 5]
+          tooltip:
+            - "<gradient:#B19CD9:#6A0DAD><bold>Чарка</bold></gradient>"
+            - "<gray>Бур 3x3 на любой инструмент"
+            - "<gray>и улучшение до незерита."
+            - "<gray>Команда: <white>/charka</white>"
+          actions:
+            - "[player] charka"
+        - cells: [14, 2, 3, 5]
+          tooltip:
+            - "<gradient:#4FA8FF:#7B61FF><bold>Аукцион ✦</bold></gradient>"
+            - "<gray>Покупай и продавай предметы"
+            - "<gray>за <#4FA8FF>сапфиры ✦</#4FA8FF>. Баланс: <#4FA8FF>%sapphires%</#4FA8FF>"
+            - "<gray>Выставить: <white>/ah sell <цена></white>"
+          actions:
+            - "[player] ah"
+      texts:
+        - line: 1
+          x: 370
+          align: right
+          text: "<gray>Деньги:</gray> %money%"
+        - line: 13
+          x: 143
+          align: center
+          text: "<white><bold>Сундук</bold></white>"
+        - line: 15
+          x: 143
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+        - line: 13
+          x: 209
+          align: center
+          text: "<white><bold>Киты</bold></white>"
+        - line: 15
+          x: 209
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+        - line: 13
+          x: 275
+          align: center
+          text: "<white><bold>Чарка</bold></white>"
+        - line: 15
+          x: 275
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+        - line: 13
+          x: 341
+          align: center
+          text: "<white><bold>Аукцион</bold></white>"
+        - line: 15
+          x: 341
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+
+  progress:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0630"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] menu"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 7, 4, 1]
+          actions:
+            - "[dialog] factions"
+        - cells: [6, 2, 3, 5]
+          tooltip:
+            - "<gradient:#FFD36E:#F08A24><bold>Уровни шахтёра</bold></gradient>"
+            - "<gray>Твой уровень: <#FFD36E>%level%</#FFD36E>"
+            - "<gray>Вскопано: <white>%blocks%</white>"
+            - "<gray>Команда: <white>/level</white>"
+          actions:
+            - "[player] level"
+        - cells: [10, 2, 3, 5]
+          tooltip:
+            - "<gradient:#8FB8DE:#4E6A85><bold>Боевой пропуск</bold></gradient>"
+            - "<gray>Сезонные награды за опыт пропуска."
+            - "<gray>Уровень: <#8FB8DE>%bp_level%</#8FB8DE> <dark_gray>(</dark_gray><white>%bp_xp%</white><dark_gray>/</dark_gray><white>%bp_need%</white><dark_gray>)</dark_gray>"
+            - "<gray>Пропуск: %bp_premium%"
+            - "<gray>Команда: <white>/bp</white>"
+          actions:
+            - "[player] battlepass"
+        - cells: [14, 2, 3, 5]
+          tooltip:
+            - "<gradient:#FFD447:#FF8C00><bold>Ежедневные квесты</bold></gradient>"
+            - "<gray>Новые задания каждый день."
+            - "<gray>Выполнено: <white>%quests_done%</white><dark_gray>/</dark_gray><white>%quests_total%</white>"
+            - "<gray>Дают опыт боевого пропуска."
+            - "<gray>Команда: <white>/quest</white>"
+          actions:
+            - "[player] quest"
+      texts:
+        - line: 1
+          x: 370
+          align: right
+          text: "<gray>Уровень:</gray> <#FFD36E>%level%</#FFD36E>"
+        - line: 13
+          x: 165
+          align: center
+          text: "<white><bold>Уровни</bold></white>"
+        - line: 15
+          x: 165
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+        - line: 13
+          x: 253
+          align: center
+          text: "<white><bold>Пропуск</bold></white>"
+        - line: 15
+          x: 253
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+        - line: 13
+          x: 341
+          align: center
+          text: "<white><bold>Квесты</bold></white>"
+        - line: 15
+          x: 341
+          align: center
+          text: "<white><bold>Открыть</bold></white>"
+
+  factions:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F07BC"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] menu"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [5, 1, 4, 4]
+          tooltip:
+            - "<#E5484D><bold>Бандиты</bold></#E5484D>"
+            - "<gray>Держат зону силой и страхом.</gray>"
+            - "<gray>Не прощают долгов и обид.</gray>"
+            - ""
+            - "<#8FB8DE>Нажми, чтобы посмотреть</#8FB8DE>"
+          actions:
+            - "[dialog] faction_bandits"
+        - cells: [9, 1, 4, 4]
+          tooltip:
+            - "<#9AA3AF><bold>Наёмники</bold></#9AA3AF>"
+            - "<gray>Работают на того, кто платит.</gray>"
+            - "<gray>Решают тихо и без свидетелей.</gray>"
+            - ""
+            - "<#8FB8DE>Нажми, чтобы посмотреть</#8FB8DE>"
+          actions:
+            - "[dialog] faction_mercenaries"
+        - cells: [13, 1, 4, 4]
+          tooltip:
+            - "<#FFD447><bold>Торговцы</bold></#FFD447>"
+            - "<gray>Достанут что угодно</gray>"
+            - "<gray>и всегда останутся в плюсе.</gray>"
+            - ""
+            - "<#8FB8DE>Нажми, чтобы посмотреть</#8FB8DE>"
+          actions:
+            - "[dialog] faction_traders"
+        - cells: [5, 5, 4, 4]
+          tooltip:
+            - "<#7CE84A><bold>Инженеры</bold></#7CE84A>"
+            - "<gray>Собирают механизмы из хлама</gray>"
+            - "<gray>и не боятся токсичных отходов.</gray>"
+            - ""
+            - "<#8FB8DE>Нажми, чтобы посмотреть</#8FB8DE>"
+          actions:
+            - "[dialog] faction_engineers"
+        - cells: [9, 5, 4, 4]
+          tooltip:
+            - "<#3FE0D0><bold>Сталкеры</bold></#3FE0D0>"
+            - "<gray>Ходят туда, где сбоит реальность,</gray>"
+            - "<gray>и возвращаются с добычей.</gray>"
+            - ""
+            - "<#8FB8DE>Нажми, чтобы посмотреть</#8FB8DE>"
+          actions:
+            - "[dialog] faction_stalkers"
+        - cells: [13, 5, 4, 4]
+          tooltip:
+            - "<#D2A6FF><bold>Культисты</bold></#D2A6FF>"
+            - "<gray>Служат тому, что шепчет из тьмы.</gray>"
+            - "<gray>Их почти не видно, но они рядом.</gray>"
+            - ""
+            - "<#8FB8DE>Нажми, чтобы посмотреть</#8FB8DE>"
+          actions:
+            - "[dialog] faction_cultists"
+      texts:
+        - line: 1
+          x: 370
+          align: right
+          text: "<gray>Твоя:</gray> %faction_name%"
+        - line: 9
+          x: 154
+          align: center
+          text: "<white><bold>Бандиты</bold></white>"
+        - line: 10
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_bandits%</white>"
+        - line: 9
+          x: 242
+          align: center
+          text: "<white><bold>Наёмники</bold></white>"
+        - line: 10
+          x: 242
+          align: center
+          text: "<white>участников: %faction_count_mercenaries%</white>"
+        - line: 9
+          x: 330
+          align: center
+          text: "<white><bold>Торговцы</bold></white>"
+        - line: 10
+          x: 330
+          align: center
+          text: "<white>участников: %faction_count_traders%</white>"
+        - line: 19
+          x: 154
+          align: center
+          text: "<white><bold>Инженеры</bold></white>"
+        - line: 20
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_engineers%</white>"
+        - line: 19
+          x: 242
+          align: center
+          text: "<white><bold>Сталкеры</bold></white>"
+        - line: 20
+          x: 242
+          align: center
+          text: "<white>участников: %faction_count_stalkers%</white>"
+        - line: 19
+          x: 330
+          align: center
+          text: "<white><bold>Культисты</bold></white>"
+        - line: 20
+          x: 330
+          align: center
+          text: "<white>участников: %faction_count_cultists%</white>"
+
+  faction_bandits:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0948"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] factions"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [9, 8, 9, 1]
+          tooltip:
+            - "<gray>Вступить во фракцию</gray> <#E5484D><bold>Бандиты</bold></#E5484D>"
+          actions:
+            - "[close]"
+            - "[player] faction join bandits"
+      texts:
+        - line: 15
+          x: 154
+          align: center
+          text: "<white><bold>Бандиты</bold></white>"
+        - line: 16
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_bandits%</white>"
+        - line: 4
+          x: 208
+          text: "<bold><#E5484D><bold>Бандиты</bold></#E5484D></bold>"
+        - line: 6
+          x: 208
+          text: "<gray>Держат зону силой и страхом. Не</gray>"
+        - line: 7
+          x: 208
+          text: "<gray>прощают долгов и обид.</gray>"
+        - line: 9
+          x: 208
+          text: "<gray>Онлайн:</gray> <white>%faction_online_bandits%</white>"
+        - line: 11
+          x: 208
+          text: "<red>Сменить потом нельзя!</red>"
+        - line: 20
+          x: 297
+          align: center
+          text: "<white><bold>Вступить</bold></white>"
+
+  faction_mercenaries:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0AD4"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] factions"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [9, 8, 9, 1]
+          tooltip:
+            - "<gray>Вступить во фракцию</gray> <#9AA3AF><bold>Наёмники</bold></#9AA3AF>"
+          actions:
+            - "[close]"
+            - "[player] faction join mercenaries"
+      texts:
+        - line: 15
+          x: 154
+          align: center
+          text: "<white><bold>Наёмники</bold></white>"
+        - line: 16
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_mercenaries%</white>"
+        - line: 4
+          x: 208
+          text: "<bold><#9AA3AF><bold>Наёмники</bold></#9AA3AF></bold>"
+        - line: 6
+          x: 208
+          text: "<gray>Работают на того, кто платит.</gray>"
+        - line: 7
+          x: 208
+          text: "<gray>Решают тихо и без свидетелей.</gray>"
+        - line: 9
+          x: 208
+          text: "<gray>Онлайн:</gray> <white>%faction_online_mercenaries%</white>"
+        - line: 11
+          x: 208
+          text: "<red>Сменить потом нельзя!</red>"
+        - line: 20
+          x: 297
+          align: center
+          text: "<white><bold>Вступить</bold></white>"
+
+  faction_traders:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0C60"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] factions"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [9, 8, 9, 1]
+          tooltip:
+            - "<gray>Вступить во фракцию</gray> <#FFD447><bold>Торговцы</bold></#FFD447>"
+          actions:
+            - "[close]"
+            - "[player] faction join traders"
+      texts:
+        - line: 15
+          x: 154
+          align: center
+          text: "<white><bold>Торговцы</bold></white>"
+        - line: 16
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_traders%</white>"
+        - line: 4
+          x: 208
+          text: "<bold><#FFD447><bold>Торговцы</bold></#FFD447></bold>"
+        - line: 6
+          x: 208
+          text: "<gray>Достанут что угодно и всегда</gray>"
+        - line: 7
+          x: 208
+          text: "<gray>останутся в плюсе.</gray>"
+        - line: 9
+          x: 208
+          text: "<gray>Онлайн:</gray> <white>%faction_online_traders%</white>"
+        - line: 11
+          x: 208
+          text: "<red>Сменить потом нельзя!</red>"
+        - line: 20
+          x: 297
+          align: center
+          text: "<white><bold>Вступить</bold></white>"
+
+  faction_engineers:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0DEC"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] factions"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [9, 8, 9, 1]
+          tooltip:
+            - "<gray>Вступить во фракцию</gray> <#7CE84A><bold>Инженеры</bold></#7CE84A>"
+          actions:
+            - "[close]"
+            - "[player] faction join engineers"
+      texts:
+        - line: 15
+          x: 154
+          align: center
+          text: "<white><bold>Инженеры</bold></white>"
+        - line: 16
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_engineers%</white>"
+        - line: 4
+          x: 208
+          text: "<bold><#7CE84A><bold>Инженеры</bold></#7CE84A></bold>"
+        - line: 6
+          x: 208
+          text: "<gray>Собирают механизмы из хлама и</gray>"
+        - line: 7
+          x: 208
+          text: "<gray>не боятся токсичных отходов.</gray>"
+        - line: 9
+          x: 208
+          text: "<gray>Онлайн:</gray> <white>%faction_online_engineers%</white>"
+        - line: 11
+          x: 208
+          text: "<red>Сменить потом нельзя!</red>"
+        - line: 20
+          x: 297
+          align: center
+          text: "<white><bold>Вступить</bold></white>"
+
+  faction_stalkers:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F0F78"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] factions"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [9, 8, 9, 1]
+          tooltip:
+            - "<gray>Вступить во фракцию</gray> <#3FE0D0><bold>Сталкеры</bold></#3FE0D0>"
+          actions:
+            - "[close]"
+            - "[player] faction join stalkers"
+      texts:
+        - line: 15
+          x: 154
+          align: center
+          text: "<white><bold>Сталкеры</bold></white>"
+        - line: 16
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_stalkers%</white>"
+        - line: 4
+          x: 208
+          text: "<bold><#3FE0D0><bold>Сталкеры</bold></#3FE0D0></bold>"
+        - line: 6
+          x: 208
+          text: "<gray>Ходят туда, где сбоит</gray>"
+        - line: 7
+          x: 208
+          text: "<gray>реальность, и возвращаются с</gray>"
+        - line: 8
+          x: 208
+          text: "<gray>добычей.</gray>"
+        - line: 10
+          x: 208
+          text: "<gray>Онлайн:</gray> <white>%faction_online_stalkers%</white>"
+        - line: 12
+          x: 208
+          text: "<red>Сменить потом нельзя!</red>"
+        - line: 20
+          x: 297
+          align: center
+          text: "<white><bold>Вступить</bold></white>"
+
+  faction_cultists:
+    title: " "
+    canvas:
+      font: "shadersfy:dwb"
+      first: "F1104"
+      cols: 18
+      lines: 22
+      regions:
+        - cells: [0, 0, 1, 1]
+          tooltip:
+            - "<gray>Назад</gray>"
+          actions:
+            - "[dialog] factions"
+        - cells: [17, 0, 1, 1]
+          tooltip:
+            - "<gray>Закрыть</gray>"
+          actions:
+            - "[close]"
+        - cells: [0, 2, 4, 1]
+          actions:
+            - "[dialog] menu"
+        - cells: [0, 3, 4, 1]
+          actions:
+            - "[dialog] mines"
+        - cells: [0, 4, 4, 1]
+          actions:
+            - "[dialog] donate"
+        - cells: [0, 5, 4, 1]
+          actions:
+            - "[dialog] services"
+        - cells: [0, 6, 4, 1]
+          actions:
+            - "[dialog] progress"
+        - cells: [9, 8, 9, 1]
+          tooltip:
+            - "<gray>Вступить во фракцию</gray> <#D2A6FF><bold>Культисты</bold></#D2A6FF>"
+          actions:
+            - "[close]"
+            - "[player] faction join cultists"
+      texts:
+        - line: 15
+          x: 154
+          align: center
+          text: "<white><bold>Культисты</bold></white>"
+        - line: 16
+          x: 154
+          align: center
+          text: "<white>участников: %faction_count_cultists%</white>"
+        - line: 4
+          x: 208
+          text: "<bold><#D2A6FF><bold>Культисты</bold></#D2A6FF></bold>"
+        - line: 6
+          x: 208
+          text: "<gray>Служат тому, что шепчет из тьмы.</gray>"
+        - line: 7
+          x: 208
+          text: "<gray>Их почти не видно, но они рядом.</gray>"
+        - line: 9
+          x: 208
+          text: "<gray>Онлайн:</gray> <white>%faction_online_cultists%</white>"
+        - line: 11
+          x: 208
+          text: "<red>Сменить потом нельзя!</red>"
+        - line: 20
+          x: 297
+          align: center
+          text: "<white><bold>Вступить</bold></white>"
+
